@@ -31,53 +31,67 @@ def _icon_data(paths: str) -> str:
 
 WELCOME_CARD_CSS = """
 <style>
-.site .welcome-card-grid{gap:clamp(16px,2vw,22px);align-items:stretch}
+.site .welcome-card-grid{gap:clamp(14px,1.6vw,18px);align-items:stretch}
 .site .welcome-card-grid>.welcome-card{
   position:relative;overflow:hidden;isolation:isolate;
-  display:flex;flex-direction:column;min-width:0;
-  padding:clamp(22px,2.7vw,32px);border:1px solid #ded8ce;
-  border-radius:9px;background:linear-gradient(150deg,#fffefa,var(--welcome-card-bg,#faf9f5));
-  box-shadow:0 8px 25px rgba(22,36,49,.045);
+  display:grid;grid-template-columns:48px minmax(0,1fr);
+  grid-template-areas:"icon label" "icon title" "description description" "action action";
+  grid-template-rows:auto auto 1fr auto;
+  column-gap:12px;row-gap:5px;min-width:0;
+  padding:clamp(18px,2vw,24px);border:1px solid #ded8ce;
+  border-radius:8px;background:linear-gradient(150deg,#fffefa,var(--welcome-card-bg,#faf9f5));
+  box-shadow:0 4px 15px rgba(22,36,49,.035);
   transition:border-color .18s ease,box-shadow .18s ease;
 }
 .site .welcome-card-grid>.welcome-card:before{
-  content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+  content:"";position:absolute;top:0;left:0;width:100%;height:2px;
   background:var(--welcome-accent,#c9b9a3);pointer-events:none;
 }
 .site .welcome-card-grid>.welcome-card:focus-within,
 .site .welcome-card-grid>.welcome-card:hover{
   border-color:var(--welcome-accent,#c9b9a3);
-  box-shadow:0 12px 30px rgba(22,36,49,.08);
+  box-shadow:0 7px 20px rgba(22,36,49,.065);
 }
-.site .welcome-card-header{display:flex;align-items:center;gap:14px;margin-bottom:17px;min-width:0}
+/* Let the existing decorative icon and eyebrow share the compact heading grid.
+   Text, DOM reading order, links and analytics stay unchanged. */
+.site .welcome-card-header{display:contents}
 .site .welcome-card-icon{
-  display:block;width:64px;height:64px;flex:0 0 64px;
-  border:1px solid rgba(41,62,86,.12);border-radius:10px;
+  grid-area:icon;align-self:start;
+  display:block;width:48px;height:48px;
+  border:1px solid rgba(41,62,86,.10);border-radius:8px;
   background-color:var(--welcome-icon-bg,#eee9df);
   background-image:var(--welcome-icon);background-repeat:no-repeat;
-  background-position:center;background-size:44px 44px;
+  background-position:center;background-size:34px 34px;
 }
 .site .welcome-card .org{
-  color:var(--welcome-label,#986142);font-size:10px;line-height:1.55;
-  letter-spacing:.13em;font-weight:850;
+  grid-area:label;align-self:end;min-width:0;
+  color:var(--welcome-label,#986142);font-size:10px;line-height:1.4;
+  letter-spacing:.11em;font-weight:850;overflow-wrap:break-word;
 }
 .site .welcome-card h3{
-  margin:0 0 10px;color:#203244;font:500 clamp(23px,2.2vw,29px)/1.15 Georgia,serif;
+  grid-area:title;min-width:0;align-self:start;
+  margin:0;color:#203244;font:500 clamp(21px,2vw,26px)/1.16 Georgia,serif;
   letter-spacing:-.018em;overflow-wrap:break-word;
 }
-.site .welcome-card p{margin:0 0 19px;max-width:56ch;color:#58616c;line-height:1.68;font-size:14px}
+.site .welcome-card p{
+  grid-area:description;min-width:0;margin:6px 0 2px;
+  max-width:56ch;color:#58616c;line-height:1.6;font-size:14px;
+}
 .site .welcome-card a.btn.text{
-  align-self:flex-start;margin-top:auto;padding:13px 0 2px;
+  grid-area:action;justify-self:start;justify-content:flex-start;align-self:end;
+  margin:0;min-height:36px;padding:5px 0;
   color:#95512f!important;text-decoration:none;font-weight:800;
   font-size:13px;line-height:1.5;white-space:normal;text-align:left;
-  border-top:1px solid rgba(41,62,86,.12);width:100%;
+  border:1px solid transparent;border-radius:0;width:fit-content;max-width:100%;
 }
 .site .welcome-card a.btn.text:hover{color:#6e391e!important;text-decoration:underline}
 .site .welcome-card a.btn.text:focus-visible{outline:2px solid #b86134;outline-offset:3px}
 @media(max-width:700px){
-  .site .welcome-card-grid>.welcome-card{padding:22px}
-  .site .welcome-card-icon{width:56px;height:56px;flex-basis:56px;background-size:39px 39px}
-  .site .welcome-card-header{gap:12px;margin-bottom:15px}
+  .site .welcome-card-grid>.welcome-card{
+    padding:18px;grid-template-columns:44px minmax(0,1fr);column-gap:11px
+  }
+  .site .welcome-card-icon{width:44px;height:44px;background-size:31px 31px}
+  .site .welcome-card a.btn.text{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.site .welcome-card-grid>.welcome-card{transition:none}}
 </style>

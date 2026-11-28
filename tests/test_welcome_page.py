@@ -91,3 +91,13 @@ class WelcomePageTests(unittest.TestCase):
             self.assertNotIn("<svg", html)
         finally:
             sys.path.pop(0)
+
+    def test_compact_card_design_remains_scoped(self):
+        style = (ROOT / "src/welcome_card_style.py").read_text()
+        self.assertIn('grid-template-areas:"icon label" "icon title" "description description" "action action"', style)
+        self.assertIn(".site .welcome-card-header{display:contents}", style)
+        self.assertIn("width:48px;height:48px;", style)
+        self.assertIn("padding:clamp(18px,2vw,24px)", style)
+        self.assertIn("width:44px;height:44px;", style)
+        self.assertIn(".site .welcome-card a.btn.text{min-height:44px}", style)
+        self.assertIn("grid-template-rows:auto auto 1fr auto", style)

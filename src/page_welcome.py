@@ -34,11 +34,16 @@ def welcome() -> str:
 <p class="eyebrow">Explore the portfolio</p><div class="head"><h2>Start with what interests you.</h2><p>A short guide to the work, ideas and resources you’ll find here.</p></div>
 <div class="grid3">{cards}</div>
 </div></section>
+<style>
+.site .welcome-quick-grid {{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){{.site .welcome-quick-grid {{grid-template-columns:1fr}}}}
+</style>
 <section class="section white" data-analytics-section="welcome-quick-links"><div class="container"><p class="eyebrow">Quick access</p>
-<div class="grid3">
+<div class="grid3 welcome-quick-grid">
 <article class="card"><span class="org">Career profile</span><h3>Career profile &amp; CV</h3><p>Download a CV for professional review or an online application.</p><a class="btn text" href="?page=cv" target="_self" data-hq-event="welcome_cv">CV downloads →</a></article>
 <article class="card"><span class="org">Reading</span><h3>Premium Reader Library</h3><p>Complimentary access to full briefings and selected publications through reader registration.</p><a class="btn text" href="?page=readers" target="_self" data-hq-event="welcome_readers">Open the library →</a></article>
 <article class="card"><span class="org">Direct conversation</span><h3>Get in touch</h3><p>Continue the conversation by email or LinkedIn.</p><a class="btn text" href="?page=contact" target="_self" data-hq-event="welcome_contact">Contact options →</a></article>
+<article class="card"><span class="org">External contributions</span><h3>Speaking &amp; recognition</h3><p>Selected conference talks, panel discussions, media interviews and third-party recognition.</p><a class="btn text" href="?page=presence" target="_self" data-hq-event="welcome_presence">Explore public contributions →</a></article>
 </div></div></section>
 <section class="cta" data-analytics-section="welcome-connect"><div class="container ctain"><div><h2>Let’s stay in touch.</h2><p>If you’re exploring an AI or Data mandate, working through a business decision or simply interested in exchanging perspectives, I’d welcome the conversation.</p></div><div class="actions"><a class="btn ghost" href="mailto:{EMAIL}" data-hq-event="email_welcome">Email me →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_welcome">LinkedIn ↗</a></div></div></section>
 </main>{footer()}'''

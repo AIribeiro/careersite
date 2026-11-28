@@ -23,3 +23,14 @@ class WelcomePageTests(unittest.TestCase):
         meta = (ROOT / "src/site_meta.py").read_text()
         self.assertIn('"welcome"', aggregate)
         self.assertIn("page === 'welcome' ? 'noindex,follow'", meta)
+
+    def test_quick_access_has_four_distinct_cards(self):
+        page = (ROOT / "src/page_welcome.py").read_text()
+        quick = page.split('data-analytics-section="welcome-quick-links"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(quick.count('<article class="card">'), 4)
+        for route in ("cv", "readers", "contact", "presence"):
+            self.assertEqual(quick.count(f'href="?page={route}"'), 1)
+        self.assertIn('data-hq-event="welcome_presence"', quick)
+        self.assertIn("welcome-quick-grid", quick)
+        self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", page)
+        self.assertIn("grid-template-columns:1fr", page)

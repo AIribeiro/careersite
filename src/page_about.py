@@ -144,21 +144,6 @@ def about() -> str:
 <div class="trow"><b>2025–2026</b><div><strong>Leading across the enterprise</strong><span>Based in Gothenburg, Sweden, my director-level role at MSX International brought together AI strategy, governance, technical delivery and organizational change across a global business.</span></div></div>
 </div></div></section>
 
-{_languages_section()}
-
-{recommendations_section()}
-
-<section class="section paper" id="speaking-publications"><div class="container">
-<div class="head"><div><p class="eyebrow">Writing &amp; conversations</p><h2>Ideas I like to share.</h2></div><p>Writing and speaking have become another part of my journey. They give me room to explore questions, learn from other people and share some of what I have seen along the way.</p></div>
-<div class="grid3 about-four-grid">
-<article class="card"><span class="org">Speaking</span><h3>Conversations beyond my own workplace</h3><p>I've taken part in discussions at events in Stockholm, Milan, Gothenburg and London, among others, about AI and its place in organizations.</p><p><a href="https://www.smau.it/stockholm/schedule/driving-transformation-through-ai-and-digitalisation" target="_blank" rel="noopener">SMAU Stockholm ↗</a> · <a href="https://www.gaia.fish/2024" target="_blank" rel="noopener">GAIA Gothenburg ↗</a></p></article>
-<article class="card"><span class="org">Articles &amp; interviews</span><h3>Putting experience into words</h3><p>I write about the questions that keep coming up in my work and have shared those perspectives through articles and interviews.</p><p><a href="https://www.digitalfirstmagazine.com/leaders-are-finally-understanding-ai-governance-is-not-about-control-it-is-about-scale-temp/" target="_blank" rel="noopener">Digital First Magazine ↗</a> · <a href="https://www.cioapplicationseurope.com/cxoinsights/transforming-the-trucking-industry-with-data-analytics-and-ai-nid-3643.html" target="_blank" rel="noopener">CIO Applications Europe ↗</a></p></article>
-<article class="card"><span class="org">Books</span><h3>Writing for a wider audience</h3><p>Books and longer pieces let me follow an idea further, including what technology means for families and everyday life.</p><p><a href="https://books.google.com/books/about/The_Last_Human_Question.html?id=ZfG40QEACAAJ" target="_blank" rel="noopener noreferrer">The Last Human Question ↗</a> · <a href="https://www.goodreads.com/book/show/57115956-ai-robotics-and-coding" target="_blank" rel="noopener noreferrer">AI, Robotics and Coding ↗</a></p></article>
-<article class="card"><span class="org">Ongoing publications</span><h3>AI decisions, week by week</h3><p>Through Executive AI Briefings and Weekly AI, I examine what AI developments mean for the people making business decisions, from governance and adoption to emerging capabilities.</p><p><a href="?page=briefings" target="_self">Executive AI Briefings ↗</a> · <a href="?page=thinking" target="_self">Weekly AI &amp; Thinking ↗</a></p></article>
-</div>
-<div class="actions" id="credentials-evidence">{cv}<a class="btn dark" href="?page=certifications" target="_self" data-hq-event="about_certifications">Certifications &amp; credentials →</a><a class="btn dark" href="?page=presence" target="_self" data-hq-event="about_presence">Speaking &amp; publications →</a></div>
-</div></section>
-
 <section class="section white" id="professional-network" style="scroll-margin-top:6rem"><div class="container"><div class="head"><div><p class="eyebrow">Professional network &amp; community</p><h2>30,000 connections built over 18 years.</h2></div><p>Working across countries and industries has introduced me to people with very different professional backgrounds. Over the years, LinkedIn has helped me stay in touch with those communities and exchange ideas about business, technology and AI.</p></div>
 <div class="grid3">
 <article class="card"><span class="org">First-degree network</span><h3 style="font-size:clamp(2rem,4vw,3rem)">30,000</h3><p>First-degree connection records in my November 2026 LinkedIn export, at the platform's connection limit.</p></article>
@@ -175,6 +160,22 @@ def about() -> str:
 <div class="twocol" style="margin-top:2rem"><div><h3>What I value about this network</h3><p>What I appreciate most is the opportunity to learn from people whose work differs from mine. I want to spend more time exchanging ideas with this community, reconnecting with former colleagues and discussing the practical challenges of using AI in business.</p></div><div><h3>About these figures</h3><p class="muted">Source: my November 2026 LinkedIn connection export, with connection dates from 17 November 2008 to 26 November 2026. The figures count title-keyword matches in that snapshot; they do not measure follower demographics, engagement, endorsements or the strength of individual relationships. Only aggregate counts are shown. Individual contact details and private correspondence remain private.</p><p><a href="https://www.linkedin.com/help/linkedin/answer/a567364" target="_blank" rel="noopener">LinkedIn's connection limit ↗</a></p></div></div>
 <p style="margin-top:1.25rem"><a class="btn text" href="?page=home#professional-network-summary" target="_self" data-hq-event="network_about_to_home">Back to the portfolio overview →</a></p>
 </div></section>
+
+{_languages_section()}
+
+{recommendations_section()}
+
+<section class="section paper" id="speaking-publications"><div class="container">
+<div class="head"><div><p class="eyebrow">Writing &amp; conversations</p><h2>Ideas I like to share.</h2></div><p>Writing and speaking have become another part of my journey. They give me room to explore questions, learn from other people and share some of what I have seen along the way.</p></div>
+<div class="grid3 about-four-grid">
+<article class="card"><span class="org">Speaking</span><h3>Conversations beyond my own workplace</h3><p>I've taken part in discussions at events in Stockholm, Milan, Gothenburg and London, among others, about AI and its place in organizations.</p><p><a href="https://www.smau.it/stockholm/schedule/driving-transformation-through-ai-and-digitalisation" target="_blank" rel="noopener">SMAU Stockholm ↗</a> · <a href="https://www.gaia.fish/2024" target="_blank" rel="noopener">GAIA Gothenburg ↗</a></p></article>
+<article class="card"><span class="org">Articles &amp; interviews</span><h3>Putting experience into words</h3><p>I write about the questions that keep coming up in my work and have shared those perspectives through articles and interviews.</p><p><a href="https://www.digitalfirstmagazine.com/leaders-are-finally-understanding-ai-governance-is-not-about-control-it-is-about-scale-temp/" target="_blank" rel="noopener">Digital First Magazine ↗</a> · <a href="https://www.cioapplicationseurope.com/cxoinsights/transforming-the-trucking-industry-with-data-analytics-and-ai-nid-3643.html" target="_blank" rel="noopener">CIO Applications Europe ↗</a></p></article>
+<article class="card"><span class="org">Books</span><h3>Writing for a wider audience</h3><p>Books and longer pieces let me follow an idea further, including what technology means for families and everyday life.</p><p><a href="https://books.google.com/books/about/The_Last_Human_Question.html?id=ZfG40QEACAAJ" target="_blank" rel="noopener noreferrer">The Last Human Question ↗</a> · <a href="https://www.goodreads.com/book/show/57115956-ai-robotics-and-coding" target="_blank" rel="noopener noreferrer">AI, Robotics and Coding ↗</a></p></article>
+<article class="card"><span class="org">Ongoing publications</span><h3>AI decisions, week by week</h3><p>Through Executive AI Briefings and Weekly AI, I examine what AI developments mean for the people making business decisions, from governance and adoption to emerging capabilities.</p><p><a href="?page=briefings" target="_self">Executive AI Briefings ↗</a> · <a href="?page=thinking" target="_self">Weekly AI &amp; Thinking ↗</a></p></article>
+</div>
+<div class="actions" id="credentials-evidence">{cv}<a class="btn dark" href="?page=certifications" target="_self" data-hq-event="about_certifications">Certifications &amp; credentials →</a><a class="btn dark" href="?page=presence" target="_self" data-hq-event="about_presence">Speaking &amp; publications →</a></div>
+</div></section>
+
 
 <section class="section soft" id="beyond-work"><div class="container">
 <div class="head"><div><p class="eyebrow">Beyond work</p><h2>More than a job title.</h2></div>

@@ -26,5 +26,12 @@ def home() -> str:
 
 {home_featured_article(instant=True)}
 
+<section class="section soft" id="professional-network-summary" style="scroll-margin-top:6rem"><div class="container"><div class="head"><div><p class="eyebrow">Professional network &amp; community</p><h2>A network built over 18 years.</h2></div><p>Across countries, industries and disciplines, LinkedIn has helped me stay connected to the people shaping business, technology and AI.</p></div>
+<div class="grid3">
+<article class="card"><span class="org">First-degree connections</span><h3 style="font-size:clamp(1.75rem,3vw,2.25rem)">30,000</h3></article>
+<article class="card"><span class="org">Directors, Heads &amp; VPs</span><h3 style="font-size:clamp(1.75rem,3vw,2.25rem)">5,430</h3></article>
+<article class="card"><span class="org">AI, data &amp; analytics titles</span><h3 style="font-size:clamp(1.75rem,3vw,2.25rem)">2,549</h3></article>
+</div><p class="muted" style="margin-top:1rem">Source: November 2026 LinkedIn connection export. Title-keyword categories overlap and titles may have changed.</p><p><a class="btn text" href="?page=about#professional-network" target="_self" data-hq-event="network_home_to_about">Explore my professional network →</a></p></div></section>
+
 <section class="cta"><div class="container ctain"><div><h2>For enterprise AI and Data mandates.</h2><p>Experience leading AI opportunities, testing practical solutions, guiding investment choices and developing people and operating models across international teams.</p></div><div class="actions"><a class="btn ghost" href="?page=contact" target="_self" data-hq-event="contact_home_final">Contact →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_home_final">LinkedIn ↗</a></div></div></section>
 </main>{footer()}'''

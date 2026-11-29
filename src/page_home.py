@@ -30,7 +30,7 @@ def home() -> str:
 <article class="card" style="padding:clamp(16px,2vw,24px);min-width:0"><span class="org">Engineering &amp; technology</span><h3 style="font-size:clamp(1.75rem,3vw,2.5rem);margin:14px 0 8px">3,642</h3><p style="margin-bottom:0">The people who build and operate technology.</p></article>
 <article class="card" style="padding:clamp(16px,2vw,24px);min-width:0"><span class="org">Consulting &amp; advisory</span><h3 style="font-size:clamp(1.75rem,3vw,2.5rem);margin:14px 0 8px">2,036</h3><p style="margin-bottom:0">Perspectives on strategy and organizational change.</p></article>
 <article class="card" style="padding:clamp(16px,2vw,24px);min-width:0"><span class="org">Building professional relationships</span><h3 style="font-size:clamp(1.75rem,3vw,2.5rem);margin:14px 0 8px">18 years</h3><p style="margin-bottom:0">A network built alongside my international career.</p></article>
-</div><p class="muted" style="margin-top:1rem">Source: November 2026 LinkedIn connection export. Title-keyword categories overlap and titles may have changed.</p><p><a class="btn text" href="?page=about#professional-network" target="_self" data-hq-event="network_home_to_about">Explore my professional network →</a></p></div></section>
+</div><p><a class="btn text" href="?page=about#professional-network" target="_self" data-hq-event="network_home_to_about">Explore my professional network →</a></p></div></section>
 
 {home_whats_new()}
 

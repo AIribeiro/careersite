@@ -204,8 +204,9 @@ def _selected_portfolio_report(window: str) -> dict:
     return _fast_portfolio_overview(window)
 
 
-# Only editorial reading can determine the automatic Analytics reporting window.
-# Broader site/page traffic never qualifies; All remains a manual selection.
+# Select the shortest window with an actual recorded page or article view.
+# An empty editorial day must not force a historical reporting period.
+# Explicit manual selections, including All, still take precedence.
 EDITORIAL_AUTO_WINDOWS = DEFAULT_WINDOWS[:DEFAULT_WINDOWS.index("this_year") + 1]
 
 
@@ -239,14 +240,27 @@ def editorial_read_count(report: dict) -> int | None:
 
 @st.cache_data(ttl=120, max_entries=12, show_spinner=False)
 def _editorial_reporting_activity(window: str) -> dict:
-    """Read the fast canonical content aggregate without full telemetry scans."""
+    """Read page and editorial activity without scanning background telemetry."""
     report = _fast_portfolio_overview(window)
-    count = editorial_read_count(report)
+    editorial = editorial_read_count(report)
+    quality = report.get("quality") if isinstance(report, dict) else None
+    try:
+        site_views = int(quality.get("site_views")) if isinstance(quality, dict) else None
+        if site_views is not None and site_views < 0:
+            site_views = None
+    except (TypeError, ValueError, OverflowError):
+        site_views = None
+    if site_views is None:
+        count = editorial
+    elif editorial is None:
+        count = site_views
+    else:
+        count = max(site_views, editorial)
     return {"totals": {"recorded_views": count}}
 
 
 def initialize_editorial_reporting_period(state) -> None:
-    """Auto-pick the first period with editorial views, through This year."""
+    """Auto-pick the shortest period with page or editorial views."""
     initialize_reporting_period(
         state, _editorial_reporting_activity, windows=EDITORIAL_AUTO_WINDOWS,
     )
@@ -282,8 +296,8 @@ def render_public_portfolio_overview() -> None:
         "people; repeat content views count."
     )
     st.caption("Site and article views, reading behaviour, navigation, referrals and performance from first-party event tracking. Full event collection resumed on 26 November 2026; the 20–26 November interval has incomplete browser-event coverage.")
-    # Restore dynamic period selection: first window with a verified
-    # editorial read, widening from Last hour through This year as needed.
+    # Dynamic period selection uses observed page or editorial views, not
+    # recurring behaviour telemetry or historic publication reads alone.
     # Explicit manual selections remain persistent, and can be cleared here.
     from analytics_reporting_period import MANUAL_KEY, PREFERENCE_KEY
     if st.session_state.get(MANUAL_KEY):
@@ -298,7 +312,7 @@ def render_public_portfolio_overview() -> None:
         key="careersite_analytics_reporting_window",
         on_change=remember_reporting_period,
         args=(st.session_state,),
-        help="Automatically selects the shortest period containing a verified Article, Weekly AI or Executive Briefing read, from Last hour through This year. Other page loads do not qualify. Manual selections, including All, stay selected. Stockholm calendar time; weeks start Monday.",
+        help="Automatically selects the shortest period with recorded portfolio or publication views, from Last hour through This year. Background telemetry is not a view. Manual selections, including All, stay selected. Stockholm calendar time; weeks start Monday.",
     )
     # Keep the manual refresh immediately beside the reporting controls,
     # before any potentially expensive report or visual is rendered.

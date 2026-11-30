@@ -66,9 +66,15 @@ SHORT_TARGET = expand_shortlink(SHORT_CODE)
 if SHORT_TARGET is not None:
     st.query_params.from_dict(SHORT_TARGET)
 
-PAGE = st.query_params.get("page", "home")
+# The outreach short domain historically supplies only ?source=outreach.
+# Route that root URL to its dedicated welcome landing unless a specific
+# page was requested. Do not lose the campaign source during the handoff.
+PAGE = st.query_params.get("page", "")
 if isinstance(PAGE, list):
-    PAGE = PAGE[0] if PAGE else "home"
+    PAGE = PAGE[0] if PAGE else ""
+if not str(PAGE).strip():
+    incoming_channel = str(st.query_params.get("source", "")).lower().strip()
+    PAGE = "welcome" if incoming_channel == "outreach" else "home"
 PAGE = str(PAGE).lower().strip()
 # Preserve standalone credentials and speaking routes, including CV deep links.
 # Only obsolete role-lens bookmarks are remapped to the current experience page.

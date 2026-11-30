@@ -49,6 +49,7 @@ export default function({ data }) {
     performanceTimer: null,
     summaryTimer: null,
     lastSummaryAt: 0,
+    lastSummarySignature: null,
     firstInteractionSent: false,
     firstInteractionType: null,
     focusLossCount: 0,
@@ -498,16 +499,24 @@ export default function({ data }) {
   };
 
   const sendSummary = (force = false) => {
+    // Background timers and unchanged counters are not new behaviour.
+    // Keep every distinct state, but avoid dozens of identical events from
+    // an open tab that has not been interacted with.
+    if (!force && doc.visibilityState !== 'visible') return;
     const now = Date.now();
     if (!force && state.lastSummaryAt && now - state.lastSummaryAt < 15000) return;
-    if (send('behavior_summary', {
+    const summary = {
       focus_loss_count: state.focusLossCount,
       resize_count: state.resizeCount,
       orientation_change_count: state.orientationChangeCount,
       max_scroll_velocity: Math.round(state.maxScrollVelocity),
       max_reverse_scroll_velocity: Math.round(state.maxReverseScrollVelocity),
-    })) {
+    };
+    const signature = JSON.stringify(summary);
+    if (signature === state.lastSummarySignature) return;
+    if (send('behavior_summary', summary)) {
       state.lastSummaryAt = now;
+      state.lastSummarySignature = signature;
     }
   };
 
@@ -598,6 +607,7 @@ export default function({ data }) {
     state.resizeCount = 0;
     state.orientationChangeCount = 0;
     state.lastSummaryAt = 0;
+    state.lastSummarySignature = null;
     state.maxScrollVelocity = 0;
     state.maxReverseScrollVelocity = 0;
     state.lastScrollY = Number(win.scrollY || 0);

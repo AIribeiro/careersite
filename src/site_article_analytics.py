@@ -182,6 +182,11 @@ def inject_article_analytics(
 
   const send = (eventName, {{ slug = null, action = null, target = null }} = {{}}) => {{
     // Preserve tagged test events in the raw event stream for diagnostics.
+    // Ignore stale background timer emissions that would fabricate new
+    // article sessions in a long-hidden browser tab.
+    const activeAt = Number(win.sessionStorage.getItem(lastActiveKey) || 0);
+    if (doc.visibilityState !== 'visible' && activeAt &&
+        Date.now() - activeAt > SESSION_TIMEOUT_MS) return;
     updateArticleEngagement();
     const effectiveSlug = slug || (win.__jairArticleContext && win.__jairArticleContext.slug) || null;
     const articleMs = effectiveSlug && state.slug === effectiveSlug ? Math.round(state.engagedMs) : 0;
@@ -279,6 +284,8 @@ def inject_article_analytics(
     win.__jairArticleAnalyticsBound = true;
 
     win.setInterval(() => {{
+      // Only a visible tab can create a new article-view session.
+      if (doc.visibilityState !== 'visible') return;
       const ensure = win.__jairArticleEnsureSession;
       const update = win.__jairArticleUpdateEngagement;
       const changed = ensure ? ensure() : false;

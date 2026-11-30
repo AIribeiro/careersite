@@ -128,7 +128,7 @@ def _render_public_analytics() -> None:
         key="careersite_analytics_reporting_window",
         on_change=remember_reporting_period,
         args=(st.session_state,),
-        help="Automatically selects the earliest reporting window with an Article, Weekly AI or Executive Briefing read, through This year. Portfolio visits do not count. Manual periods, including All, remain available.",
+        help="Automatically selects the shortest period with recorded page or publication views, through This year. Background telemetry is not a view. Manual periods, including All, remain available.",
     )
     if str(window) in ("last_hour","today"):
         st.caption("Short windows are useful for monitoring, not for judging hiring or content outcomes.")

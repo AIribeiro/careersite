@@ -547,6 +547,13 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
 
   win.__jairAnalyticsSend = (eventName, extra = {{}}) => {{
     if (!allowed.has(eventName)) return Promise.resolve(false);
+    // Browser timers can continue firing in a hidden tab for hours. They
+    // must not fabricate a new visit just because a previous session expired.
+    // Preserve the final close/visibility flush within the active session.
+    if (doc.visibilityState !== 'visible' && lastActiveAt &&
+        Date.now() - lastActiveAt > SESSION_TIMEOUT_MS) {{
+      return Promise.resolve(false);
+    }}
     if (ensureFreshSession()) {{
       // The document may stay mounted while the tab is idle. Reset its local
       // attribution as well as storage so background telemetry cannot reuse
@@ -757,7 +764,7 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
     win.setInterval(() => {{
       const ensure = win.__jairAnalyticsEnsureFreshSession;
       const update = win.__jairAnalyticsUpdateEngagement;
-      const reset = ensure ? ensure() : false;
+      const reset = doc.visibilityState === 'visible' && ensure ? ensure() : false;
       if (reset && win.__jairAnalyticsRecordCurrentView) {{
         win.__jairAnalyticsRecordCurrentView();
       }}

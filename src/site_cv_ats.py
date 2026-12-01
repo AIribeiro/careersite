@@ -19,7 +19,7 @@ def paragraphs():
     result = [
         ("name", "Jair Ribeiro"),
         ("title", "Enterprise AI & Data Leader"),
-        ("normal", "Strategy, Operating Models, Governance, Adoption, Business Value"),
+        ("normal", "Strategy, Matrix Leadership, Engineering Leadership, Governance, Adoption, Business Value"),
         ("normal", "Gothenburg, Sweden | jair@jairribeiro.com | +46 76 761 21 58"),
         ("normal", "Sweden / Nordic scope | Open to immediate collaboration and relevant mandates"),
         ("normal", "LinkedIn: " + LINKEDIN_URL),

@@ -45,8 +45,8 @@ LEADERSHIP_RELATIONSHIP_MAP = '''<figure class="card leadership-relationship-map
 .site .leadership-relationship-map figcaption{margin:14px auto 0;color:var(--muted);font-size:13px;line-height:1.5}
 @media(max-width:620px),(max-device-width:620px){
 .site .leadership-relationship-map .map-stage{--map-gap:28px}
-.site .leadership-relationship-map .map-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--map-gap);padding-top:8px}
-.site .leadership-relationship-map .map-branches::before{top:0;bottom:calc(50% - 30px);left:50%;right:auto;border-top:0;border-left:2px dashed var(--map-accent)}
+.site .leadership-relationship-map .map-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--map-gap);grid-auto-rows:1fr;padding-top:8px}
+.site .leadership-relationship-map .map-branches::before{top:0;bottom:calc(50% - 54px);left:50%;right:auto;border-top:0;border-left:2px dashed var(--map-accent)}
 .site .leadership-relationship-map .map-branch{grid-template-rows:minmax(74px,auto) 22px minmax(66px,auto)}
 .site .leadership-relationship-map .map-branch::before{top:36px;height:0;width:14px;border-left:0;border-top:2px dashed var(--map-accent)}
 .site .leadership-relationship-map .map-branch:nth-child(odd)::before{left:100%}

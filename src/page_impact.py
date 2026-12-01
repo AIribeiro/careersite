@@ -17,6 +17,62 @@ CLAES_LINKEDIN = "https://se.linkedin.com/in/claes-sandros-1a795512"
 ANNA_LINKEDIN = "https://se.linkedin.com/in/annaborjesson"
 
 
+# Native HTML/CSS preserves diagram labels and connectors across Streamlit clients.
+LEADERSHIP_RELATIONSHIP_MAP = '''<figure class="card leadership-relationship-map" aria-labelledby="leadership-map-title" aria-describedby="leadership-map-caption">
+<style>
+.site .leadership-relationship-map{margin:20px 0 0;padding:clamp(18px,3vw,34px);border:1px solid #d6d8d8;border-radius:16px;background:#fffdf8;text-align:center;min-width:0}
+.site .leadership-relationship-map .map-title{margin:0 0 24px;color:var(--copper);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.site .leadership-relationship-map .map-stage{max-width:820px;margin:auto;--map-line:#8795a7;--map-accent:#a75d37;--map-gap:14px}
+.site .leadership-relationship-map .map-node{min-width:0;border:1.5px solid #a0aab6;border-radius:10px;background:#f0f2f4;padding:15px 9px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#182332;line-height:1.35;overflow-wrap:normal}
+.site .leadership-relationship-map .map-node strong{display:block;font-size:clamp(14px,1.65vw,19px);font-weight:750}
+.site .leadership-relationship-map .map-node span{display:block;margin-top:3px;font-size:clamp(12px,1.45vw,16px);color:#445363}
+.site .leadership-relationship-map .map-executive{width:min(72%,440px);margin:auto;padding:17px 12px;border-color:#78879a;background:#eceff2}
+.site .leadership-relationship-map .map-ai{width:min(86%,510px);margin:auto;padding:17px 10px;border:2px solid var(--map-accent);background:#f6e8df}
+.site .leadership-relationship-map .map-executive strong,.site .leadership-relationship-map .map-ai strong{font-size:clamp(17px,2.1vw,24px)}
+.site .leadership-relationship-map .map-trunk{height:28px;width:0;border-left:2px dashed var(--map-line);margin:auto}
+.site .leadership-relationship-map .map-trunk.accent{border-color:var(--map-accent)}
+.site .leadership-relationship-map .map-branches{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--map-gap);padding-top:24px}
+.site .leadership-relationship-map .map-branches::before{content:"";position:absolute;top:0;left:calc((100% - 42px)/8);right:calc((100% - 42px)/8);border-top:2px dashed var(--map-accent)}
+.site .leadership-relationship-map .map-branch{position:relative;min-width:0;display:grid;grid-template-rows:minmax(83px,auto) 30px minmax(83px,auto)}
+.site .leadership-relationship-map .map-branch::before{content:"";position:absolute;left:50%;top:-24px;height:24px;border-left:2px dashed var(--map-accent)}
+.site .leadership-relationship-map .map-leader{background:#edf0f3}
+.site .leadership-relationship-map .map-branch.engineering .map-leader{background:#f6e8df;border-color:#b77a57}
+.site .leadership-relationship-map .map-team{background:#f8f8f7}
+.site .leadership-relationship-map .map-team span{margin:0;color:#253343;font-size:clamp(12px,1.45vw,16px);font-weight:550}
+.site .leadership-relationship-map .map-team-line{height:100%;width:0;border-left:2px dashed var(--map-line);margin:auto}
+.site .leadership-relationship-map .map-legend{display:flex;align-items:center;justify-content:center;gap:10px;margin:24px auto 0;color:#445363;font-size:13px;line-height:1.45}
+.site .leadership-relationship-map .map-legend-line{flex:0 0 35px;border-top:2px dashed var(--map-line)}
+.site .leadership-relationship-map figcaption{margin:14px auto 0;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:620px),(max-device-width:620px){
+.site .leadership-relationship-map .map-stage{--map-gap:28px}
+.site .leadership-relationship-map .map-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--map-gap);padding-top:8px}
+.site .leadership-relationship-map .map-branches::before{top:0;bottom:calc(50% - 30px);left:50%;right:auto;border-top:0;border-left:2px dashed var(--map-accent)}
+.site .leadership-relationship-map .map-branch{grid-template-rows:minmax(74px,auto) 22px minmax(66px,auto)}
+.site .leadership-relationship-map .map-branch::before{top:36px;height:0;width:14px;border-left:0;border-top:2px dashed var(--map-accent)}
+.site .leadership-relationship-map .map-branch:nth-child(odd)::before{left:100%}
+.site .leadership-relationship-map .map-branch:nth-child(even)::before{left:-14px}
+.site .leadership-relationship-map .map-node{padding:10px 5px}
+.site .leadership-relationship-map .map-executive,.site .leadership-relationship-map .map-ai{width:100%;padding:14px 8px}
+}
+</style>
+<p class="map-title" id="leadership-map-title">Illustrative leadership relationships</p>
+<div class="map-stage">
+<div class="map-node map-executive"><strong>Executive Leadership</strong><span>Enterprise direction</span></div>
+<div class="map-trunk" aria-hidden="true"></div>
+<div class="map-node map-ai"><strong>AI &amp; Data Leadership</strong><span>Strategy · People · Governance · Execution</span></div>
+<div class="map-trunk accent" aria-hidden="true"></div>
+<div class="map-branches">
+<div class="map-branch"><div class="map-node map-leader"><strong>Business</strong><span>Leaders</span></div><div class="map-team-line" aria-hidden="true"></div><div class="map-node map-team"><span>Commercial<br>Teams</span></div></div>
+<div class="map-branch engineering"><div class="map-node map-leader"><strong>Engineering</strong><span>Leaders</span></div><div class="map-team-line" aria-hidden="true"></div><div class="map-node map-team"><span>Engineering<br>Teams</span></div></div>
+<div class="map-branch"><div class="map-node map-leader"><strong>Data &amp; AI</strong><span>Leaders</span></div><div class="map-team-line" aria-hidden="true"></div><div class="map-node map-team"><span>AI &amp; Analytics<br>Teams</span></div></div>
+<div class="map-branch"><div class="map-node map-leader"><strong>Functional</strong><span>Leaders</span></div><div class="map-team-line" aria-hidden="true"></div><div class="map-node map-team"><span>Operational<br>Teams</span></div></div>
+</div>
+<div class="map-legend"><span class="map-legend-line" aria-hidden="true"></span><span>Functional leadership and coordination</span></div>
+</div>
+<figcaption id="leadership-map-caption">Illustrative enterprise leadership relationships, not a formal reporting hierarchy.</figcaption>
+</figure>'''
+
+
 def impact() -> str:
     return f'''{nav("impact")}<main>
 <section class="pagehero"><div class="container">
@@ -33,7 +89,7 @@ def impact() -> str:
 <article class="card" style="min-width:0;padding:clamp(16px,2vw,24px)"><span class="org">03 · People</span><h3>People &amp; capability development</h3><p>Coach people and build practical AI skills, local ownership and distributed enablement networks.</p></article>
 <article class="card" style="min-width:0;padding:clamp(16px,2vw,24px)"><span class="org">04 · Governance</span><h3>Operating models &amp; accountability</h3><p>Define decision rights, responsibilities, lifecycle checkpoints and escalation paths across functions.</p></article>
 <article class="card" style="min-width:0;padding:clamp(16px,2vw,24px)"><span class="org">05 · Priorities</span><h3>Portfolio &amp; resource prioritization</h3><p>Connect business value, technical feasibility, delivery readiness and shared resource decisions.</p></article>
-<article class="card" style="min-width:0;padding:clamp(16px,2vw,24px)"><span class="org">06 · Execution</span><h3>Enterprise execution</h3><p>Bring business, AI, data and engineering teams together around agreed priorities and accountable delivery.</p></article></div><div class="card" style="margin-top:20px;padding:clamp(16px,2vw,24px);text-align:center"><p class="eyebrow">Illustrative leadership relationships</p><div style="max-width:660px;margin:0 auto"><strong>Executive priorities</strong><p style="margin:5px 0">↓</p><h3 style="margin:6px 0">AI &amp; Data leadership</h3><p>Direction · priorities · governance · accountability</p><p style="margin:5px 0">↓</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px"><div style="border:1px dashed var(--line);border-radius:8px;padding:10px"><strong>Business managers</strong></div><div style="border:1px dashed var(--line);border-radius:8px;padding:10px"><strong>Engineering leaders</strong></div><div style="border:1px dashed var(--line);border-radius:8px;padding:10px"><strong>AI &amp; Data leads</strong></div><div style="border:1px dashed var(--line);border-radius:8px;padding:10px"><strong>Functional leaders</strong></div></div><p style="margin:8px 0">↓</p><strong>Business, engineering and multidisciplinary delivery teams</strong></div><p class="muted" style="margin:16px 0 0;font-size:.88rem">Functional leadership and coordination in a matrix; not a formal reporting chart.</p></div></div></section>
+<article class="card" style="min-width:0;padding:clamp(16px,2vw,24px)"><span class="org">06 · Execution</span><h3>Enterprise execution</h3><p>Bring business, AI, data and engineering teams together around agreed priorities and accountable delivery.</p></article></div>{LEADERSHIP_RELATIONSHIP_MAP}</div></section>
 
 <section class="section white" id="career-experience"><div class="container">
 <div class="head"><div><p class="eyebrow">Experience by mandate</p><h2>Where the work took place.</h2></div><p>Selected mandates and contributions across enterprise AI, Data and Analytics. My CV carries the complete career chronology.</p></div>

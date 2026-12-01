@@ -22,8 +22,6 @@ def home() -> str:
 
 {home_evidence()}
 
-<section class="section white" id="leadership-scope-summary"><div class="container"><div class="head"><div><p class="eyebrow">Organizational leadership</p><h2>Leading across business and engineering.</h2></div><p>Setting direction through managers and technical leaders, coordinating distributed teams and establishing clear priorities, ownership and delivery expectations.</p></div><a class="btn text" href="?page=impact#leadership-scope" target="_self" data-hq-event="home_leadership_scope">Explore my leadership scope →</a></div></section>
-
 <section class="section soft" id="professional-network-summary" style="scroll-margin-top:6rem"><div class="container"><div class="head"><div><p class="eyebrow">Professional network &amp; community</p><h2>A network built over 18 years.</h2></div><p>Across countries, industries and disciplines, LinkedIn has helped me stay connected to the people shaping business, technology and AI.</p></div>
 <div class="grid3">
 <article class="card" style="padding:clamp(16px,2vw,24px);min-width:0"><span class="org">First-degree network</span><h3 style="font-size:clamp(1.75rem,3vw,2.5rem);margin:14px 0 8px">30,000</h3><p style="margin-bottom:0">Across industries, at LinkedIn's connection limit.</p></article>

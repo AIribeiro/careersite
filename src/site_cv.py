@@ -188,7 +188,7 @@ def build_public_cv(records: list | None = None) -> bytes:
 
     section("Professional Summary", 3.25)
     body(
-        f"Enterprise AI & Data leader with 20+ years in enterprise technology and AI experience since IBM Watson in Poland in 2016. Across two Volvo roles, shaped {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects. As MSX AI & Data CoE Director, led portfolio assessment, opportunity development, governance and adoption foundations. Works directly with business, IT and engineering teams on strategy, requirements, testing, investment choices and practical delivery, leading across functions without relying on hierarchy.",
+        f"Enterprise AI & Data leader with 20+ years in enterprise technology and AI experience since IBM Watson in Poland in 2016. Across two Volvo roles, shaped {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects. As MSX AI & Data CoE Director, led portfolio assessment, opportunity development, governance and adoption foundations. Leads through business managers, engineering leaders and multidisciplinary technical teams, setting direction, priorities and delivery expectations across functions.",
         size=8.2,
         line=4.15,
     )
@@ -201,7 +201,7 @@ def build_public_cv(records: list | None = None) -> bytes:
     )
     pdf.ln(0.3)
     body(
-        "Enterprise AI Adoption & Workflow Change | Data & Analytics Leadership | Generative AI & Agentic AI | Product & Portfolio Leadership | Executive Stakeholder Management",
+        "AI Adoption & Workflow Change | Data & Analytics Leadership | Generative & Agentic AI | Matrix Leadership | Engineering & Technical Delivery | Executive Stakeholder Management",
         size=7.7,
         line=3.9,
     )
@@ -217,7 +217,7 @@ def build_public_cv(records: list | None = None) -> bytes:
             f"Delivered a seven-pillar assessment and {MSX_ROADMAP} roadmap, with governance checkpoints, decision roles, data stewardship and AI Champions foundations for distributed ownership.",
         ],
         company_context=MSX_CONTEXT,
-        mandate="Steer enterprise AI priorities across functions and Value Streams; set common governance and adoption expectations while business teams own delivery.",
+        mandate="Steer enterprise AI priorities through business managers, engineering leaders and teams across Value Streams; set governance and delivery expectations.",
     )
 
     role(
@@ -231,7 +231,7 @@ def build_public_cv(records: list | None = None) -> bytes:
             "Owned technical and business-side responsibilities for Power BI Premium capacity serving more than 4,000 users.",
             f"Across two Volvo AI roles, shaped business requirements and stakeholder work for {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects at varied stages.",
         ],
-        mandate="Lead business-facing AI and analytics in commercial operations, with strong exposure to connected-vehicle operations.",
+        mandate="Lead commercial AI and analytics through business managers, engineering leaders and technical teams, with connected-vehicle exposure.",
     )
 
     role(

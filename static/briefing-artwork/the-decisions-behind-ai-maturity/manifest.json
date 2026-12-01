@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slug": "the-decisions-behind-ai-maturity",
+  "article_fingerprint": "323ada1a9402ddb10ac3720c202e92835a5a07f8ca08d24931a9f9ca742714cd",
+  "revision": "2026-12-01-r1",
+  "heading": "The Decisions Behind AI Maturity",
+  "deck": "From Experimentation to Business Value",
+  "desktop": {
+    "file": "desktop.webp",
+    "sha256": "33e5e5523e0c8ab0cdd752c1fc4d8a4675c6080576eacdf248672da4e3d5b4eb",
+    "bytes": 266182,
+    "width": 1600,
+    "height": 2159
+  },
+  "mobile": {
+    "file": "mobile.webp",
+    "sha256": "08187ecdad41415561a7a4726805c1add4bf0bd3bd30e97210458fe3748d49a0",
+    "bytes": 293062,
+    "width": 900,
+    "height": 4147
+  },
+  "pdf": {
+    "file": "infographic.pdf",
+    "sha256": "a641dc1141b6d3207be7ac952e613c4cdbc38f8b4b2acc5e289b3b909c4150d8",
+    "bytes": 436013,
+    "pages": 2
+  },
+  "release_note": "Original decision map: all 24 decisions, four groups, and evidence prompts. Source matched to the draft; publication requires approval and release checks."
+}

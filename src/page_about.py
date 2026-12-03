@@ -18,6 +18,7 @@ FAMILY_PHOTOS = (
     ("about-family-portrait.webp", "Family portrait with Jair, his wife and two daughters", 1448, 1086, "portrait"),
     ("about-family-moments.webp", "A collection of candid moments from family life and travel", 1024, 1536, "moments"),
     ("about-family-visit.webp", "Jair with his family visiting a Volvo truck display", 1431, 2798, "visit"),
+    ("about-personal-portrait.webp", "Jair Ribeiro in an informal setting", 1376, 1899, "personal"),
 )
 
 
@@ -35,7 +36,7 @@ def _family_gallery() -> str:
         )
     if not figures:
         return ""
-    return '<div class="about-family-gallery" aria-label="Family photographs">' + "".join(figures) + '</div>'
+    return '<div class="about-family-gallery" aria-label="Personal and family photographs">' + "".join(figures) + '</div>'
 
 # Keep the published proficiency labels exact; this is a professional capability
 # statement, not an assertion of equal fluency across all six languages.
@@ -138,10 +139,6 @@ def about() -> str:
         "about-professional-conversation.webp", "Jair Ribeiro in conversation at a professional event",
         1221, 1067, 400,
     )
-    personal_photo = _about_feature_photo(
-        "about-personal-portrait.webp", "Jair Ribeiro in an informal setting",
-        1376, 1899, 260,
-    )
     feature_grid = (
         "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));"
         "align-items:center;gap:clamp(20px,4vw,48px)"
@@ -206,7 +203,7 @@ def about() -> str:
 
 
 <section class="section soft" id="beyond-work"><div class="container">
-<div class="head" style="{feature_grid}"><div><p class="eyebrow">Beyond work</p><h2>More than a job title.</h2><div style="display:grid;justify-items:start;margin-top:1.25rem">{personal_photo}</div></div>
+<div class="head"><div><p class="eyebrow">Beyond work</p><h2>More than a job title.</h2></div>
 <div><p>Since 1998, I've lived in Italy, Poland and now Sweden. Living in different countries has given me a chance to experience other cultures and ways of seeing the world. Brazil is where I come from, but the places I've called home since then have become part of my story too.</p>
 <p>I'm also the proud father of three amazing girls. Family is a big part of my life, and away from work I enjoy music, writing and travelling. I like the chance to discover new places, spend time with the people I love and follow interests that have nothing to do with a job description.</p></div>
 </div>

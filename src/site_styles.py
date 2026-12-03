@@ -545,13 +545,12 @@ html{scroll-behavior:smooth}body{margin:0}[data-testid="stAppViewContainer"]{bac
 .site .article-body .executive-sources a{color:#225375;text-underline-offset:3px}
 @media(max-width:700px){.site .article-body .executive-capability-grid{grid-template-columns:minmax(0,1fr)}.site .article-body .executive-decision-intro,.site .article-body .executive-judgment{padding:20px}}
 
-/* About photography: one shared visual height for all three photos.
-   The desktop columns follow the originals' aspect ratios so cropping stays
-   minimal. On narrow screens the photos can be swiped at their full ratios. */
+/* About photography: four aligned photos in one personal and family gallery.
+   Desktop columns follow the originals' aspect ratios to keep a shared height
+   with minimal cropping. On narrow screens the gallery remains swipeable. */
 .site .about-family-gallery{
-  --about-photo-height:clamp(300px,38vw,510px);
   display:grid;
-  grid-template-columns:minmax(0,1.333fr) minmax(0,.667fr) minmax(0,.512fr);
+  grid-template-columns:minmax(0,1.333fr) minmax(0,.667fr) minmax(0,.512fr) minmax(0,.725fr);
   align-items:stretch;
   gap:14px;
   margin:34px 0 28px;
@@ -559,12 +558,16 @@ html{scroll-behavior:smooth}body{margin:0}[data-testid="stAppViewContainer"]{bac
 .site .about-family-photo{
   margin:0;
   min-width:0;
-  height:var(--about-photo-height);
+  height:auto;
   box-sizing:border-box;
   overflow:hidden;
   background:#e7e1d8;
   border:1px solid rgba(21,31,45,.12);
 }
+.site .about-family-photo--portrait{aspect-ratio:1448/1086}
+.site .about-family-photo--moments{aspect-ratio:1024/1536}
+.site .about-family-photo--visit{aspect-ratio:1431/2798}
+.site .about-family-photo--personal{aspect-ratio:1376/1899}
 .site .about-family-photo img{
   display:block;
   width:100%;
@@ -591,9 +594,6 @@ html{scroll-behavior:smooth}body{margin:0}[data-testid="stAppViewContainer"]{bac
     height:var(--about-photo-height);
     scroll-snap-align:start;
   }
-  .site .about-family-photo--portrait{aspect-ratio:1448/1086}
-  .site .about-family-photo--moments{aspect-ratio:1024/1536}
-  .site .about-family-photo--visit{aspect-ratio:1431/2798}
   .site .about-family-photo img{object-fit:contain}
 }
 

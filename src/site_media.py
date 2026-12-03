@@ -35,6 +35,8 @@ def _uri(name: str, max_width: int = 1280) -> str:
 # page with authentic evidence of executive presence, facilitation and thought
 # leadership rather than treating photography as decoration.
 hero = _uri("54907620908_f7c872f825_o.jpg", 1280)
+# Home-only studio portrait; retain the panel photography for other consumers.
+HOME_STUDIO_URI = _uri("jair-home-studio-portrait.webp", 1440)
 workshop = _uri("IMG_0777.jpg", 1280)
 ai_panel = _uri("54549047980_f668a9ffde_o Copy.JPG", 960)
 panel_dialogue = _uri("1700157848740.jpg", 1280)

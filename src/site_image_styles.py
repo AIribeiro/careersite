@@ -194,5 +194,9 @@ IMAGE_CSS = """
 @media(prefers-reduced-motion:reduce){
   .site .contact-closing *{scroll-behavior:auto}
 }
+/* Keep the square studio portrait intact on smaller Home viewports. */
+@media(max-width:980px){
+  .hero .portrait.home-studio-portrait img{aspect-ratio:1/1;object-position:center;object-fit:cover}
+}
 </style>
 """

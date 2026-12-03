@@ -119,8 +119,33 @@ def _languages_section() -> str:
     )
 
 
+def _about_feature_photo(filename: str, alt: str, width: int, height: int, max_width: int) -> str:
+    url = portfolio_photo_uri(filename)
+    if not url:
+        return ""
+    return (
+        f'<figure style="margin:0;width:100%;max-width:{max_width}px;justify-self:center">'
+        f'<img src="{escape(url, quote=True)}" alt="{escape(alt, quote=True)}" '
+        f'width="{width}" height="{height}" loading="lazy" decoding="async" '
+        'style="display:block;width:100%;height:auto;border-radius:8px;'
+        'border:1px solid var(--line);box-sizing:border-box"></figure>'
+    )
+
+
 def about() -> str:
     family_gallery = _family_gallery()
+    conversation_photo = _about_feature_photo(
+        "about-professional-conversation.webp", "Jair Ribeiro in conversation at a professional event",
+        1221, 1067, 400,
+    )
+    personal_photo = _about_feature_photo(
+        "about-personal-portrait.webp", "Jair Ribeiro in an informal setting",
+        1376, 1899, 260,
+    )
+    feature_grid = (
+        "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));"
+        "align-items:center;gap:clamp(20px,4vw,48px)"
+    )
     cv = f'<a class="btn dark" href="?page=cv" target="_self" data-hq-event="cv_choices_about">Choose CV format →</a>' if CV_URI else ""
     return f'''{nav("about")}<main>
 <section class="pagehero"><div class="container">
@@ -169,7 +194,7 @@ def about() -> str:
 {recommendations_section()}
 
 <section class="section paper" id="speaking-publications"><div class="container">
-<div class="head"><div><p class="eyebrow">Writing &amp; conversations</p><h2>Ideas I like to share.</h2></div><p>Writing and speaking have become another part of my journey. They give me room to explore questions, learn from other people and share some of what I have seen along the way.</p></div>
+<div class="head" style="{feature_grid}"><div><p class="eyebrow">Writing &amp; conversations</p><h2>Ideas I like to share.</h2><p>Writing and speaking have become another part of my journey. They give me room to explore questions, learn from other people and share some of what I have seen along the way.</p></div>{conversation_photo}</div>
 <div class="grid3 about-four-grid">
 <article class="card"><span class="org">Speaking</span><h3>Conversations beyond my own workplace</h3><p>I've taken part in discussions at events in Stockholm, Milan, Gothenburg and London, among others, about AI and its place in organizations.</p><p><a href="https://www.smau.it/stockholm/schedule/driving-transformation-through-ai-and-digitalisation" target="_blank" rel="noopener">SMAU Stockholm ↗</a> · <a href="https://www.gaia.fish/2024" target="_blank" rel="noopener">GAIA Gothenburg ↗</a></p></article>
 <article class="card"><span class="org">Articles &amp; interviews</span><h3>Putting experience into words</h3><p>I write about the questions that keep coming up in my work and have shared those perspectives through articles and interviews.</p><p><a href="https://www.digitalfirstmagazine.com/leaders-are-finally-understanding-ai-governance-is-not-about-control-it-is-about-scale-temp/" target="_blank" rel="noopener">Digital First Magazine ↗</a> · <a href="https://www.cioapplicationseurope.com/cxoinsights/transforming-the-trucking-industry-with-data-analytics-and-ai-nid-3643.html" target="_blank" rel="noopener">CIO Applications Europe ↗</a></p></article>
@@ -181,7 +206,7 @@ def about() -> str:
 
 
 <section class="section soft" id="beyond-work"><div class="container">
-<div class="head"><div><p class="eyebrow">Beyond work</p><h2>More than a job title.</h2></div>
+<div class="head" style="{feature_grid}"><div><p class="eyebrow">Beyond work</p><h2>More than a job title.</h2><div style="display:grid;justify-items:start;margin-top:1.25rem">{personal_photo}</div></div>
 <div><p>Since 1998, I've lived in Italy, Poland and now Sweden. Living in different countries has given me a chance to experience other cultures and ways of seeing the world. Brazil is where I come from, but the places I've called home since then have become part of my story too.</p>
 <p>I'm also the proud father of three amazing girls. Family is a big part of my life, and away from work I enjoy music, writing and travelling. I like the chance to discover new places, spend time with the people I love and follow interests that have nothing to do with a job description.</p></div>
 </div>

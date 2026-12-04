@@ -77,7 +77,7 @@ def nav(active: str) -> str:
     top_item_style = "display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap"
 
     def link(page: str, label: str) -> str:
-        cls = "link on" if page == active or (page == "about" and active in {"certifications", "presence", "cv"}) else "link"
+        cls = "link on" if page == active or (page == "about" and active in {"certifications", "presence"}) else "link"
         return (
             f'<a class="{cls}" style="{top_item_style}" href="?page={page}" '
             f'target="_self">{html.escape(label)}</a>'
@@ -102,7 +102,7 @@ def nav(active: str) -> str:
         f'{link("about", "About")}'
         f'<a class="link contactlink{" on" if active == "contact" else ""}" '
         f'style="{top_item_style}" href="?page=contact" target="_self" '
-        f'data-hq-event="contact_nav">Contact</a>'
+        f'data-hq-event="contact_nav">Contact &amp; CV</a>'
     )
     return (
         MOBILE_NAV_CSS

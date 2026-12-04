@@ -61,11 +61,12 @@ def test_contact_has_no_contact_self_link_and_preserves_direct_contact():
     assert 'data-hq-event="contact_next_about"' in section
     assert 'href="?page=about"' in section
     assert 'contact_next_contact' not in section
-    contact = (ROOT / "src" / "page_contact.py").read_text(encoding="utf-8")
-    assert '{portfolio_next_navigation("contact")}' in contact
-    assert 'contact-footer-links' in contact
-    assert 'mailto:{EMAIL}' in contact
-    assert 'data-hq-event="linkedin_contact"' in contact
+    from page_contact import contact
+    document = contact()
+    assert 'data-unified-profile="contact-cv"' in document
+    assert 'href="?page=about"' in document
+    assert 'data-hq-event="contact_personal_route"' in document
+    assert 'data-hq-event="linkedin_contact"' in document
 
 
 def test_single_closing_navigator_replaces_competing_sections():

@@ -76,6 +76,10 @@ if not str(PAGE).strip():
     incoming_channel = str(st.query_params.get("source", "")).lower().strip()
     PAGE = "welcome" if incoming_channel == "outreach" else "home"
 PAGE = str(PAGE).lower().strip()
+# Both public entry URLs now resolve to the same Contact & CV document.
+# Retain the requested URL and all campaign query parameters for old bookmarks.
+if PAGE == "cv":
+    PAGE = "contact"
 # Preserve standalone credentials and speaking routes, including CV deep links.
 # Only obsolete role-lens bookmarks are remapped to the current experience page.
 LEGACY_LENS_LINK = PAGE in {"enterprise", "transformation", "governance", "consulting"}
@@ -133,9 +137,9 @@ TITLES = {
     "about": "About | Jair Ribeiro",
     "certifications": "AI, Data & Leadership Certifications | Jair Ribeiro",
     "presence": "Speaking & Publications | Jair Ribeiro",
-    "contact": "Contact | Jair Ribeiro",
+    "contact": "Contact & CV | Jair Ribeiro",
     "welcome": "Welcome to my portfolio | Jair Ribeiro",
-    "cv": "Download CV | Jair Ribeiro",
+    "cv": "Contact & CV | Jair Ribeiro",
     "advisory": "Executive AI & Data Advisory | Jair Ribeiro",
     "advisory-access": "Executive Advisory Account | Jair Ribeiro",
     "advisory-scorecard": "AI Portfolio Prioritization Scorecard | Jair Ribeiro",
@@ -346,19 +350,15 @@ else:
     elif PAGE == "presence":
         from page_presence import presence
         render_page = presence
-    elif PAGE == "cv":
-        # Cloud can retain imported page modules across repository updates.
-        # Refresh this small download page so old links cannot survive a rerun.
-        import importlib
-        import page_cv_downloads
-        importlib.invalidate_caches()
-        render_page = importlib.reload(page_cv_downloads).cv_downloads
     elif PAGE == "welcome":
         from page_welcome import welcome
         render_page = welcome
     elif PAGE == "contact":
-        from page_contact import contact
-        render_page = contact
+        # One renderer for both Contact and legacy CV bookmarks.
+        import importlib
+        import page_cv_downloads
+        importlib.invalidate_caches()
+        render_page = importlib.reload(page_cv_downloads).cv_downloads
     elif PAGE == "advisory":
         from page_public_services import advisory
         render_page = advisory

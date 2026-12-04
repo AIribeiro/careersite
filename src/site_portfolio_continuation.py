@@ -19,6 +19,10 @@ def inject_portfolio_continuation(
     Article slugs and archive flags are accepted for backwards compatibility.
     All rendered article, briefing, archive and service pages now participate.
     """
+    # The unified editorial Contact & CV page includes its own integrated
+    # closing navigation in the imported design language.
+    if 'data-unified-profile="contact-cv"' in document:
+        return document
     if page not in LANDING_PAGES or "<main" not in document or "</main>" not in document:
         return document
     if (

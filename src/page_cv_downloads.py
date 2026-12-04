@@ -102,7 +102,8 @@ def _download_section() -> str:
         action = "profile-action profile-action-primary" if featured else "profile-action"
         download = (
             f'<a class="{action}" href="{escape(href, quote=True)}" '
-            f'download="{escape(filename, quote=True)}" data-hq-event="{event}">'
+            f'download="{escape(filename, quote=True)}" data-hq-event="{event}" '
+            f'aria-label="Download {escape(title, quote=True)} (PDF)">'
             'Download PDF <span aria-hidden="true">↓</span></a>'
             if href and (STATIC / filename).is_file()
             else '<p role="status">PDF temporarily unavailable.</p>'
@@ -204,6 +205,14 @@ def cv_downloads() -> str:
     if editorial.count(hero_marker) != 1 or editorial.count("<!-- THESIS -->") != 1 or editorial.count("<!-- CLOSE -->") != 1:
         raise ValueError("Editorial master structure changed; review integration anchors.")
     editorial = editorial.replace(hero_marker, quick + "\n" + hero_marker, 1)
+    # On the website itself, direct email is more useful than a self-link.
+    editorial = editorial.replace(
+        '<a href="https://jairribeiro.com/?source=cv">jairribeiro.com</a>',
+        f'<a href="mailto:{escape(EMAIL, quote=True)}" data-hq-event="email_contact_hero">{escape(EMAIL)}</a>',
+        1,
+    )
     editorial = editorial.replace("<!-- THESIS -->", _download_section() + "\n<!-- THESIS -->", 1)
     editorial = editorial.split("<!-- CLOSE -->", 1)[0] + _career_fit() + _contact_close() + "</div>"
-    return nav("contact") + _EDITORIAL_CONTACT_CSS + '<main data-unified-profile="contact-cv">' + editorial + "</main>" + footer()
+    # The shared footer's CV link stays in this document instead of reopening it.
+    contact_footer = footer().replace('href="?page=cv"', 'href="#cv-downloads"', 1)
+    return nav("contact") + _EDITORIAL_CONTACT_CSS + '<main data-unified-profile="contact-cv">' + editorial + "</main>" + contact_footer

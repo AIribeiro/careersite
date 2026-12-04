@@ -52,7 +52,7 @@ _EDITORIAL_CONTACT_CSS = """
 .site #cv-editorial .hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:#95a2b4;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .site #cv-editorial .hero-meta a{color:#c4ceda;text-underline-offset:4px}
 .site #cv-editorial .portrait-frame{position:relative;width:100%;min-height:0;max-width:none;justify-self:stretch;align-self:stretch;overflow:hidden}
-.site #cv-editorial .portrait-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;background:var(--white);border-radius:0}
+.site #cv-editorial .portrait-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;background:var(--navy);border-radius:0}
 .site #cv-editorial .profile-quick-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
 .site #cv-editorial .profile-action{gap:12px;min-height:45px;padding:0 18px;font-size:12px;font-weight:850;white-space:normal;text-align:center;border-radius:0}
 .site #cv-editorial .profile-action:focus-visible,.site #cv-editorial .profile-contact-link:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
@@ -209,7 +209,7 @@ _EDITORIAL_CONTACT_CSS = """
   .site #cv-editorial .hero-grid .hero-name{grid-column:1;grid-row:2;font-size:clamp(32px,10cqi,48px);line-height:1.04;align-self:center;overflow-wrap:normal}
   .site #cv-editorial .hero-name span{font-size:.53em;line-height:1.14;margin-top:8px}
   .site #cv-editorial .portrait-frame{grid-column:2;grid-row:2;justify-self:end;align-self:center;max-width:140px;width:100%;margin:0}
-  .site #cv-editorial .portrait-frame img{position:static;width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center top}
+  .site #cv-editorial .portrait-frame img{position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top}
   .site #cv-editorial .hero-role{grid-column:1/-1;grid-row:3;margin:0;font-size:9px;letter-spacing:.09em;line-height:1.5}
   .site #cv-editorial .hero-thesis{grid-column:1/-1;grid-row:4;font-size:16px;line-height:1.55;max-width:none}
   .site #cv-editorial .hero-meta{grid-column:1/-1;grid-row:5;margin:0;gap:6px 12px;font-size:11px;line-height:1.5}
@@ -284,7 +284,7 @@ _EDITORIAL_CONTACT_CSS = """
   .site #cv-editorial .hero-grid .hero-name{grid-column:1;grid-row:2;font-size:clamp(32px,10vw,48px);line-height:1.04;align-self:center;overflow-wrap:normal}
   .site #cv-editorial .hero-name span{font-size:.53em;line-height:1.14;margin-top:8px}
   .site #cv-editorial .portrait-frame{grid-column:2;grid-row:2;justify-self:end;align-self:center;max-width:140px;width:100%;margin:0}
-  .site #cv-editorial .portrait-frame img{position:static;width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center top}
+  .site #cv-editorial .portrait-frame img{position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top}
   .site #cv-editorial .hero-role{grid-column:1/-1;grid-row:3;margin:0;font-size:9px;letter-spacing:.09em;line-height:1.5}
   .site #cv-editorial .hero-thesis{grid-column:1/-1;grid-row:4;font-size:16px;line-height:1.55;max-width:none}
   .site #cv-editorial .hero-meta{grid-column:1/-1;grid-row:5;margin:0;gap:6px 12px;font-size:11px;line-height:1.5}
@@ -430,6 +430,16 @@ def cv_downloads() -> str:
     if source.count(marker) != 1:
         raise ValueError("Editorial body marker missing or ambiguous.")
     editorial = source[source.index(marker):]
+    # Website hero uses the owner's approved portrait, separate from the CV PDFs.
+    portrait_start = editorial.index('<div class="portrait-frame">')
+    portrait_end = editorial.index('</div>', portrait_start)
+    editorial = (
+        editorial[:portrait_start]
+        + '<div class="portrait-frame"><img src="app/static/contact-portrait-1440.webp" '
+          'alt="Jair Ribeiro, formal executive portrait" width="1440" height="1440" '
+          'loading="eager" fetchpriority="high" decoding="async">'
+        + editorial[portrait_end:]
+    )
     # Keep the opening impact ledger employer-neutral; preserve the detailed
     # employer attribution in the career history and the downloadable CVs.
     ledger_start = editorial.index('<section class="ledger"')

@@ -48,10 +48,12 @@ with sync_playwright() as p:
             assert g["photoWidth"] <= 140 and g["photoHeight"] <= 175, (width,g)
             assert abs(g["nameTop"]-g["photoTop"]) < 90, (width,g)
             assert g["heroHeight"] < 650, (width,g)
-        elif width <= 950:
+        else:
+            assert abs(g["heroHeight"]-g["photoHeight"]) <= 2, (width,g)
+        if 599 < width <= 950:
             assert g["metricCols"] == 2 and g["downloadCols"] == 2, (width,g)
             assert abs(g["nameTop"]-g["photoTop"]) < 300, (width,g)
-        else:
+        elif width > 950:
             assert g["metricCols"] == 4 and g["downloadCols"] == 3, (width,g)
     # Replicate a 980px child viewport scaled back to a real 390px canvas.
     page.set_viewport_size({"width":980,"height":900})

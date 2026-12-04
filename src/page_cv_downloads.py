@@ -41,8 +41,9 @@ _EDITORIAL_CONTACT_CSS = """
 .site #cv-editorial .eyebrow{font-family:inherit;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:0 0 14px}
 .site #cv-editorial .hero,.site #cv-editorial .close{background:var(--navy);color:var(--white)}
 .site #cv-editorial .hero .eyebrow,.site #cv-editorial .close .eyebrow{color:#e6aa7d}
-.site #cv-editorial .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(28px,5vw,65px);gap:clamp(28px,5cqi,65px);align-items:center;padding-top:clamp(48px,6vw,80px);padding-top:clamp(48px,6cqi,80px);padding-bottom:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6cqi,80px)}
+.site #cv-editorial .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(28px,5vw,65px);gap:clamp(28px,5cqi,65px);align-items:stretch;padding-block:0;min-height:440px}
 .site #cv-editorial .hero-grid>div{min-width:0}
+.site #cv-editorial .hero-grid>div:first-child{align-self:center;padding-block:clamp(48px,6vw,80px);padding-block:clamp(48px,6cqi,80px)}
 .site #cv-editorial .hero-name{font:500 clamp(52px,7vw,86px)/.97 Georgia,serif;font:500 clamp(52px,7cqi,86px)/.97 Georgia,serif;letter-spacing:-.04em;color:var(--white)}
 .site #cv-editorial .hero-name span{display:block;color:#f0c09d;font:inherit;font-size:.48em;letter-spacing:-.02em;margin-top:12px}
 .site #cv-editorial .hero-role{font-size:11px;line-height:1.6;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#b8c2cf;margin:22px 0}
@@ -50,8 +51,8 @@ _EDITORIAL_CONTACT_CSS = """
 .site #cv-editorial .hero-thesis b{font-weight:750;color:#f0c09d}
 .site #cv-editorial .hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:#95a2b4;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .site #cv-editorial .hero-meta a{color:#c4ceda;text-underline-offset:4px}
-.site #cv-editorial .portrait-frame{width:100%;max-width:420px;justify-self:end}
-.site #cv-editorial .portrait-frame img{display:block;width:100%;aspect-ratio:3/3.7;object-fit:cover;object-position:center top;background:var(--white);border-radius:0}
+.site #cv-editorial .portrait-frame{position:relative;width:100%;min-height:0;max-width:none;justify-self:stretch;align-self:stretch;overflow:hidden}
+.site #cv-editorial .portrait-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;background:var(--white);border-radius:0}
 .site #cv-editorial .profile-quick-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
 .site #cv-editorial .profile-action{gap:12px;min-height:45px;padding:0 18px;font-size:12px;font-weight:850;white-space:normal;text-align:center;border-radius:0}
 .site #cv-editorial .profile-action:focus-visible,.site #cv-editorial .profile-contact-link:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
@@ -173,13 +174,14 @@ _EDITORIAL_CONTACT_CSS = """
 .site #cv-editorial .smor>.block{padding-block:clamp(48px,7cqi,88px)}
 @container cv-profile (max-width:950px){
   .site #cv-editorial .wrap{width:calc(100% - 40px)}
-  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;padding-top:38px;padding-bottom:38px}
+  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;padding-block:0;min-height:350px}
+  .site #cv-editorial .hero-grid>div:first-child{padding-block:38px}
   .site #cv-editorial .hero-name{font-size:clamp(44px,6.8cqi,66px)}
   .site #cv-editorial .hero-thesis{font-size:17px}
   .site #cv-editorial .hero-role{margin:17px 0}
   .site #cv-editorial .hero-meta{gap:7px 14px;margin-top:17px}
   .site #cv-editorial .profile-quick-actions{margin-top:22px}
-  .site #cv-editorial .portrait-frame{justify-self:end;max-width:320px}
+  .site #cv-editorial .portrait-frame{justify-self:stretch;max-width:none}
   .site #cv-editorial .ledger-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
   .site #cv-editorial .ledger-item{padding:21px 18px}
   .site #cv-editorial .ledger-item:nth-child(2){border-right:0}
@@ -200,14 +202,14 @@ _EDITORIAL_CONTACT_CSS = """
 }
 @container cv-profile (max-width:599px){
   .site #cv-editorial .wrap{width:calc(100% - 32px)}
-  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1fr) minmax(88px,30%);column-gap:13px;row-gap:12px;padding-top:26px;padding-bottom:27px;align-items:start}
+  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1fr) minmax(88px,30%);column-gap:13px;row-gap:12px;padding-top:26px;padding-bottom:27px;align-items:start;min-height:0}
   /* Place the small portrait beside the name, not in a second tall hero. */
-  .site #cv-editorial .hero-grid>div:first-child{display:contents}
+  .site #cv-editorial .hero-grid>div:first-child{display:contents;padding:0}
   .site #cv-editorial .hero-grid .eyebrow{grid-column:1/-1;grid-row:1;margin:0;font-size:9px;letter-spacing:.11em}
   .site #cv-editorial .hero-grid .hero-name{grid-column:1;grid-row:2;font-size:clamp(32px,10cqi,48px);line-height:1.04;align-self:center;overflow-wrap:normal}
   .site #cv-editorial .hero-name span{font-size:.53em;line-height:1.14;margin-top:8px}
   .site #cv-editorial .portrait-frame{grid-column:2;grid-row:2;justify-self:end;align-self:center;max-width:140px;width:100%;margin:0}
-  .site #cv-editorial .portrait-frame img{width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center top}
+  .site #cv-editorial .portrait-frame img{position:static;width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center top}
   .site #cv-editorial .hero-role{grid-column:1/-1;grid-row:3;margin:0;font-size:9px;letter-spacing:.09em;line-height:1.5}
   .site #cv-editorial .hero-thesis{grid-column:1/-1;grid-row:4;font-size:16px;line-height:1.55;max-width:none}
   .site #cv-editorial .hero-meta{grid-column:1/-1;grid-row:5;margin:0;gap:6px 12px;font-size:11px;line-height:1.5}
@@ -247,13 +249,14 @@ _EDITORIAL_CONTACT_CSS = """
 @supports not (container-type:inline-size){
 @media(max-width:950px),(max-device-width:950px){
   .site #cv-editorial .wrap{width:calc(100% - 40px)}
-  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;padding-top:38px;padding-bottom:38px}
+  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;padding-block:0;min-height:350px}
+  .site #cv-editorial .hero-grid>div:first-child{padding-block:38px}
   .site #cv-editorial .hero-name{font-size:clamp(44px,6.8vw,66px)}
   .site #cv-editorial .hero-thesis{font-size:17px}
   .site #cv-editorial .hero-role{margin:17px 0}
   .site #cv-editorial .hero-meta{gap:7px 14px;margin-top:17px}
   .site #cv-editorial .profile-quick-actions{margin-top:22px}
-  .site #cv-editorial .portrait-frame{justify-self:end;max-width:320px}
+  .site #cv-editorial .portrait-frame{justify-self:stretch;max-width:none}
   .site #cv-editorial .ledger-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
   .site #cv-editorial .ledger-item{padding:21px 18px}
   .site #cv-editorial .ledger-item:nth-child(2){border-right:0}
@@ -274,14 +277,14 @@ _EDITORIAL_CONTACT_CSS = """
 }
 @media(max-width:599px),(max-device-width:599px){
   .site #cv-editorial .wrap{width:calc(100% - 32px)}
-  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1fr) minmax(88px,30%);column-gap:13px;row-gap:12px;padding-top:26px;padding-bottom:27px;align-items:start}
+  .site #cv-editorial .hero-grid{grid-template-columns:minmax(0,1fr) minmax(88px,30%);column-gap:13px;row-gap:12px;padding-top:26px;padding-bottom:27px;align-items:start;min-height:0}
   /* Place the small portrait beside the name, not in a second tall hero. */
-  .site #cv-editorial .hero-grid>div:first-child{display:contents}
+  .site #cv-editorial .hero-grid>div:first-child{display:contents;padding:0}
   .site #cv-editorial .hero-grid .eyebrow{grid-column:1/-1;grid-row:1;margin:0;font-size:9px;letter-spacing:.11em}
   .site #cv-editorial .hero-grid .hero-name{grid-column:1;grid-row:2;font-size:clamp(32px,10vw,48px);line-height:1.04;align-self:center;overflow-wrap:normal}
   .site #cv-editorial .hero-name span{font-size:.53em;line-height:1.14;margin-top:8px}
   .site #cv-editorial .portrait-frame{grid-column:2;grid-row:2;justify-self:end;align-self:center;max-width:140px;width:100%;margin:0}
-  .site #cv-editorial .portrait-frame img{width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center top}
+  .site #cv-editorial .portrait-frame img{position:static;width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center top}
   .site #cv-editorial .hero-role{grid-column:1/-1;grid-row:3;margin:0;font-size:9px;letter-spacing:.09em;line-height:1.5}
   .site #cv-editorial .hero-thesis{grid-column:1/-1;grid-row:4;font-size:16px;line-height:1.55;max-width:none}
   .site #cv-editorial .hero-meta{grid-column:1/-1;grid-row:5;margin:0;gap:6px 12px;font-size:11px;line-height:1.5}

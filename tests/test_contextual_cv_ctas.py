@@ -22,3 +22,23 @@ def test_navigation_is_not_counted_as_download():
     assert 'a[data-hq-event^="cv_choices"]' in analytics
     for page in ("page_impact.py", "page_home.py", "page_about.py", "page_contact.py", "page_welcome.py", "page_ai_data_governance.py"):
         assert not re.search(r'href="\?page=cv"[^>]+data-hq-event="cv_download', source(page)), page
+
+
+def test_contact_cv_has_three_differentiated_downloads_and_priority_placement():
+    page = source("page_contact.py")
+    assert 'id="contact-cv"' in page
+    assert 'href="#contact-cv"' in page
+    assert 'data-analytics-section="contact-cv-formats"' in page
+    assert page.index('{contact_cv_section()}') < page.index('Where my experience fits')
+    for title, audience in (
+        ("Leadership Perspective CV", "Leadership proposition"),
+        ("Executive CV", "Executive assessment"),
+        ("Recruitment-ready CV", "Formal recruitment"),
+    ):
+        assert title in page and audience in page
+    assert 'event = f"cv_download_{key}_contact"' in page
+    assert 'download="{escape(filename, quote=True)}"' in page
+    assert 'contact-cv-card--featured' in page
+    assert 'href="?page=cv"' in page
+    assert 'grid-template-columns:repeat(3,minmax(0,1fr))' in page
+    assert 'grid-template-columns:1fr' in page

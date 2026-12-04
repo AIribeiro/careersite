@@ -19,7 +19,10 @@ def test_contact_routes_are_responsive_and_scoped():
     assert '.site #cv-editorial .profile-route-grid' in source
     assert 'grid-template-columns:repeat(3,minmax(0,1fr))' in source
     assert 'grid-template-columns:1fr' in source
-    assert '(max-device-width:850px)' in source
+    assert '@container cv-profile (max-width:950px)' in source
+    assert '@container cv-profile (max-width:599px)' in source
+    assert '(max-device-width:599px)' in source
+    assert 'container-type:inline-size' in source
     assert 'var(--copper)' in source
     assert 'var(--navy)' in source
     assert 'var(--white)' in source

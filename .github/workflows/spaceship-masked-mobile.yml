@@ -6,6 +6,8 @@ on:
       - main.py
       - src/site_embedded_mobile.py
       - tests/test_spaceship_masked_mobile.py
+      - src/page_cv_downloads.py
+      - tests/contact_cv_responsive_browser_smoke.py
       - tests/masked_mobile_dialog_smoke_app.py
       - tests/masked_mobile_dialog_browser_smoke.py
       - .github/workflows/spaceship-masked-mobile.yml
@@ -16,6 +18,8 @@ on:
       - main.py
       - src/site_embedded_mobile.py
       - tests/test_spaceship_masked_mobile.py
+      - src/page_cv_downloads.py
+      - tests/contact_cv_responsive_browser_smoke.py
       - tests/masked_mobile_dialog_smoke_app.py
       - tests/masked_mobile_dialog_browser_smoke.py
       - .github/workflows/spaceship-masked-mobile.yml
@@ -39,6 +43,8 @@ jobs:
         run: |
           pip install playwright==1.58.0
           python -m playwright install chromium --with-deps
+      - name: Verify responsive Contact and CV geometry
+        run: python tests/contact_cv_responsive_browser_smoke.py
       - name: Start synthetic modal fixture
         run: |
           nohup streamlit run tests/masked_mobile_dialog_smoke_app.py \

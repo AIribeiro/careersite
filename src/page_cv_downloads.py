@@ -301,6 +301,21 @@ def cv_downloads() -> str:
     if source.count(marker) != 1:
         raise ValueError("Editorial body marker missing or ambiguous.")
     editorial = source[source.index(marker):]
+    # Keep the opening impact ledger employer-neutral; preserve the detailed
+    # employer attribution in the career history and the downloadable CVs.
+    ledger_start = editorial.index('<section class="ledger"')
+    ledger_end = editorial.index('</section>', ledger_start)
+    ledger = editorial[ledger_start:ledger_end]
+    for previous, revised in (
+        ("AI initiatives, PoCs and projects shaped across two Volvo AI roles",
+         "AI initiatives, PoCs and projects shaped across enterprise AI roles"),
+        ("Users served by the Power BI Premium capacity owned end to end at Volvo Trucks",
+         "Users served by the Power BI Premium capacity owned end to end"),
+        ("Hands-on AI learning sessions delivered to international teams at Volvo Group",
+         "Hands-on AI learning sessions delivered to international teams"),
+    ):
+        ledger = ledger.replace(previous, revised)
+    editorial = editorial[:ledger_start] + ledger + editorial[ledger_end:]
     quick = (
         '<div class="profile-quick-actions" data-analytics-section="profile-quick-actions">'
         '<a class="btn primary profile-action" href="#cv-downloads" target="_self" '

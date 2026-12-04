@@ -307,6 +307,8 @@ def cv_downloads() -> str:
     ledger_end = editorial.index('</section>', ledger_start)
     ledger = editorial[ledger_start:ledger_end]
     for previous, revised in (
+        ("AI opportunities consolidated into one enterprise portfolio, ranked on value, feasibility, readiness and risk",
+         "AI opportunities consolidated into enterprise portfolios, ranked on value, feasibility, readiness, reusability and risk"),
         ("AI initiatives, PoCs and projects shaped across two Volvo AI roles",
          "AI initiatives, PoCs and projects shaped across enterprise AI roles"),
         ("Users served by the Power BI Premium capacity owned end to end at Volvo Trucks",

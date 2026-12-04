@@ -3,6 +3,8 @@ from __future__ import annotations
 """Build and expose the reviewed canonical public CV used by every website download CTA."""
 
 from pathlib import Path
+from io import BytesIO
+from PIL import Image, ImageOps
 
 from fpdf import FPDF
 
@@ -33,10 +35,13 @@ from career_facts import (
     VOLVO_WORKFLOW_SCOPE,
 )
 
-ACCENT = (24, 91, 117)
-TEXT = (31, 41, 51)
-MUTED = (93, 111, 123)
-RULE = (214, 224, 229)
+ACCENT = (184, 97, 52)  # Portfolio copper
+TEXT = (17, 21, 27)
+MUTED = (82, 97, 116)
+RULE = (221, 215, 205)
+HERO_BLACK = (0, 0, 0)
+HERO_COPPER = (240, 192, 157)
+HERO_MUTED = (211, 218, 227)
 
 LINKEDIN_DISPLAY = "LinkedIn Profile"
 LINKEDIN_URL = "https://www.linkedin.com/in/jairribeiro"
@@ -66,6 +71,7 @@ def build_public_cv(records: list | None = None) -> bytes:
     pdf.set_margins(16, 13, 16)
     pdf.add_font("DejaVu", "", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
     pdf.add_font("DejaVu", "B", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    pdf.add_font("Editorial", "", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf")
 
     def top_rule() -> None:
         pdf.set_draw_color(*ACCENT)
@@ -144,51 +150,51 @@ def build_public_cv(records: list | None = None) -> bytes:
         pdf.set_text_color(*TEXT)
         pdf.multi_cell(178, 3.88, f"{title} | {company} | {dates}", new_x="LMARGIN", new_y="NEXT")
 
-    # Page 1
+    # Page 1: the homepage's black studio portrait treatment, adapted to A4.
+    # A print-friendly white body preserves the established two-page format.
     pdf.add_page()
-    top_rule()
-    pdf.set_y(16.8)
-    pdf.set_font("DejaVu", "B", 23)
-    pdf.set_text_color(*TEXT)
-    pdf.cell(0, 9.5, "Jair Ribeiro", new_x="LMARGIN", new_y="NEXT")
-    cv_headline = "Enterprise AI & Data Leader | Strategy - Operating Models - Governance - Adoption - Business Value"
-    pdf.set_font("DejaVu", "B", 8.6)
-    if pdf.get_string_width(cv_headline) > 178:
-        raise ValueError("CV headline must fit on one line")
-    pdf.set_text_color(*ACCENT)
-    pdf.cell(
-        0,
-        4.85,
-        cv_headline,
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.ln(0.75)
-    pdf.set_font("DejaVu", "", 7.65)
-    pdf.set_text_color(*MUTED)
-    pdf.cell(
-        0,
-        4.0,
-        "Gothenburg, Sweden | jair@jairribeiro.com | +46 76 761 21 58",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.cell(
-        0,
-        4.0,
-        "Sweden / Nordic scope | Open to immediate collaboration and relevant mandates",
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    linkedin_w = pdf.get_string_width(LINKEDIN_DISPLAY)
-    sep_w = pdf.get_string_width(" | ")
+    pdf.set_fill_color(*HERO_BLACK)
+    pdf.rect(0, 0, 210, 46, style="F")
+    portrait = Path(__file__).resolve().parents[1] / "images" / "jair-home-studio-portrait.webp"
+    # Blend the real photograph pixels into the black field; no seam, tint
+    # or geometric distortion. The original photograph is never modified.
+    with Image.open(portrait) as source:
+        image = ImageOps.fit(source.convert("RGB"), (720, 720), method=Image.Resampling.LANCZOS, centering=(0.5, 0.30))
+    mask = Image.new("L", image.size, 255)
+    ramp = Image.new("L", (720, 1), 255)
+    ramp.putdata([min(255, round(255 * x / 115)) for x in range(720)])
+    mask = ramp.resize(image.size)
+    blended = Image.composite(image, Image.new("RGB", image.size, HERO_BLACK), mask)
+    encoded = BytesIO()
+    blended.save(encoded, format="JPEG", quality=94, subsampling=0)
+    encoded.seek(0)
+    pdf.image(encoded, x=164, y=0, w=46, h=46)
+    pdf.set_xy(16, 5.6)
+    pdf.set_font("Editorial", "", 25)
+    pdf.set_text_color(255, 255, 255)
+    pdf.cell(145, 10.2, "Jair Ribeiro", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("DejaVu", "B", 10.2)
+    pdf.set_text_color(*HERO_COPPER)
+    pdf.cell(145, 5.1, "Enterprise AI & Data Leader", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("DejaVu", "", 7.6)
+    pdf.set_text_color(*HERO_MUTED)
+    pdf.cell(145, 4.1, "Strategy | Operating models | Governance | Adoption | Business value", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(0.9)
+    pdf.cell(145, 4.0, "Gothenburg, Sweden | jair@jairribeiro.com | +46 76 761 21 58", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(145, 4.0, "Sweden / Nordic scope | Open to immediate collaboration and relevant mandates", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(*HERO_COPPER)
+    linkedin_w = pdf.get_string_width(LINKEDIN_DISPLAY) + 1
+    sep_w = pdf.get_string_width(" | ") + 1
     pdf.cell(linkedin_w, 4.0, LINKEDIN_DISPLAY, link=LINKEDIN_URL)
     pdf.cell(sep_w, 4.0, " | ")
     pdf.cell(0, 4.0, CV_SITE_DISPLAY, link=CV_SITE_URL, new_x="LMARGIN", new_y="NEXT")
+    pdf.set_fill_color(*ACCENT)
+    pdf.rect(0, 46, 210, 0.8, style="F")
+    pdf.set_y(47.8)
 
     section("Professional Summary", 3.25)
     body(
-        f"Enterprise AI & Data leader with 20+ years in enterprise technology and AI experience since IBM Watson in Poland in 2016. Across two Volvo roles, shaped {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects. As MSX AI & Data CoE Director, led portfolio assessment, opportunity development, governance and adoption foundations. Leads through business managers, engineering leaders and multidisciplinary technical teams, setting direction, priorities and delivery expectations across functions.",
+        f"Enterprise AI & Data leader with over two decades in technology and a decade working with AI, since IBM Watson in 2016. Brings the enterprise perspective to strategy, investment decisions, product development, governance and adoption. Shaped {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects. Leads through business managers, engineering leaders and multidisciplinary teams, connecting strategic priorities with the realities of enterprise operations.",
         size=8.2,
         line=4.15,
     )
@@ -201,7 +207,7 @@ def build_public_cv(records: list | None = None) -> bytes:
     )
     pdf.ln(0.3)
     body(
-        "AI Adoption & Workflow Change | Data & Analytics Leadership | Generative & Agentic AI | Matrix Leadership | Engineering & Technical Delivery | Executive Stakeholder Management",
+        "AI Literacy, Adoption & Workflow Change | Data & Analytics Leadership | Generative & Agentic AI | Matrix Leadership | Engineering & Technical Delivery | Executive Stakeholder Management",
         size=7.7,
         line=3.9,
     )
@@ -213,7 +219,7 @@ def build_public_cv(records: list | None = None) -> bytes:
         MSX_PUBLIC_DATES,
         "Göteborg, Sweden",
         [
-            "Consolidated 80+ AI opportunities; led assessment, design, requirements and development of dozens of leadership-sponsored opportunities using value, feasibility, readiness and risk criteria.",
+            "Consolidated 80+ AI opportunities into an enterprise portfolio, ranked on value, feasibility, readiness, reusability and risk; led assessment, design, requirements and development of dozens of leadership-sponsored opportunities.",
             f"Delivered a seven-pillar assessment and {MSX_ROADMAP} roadmap, with governance checkpoints, decision roles, data stewardship and AI Champions foundations for distributed ownership.",
         ],
         company_context=MSX_CONTEXT,
@@ -228,7 +234,7 @@ def build_public_cv(records: list | None = None) -> bytes:
         [
             "Led requirements, development and testing of GenAI prototypes with developers and IT, including a multilingual Customer Interview Analyzer for product-owner review.",
             f"Led business requirements and stakeholder coordination for Microsoft 365 Copilot, agent and AI initiatives in {VOLVO_WORKFLOW_SCOPE} workflows with Digital & IT, legal and compliance teams.",
-            "Owned technical and business-side responsibilities for Power BI Premium capacity serving more than 4,000 users.",
+            "Owned the Premium analytics capacity (Power BI Premium) end to end, covering technical and business responsibilities and serving more than 4,000 users.",
             f"Across two Volvo AI roles, shaped business requirements and stakeholder work for {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects at varied stages.",
         ],
         mandate="Lead commercial AI and analytics through business managers, engineering leaders and technical teams, with connected-vehicle exposure.",
@@ -253,21 +259,28 @@ def build_public_cv(records: list | None = None) -> bytes:
         "Wroclaw, Poland",
         [
             "Led business requirements, product and stakeholder coordination in AI and ML CoE work, translating cross-regional business needs into AI use cases and delivery discussions.",
-            f"Delivered {VOLVO_AI_LEARNING_SESSIONS} practical AI learning sessions at Volvo and drove adoption across international teams, building shared understanding and skills.",
+            f"Delivered {VOLVO_AI_LEARNING_SESSIONS} hands-on AI learning sessions, workshops and hackathons to international teams, building shared understanding and supporting adoption.",
         ],
         mandate="Connect enterprise AI demand, stakeholders and CoE specialists while building practical literacy and business engagement.",
     )
 
-    # Page 2
+    if pdf.get_y() > 281:
+        raise ValueError(f"Executive CV page one content exceeds safe area: {pdf.get_y():.1f} mm")
+
+    # Page 2: compact continuation of the same portfolio identity.
     pdf.add_page()
-    top_rule()
-    pdf.set_y(16.1)
-    pdf.set_font("DejaVu", "B", 11.8)
-    pdf.set_text_color(*TEXT)
-    pdf.cell(0, 5.2, "Jair Ribeiro", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_fill_color(*HERO_BLACK)
+    pdf.rect(0, 0, 210, 24, style="F")
+    pdf.set_xy(16, 6)
+    pdf.set_font("Editorial", "", 15)
+    pdf.set_text_color(255, 255, 255)
+    pdf.cell(0, 6.5, "Jair Ribeiro", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("DejaVu", "B", 8.4)
-    pdf.set_text_color(*ACCENT)
-    pdf.cell(0, 3.9, "Enterprise AI & Data Leader", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(*HERO_COPPER)
+    pdf.cell(0, 4.5, "Enterprise AI & Data Leader", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_fill_color(*ACCENT)
+    pdf.rect(0, 24, 210, 0.8, style="F")
+    pdf.set_y(26)
 
     section("Professional Experience", 3.0)
 
@@ -380,6 +393,8 @@ def build_public_cv(records: list | None = None) -> bytes:
         new_y="NEXT",
     )
 
+    if pdf.get_y() > 281:
+        raise ValueError(f"Executive CV page two content exceeds safe area: {pdf.get_y():.1f} mm")
     pdf.set_title("Jair Ribeiro - Enterprise AI & Data Leader")
     pdf.set_author("Jair Ribeiro")
     pdf.set_subject("Curriculum Vitae")

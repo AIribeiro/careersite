@@ -51,6 +51,13 @@ CERTIFICATIONS_DISPLAY = "View additional certifications and credentials"
 PRESENCE_DISPLAY = "Explore speaking and thought leadership"
 CV_FILENAME = "Jair_Ribeiro_CV.pdf"
 
+IMPACT_METRICS = (
+    ("80+", "AI portfolio opportunities", "Ranked on value, feasibility, readiness, reusability and risk."),
+    ("100+", "AI initiatives", "Initiatives, PoCs and projects shaped across enterprise AI roles."),
+    ("4,000+", "Analytics users", "Premium analytics capacity owned end to end."),
+    ("100+", "AI learning activities", "Hands-on sessions, workshops and hackathons delivered internationally."),
+)
+
 
 class _CVPDF(FPDF):
     def footer(self) -> None:
@@ -181,7 +188,7 @@ def build_public_cv(records: list | None = None) -> bytes:
     pdf.cell(145, 4.1, "Strategy | Operating models | Governance | Adoption | Business value", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(0.9)
     pdf.cell(145, 4.0, "Gothenburg, Sweden | jair@jairribeiro.com | +46 76 761 21 58", new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(145, 4.0, "Sweden / Nordic scope | Open to immediate collaboration and relevant mandates", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(145, 4.0, "Based in Gothenburg | Leadership opportunities across Sweden", new_x="LMARGIN", new_y="NEXT")
     pdf.set_text_color(*HERO_COPPER)
     linkedin_w = pdf.get_string_width(LINKEDIN_DISPLAY) + 1
     sep_w = pdf.get_string_width(" | ") + 1
@@ -190,18 +197,45 @@ def build_public_cv(records: list | None = None) -> bytes:
     pdf.cell(0, 4.0, CV_SITE_DISPLAY, link=CV_SITE_URL, new_x="LMARGIN", new_y="NEXT")
     pdf.set_fill_color(*ACCENT)
     pdf.rect(0, 46, 210, 0.8, style="F")
-    pdf.set_y(47.8)
+    # Employer-neutral proof strip, matching the approved website language.
+    # This is presentation-only; the ATS version continues to use role records.
+    top = 46.8
+    height = 22
+    pdf.set_fill_color(11, 18, 32)
+    pdf.rect(0, top, 210, height, style="F")
+    width = 178 / len(IMPACT_METRICS)
+    for i, (number, label, description) in enumerate(IMPACT_METRICS):
+        x = 16 + i * width
+        if i:
+            pdf.set_draw_color(51, 67, 87)
+            pdf.set_line_width(0.2)
+            pdf.line(x, top + 3, x, top + height - 3)
+        pdf.set_xy(x + 2, top + 1.5)
+        pdf.set_font("Editorial", "", 16)
+        pdf.set_text_color(255, 255, 255)
+        pdf.cell(width - 4, 6.5, number)
+        pdf.set_xy(x + 2, top + 8.3)
+        pdf.set_font("DejaVu", "B", 7.0)
+        pdf.set_text_color(*HERO_COPPER)
+        pdf.cell(width - 4, 3.5, label)
+        pdf.set_xy(x + 2, top + 12)
+        pdf.set_font("DejaVu", "", 6.7)
+        pdf.set_text_color(*HERO_MUTED)
+        pdf.multi_cell(width - 4, 2.85, description, new_x="LEFT", new_y="NEXT")
+        if pdf.get_y() > top + height:
+            raise ValueError(f"Impact metric exceeds its box: {label}")
+    pdf.set_y(top + height + 1)
 
     section("Professional Summary", 3.25)
     body(
-        f"Enterprise AI & Data leader with over two decades in technology and a decade working with AI, since IBM Watson in 2016. Brings the enterprise perspective to strategy, investment decisions, product development, governance and adoption. Shaped {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects. Leads through business managers, engineering leaders and multidisciplinary teams, connecting strategic priorities with the realities of enterprise operations.",
+        "Enterprise AI & Data leader with over two decades in technology and a decade working with AI, since IBM Watson in 2016. Brings the enterprise perspective to strategy, investment decisions, product development, governance and adoption. Leads through business managers, engineering leaders and multidisciplinary teams, connecting strategic priorities with enterprise operations.",
         size=8.2,
         line=4.15,
     )
 
     section("Core Competencies", 2.8)
     body(
-        "Enterprise AI Strategy | AI & Data Operating Models / CoEs | AI Governance & Responsible AI | Data Governance & Trusted Data | AI Portfolio & Value Realization",
+        "Enterprise AI Strategy | AI & Data Operating Models / CoEs | AI Governance & Responsible AI | Data Governance & Trusted Data | AI Portfolio Prioritization & Value Realization",
         size=7.7,
         line=3.9,
     )
@@ -223,7 +257,7 @@ def build_public_cv(records: list | None = None) -> bytes:
             f"Delivered a seven-pillar assessment and {MSX_ROADMAP} roadmap, with governance checkpoints, decision roles, data stewardship and AI Champions foundations for distributed ownership.",
         ],
         company_context=MSX_CONTEXT,
-        mandate="Steer enterprise AI priorities through business managers, engineering leaders and teams across Value Streams; set governance and delivery expectations.",
+        mandate="Steered enterprise AI priorities through business managers, engineering leaders and teams across Value Streams; set common governance and delivery expectations.",
     )
 
     role(
@@ -233,11 +267,11 @@ def build_public_cv(records: list | None = None) -> bytes:
         "Göteborg, Sweden",
         [
             "Led requirements, development and testing of GenAI prototypes with developers and IT, including a multilingual Customer Interview Analyzer for product-owner review.",
-            f"Led business requirements and stakeholder coordination for Microsoft 365 Copilot, agent and AI initiatives in {VOLVO_WORKFLOW_SCOPE} workflows with Digital & IT, legal and compliance teams.",
-            "Owned the Premium analytics capacity (Power BI Premium) end to end, covering technical and business responsibilities and serving more than 4,000 users.",
+            f"Shaped Microsoft 365 Copilot, agent and AI opportunities for {VOLVO_WORKFLOW_SCOPE}, bringing Digital & IT, legal and compliance into requirements and review.",
+            "Owned the Premium analytics capacity (Power BI Premium) end to end, covering technical and business responsibilities and serving 4,000+ users.",
             f"Across two Volvo AI roles, shaped business requirements and stakeholder work for {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects at varied stages.",
         ],
-        mandate="Lead commercial AI and analytics through business managers, engineering leaders and technical teams, with connected-vehicle exposure.",
+        mandate="Led commercial AI and analytics through business managers, engineering leaders and technical teams, with exposure to connected-vehicle operations.",
     )
 
     role(
@@ -249,7 +283,7 @@ def build_public_cv(records: list | None = None) -> bytes:
             "Led Europe, Middle East and Africa (EMEA) AI and Data Science value discovery, reporting directly to the Chief Data & Analytics Officer; made business problems, expected value and feasibility explicit before technical solution selection.",
             f"Worked across {KIMBERLY_SCOPE} to compare opportunities against business readiness, data conditions and delivery considerations.",
         ],
-        mandate="Help EMEA functions evaluate AI opportunities against business priorities and readiness, not technology appeal alone.",
+        mandate="Helped EMEA functions evaluate AI opportunities against business priorities, readiness and data conditions.",
     )
 
     role(
@@ -258,10 +292,10 @@ def build_public_cv(records: list | None = None) -> bytes:
         VOLVO_SENIOR_AI_DATES,
         "Wroclaw, Poland",
         [
-            "Led business requirements, product and stakeholder coordination in AI and ML CoE work, translating cross-regional business needs into AI use cases and delivery discussions.",
+            "Translated cross-regional business needs into AI use cases, product scope and delivery decisions, coordinating business requirements and CoE specialists.",
             f"Delivered {VOLVO_AI_LEARNING_SESSIONS} hands-on AI learning sessions, workshops and hackathons to international teams, building shared understanding and supporting adoption.",
         ],
-        mandate="Connect enterprise AI demand, stakeholders and CoE specialists while building practical literacy and business engagement.",
+        mandate="Connected enterprise AI demand, stakeholders and CoE specialists while building practical AI literacy.",
     )
 
     if pdf.get_y() > 281:
@@ -357,6 +391,20 @@ def build_public_cv(records: list | None = None) -> bytes:
         "English C2 | Italian Native | Portuguese Native | Spanish B2 | Polish B1 | Swedish A2 | French A2",
         size=7.65,
         line=3.8,
+    )
+
+    section("Operating Perspective", 2.45)
+    body(
+        "Value before technology: make the business problem, expected value and feasibility explicit before choosing a solution. Assess AI opportunities on value, feasibility, readiness, reusability and risk.",
+        size=7.7, line=3.85,
+    )
+    body(
+        "Governance for scale: define common standards, decision roles, data stewardship and AI Champions foundations so business teams can take ownership without losing control.",
+        size=7.7, line=3.85,
+    )
+    body(
+        "Business ownership: AI creates lasting value when business teams can use it, operate it and own the outcome.",
+        size=7.7, line=3.85,
     )
 
     section("Publications & Recognition", 2.45)

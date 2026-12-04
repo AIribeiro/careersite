@@ -83,6 +83,12 @@ jobs:
           assert "Wroclaw, Poland" in (reader.pages[0].extract_text() or ""), "Wroclaw Volvo role not on page one"
           assert "Göteborg, Sweden" in text, "Gothenburg Volvo role location missing"
           assert "Selected Leadership Impact" not in text, "Duplicated impact section must be absent"
+          normalized = " ".join(text.split())
+          for number, label, description in site_cv.IMPACT_METRICS:
+              assert f"{number} {label} {description}" in normalized, f"Missing or incomplete impact metric: {label}"
+          assert "Operating Perspective".upper() in normalized
+          assert "value, feasibility, readiness, reusability and risk" in normalized
+          assert "hands-on AI learning sessions, workshops and hackathons" in normalized
           print(f"Strict parser validated {path}: {len(data)} bytes, {len(reader.pages)} page(s)")
           PY
 

@@ -314,7 +314,7 @@ def cv_downloads() -> str:
         ("Users served by the Power BI Premium capacity owned end to end at Volvo Trucks",
          "Users served by the Premium analytics capacity owned end to end"),
         ("Hands-on AI learning sessions delivered to international teams at Volvo Group",
-         "Hands-on AI learning sessions delivered to international teams"),
+         "Hands-on AI learning sessions, workshops and hackathons delivered to international teams"),
     ):
         ledger = ledger.replace(previous, revised)
     editorial = editorial[:ledger_start] + ledger + editorial[ledger_end:]

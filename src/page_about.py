@@ -143,7 +143,7 @@ def about() -> str:
         "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));"
         "align-items:center;gap:clamp(20px,4vw,48px)"
     )
-    cv = f'<a class="btn dark" href="?page=cv" target="_self" data-hq-event="cv_choices_about">Choose CV format →</a>' if CV_URI else ""
+    cv = f'<a class="btn dark" href="?page=cv" target="_self" data-hq-event="cv_choices_about">View &amp; download my CV →</a>' if CV_URI else ""
     return f'''{nav("about")}<main>
 <section class="pagehero"><div class="container">
 <p class="eyebrow">About</p>

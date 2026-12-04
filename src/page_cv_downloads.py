@@ -26,6 +26,18 @@ def cv_downloads() -> str:
     # the content in the native site document preserves nav, site analytics,
     # responsive behavior and continuous scrolling.
     editorial = EDITORIAL_FRAGMENT.read_text(encoding="utf-8")
+    shortcut = (
+        '<style>.site .cv-format-shortcut{display:flex;justify-content:center;'
+        'background:#26221e;padding:10px 20px 14px;'
+        'border-top:1px solid rgba(198,154,85,.22)}'
+        '.site .cv-format-shortcut a{font-size:13px;font-weight:650;'
+        'color:#e9cf9d!important;text-decoration:underline;text-underline-offset:4px}'
+        '.site #cv-downloads{scroll-margin-top:84px}</style>'
+        '<div class="cv-format-shortcut" data-analytics-section="cv-profile-shortcut">'
+        '<a class="btn text" href="#cv-downloads" target="_self" '
+        'data-hq-event="cv_choices_profile_shortcut">Jump to the three PDF formats ↓</a></div>'
+    )
+    editorial = editorial.replace("</header>", "</header>" + shortcut, 1)
 
     def pdf_link(filename: str, label: str, event: str, primary: bool = False) -> str:
         if not (STATIC / filename).is_file():

@@ -424,6 +424,12 @@ def portfolio_next_navigation(page: str) -> str:
             f'data-hq-event="{page}_next_contact">Get in touch '
             '<span aria-hidden="true">↗</span></a>'
         )
+    if page in {"presence", "certifications"}:
+        secondary += (
+            '<a class="btn text" href="?page=cv" target="_self" '
+            f'data-hq-event="cv_choices_{page}_closing">View &amp; download my CV '
+            '<span aria-hidden="true">→</span></a>'
+        )
     return (
         f'<section class="about-next portfolio-next" id="{escape(page, quote=True)}-continue" '
         f'data-analytics-section="{escape(page, quote=True)}-next-destinations" '

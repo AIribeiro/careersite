@@ -11,8 +11,8 @@ DFM_GOVERNANCE_URL = "https://www.digitalfirstmagazine.com/leaders-are-finally-u
 
 def ai_data_governance() -> str:
     cv = (
-        f'<a class="btn ghost" href="{CV_URI}" download="{CV_DOWNLOAD_NAME}" '
-        f'data-hq-event="cv_download_governance">Download CV ↓</a>'
+        '<a class="btn dark" href="?page=cv" target="_self" '
+        'data-hq-event="cv_choices_governance_evidence">Explore my leadership profile &amp; CVs →</a>'
         if CV_URI else ""
     )
     return f'''{nav("ai-data-governance")}<main>
@@ -20,7 +20,7 @@ def ai_data_governance() -> str:
 <p class="eyebrow">AI &amp; Data Governance · Operating perspective</p>
 <h1>AI &amp; Data governance that connects accountability with scale.</h1>
 <p>Good governance makes ownership, evidence and escalation part of how AI is delivered and used.</p>
-<div class="actions"><a class="btn primary" href="#governance-evidence" data-hq-event="governance_hero_evidence">See the evidence →</a><a class="btn ghost" href="#governance-operating-model" data-hq-event="governance_hero_model">Explore the operating model ↓</a><a class="btn ghost" href="{DFM_GOVERNANCE_URL}" target="_blank" rel="noopener" data-hq-event="article_governance_dfm">Read my governance article ↗</a>{cv}</div>
+<div class="actions"><a class="btn primary" href="#governance-evidence" data-hq-event="governance_hero_evidence">See the evidence →</a><a class="btn ghost" href="#governance-operating-model" data-hq-event="governance_hero_model">Explore the operating model ↓</a><a class="btn ghost" href="{DFM_GOVERNANCE_URL}" target="_blank" rel="noopener" data-hq-event="article_governance_dfm">Read my governance article ↗</a></div>
 </div></section>
 
 {GOVERNANCE_FEATURE}
@@ -32,7 +32,7 @@ def ai_data_governance() -> str:
 <article class="card"><span class="org">Data stewardship foundations</span><h3>Give data responsibility a starting point.</h3><p>I connected a seven-pillar maturity assessment with data ownership and stewardship priorities, producing a 2026–2027 roadmap that established a practical starting point for accountable data governance.</p></article>
 <article class="card"><span class="org">AI in commercial work</span><h3>Connect controls to real workflows.</h3><p>In business-facing AI initiatives across warranty, sales and aftermarket, I worked with product, Digital &amp; IT, legal and compliance stakeholders on feasibility, human oversight and operating responsibility. At Volvo Trucks, I also owned technical and business-side responsibilities for Power BI Premium capacity serving more than 4,000 users.</p></article>
 </div>
-<div class="actions"><a class="btn dark" href="?page=impact#operating-evidence" target="_self" data-hq-event="governance_operating_case">View selected operating cases →</a></div>
+<div class="actions"><a class="btn dark" href="?page=impact#operating-evidence" target="_self" data-hq-event="governance_operating_case">View selected operating cases →</a>{cv}</div>
 </div></section>
 
 <section class="section paper"><div class="container">

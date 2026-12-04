@@ -248,7 +248,7 @@ def _career_fit() -> str:
         '<span class="tag">AI adoption, coaching &amp; workflow change</span>'
         '<span class="tag">Operating models &amp; Centers of Excellence</span>'
         '<span class="tag">AI governance &amp; Responsible AI</span>'
-        '<span class="tag">Portfolio, value &amp; cross-functional delivery</span>'
+        '<span class="tag">Portfolio prioritization, value &amp; cross-functional delivery</span>'
         '<span class="tag">Selected advisory &amp; interim leadership</span>'
         '</div><p>Based in Gothenburg · Leadership opportunities across Sweden, including Stockholm · '
         'Hybrid, remote and travel arrangements considered.</p></div>' + picture + '</div></section>'
@@ -318,6 +318,33 @@ def cv_downloads() -> str:
     ):
         ledger = ledger.replace(previous, revised)
     editorial = editorial[:ledger_start] + ledger + editorial[ledger_end:]
+    # Keep narrative, employer-specific evidence and signature work consistent
+    # with the approved opening metrics without altering the downloadable files.
+    for previous, revised in (
+        ("make the business problem, expected value and feasibility explicit before choosing technology; build one portfolio instead of a hundred pilots;",
+         "make the business problem explicit before choosing technology; consolidate AI opportunities into enterprise portfolios and rank them on value, feasibility, readiness, reusability and risk;"),
+        ("Every opportunity is judged on business priority, readiness and data conditions — not on technology appeal alone.",
+         "Every opportunity is assessed on business value, feasibility, readiness, reusability and risk — with data conditions and business priorities informing the decision."),
+        ("I lead across functions without relying on hierarchy — business, IT, legal, compliance and engineering in the same room, moving in the same direction.",
+         "I lead through business managers, engineering leaders and multidisciplinary teams, bringing business, IT, legal and compliance together around shared priorities, delivery expectations and accountability."),
+        ("Consolidated 80+ AI opportunities into <b>one enterprise portfolio</b>; led assessment, design and development of dozens of leadership-sponsored cases.",
+         "Consolidated 80+ AI opportunities into <b>one enterprise portfolio</b>, ranked on value, feasibility, readiness, reusability and risk; led assessment, design and development of dozens of leadership-sponsored cases."),
+        ("Held both technical and business ownership of the Power BI Premium capacity serving more than 4,000 users.",
+         "Owned the Premium analytics capacity (Power BI Premium) end to end, covering technical and business responsibilities and serving more than 4,000 users."),
+        ("Delivered <b>100+ practical AI learning sessions</b>, driving adoption and a shared vocabulary across international teams.",
+         "Delivered <b>100+ hands-on AI learning sessions, workshops and hackathons</b> to international teams, building shared understanding and supporting adoption."),
+        ("every opportunity scored on <b>value, feasibility, readiness and risk</b>",
+         "every opportunity ranked on <b>value, feasibility, readiness, reusability and risk</b>"),
+        ("100+ sessions that built demand",
+         "100+ hands-on AI learning activities"),
+        ("Delivered over a hundred practical AI learning sessions, creating the <b>shared understanding that turns AI from an IT topic into a business one</b>.",
+         "Delivered 100+ hands-on AI learning sessions, workshops and hackathons to international teams, building <b>shared understanding of how AI can support everyday business work</b>."),
+        ("Owned both the technical and business sides of the Power BI Premium capacity — the <b>trusted data foundation</b> that any credible AI ambition stands on.",
+         "Owned the Premium analytics capacity (Power BI Premium) end to end, supporting 4,000+ users and providing a <b>trusted data foundation</b> for business analytics and AI."),
+        ("AI portfolio &amp; value realization</span><span class=\"tag\">Adoption &amp; workflow change",
+         "AI portfolio &amp; value realization</span><span class=\"tag\">AI literacy, adoption &amp; workflow change"),
+    ):
+        editorial = editorial.replace(previous, revised, 1)
     quick = (
         '<div class="profile-quick-actions" data-analytics-section="profile-quick-actions">'
         '<a class="btn primary profile-action" href="#cv-downloads" target="_self" '

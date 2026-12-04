@@ -41,3 +41,22 @@ def test_both_entrypoints_render_one_document():
     main = (ROOT / "main.py").read_text(encoding="utf-8")
     assert 'if PAGE == "cv":\n    PAGE = "contact"' in main
     assert 'elif PAGE == "cv":' not in main
+
+
+def test_refined_language_is_consistent_across_profile():
+    from page_cv_downloads import cv_downloads
+    document = cv_downloads()
+    ledger = document.split('<section class="ledger"', 1)[1].split('</section>', 1)[0]
+    assert "Volvo" not in ledger
+    assert "AI opportunities consolidated into enterprise portfolios, ranked on value, feasibility, readiness, reusability and risk" in document
+    assert "Users served by the Premium analytics capacity owned end to end" in document
+    assert "Hands-on AI learning sessions, workshops and hackathons delivered to international teams" in document
+    assert "every opportunity ranked on <b>value, feasibility, readiness, reusability and risk</b>" in document
+    assert "100+ hands-on AI learning sessions, workshops and hackathons" in document
+    assert "Owned the Premium analytics capacity (Power BI Premium) end to end" in document
+    assert "through business managers, engineering leaders and multidisciplinary teams" in document
+    assert "<div class=\"xp-co\">Volvo Group · Volvo Trucks</div>" in document
+    assert "<div class=\"card-client\"><b>Volvo Group</b>" in document
+    assert "one enterprise portfolio</b>, ranked on value, feasibility, readiness, reusability and risk" in document
+    assert "value, feasibility, readiness and risk" not in document
+    assert "without relying on hierarchy" not in document

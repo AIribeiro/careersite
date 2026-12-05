@@ -1,0 +1,9 @@
+Welcome to this week's Weekly AI, from my A I and Data Portfolio. This edition looks at how quickly companies are adopting artificial intelligence, and whether their ability to manage it is keeping pace.
+
+The Budget Lab at Yale estimates that roughly one in four American businesses were using A I in late September. Larger firms reported higher adoption, but the research does not establish that artificial intelligence caused weaker hiring.
+
+Meanwhile, E Y and Oxford Economics surveyed more than seventeen hundred leaders in organizations already using agents. Ninety-nine percent reported an issue or near miss requiring intervention during the preceding year. That includes problems stopped before they caused harm, so it is not a measure of how severe those incidents were.
+
+At re:Invent, Amazon Web Services announced preview features for estimating agent spending across sessions and accounts. That could help teams understand the costs of running automated work.
+
+My next question for a leadership team would be which workflows are ready for wider deployment. I would look for a responsible business owner, a tested way to recover when things go wrong, and a way to compare running costs with actual outcomes.

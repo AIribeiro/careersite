@@ -141,6 +141,24 @@
         "Cisco",
         "Swiss NCSC"
       ]
+    },
+    {
+      "iso_year": 2026,
+      "iso_week": 49,
+      "slug": "weekly-ai-2026-12-04",
+      "distribution_mode": "friday_wrap",
+      "story_keys": [
+        "yale_business_ai_adoption_2026_q3",
+        "ey_oxford_agent_recovery_controls",
+        "aws_agentcore_cost_visibility"
+      ],
+      "edition_title": "AI Adoption Is Outrunning Operational Readiness",
+      "cover_subtitle": "Friday perspective · one minute",
+      "publisher_names": [
+        "The Budget Lab",
+        "EY",
+        "AWS"
+      ]
     }
   ]
 }

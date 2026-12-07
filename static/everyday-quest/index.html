@@ -52,6 +52,20 @@
     candidates.forEach(t=>{if(!s.marks[t.id]){s.marks[t.id]="miss";n++}});
     return n;
   }
+  // A changed departure time must reach every active, unfinished school round.
+  function syncDeparture(s,goal,t){
+    if(s.mode!=="morning"||!s.started||s.finished||s.goal===goal)return false;
+    const previouslyExpired=Number.isFinite(s.goal)&&t>=s.goal;
+    // Unfinished tasks charged under an expired, superseded departure get a new chance.
+    // Completed tasks and their earned scores are never rewritten.
+    if(previouslyExpired&&goal>t){
+      for(const task of taskList(s.tasks,s.done)){
+        if(s.marks[task.id]==="miss")delete s.marks[task.id];
+      }
+    }
+    s.goal=goal;s.departureAlert=false;plan(s,t);
+    return true;
+  }
   function mark(s,now,id){
     if(!s.started||s.finished)return false;
     const next=taskList(s.tasks,s.done)[0];
@@ -96,6 +110,18 @@
   const current=(i,m=mode)=>pair(m)[i].current;
   function total(i,m,d=dateKey()){
     const p=S.days[d]?.modes?.[m]?.[i];return p?[...p.past,p.current].reduce((a,s)=>({points:a.points+points(s),stars:a.stars+stars(s),tasks:a.tasks+s.done.length,rounds:a.rounds+(s.finished?1:0)}),{points:0,stars:0,tasks:0,rounds:0}):{points:0,stars:0,tasks:0,rounds:0};
+  }
+  function syncTodayDeparture(t=now()){
+    const d=dateKey(t),goal=goalAt(d,S.config.departure),players=S.days[d]?.modes?.morning;
+    if(!players)return false;
+    let changed=false;
+    for(let i=0;i<players.length;i++){
+      if(syncDeparture(players[i].current,goal,t)){
+        changed=true;
+        if(!practice&&notices[i]?.mode==="morning")notices[i]=null;
+      }
+    }
+    return changed;
   }
   function sessionHasData(s){return s.started||s.done.length||Object.keys(s.marks).length}
   function recordedDates(){return Object.keys(S.days).filter(d=>Object.values(S.days[d].modes).some(a=>a.some(p=>p.past.length||sessionHasData(p.current)))).sort()}
@@ -222,7 +248,8 @@
     p.current=freshSession(mode,S.config.tasks[mode],S.config.creative);notices[i]=null;save();renderLane(i);renderLaunch();
   }
   function done(i,id){
-    const s=current(i),t=now(),before=points(s);
+    const t=now();if(mode==="morning"&&!practice)syncTodayDeparture(t);
+    const s=current(i),before=points(s);
     if(!s.started)start(i);
     if(!mark(s,t,id))return;
     if(s.finished)announce(i,mode,mode==="morning"?(practice?"Practice complete! High five!":t<s.goal?"You’re ready for school! High five!":"You finished! We can try again tomorrow."):"Woo-hoo! You did it!", "party",true);
@@ -232,6 +259,7 @@
     save();renderLane(i);renderLaunch();
   }
   function undo(i,id){
+    if(mode==="morning"&&!practice)syncTodayDeparture(now());
     const s=current(i);if(!s.done.includes(id))return;
     s.done=s.done.filter(x=>x!==id);delete s.times[id];if(s.marks[id]==="win")delete s.marks[id];s.finished=false;s.ready=null;
     if(mode==="morning"){plan(s,now());charge(s,now())}
@@ -294,7 +322,8 @@
   function tick(){
     const t=now(),d=dateKey(t);
     if(lastDay!==d){lastDay=d;practice=null;notices=[null,null];render()}
-    let dirty=false;
+    let dirty=syncTodayDeparture(t);
+    if(dirty&&view==="game"&&mode==="morning"&&!practice){renderLane(0);renderLane(1)}
     for(const date of Object.keys(S.days)){
       const mr=S.days[date].modes;
       for(const m of Object.keys(mr))for(let i=0;i<2;i++){
@@ -396,6 +425,7 @@
     if(!draft)return;
     if(!/^\d\d:\d\d$/.test(draft.config.departure)||draft.profiles.some(p=>!p.name.trim())||MODES.some(m=>draft.config.tasks[m].some(t=>!t.title.trim()||!t.icon.trim()))){alert("Please fill in the names, task labels, icons and departure time.");return}
     S.profiles=draft.profiles;S.config=draft.config;
+    syncTodayDeparture(now());
     const mr=dayRecord().modes;for(const m of Object.keys(mr))for(const p of mr[m])if(!p.current.started)p.current=freshSession(m,S.config.tasks[m],S.config.creative);
     save();closeSettings();render();
   };
@@ -407,5 +437,5 @@
   };
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){expanded=false;document.documentElement.classList.remove("expanded");$("#full").textContent="⛶ Full screen"}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});window.addEventListener("pageshow",tick);
-  save();render();tick();setInterval(tick,400);
+  syncTodayDeparture(now());save();render();tick();setInterval(tick,400);
 })();</script></body></html>

@@ -353,7 +353,7 @@ def build(output: Path, share_base: str) -> None:
     quest_source = ROOT / "static" / "everyday-quest"
     if quest_source.is_dir():
         quest_html = (quest_source / "index.html").read_text(encoding="utf-8")
-        if 'id="listen-game"' not in quest_html or "isChildVoice" not in quest_html or "creativeInstructions" not in quest_html or "speechSynthesis.speak" not in quest_html or "practiceGoal" not in quest_html or "spokenName" not in quest_html:
+        if 'id="listen-game"' not in quest_html or "isChildVoice" not in quest_html or "creativeInstructions" not in quest_html or "speechSynthesis.speak" not in quest_html or "practiceGoal" not in quest_html or "spokenName" not in quest_html or "syncTodayDeparture" not in quest_html:
             raise ValueError("Everyday Quest voice reader is missing")
         shutil.copytree(quest_source, output / "everyday-quest", dirs_exist_ok=True)
 

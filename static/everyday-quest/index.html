@@ -176,7 +176,7 @@
     const settingStatus=$("#voice-settings-status");if(settingStatus)settingStatus.textContent="";
     syncVoiceButtons();
   }
-  function speakInstruction(message,key,preferred=S.config.voiceURI){
+  function speakInstruction(message,key,preferred=S.config.voiceURI,onSpoken){
     if(instructionSpeech&&activeVoiceKey===key){stopInstructions();return}
     if(!("speechSynthesis" in window)||typeof window.SpeechSynthesisUtterance!=="function"){
       voiceStatus("Voice is unavailable. You can still read the instructions.");return;
@@ -189,7 +189,9 @@
       if(voice)u.voice=voice;
       instructionSpeech=u;activeVoiceKey=key;
       const clear=(error)=>{if(instructionSpeech!==u)return;instructionSpeech=null;activeVoiceKey=null;syncVoiceButtons();voiceStatus(error?"Could not play the voice. Tap the speaker again and check your volume.":"")};
-      u.onend=()=>clear(false);u.onerror=()=>clear(true);
+      let reported=false;
+      const report=()=>{if(instructionSpeech!==u||reported)return;reported=true;if(onSpoken)onSpoken()};
+      u.onstart=report;u.onend=()=>{report();clear(false)};u.onerror=()=>clear(true);
       syncVoiceButtons();
       window.speechSynthesis.speak(u);
     }catch(e){instructionSpeech=null;activeVoiceKey=null;syncVoiceButtons();voiceStatus("Could not play the voice. Tap the speaker again.")}
@@ -205,6 +207,8 @@
     }
     select.value=draft.config.voiceURI||"";
   }
+  function taskNarration(s,name){return (s.nameIntroduced?"":spokenName(name)+". ")+instructionForTask(s)}
+  function readTask(i,s){speakInstruction(taskNarration(s,S.profiles[i].name),"task-"+i,undefined,()=>{if(!s.nameIntroduced){s.nameIntroduced=true;save()}})}
   function instructionForTask(s){
     if(s.finished)return "Yay, you did it! Look at all the work you've finished.";
     if(s.mode==="creative"){
@@ -391,7 +395,7 @@
     if(b.dataset.choose){if(activeVoiceKey==="task-"+i)stopInstructions();s.creative=clone(s.tasks.find(a=>a.id===b.dataset.choose));save();renderLane(i);return}
     if(b.dataset.act!=="listen"&&b.dataset.act!=="listen-notice"&&(activeVoiceKey==="task-"+i||activeVoiceKey==="notice-"+i))stopInstructions();
     switch(b.dataset.act){
-      case "listen":speakInstruction(spokenName(S.profiles[i].name)+". "+instructionForTask(s),"task-"+i);break;case "listen-notice":if(notices[i])speakInstruction(spokenName(S.profiles[i].name)+". "+notices[i].text,"notice-"+i);break;case "start":start(i);break;case "done":done(i,b.dataset.id);break;case "undo":undo(i,b.dataset.id);break;
+      case "listen":readTask(i,s);break;case "listen-notice":if(notices[i])speakInstruction(notices[i].text,"notice-"+i);break;case "start":start(i);break;case "done":done(i,b.dataset.id);break;case "undo":undo(i,b.dataset.id);break;
       case "pause":if(s.run===null)s.run=now();else pause(s,now());save();renderLane(i);break;
       case "finish":creativeFinish(i);break;case "new":resetRound(i);break;case "dismiss":notices[i]=null;renderLane(i);break;
     }

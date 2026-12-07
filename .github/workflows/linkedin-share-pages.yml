@@ -31,6 +31,7 @@ on:
       - "scripts/verify_agent_discovery_live.py"
       - "src/agent_discovery.py"
       - "static/thinking-visuals/**"
+      - "static/everyday-quest/**"
       - ".github/workflows/linkedin-share-pages.yml"
   workflow_dispatch:
   # CMS publications do not always create repository commits. Refresh the

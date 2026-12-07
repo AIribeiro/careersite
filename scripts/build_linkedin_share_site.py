@@ -349,6 +349,11 @@ def build(output: Path, share_base: str) -> None:
     # client-injected metadata or the masked-domain outer iframe.
     write_home_share(output, share_base)
 
+    # Isolated generic family activity app; no navigation or personal data.
+    quest_source = ROOT / "static" / "everyday-quest"
+    if quest_source.is_dir():
+        shutil.copytree(quest_source, output / "everyday-quest", dirs_exist_ok=True)
+
     sitemap_items = "".join(
         f"<url><loc>{html.escape(_share_url(article, share_base))}</loc><lastmod>{article.published_iso}</lastmod></url>"
         for article in ARTICLES

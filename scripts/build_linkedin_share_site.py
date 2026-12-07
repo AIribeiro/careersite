@@ -352,6 +352,9 @@ def build(output: Path, share_base: str) -> None:
     # Isolated generic family activity app; no navigation or personal data.
     quest_source = ROOT / "static" / "everyday-quest"
     if quest_source.is_dir():
+        quest_html = (quest_source / "index.html").read_text(encoding="utf-8")
+        if 'id="listen-game"' not in quest_html or "speechSynthesis.speak" not in quest_html:
+            raise ValueError("Everyday Quest voice reader is missing")
         shutil.copytree(quest_source, output / "everyday-quest", dirs_exist_ok=True)
 
     sitemap_items = "".join(

@@ -146,6 +146,7 @@
       const name=v.name||"";
       let n=v.localService?35:0;
       if(isChildVoice(v))n+=1000;
+      if(/\b(cheerful|excited|playful|enthusiastic|expressive|upbeat|happy|animated|lively)\b/i.test(name))n+=85;
       if(/samantha|ava|allison|susan|serena|karen|moira|tessa|fiona|kate|jenny|aria|zira|salli|libby|sonia|michelle|emma|olivia|sara|joanna/i.test(name))n+=100;
       if(/premium|enhanced|neural|natural/i.test(name))n+=45;
       if(/google us english|google uk english female|microsoft.*female/i.test(name))n+=90;
@@ -155,6 +156,14 @@
       return n;
     };
     return voices.slice().sort((a,b)=>score(b)-score(a))[0];
+  }
+  // Web Speech exposes rate and pitch, not a standardized emotion control.
+  // Keep the child voice priority and favor lively delivery without rushing instructions.
+  function narratorDelivery(voice,key,activity){
+    const celebration=key.startsWith("notice-")||key==="preview";
+    const quiet=!celebration&&(activity==="reading"||activity==="homework");
+    const child=isChildVoice(voice);
+    return {rate:celebration?1.04:quiet?0.98:1.0,pitch:child?(celebration?1.10:quiet?1.03:1.06):(celebration?1.34:quiet?1.28:1.31)};
   }
   function syncVoiceButtons(){
     document.querySelectorAll("[data-voice-key]").forEach(b=>{
@@ -185,7 +194,8 @@
       stopInstructions();
       const u=new SpeechSynthesisUtterance(message);
       const voice=friendlyVoice(englishVoices(),preferred);
-      u.lang=voice?voice.lang:"en-US";u.rate=0.94;u.pitch=voice&&isChildVoice(voice)?1.0:1.28;u.volume=1;
+      const delivery=narratorDelivery(voice,key,mode);
+      u.lang=voice?voice.lang:"en-US";u.rate=delivery.rate;u.pitch=delivery.pitch;u.volume=1;
       if(voice)u.voice=voice;
       instructionSpeech=u;activeVoiceKey=key;
       const clear=(error)=>{if(instructionSpeech!==u)return;instructionSpeech=null;activeVoiceKey=null;syncVoiceButtons();voiceStatus(error?"Could not play the voice. Tap the speaker again and check your volume.":"")};

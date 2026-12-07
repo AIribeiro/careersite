@@ -16,7 +16,10 @@
 .voice-setting{margin:12px 0}.voice-setting-row{display:flex;align-items:center;gap:7px}.voice-setting-row select{min-width:0;flex:1}
 .expanded .voice-guide{padding:0 2px;margin-bottom:8px}
 @media(max-width:600px){.speaker-art{width:32px;height:32px}.speaker-art svg{width:20px;height:20px}.notice{flex-wrap:wrap}.notice>span{flex-basis:100%}}
-</style></head><body><header><div class="head"><div class="brand">🌟 Everyday Quest</div><div class="head-actions"><button id="full">⛶ Full screen</button><button id="history-btn">⭐ Scores</button><button id="settings-btn" aria-label="Settings">⚙</button></div></div></header><main><p id="storage-error" hidden>Browser storage unavailable. Keep this page open to retain your progress.</p><nav id="nav" class="nav" aria-label="Activities"></nav><section id="game"><div class="hero"><span id="mode-icon" class="hero-icon"></span><div><h1 id="mode-title"></h1><p id="mode-copy"></p></div></div><section class="voice-guide" aria-label="Game instructions"><div class="voice-actions"><button id="listen-game" class="speaker-button" data-voice-key="game" type="button" aria-label="Listen to game instructions; tap again to stop" aria-pressed="false"><span class="speaker-art"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span></button><strong>How to play</strong><button id="show-instructions" type="button" aria-expanded="false" aria-controls="instruction-text">Read</button></div><p id="instruction-text" hidden></p><p id="voice-status" role="status" aria-live="polite"></p></section><div id="launch" class="launch"><div><strong id="goal"></strong><p id="launch-clock"></p></div><button id="start-both">▶ Start together</button></div><div id="team-win" class="team-win" hidden>🏆 You’re both ready! Double high five!</div><div id="lanes" class="lanes"></div></section><section id="history" hidden><div class="history-head"><div><h2>Weekly scoreboard</h2><p id="range"></p></div><div class="week-buttons"><button id="prev-week" aria-label="Previous week">‹</button><button id="this-week">This week</button><button id="next-week" aria-label="Next week">›</button></div></div><label>Activity <select id="history-filter"></select></label><div id="week-scores"></div><div id="days"></div><div id="day-detail"></div></section><footer>Progress, pictures and scores stay on this device. No account needed.</footer></main><section id="settings-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="modal-card"><h2 id="settings-title">Parent settings</h2><h3>Profiles</h3><div id="profiles-edit" class="profiles-edit"></div><h3>Timing</h3><label>Ready for school by <input id="departure" type="time"></label><label>Default creative minutes <input id="creative-default" type="number" min="1" max="180"></label><div class="voice-setting"><label for="voice-choice">English narrator</label><div class="voice-setting-row"><select id="voice-choice"></select><button class="speaker-button" id="voice-preview" data-voice-key="preview" type="button" aria-label="Try this voice; tap again to stop" aria-pressed="false"><span class="speaker-art"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span></button></div><p class="sub">Tap a speaker to hear a voice. The game never speaks by itself.</p><p id="voice-availability" class="sub"></p><p id="voice-settings-status" class="sub" role="status"></p></div><h3>Edit activities</h3><p class="sub">Task changes apply to new rounds. Running rounds keep their original task list.</p><select id="edit-mode"></select><div id="task-editor"></div><button id="add-task">＋ Add task</button><p id="ideal-total"></p><h3>Reset history</h3><p class="sub">Delete records for both explorers. Settings and photos are preserved.</p><button class="danger" data-reset="day">Delete latest day</button> <button class="danger" data-reset="week">Delete latest week</button> <button class="danger" data-reset="all">Delete all history</button><div class="settings-foot"><button id="close-settings">Cancel</button><button id="save-settings">Save settings</button></div></div></section><noscript>Open this website directly in Safari with JavaScript enabled.</noscript><script>(function everydayQuest(testOnly){
+
+.departure-timer{min-width:0}.launch #launch-clock{font-size:clamp(34px,6vw,58px);line-height:1.04;font-weight:950;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:5px 0}.launch #departure-note{font-size:13px;color:#ffefc6}.launch-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.launch-actions #practice-btn,.launch-actions #exit-practice,.launch-actions #restart-practice{background:#ffffff1a;border:1px solid #ffffff85;color:white;font-size:13px}.lane .time{font-size:clamp(35px,6vw,58px);font-variant-numeric:tabular-nums}.lane .meter{height:20px}.lane .sub[data-aim]{min-height:1.5em}
+@media(max-width:600px){.launch-actions button{font-size:12px;padding:5px 8px}.launch #departure-note{font-size:12px}.lane .time{font-size:clamp(30px,8vw,48px)}}
+</style></head><body><header><div class="head"><div class="brand">🌟 Everyday Quest</div><div class="head-actions"><button id="full">⛶ Full screen</button><button id="history-btn">⭐ Scores</button><button id="settings-btn" aria-label="Settings">⚙</button></div></div></header><main><p id="storage-error" hidden>Browser storage unavailable. Keep this page open to retain your progress.</p><nav id="nav" class="nav" aria-label="Activities"></nav><section id="game"><div class="hero"><span id="mode-icon" class="hero-icon"></span><div><h1 id="mode-title"></h1><p id="mode-copy"></p></div></div><section class="voice-guide" aria-label="Game instructions"><div class="voice-actions"><button id="listen-game" class="speaker-button" data-voice-key="game" type="button" aria-label="Listen to game instructions; tap again to stop" aria-pressed="false"><span class="speaker-art"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span></button><strong>How to play</strong><button id="show-instructions" type="button" aria-expanded="false" aria-controls="instruction-text">Read</button></div><p id="instruction-text" hidden></p><p id="voice-status" role="status" aria-live="polite"></p></section><div id="launch" class="launch"><div class="departure-timer"><strong id="goal"></strong><p id="launch-clock" aria-label="Time remaining"></p><p id="departure-note"></p></div><div class="launch-actions"><button id="start-both">▶ Start together</button><button id="practice-btn" type="button">Practice now</button><button id="restart-practice" type="button" hidden>Restart practice</button><button id="exit-practice" type="button" hidden>Exit practice</button></div></div><div id="team-win" class="team-win" hidden>🏆 You’re both ready! Double high five!</div><div id="lanes" class="lanes"></div></section><section id="history" hidden><div class="history-head"><div><h2>Weekly scoreboard</h2><p id="range"></p></div><div class="week-buttons"><button id="prev-week" aria-label="Previous week">‹</button><button id="this-week">This week</button><button id="next-week" aria-label="Next week">›</button></div></div><label>Activity <select id="history-filter"></select></label><div id="week-scores"></div><div id="days"></div><div id="day-detail"></div></section><footer>Progress, pictures and scores stay on this device. No account needed.</footer></main><section id="settings-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="modal-card"><h2 id="settings-title">Parent settings</h2><h3>Profiles</h3><div id="profiles-edit" class="profiles-edit"></div><h3>Timing</h3><label>Ready for school by <input id="departure" type="time"></label><label>Default creative minutes <input id="creative-default" type="number" min="1" max="180"></label><div class="voice-setting"><label for="voice-choice">English narrator</label><div class="voice-setting-row"><select id="voice-choice"></select><button class="speaker-button" id="voice-preview" data-voice-key="preview" type="button" aria-label="Try this voice; tap again to stop" aria-pressed="false"><span class="speaker-art"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span></button></div><p class="sub">Tap a speaker to hear a voice. The game never speaks by itself.</p><p id="voice-availability" class="sub"></p><p id="voice-settings-status" class="sub" role="status"></p></div><h3>Edit activities</h3><p class="sub">Task changes apply to new rounds. Running rounds keep their original task list.</p><select id="edit-mode"></select><div id="task-editor"></div><button id="add-task">＋ Add task</button><p id="ideal-total"></p><h3>Reset history</h3><p class="sub">Delete records for both explorers. Settings and photos are preserved.</p><button class="danger" data-reset="day">Delete latest day</button> <button class="danger" data-reset="week">Delete latest week</button> <button class="danger" data-reset="all">Delete all history</button><div class="settings-foot"><button id="close-settings">Cancel</button><button id="save-settings">Save settings</button></div></div></section><noscript>Open this website directly in Safari with JavaScript enabled.</noscript><script>(function everydayQuest(testOnly){
   "use strict";
   const MIN=60000, MODES=["morning","reading","bedroom","homework","creative"];
   const defaults={
@@ -31,8 +34,11 @@
   const shift=(d,n)=>{const a=new Date(d+"T12:00:00");a.setDate(a.getDate()+n);return dateKey(+a)};
   const monday=d=>shift(d,-((new Date(d+"T12:00:00").getDay()+6)%7));
   const goalAt=(day,time)=>+new Date(day+"T"+time+":00");
+  const spokenName=name=>/^sofia$/i.test(String(name).trim())?"Sophia":name;
+  const countdown=ms=>{const n=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(n/3600),m=Math.floor(n/60)%60,sec=String(n%60).padStart(2,"0");return (h?String(h)+":":"")+String(m).padStart(2,"0")+":"+sec};
+  const practiceGoal=(tasks,t)=>t+tasks.reduce((a,x)=>a+x.min,0)*MIN;
   const taskList=(tasks,done)=>tasks.filter(t=>!done.includes(t.id));
-  const plan=(s,now)=>{const rem=taskList(s.tasks,s.done),total=rem.reduce((a,t)=>a+t.min,0);s.anchor=now;s.deadline=rem.length?now+Math.max(0,s.goal-now)*rem[0].min/total:now};
+  const plan=(s,now)=>{const rem=taskList(s.tasks,s.done),total=rem.reduce((a,t)=>a+t.min,0);s.anchor=now;s.deadline=rem.length?Math.min(s.goal,now+Math.max(0,s.goal-now)*rem[0].min/total):Math.min(now,s.goal)};
   const points=s=>Object.values(s.marks).reduce((a,v)=>a+(v==="win"?2:v==="miss"?-1:0),0);
   const stars=s=>Object.values(s.marks).filter(v=>v==="win").length;
   function freshSession(mode,tasks,mins){return {mode,tasks:clone(tasks),done:[],marks:{},times:{},started:false,finished:false,ready:null,goal:null,anchor:null,deadline:null,run:null,elapsed:0,duration:mins||20,creative:null,departureAlert:false}}
@@ -83,9 +89,10 @@
   if(S.config.childVoiceVersion!==1){S.config.previousVoiceURI=S.config.voiceURI||"";S.config.voiceURI="";S.config.childVoiceVersion=1;}
   if(location.hash.startsWith("#names="))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   let mode=MODES.includes(S.mode)?S.mode:"morning", selectedDay=dateKey(),week=monday(selectedDay),draft=null,editMode="morning",historyFilter="all",notices=[null,null],view="game",expanded=false;
+  let practice=null;
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$("#storage-error").hidden=true}catch(e){$("#storage-error").hidden=false}}
   function dayRecord(d=dateKey()){return S.days[d]||(S.days[d]={modes:{}})}
-  function pair(m=mode,d=dateKey()){const r=dayRecord(d);return r.modes[m]||(r.modes[m]=[0,1].map(()=>({current:freshSession(m,S.config.tasks[m],S.config.creative),past:[]})))}
+  function pair(m=mode,d=dateKey()){if(practice&&m==="morning"&&d===dateKey())return practice.players;const r=dayRecord(d);return r.modes[m]||(r.modes[m]=[0,1].map(()=>({current:freshSession(m,S.config.tasks[m],S.config.creative),past:[]})))}
   const current=(i,m=mode)=>pair(m)[i].current;
   function total(i,m,d=dateKey()){
     const p=S.days[d]?.modes?.[m]?.[i];return p?[...p.past,p.current].reduce((a,s)=>({points:a.points+points(s),stars:a.stars+stars(s),tasks:a.tasks+s.done.length,rounds:a.rounds+(s.finished?1:0)}),{points:0,stars:0,tasks:0,rounds:0}):{points:0,stars:0,tasks:0,rounds:0};
@@ -191,15 +198,24 @@
   function missedNotice(i,n,departure){
     announce(i,"morning",departure?"Oops, it’s time for school! Quick, wiggle those feet and grab your bag! "+(n?"−"+n+" points.":""):jokes[(now()+i)%jokes.length]+" You lost "+n+" point"+(n===1?"":"s")+", but you can still finish. Come on!","late",true);
   }
+  function beginPractice(){
+    stopInstructions();const t=now(),tasks=S.config.tasks.morning;
+    practice={goal:practiceGoal(tasks,t),players:[0,1].map(()=>({current:freshSession("morning",tasks,S.config.creative),past:[]}))};
+    notices=[null,null];render();start(0);start(1);
+  }
+  function leavePractice(){stopInstructions();practice=null;notices=[null,null];render()}
   function start(i){
     const s=current(i);if(s.started||s.finished)return;
-    const t=now();s.started=true;
-    if(mode==="morning"){s.goal=goalAt(dateKey(t),S.config.departure);plan(s,t);const n=charge(s,t);if(t>=s.goal){s.departureAlert=true;missedNotice(i,n,true)}}
+    const t=now();
+    if(mode==="morning"&&!practice&&t>=goalAt(dateKey(t),S.config.departure)){beginPractice();return}
+    s.started=true;
+    if(mode==="morning"){s.goal=practice?practice.goal:goalAt(dateKey(t),S.config.departure);plan(s,t);const n=charge(s,t);if(t>=s.goal){s.departureAlert=true;missedNotice(i,n,true)}}
     else if(mode==="creative"&&!s.creative){s.started=false;return}
     else s.run=t;
     save();renderLane(i);renderLaunch();
   }
   function resetRound(i){
+    if(mode==="morning"&&(!practice&&now()>=goalAt(dateKey(),S.config.departure)||practice&&now()>=practice.goal)){beginPractice();return}
     const p=pair()[i];
     if(sessionHasData(p.current)&&!p.current.finished&&!confirm("Start a new round? Your points so far will stay in today's history."))return;
     if(sessionHasData(p.current)) {pause(p.current,now());p.past.push(p.current)}
@@ -209,7 +225,7 @@
     const s=current(i),t=now(),before=points(s);
     if(!s.started)start(i);
     if(!mark(s,t,id))return;
-    if(s.finished)announce(i,mode,mode==="morning"?(t<s.goal?"You’re ready for school! High five!":"You finished! We can try again tomorrow."):"Woo-hoo! You did it!", "party",true);
+    if(s.finished)announce(i,mode,mode==="morning"?(practice?"Practice complete! High five!":t<s.goal?"You’re ready for school! High five!":"You finished! We can try again tomorrow."):"Woo-hoo! You did it!", "party",true);
     else if(s.marks[id]==="win")announce(i,mode,"Yay! One star and two points!","good");
     else if(points(s)<before)missedNotice(i,before-points(s),false);
     else announce(i,mode,"Oops, the timer got there first! Keep going.","late",true);
@@ -227,16 +243,19 @@
   function renderLaunch(){
     const m=defaults[mode];$("#mode-icon").textContent=m.icon;$("#mode-title").textContent=m.title;$("#mode-copy").textContent=m.description;$("#instruction-text").textContent=gameInstructions[mode];
     const both=pair().map(p=>p.current);
-    const goal=goalAt(dateKey(),S.config.departure);
+    const goal=practice&&mode==="morning"?practice.goal:goalAt(dateKey(),S.config.departure);
+    const expired=now()>=goal;
     $("#launch").hidden=mode!=="morning";
-    $("#goal").textContent="Ready by "+S.config.departure;
-    $("#launch-clock").textContent=now()>=goal?"Time to go!":fmt(goal-now())+" to departure";
-    $("#start-both").hidden=both.every(s=>s.started||s.finished);
+    $("#goal").textContent=practice?"Practice · finish by "+clock(goal):"Ready by "+S.config.departure;
+    $("#launch-clock").textContent=countdown(goal-now());
+    $("#departure-note").textContent=expired?(practice?"Practice time is up!":"School departure time has passed."):(practice?"Practice countdown · scores not saved":"Time until school departure");
+    $("#practice-btn").hidden=!!practice;$("#exit-practice").hidden=!practice;$("#restart-practice").hidden=!practice;
+    $("#start-both").hidden=both.every(s=>s.started||s.finished)||expired;
     $("#team-win").hidden=mode!=="morning"||!both.every(s=>s.finished&&s.ready<s.goal);
   }
   function avatar(i){const p=S.profiles[i];return p.photo&&p.photo.startsWith("data:image/")?'<img alt="" src="'+esc(p.photo)+'">':esc(p.icon)}
   function renderLane(i){
-    const s=current(i),p=S.profiles[i],sum=total(i,mode),t=taskList(s.tasks,s.done)[0],isCreative=mode==="creative",notice=notices[i]&&notices[i].mode===mode&&notices[i].until>now()?notices[i]:null;
+    const s=current(i),p=S.profiles[i],sum=practice&&mode==="morning"?{stars:stars(s),points:points(s)}:total(i,mode),t=taskList(s.tasks,s.done)[0],isCreative=mode==="creative",notice=notices[i]&&notices[i].mode===mode&&notices[i].until>now()?notices[i]:null;
     const title=s.finished?"Mission complete!":isCreative?(s.creative?.title||"Choose an activity"):t?.title||"Ready!";
     const icon=s.finished?"🏆":isCreative?(s.creative?.icon||"🎨"):t?.icon||"🌟";
     let action="",extra="";
@@ -259,9 +278,9 @@
   function paintClock(i){
     const el=$("#lane-"+i);if(!el)return;const s=current(i),t=now();let ratio=0,label="",aim="",color="#68a66c";
     if(s.finished){ratio=1;label="✓"}
-    else if(mode==="morning"){ratio=!s.started?1:Math.max(0,Math.min(1,(s.deadline-t)/Math.max(1,s.deadline-s.anchor)));label=!s.started?"Ready":t>=s.goal?"Time to go!":t>s.deadline?"Wrap it up!":fmt(s.deadline-t);aim=s.started?"Aim for "+clock(s.deadline):"Start when you wake up";color=ratio>.5?"#4c9f64":ratio>.22?"#e1ae32":"#dd6651"}
-    else if(mode==="creative"){const left=Math.max(0,s.duration*MIN-elapsed(s,t));ratio=left/(s.duration*MIN);label=fmt(left);aim=s.run===null&&s.started?"Paused":""}
-    else{ratio=s.done.length/Math.max(1,s.tasks.length);label=mode==="bedroom"?s.done.length+" / "+s.tasks.length:fmt(elapsed(s,t));aim=mode==="bedroom"?"Tasks completed":s.run===null&&s.started?"Paused":"Quality comes first";}
+    else if(mode==="morning"){const goal=s.started?s.goal:(practice?practice.goal:goalAt(dateKey(t),S.config.departure)),left=s.started?Math.max(0,s.deadline-t):Math.max(0,goal-t)*((taskList(s.tasks,s.done)[0]?.min||0)/Math.max(1,taskList(s.tasks,s.done).reduce((a,x)=>a+x.min,0)));ratio=s.started?Math.max(0,Math.min(1,left/Math.max(1,s.deadline-s.anchor))):(left>0?1:0);label=countdown(left);aim=t>=goal?(practice?"Practice time is up!":"Time to go! Try Practice now for a new timer."):s.started?(left<=0?"Wrap it up!":"Aim for "+clock(s.deadline)):"Tap Start to begin";color=ratio>.5?"#4c9f64":ratio>.22?"#e1ae32":"#dd6651"}
+    else if(mode==="creative"){const left=Math.max(0,s.duration*MIN-elapsed(s,t));ratio=left/(s.duration*MIN);label=countdown(left);aim=s.run===null&&s.started?"Paused":""}
+    else{ratio=s.done.length/Math.max(1,s.tasks.length);label=countdown(elapsed(s,t));aim=mode==="bedroom"?s.done.length+" / "+s.tasks.length+" tasks completed":s.run===null&&s.started?"Paused":"Quality comes first";}
     el.querySelector("[data-clock]").textContent=label;el.querySelector("[data-aim]").textContent=aim;const fill=el.querySelector("[data-fill]");fill.style.width=ratio*100+"%";fill.style.background=color;
     if(notices[i]&&notices[i].until<=t){notices[i]=null;el.querySelector(".notice")?.remove()}
   }
@@ -274,7 +293,7 @@
   let lastDay=dateKey();
   function tick(){
     const t=now(),d=dateKey(t);
-    if(lastDay!==d){lastDay=d;notices=[null,null];render()}
+    if(lastDay!==d){lastDay=d;practice=null;notices=[null,null];render()}
     let dirty=false;
     for(const date of Object.keys(S.days)){
       const mr=S.days[date].modes;
@@ -284,10 +303,11 @@
         if(m==="morning"){
           const n=charge(s,t),depart=t>=s.goal&&!s.departureAlert;
           if(depart)s.departureAlert=true;
-          if(n||depart){dirty=true;if(date===d){missedNotice(i,n,depart);if(view==="game"&&mode===m)renderLane(i)}}
+          if(n||depart){dirty=true;if(date===d&&!practice){missedNotice(i,n,depart);if(view==="game"&&mode===m)renderLane(i)}}
         }else if(m==="creative"&&elapsed(s,t)>=s.duration*MIN){finishCreative(s,s.run===null?t:Math.min(t,s.run+Math.max(0,s.duration*MIN-s.elapsed)));dirty=true;if(date===d){announce(i,m,"Time’s up! Look at what you’ve made. High five!","party",true);if(view==="game"&&mode===m)renderLane(i)}}
       }
     }
+    if(practice){for(let i=0;i<2;i++){const s=practice.players[i].current;if(!s.started||s.finished)continue;const n=charge(s,t),depart=t>=s.goal&&!s.departureAlert;if(depart)s.departureAlert=true;if((n||depart)&&view==="game"&&mode==="morning"){missedNotice(i,n,depart);renderLane(i)}}}
     if(dirty){save();if(view==="history")renderHistory()}
     if(view==="game"){paintClock(0);paintClock(1);if(mode==="morning")renderLaunch()}
   }
@@ -334,12 +354,15 @@
   $("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;stopInstructions();mode=b.dataset.mode;S.mode=mode;view="game";save();render()});
   $("#history-btn").onclick=()=>{stopInstructions();view=view==="history"?"game":"history";selectedDay=dateKey();week=monday(selectedDay);render()};
   $("#start-both").onclick=()=>{start(0);start(1)};
+  $("#practice-btn").onclick=beginPractice;
+  $("#restart-practice").onclick=beginPractice;
+  $("#exit-practice").onclick=leavePractice;
   $("#lanes").addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b||b.disabled)return;const i=Number(b.closest("[data-lane]").dataset.lane),s=current(i);
     if(b.dataset.choose){if(activeVoiceKey==="task-"+i)stopInstructions();s.creative=clone(s.tasks.find(a=>a.id===b.dataset.choose));save();renderLane(i);return}
     if(b.dataset.act!=="listen"&&b.dataset.act!=="listen-notice"&&(activeVoiceKey==="task-"+i||activeVoiceKey==="notice-"+i))stopInstructions();
     switch(b.dataset.act){
-      case "listen":speakInstruction(S.profiles[i].name+". "+instructionForTask(s),"task-"+i);break;case "listen-notice":if(notices[i])speakInstruction(S.profiles[i].name+". "+notices[i].text,"notice-"+i);break;case "start":start(i);break;case "done":done(i,b.dataset.id);break;case "undo":undo(i,b.dataset.id);break;
+      case "listen":speakInstruction(spokenName(S.profiles[i].name)+". "+instructionForTask(s),"task-"+i);break;case "listen-notice":if(notices[i])speakInstruction(spokenName(S.profiles[i].name)+". "+notices[i].text,"notice-"+i);break;case "start":start(i);break;case "done":done(i,b.dataset.id);break;case "undo":undo(i,b.dataset.id);break;
       case "pause":if(s.run===null)s.run=now();else pause(s,now());save();renderLane(i);break;
       case "finish":creativeFinish(i);break;case "new":resetRound(i);break;case "dismiss":notices[i]=null;renderLane(i);break;
     }

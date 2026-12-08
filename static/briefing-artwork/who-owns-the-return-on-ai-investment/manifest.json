@@ -2,28 +2,28 @@
   "schema_version": 1,
   "slug": "who-owns-the-return-on-ai-investment",
   "article_fingerprint": "05ae65b6543ee128e3deef58a2395043ddb35497683d5278a0c4b0074048e916",
-  "revision": "v1-2026-12-08",
+  "revision": "v2-2026-12-08",
   "heading": "Who Owns the Return on AI Investment?",
   "deck": "Five decisions that connect AI delivery to accountable business outcomes.",
   "desktop": {
     "file": "desktop.webp",
-    "sha256": "98108c82834c203185d3756bc61108b830716d5be1dc2f6b640acb3b8e393718",
+    "sha256": "6453497e7cff9893e8885871643e83ab4e0e7febe0381c1abe18c8c55fa7ad8f",
     "width": 2500,
     "height": 1407,
-    "bytes": 234350
+    "bytes": 614370
   },
   "mobile": {
     "file": "mobile.webp",
-    "sha256": "51d9fa68fb22ba3fec41dd5e32fa1b66f0451d62ca86d18a3eb13d660366a415",
+    "sha256": "44629fe393e6b153557fd52563c459ed51840b755d377bd27118fb0b10221545",
     "width": 1489,
     "height": 2105,
-    "bytes": 222066
+    "bytes": 574620
   },
   "pdf": {
     "file": "infographic.pdf",
-    "sha256": "a0e86173037c342d279a3d4927fb38c39bde0a0403ee86b1e151a3d611a9659d",
+    "sha256": "74fc732956b5e17037a24747a1cb80689c359eda732ce08e8f2dcde31c195bcd",
     "pages": 1,
-    "bytes": 66666
+    "bytes": 65363
   },
-  "release_note": "Owner-approved Week 50 review artwork; exact verified original files."
+  "release_note": "Approved Week 50 artwork; administrative removal of REVIEW DRAFT footer only; image pixels outside the footer region unchanged."
 }

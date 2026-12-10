@@ -1,4 +1,4 @@
-"""Native public guided simulation of the reviewed synthetic warranty assessment."""
+"""Native public guided simulation of the reviewed synthetic commercial property maintenance assessment."""
 from __future__ import annotations
 
 import math
@@ -11,6 +11,8 @@ FIXTURE = Path(__file__).with_name("work_value_public_example.json")
 EXAMPLE = json.loads(FIXTURE.read_text(encoding="utf-8"))
 SEED = EXAMPLE["seed"]
 CALC = SEED["calc"]
+DECISION_INPUTS = SEED["decision_inputs"]
+CASE_VERSION = EXAMPLE["case_version"]
 MODES = ("Human-led", "Rules-based workflow", "Predictive AI", "AI-assisted", "Supervised agent", "Bounded autonomous execution", "Eliminate")
 STAGES = ("Frame the outcome", "Diagnose the system", "Reconstruct the work", "Prove the operation", "Realize the value")
 DEFAULTS = {
@@ -18,11 +20,12 @@ DEFAULTS = {
     "wvl_redesign": float(CALC["redesign"]), "wvl_ai": float(CALC["ai"]),
     "wvl_demo_hour": float(CALC["value"]), "wvl_demo_capture": int(CALC["capture"]),
     "wvl_demo_run": float(CALC["run"]), "wvl_demo_investment": float(CALC["investment"]),
-    "wvl_demo_months": CALC["months"], "wvl_demo_quality": 96.0,
-    "wvl_demo_target": 97.0, "wvl_demo_exceptions": 2,
-    "wvl_demo_assurance": False, "wvl_demo_critical": 0,
-    "wvl_demo_costs_known": False, "wvl_demo_red_run": 0.0,
-    "wvl_demo_red_invest": 0.0, "wvl_demo_finance_verified": False,
+    "wvl_demo_months": CALC["months"], "wvl_demo_quality": float(DECISION_INPUTS["quality_observed"]),
+    "wvl_demo_target": float(DECISION_INPUTS["quality_required"]), "wvl_demo_exceptions": DECISION_INPUTS["unowned_exceptions"],
+    "wvl_demo_subgroup": float(DECISION_INPUTS["subgroup_observed"]), "wvl_demo_subgroup_target": float(DECISION_INPUTS["subgroup_required"]),
+    "wvl_demo_assurance": False, "wvl_demo_critical": DECISION_INPUTS["critical_misses"],
+    "wvl_demo_costs_known": True, "wvl_demo_red_run": float(DECISION_INPUTS["redesign_run"]),
+    "wvl_demo_red_invest": float(DECISION_INPUTS["redesign_investment"]), "wvl_demo_finance_verified": False,
     "wvl_demo_workshop": "Hold",
     **{f"wvl_demo_mode_{i}": w["mode"] for i, w in enumerate(SEED["work"])},
     **{f"wvl_demo_evidence_{i}": True for i in range(3)},
@@ -62,7 +65,7 @@ def render_article_demo_action() -> None:
     with st.container(key="wvl_article_action"):
         st.button("Try the public demonstration", key="wvl_article_demo_open",
                   on_click=open_public_demo, use_container_width=True)
-        st.caption("Interactive industrial assessment · Public access · No registration required")
+        st.caption("Interactive commercial property assessment · Public access · No registration required")
 
 
 def capacity_result(volume: int, baseline: float, redesign: float, ai: float) -> dict:
@@ -112,17 +115,19 @@ def preview_result(v: dict) -> dict:
     for j, w in enumerate(SEED["work"]):
         mode = v[f"wvl_demo_mode_{j}"]
         if j in (5, 6) and mode != "Human-led":
-            block("P0", f"Human decision boundary: {w['task']}", "Retain authorized human adjudication and high-risk exception handling.")
+            block("P0", f"Human decision boundary: {w['task']}", "Retain authorized human dispatch approval and urgent safety escalation.")
         elif mode == "Eliminate" and w["necessary"] != "Unnecessary – validated":
             block("P0", f"Unvalidated removal: {w['task']}", "Keep required work and review dependencies.")
         elif mode in ("Supervised agent", "Bounded autonomous execution"):
             block("P0", f"Delegation not proven: {w['task']}", "Establish permission limits, recovery and release evidence before delegation.")
         elif mode != w["mode"]:
             block("P1", f"Changed execution mode: {w['task']}", "Evaluate the changed mode against a simpler alternative using representative cases.")
-    if v["wvl_demo_target"] < 97:
-        block("P0", "Entered threshold is below recorded 97% guardrail", "Reconcile the approved threshold; do not lower it to obtain a pass.")
-    if v["wvl_demo_quality"] < max(97, v["wvl_demo_target"]):
+    if v["wvl_demo_target"] < DECISION_INPUTS["quality_required"]:
+        block("P0", "Entered threshold is below recorded 98% guardrail", "Reconcile the approved threshold; do not lower it to obtain a pass.")
+    if v["wvl_demo_quality"] < max(DECISION_INPUTS["quality_required"], v["wvl_demo_target"]):
         block("P0", "AI accuracy below required quality", "Investigate errors and repeat matched offline evaluation.")
+    if v["wvl_demo_subgroup_target"] < DECISION_INPUTS["subgroup_required"] or v["wvl_demo_subgroup"] < max(DECISION_INPUTS["subgroup_required"], v["wvl_demo_subgroup_target"]):
+        block("P0", "Accessibility/language cohort is below required quality", "Verify representative cohort results and preserve accessible human alternatives.")
     if v["wvl_demo_exceptions"] > 0:
         block("P0", f"{v['wvl_demo_exceptions']} exceptions without fallback owner", "Assign fallback owners and retest exception routing.")
     if v["wvl_demo_critical"] > 0:
@@ -156,13 +161,13 @@ def preview_result(v: dict) -> dict:
 def _preset(name):
     _reset()
     if name == "cheaper":
-        st.session_state["wvl_demo_run"] = 25000.0
+        st.session_state["wvl_demo_run"] = 18000.0
     elif name == "quality":
-        st.session_state.update({"wvl_demo_quality":98.0,"wvl_demo_exceptions":0,"wvl_demo_assurance":True})
+        st.session_state.update({"wvl_demo_quality":99.0,"wvl_demo_exceptions":0,"wvl_demo_subgroup":98.0,"wvl_demo_critical":0,"wvl_demo_assurance":True})
     elif name == "review":
-        st.session_state.update({"wvl_demo_quality":98.0,"wvl_demo_exceptions":0,"wvl_demo_assurance":True,
-            "wvl_demo_costs_known":True,"wvl_demo_red_run":12000.0,"wvl_demo_red_invest":180000.0,
-            "wvl_demo_finance_verified":True,"wvl_demo_run":25000.0,"wvl_demo_workshop":"Proceed"})
+        st.session_state.update({"wvl_demo_quality":99.0,"wvl_demo_exceptions":0,"wvl_demo_subgroup":98.0,"wvl_demo_critical":0,"wvl_demo_assurance":True,
+            "wvl_demo_costs_known":True,"wvl_demo_red_run":14000.0,"wvl_demo_red_invest":125000.0,
+            "wvl_demo_finance_verified":True,"wvl_demo_run":18000.0,"wvl_demo_workshop":"Proceed"})
 
 
 def _money(x):
@@ -175,6 +180,9 @@ def render_work_value_demo():
         with st.container(key="wvl_guide_content"):
             render_handbook(key_prefix="wvl_public_handbook")
         return
+    if st.session_state.get("wvl_public_case_version") != CASE_VERSION:
+        _reset()
+        st.session_state["wvl_public_case_version"] = CASE_VERSION
     for key, value in DEFAULTS.items():
         if key not in st.session_state:
             st.session_state[key] = value
@@ -200,7 +208,7 @@ def render_work_value_demo():
       .st-key-wvl_demo_content [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}
     }</style>""")
     with st.container(key="wvl_demo_content"):
-        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI for warranty claims?</h2><p>Explore a complete fictional industrial assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
+        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI for commercial property maintenance?</h2><p>Explore a complete fictional property maintenance assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
         st.caption("The original evidence is the same synthetic case used in the Reader workbench. What-if changes are hypothetical and stay in this app session. This public preview uses bounded rules, not the full member decision engine.")
         st.markdown("[Read the user handbook](?page=work-value-demo&view=guide) · What the tools do, how to use them and how to interpret the results.")
         controls = st.columns(4)
@@ -223,16 +231,16 @@ def render_work_value_demo():
                 st.write("A hypothetical candidate for accountable investment review only. Not a release authorization.")
             cols = st.columns(3)
             for col, label, value in zip(cols, ("Net hours released","Incremental AI monthly net","AI quality vs requirement"),
-                (f"{result['total_gain']:,.1f} h",_money(result["ai_net"]),f"{v['wvl_demo_quality']:g}% / {max(97,v['wvl_demo_target']):g}%")):
+                (f"{result['total_gain']:,.1f} h",_money(result["ai_net"]),f"{v['wvl_demo_quality']:g}% / {max(DECISION_INPUTS['quality_required'],v['wvl_demo_target']):g}%")):
                 with col:
                     st.metric(label,value)
         tabs = st.tabs(["Case overview","Assessment","Work allocation","Value model","Assurance","Workshop","Results"])
         with tabs[0]:
-            st.markdown("### Industrial warranty claims · the starting point")
+            st.markdown("### Commercial property maintenance · the starting point")
             for k in ("Process and boundary","Customer and outcome","Baseline window and source","Target and guardrails"):
                 st.markdown("**"+k+"**")
                 st.write(SEED["gates"][0]["fields"][k])
-            st.caption("The fictional case is explicitly limited to intake and adjudicator-ready evidence. Final claim approval remains human.")
+            st.caption("The case ends at a validated work order and scheduled visit. Repair execution, tenancy decisions and invoice payment are excluded. Urgent dispatch remains human-authorized.")
             a,b,c = st.columns(3)
             for col,label,time in zip((a,b,c),("A · Existing","B · Redesigned","C · With AI"),(v["wvl_baseline"],v["wvl_redesign"],v["wvl_ai"])):
                 with col:
@@ -264,7 +272,7 @@ def render_work_value_demo():
                             st.write(f"**{label}:** {w[k]}")
         with tabs[3]:
             st.markdown("### Compare three operating alternatives")
-            st.number_input("Monthly eligible claims",min_value=1,max_value=1000000,step=100,key="wvl_volume")
+            st.number_input("Monthly eligible maintenance requests",min_value=1,max_value=1000000,step=100,key="wvl_volume")
             cols=st.columns(3)
             for col,label,key,minimum in zip(cols,("A · Original (minutes)","B · Redesigned without AI (minutes)","C · Redesigned with AI (minutes)"),("wvl_baseline","wvl_redesign","wvl_ai"),(0.1,0.0,0.0)):
                 with col:
@@ -289,19 +297,21 @@ def render_work_value_demo():
             st.write(f"Redesign: {result['redesign_gain']:+,.1f} h/month · Incremental AI: {result['ai_gain']:+,.1f} h/month")
             if result["ai_gain"]<0:
                 st.warning("AI adds handling effort relative to redesign alone.")
-            st.caption("Time released is not automatically cash saved. The original case lacks separate redesign costs; no full investment return is inferred.")
+            st.caption("Time released is not automatically cash saved. The original case includes separate modeled redesign and AI costs. All financial figures require real Finance verification; unknown costs remain unestablished.")
         with tabs[4]:
             st.markdown("### Challenge the release conditions")
-            st.write("Original test: 600 synthetic cases per alternative; 80 exception stress cases. Overall accuracy: A 94.2%, B 97%, C 96%. Two exception scenarios lack a fallback owner.")
+            st.write("Original offline test: 500 fictional requests per alternative, including 50 language/accessibility cases, plus 60 exception stress cases. Overall routing accuracy: A 93%, B 98%, C 95%. C cohort: 90% against 95%. Three unowned exceptions and one critical missed escalation.")
             left,right=st.columns(2)
             with left:
                 st.slider("Hypothetical observed AI accuracy (%)",0.0,100.0,key="wvl_demo_quality",step=0.5)
                 st.slider("Entered required accuracy (%)",0.0,100.0,key="wvl_demo_target",step=0.5)
+                st.slider("Observed quality: worst relevant cohort (%)",0.0,100.0,key="wvl_demo_subgroup",step=0.5)
+                st.slider("Required quality: worst relevant cohort (%)",0.0,100.0,key="wvl_demo_subgroup_target",step=0.5)
             with right:
-                st.number_input("Unowned exception scenarios",min_value=0,max_value=80,key="wvl_demo_exceptions")
-                st.number_input("Unresolved critical missed events (what-if only)",min_value=0,max_value=600,key="wvl_demo_critical")
+                st.number_input("Unowned exception scenarios",min_value=0,max_value=60,key="wvl_demo_exceptions")
+                st.number_input("Unresolved critical missed events (what-if only)",min_value=0,max_value=500,key="wvl_demo_critical")
                 st.checkbox("Assume controls, human oversight and recovery have been retested and verified",key="wvl_demo_assurance")
-            st.caption("The 97% recorded minimum is not relaxed by changing a slider. These assumptions do not amend the original test evidence or establish actual production readiness.")
+            st.caption("The recorded 98% overall and 95% cohort minimums are not relaxed by changing sliders. These assumptions do not amend the original test evidence or establish actual production readiness.")
         with tabs[5]:
             st.markdown("### Executive workshop")
             for name in ("participants","owner","action","due"):

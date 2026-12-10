@@ -218,7 +218,7 @@ def _logout_member_session(session: dict) -> bool:
     # using this WebSocket. Do not touch owner/CMS sessions or public analytics.
     for key in list(st.session_state):
         if isinstance(key, str) and key.startswith(
-            ("reader_", "advisory_", "rollout_", "scorecard_")
+            ("reader_", "advisory_", "rollout_", "scorecard_", "wvl_online_", "wvl_member_")
         ):
             st.session_state.pop(key, None)
     for key in ("view", "request", "pdf", "access", "signin"):
@@ -1646,6 +1646,9 @@ def render_reader_native() -> None:
                 "Editorial emails are optional and are sent only when you "
                 "affirmatively choose to subscribe; you can withdraw that "
                 "preference in the reader library."
+            )
+            st.write(
+                "Work–Value Loop: Save online stores your project name, assessment instruments, evidence text, work allocation, financial assumptions and workshop notes under your verified Reader account. Saving is explicit, not automatic. Other readers cannot access these records; authorized administrators and providers may access them for necessary operations, security or legal requirements. Reopen, export or delete your saved copies in the toolkit. Use de-identified information and never save confidential or personal material without authorization. Backups may retain deleted information temporarily."
             )
             st.write(
                 f"For account help, email {READERS_EMAIL}. For access, "

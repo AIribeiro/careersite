@@ -59,6 +59,38 @@ class OnlineTests(unittest.TestCase):
                 perform("token",{"action":"delete","id":ID,"revision":1})
             self.assertEqual(perform("token",{"action":"delete","id":ID,"revision":1,"confirmed":True})["deleted"],ID)
 
+    def test_process_example_requires_explicit_consent(self):
+        state = {**sample(), "example": True, "decision_inputs": {"quality_required": 97, "quality_observed": 96, "unowned_exceptions": 2, "model_confirmed": True}}
+        with patch("work_value_online._request_json") as req:
+            with self.assertRaises(ValueError):
+                perform("reader-token", {"action":"process","state":state})
+            req.assert_not_called()
+        outcome = {"engine_version":"1.0.0","decision":"HOLD"}
+        with patch("work_value_online._request_json", return_value=outcome) as req:
+            self.assertEqual(perform("reader-token", {"action":"process","state":state,"consent":True})["outcome"], outcome)
+            self.assertIn("rpc/wvl_process_assessment", req.call_args.args[1])
+            self.assertEqual(req.call_args.kwargs["token"], "reader-token")
+            self.assertTrue(req.call_args.kwargs["payload"]["p_state"]["example"])
+        with patch("work_value_online._request_json") as req:
+            with self.assertRaises(ValueError):
+                perform("reader-token", {"action":"retain_result","state":state,"id":ID,"revision":1,"consent":True})
+            req.assert_not_called()
+
+    def test_result_retention_and_history(self):
+        state = {**sample(), "decision_inputs":{"quality_observed":None,"finance_verified":False}}
+        outcome = {"engine_version":"1.0.0","decision":"HOLD","saved_result_id":ID,"input_revision":2}
+        with patch("work_value_online._request_json", return_value=outcome) as req:
+            self.assertEqual(perform("reader-token", {"action":"retain_result","state":state,"id":ID,"revision":2,"consent":True})["outcome"], outcome)
+            self.assertIn("rpc/wvl_save_result", req.call_args.args[1])
+            self.assertEqual(req.call_args.kwargs["payload"]["p_revision"],2)
+            self.assertEqual(req.call_args.kwargs["token"],"reader-token")
+        with patch("work_value_online._request_json", return_value=[]) as req:
+            self.assertEqual(perform("reader-token", {"action":"result_history","id":ID})["results"],[])
+            self.assertIn("assessment_id=eq."+ID, req.call_args.args[1])
+        for bad in ({"quality_required":101},{"unowned_exceptions":1.5},{"model_confirmed":"true"},{"redesign_run":-1},{"unexpected":1}):
+            with self.assertRaises(ValueError):
+                validate_assessment({**state,"decision_inputs":bad})
+
     def test_toolbar_and_no_network(self):
         original = ("<!doctype html><html><head></head><body>"
             '<header><h1>Standalone</h1></header><main><button id="save">Save locally</button><button id="export">Export assessment</button><button id="import">Import</button>'
@@ -78,6 +110,10 @@ class OnlineTests(unittest.TestCase):
         self.assertIn('class="wvl-method-note noprint"',result)
         self.assertIn("Methodology limitations",result)
         self.assertIn('type:"wvl-height"',result)
+        self.assertIn("window.wvlRenderResults",result)
+        self.assertIn("Process assessment",result)
+        self.assertIn("Retain result for saved revision",result)
+        self.assertIn("No external model",result)
         fallback = online_document(original.encode(), None, "test-channel", "Example assessment")
         self.assertIn('"seed": null', fallback)
         self.assertIn('"startExample": false', fallback)

@@ -92,7 +92,7 @@ LEGACY_ADMIN_LINK = PAGE == "admin"
 if LEGACY_ADMIN_LINK:
     PAGE = "analytics"
 
-PUBLIC_VALID = {"cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers"}
+PUBLIC_VALID = {"work-value-loop", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers"}
 VALID = PUBLIC_VALID | {"analytics", "admin"}
 PAGE = PAGE if PAGE in VALID else "home"
 
@@ -141,6 +141,7 @@ TITLES = {
     "welcome": "Welcome to my portfolio | Jair Ribeiro",
     "cv": "Contact & CV | Jair Ribeiro",
     "advisory": "Executive AI & Data Advisory | Jair Ribeiro",
+    "work-value-loop": "Enterprise AI Work–Value Loop | Jair Ribeiro",
     "advisory-access": "Executive Advisory Account | Jair Ribeiro",
     "advisory-scorecard": "AI Portfolio Prioritization Scorecard | Jair Ribeiro",
     "advisory-rollout": "Enterprise AI Rollout Readiness Advisor | Jair Ribeiro",
@@ -362,6 +363,9 @@ else:
     elif PAGE == "advisory":
         from page_public_services import advisory
         render_page = advisory
+    elif PAGE == "work-value-loop":
+        from page_work_value_loop import work_value_loop
+        render_page = work_value_loop
     elif PAGE == "advisory-scorecard":
         from page_advisory_scorecard import advisory_scorecard
         render_page = advisory_scorecard

@@ -201,16 +201,16 @@ def render_workspace(session: dict, user: dict):
         elif view == "Guide":
             from work_value_handbook import render_handbook
             render_handbook(member=True, key_prefix="wvl_member_handbook")
-            with st.expander("Original methodology reference"):
-                st.caption("Framework version 1.0, before the online decision engine and case lab. Use the updated handbook for current product instructions.")
-                _download(token, "guide-pdf", "Download original methodology reference (PDF)")
+            with st.expander("Printable user handbook"):
+                st.caption("The complete current handbook v1.3 includes the independently constructed property maintenance example.")
+                _download(token, "guide-pdf", "Download current user handbook (PDF)")
         elif view == "Downloads":
             st.markdown("### Your printable resources")
             st.download_button("Download the current user handbook (HTML)", handbook_html().encode("utf-8"),
                                file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html", key="wvl_handbook_offline",
                                width="stretch", on_click="ignore")
             st.caption("The handbook opens offline in a browser and can be printed or saved as PDF.")
-            _download(token, "guide-pdf", "Download original methodology reference (PDF)")
+            _download(token, "guide-pdf", "Download current user handbook (PDF)")
             _download(token, "decision-map-pdf", "Download executive decision map (A4 PDF)")
         st.divider()
         left, middle, right = st.columns(3)

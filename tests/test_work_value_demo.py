@@ -39,21 +39,27 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertEqual(r["ai_gain"],f["incremental_ai_hours"])
         self.assertEqual(r["ai_net"],f["ai_monthly_net"])
         self.assertAlmostEqual(r["break_even"],f["ai_break_even_capture"],places=2)
-        self.assertIsNone(r["full_year"])
-        ready = {**DEFAULTS,"wvl_demo_quality":98.0,"wvl_demo_exceptions":0,
+        self.assertEqual(r["full_year"],f["combined_full_first_year_net"])
+        self.assertEqual(r["full_net"],f["combined_full_monthly_net"])
+        self.assertEqual(r["ai_year"],f["ai_first_year_net"])
+        self.assertEqual(r["ai_net"],-8880)
+        self.assertNotIn("warranty", SEED["project"].casefold())
+        ready = {**DEFAULTS,"wvl_demo_quality":99.0,"wvl_demo_exceptions":0,
+                 "wvl_demo_subgroup":98.0,"wvl_demo_critical":0,
                  "wvl_demo_assurance":True,"wvl_demo_costs_known":True,
-                 "wvl_demo_red_run":12000.0,"wvl_demo_red_invest":180000.0,
-                 "wvl_demo_finance_verified":True,"wvl_demo_run":25000.0,
+                 "wvl_demo_red_run":14000.0,"wvl_demo_red_invest":125000.0,
+                 "wvl_demo_finance_verified":True,"wvl_demo_run":18000.0,
                  "wvl_demo_workshop":"Proceed"}
         self.assertEqual(preview_result(ready)["decision"],"PROCEED TO REVIEW")
-        self.assertEqual(preview_result(ready)["full_net"],117000)
-        self.assertEqual(preview_result(ready)["full_year"],573000)
+        self.assertEqual(preview_result(ready)["full_net"],56320)
+        self.assertEqual(preview_result(ready)["full_year"],130560)
+        self.assertEqual(preview_result(ready)["ai_year"],-74040)
         for k,v in (("wvl_demo_mode_5","AI-assisted"),("wvl_demo_mode_0","Eliminate"),
                     ("wvl_demo_exceptions",1),("wvl_demo_critical",1),
-                    ("wvl_demo_target",90.0),("wvl_demo_evidence_0",False),
+                    ("wvl_demo_target",90.0),("wvl_demo_subgroup",90.0),("wvl_demo_subgroup_target",90.0),("wvl_demo_evidence_0",False),
                     ("wvl_demo_costs_known",False),("wvl_demo_red_invest",999999.0)):
             self.assertEqual(preview_result({**ready,k:v})["decision"],"HOLD",k)
-        self.assertEqual(preview_result({**ready,"wvl_demo_run":65000.0})["decision"],"REDESIGN")
+        self.assertEqual(preview_result({**ready,"wvl_demo_run":42000.0})["decision"],"REDESIGN")
         self.assertEqual(preview_result({**ready,"wvl_demo_workshop":"Stop"})["decision"],"STOP")
         self.assertEqual(preview_result(DEFAULTS)["decision"],"HOLD")
 
@@ -77,25 +83,25 @@ class WorkValueDemoTests(unittest.TestCase):
         )
         at = AppTest.from_string(source, default_timeout=20).run()
         self.assertFalse(at.exception, str(at.exception))
-        self.assertEqual(at.metric[0].value, "560.0 h")
-        self.assertEqual(at.metric[1].value, "-10,000 SEK")
-        at.number_input(key="wvl_volume").set_value(4800).run()
+        self.assertEqual(at.metric[0].value, "480.0 h")
+        self.assertEqual(at.metric[1].value, "-8,880 SEK")
+        at.number_input(key="wvl_volume").set_value(3600).run()
         self.assertFalse(at.exception, str(at.exception))
-        self.assertEqual(at.metric[0].value, "1,120.0 h")
+        self.assertEqual(at.metric[0].value, "960.0 h")
         at.number_input(key="wvl_ai").set_value(35.0).run()
         self.assertFalse(at.exception, str(at.exception))
         self.assertTrue(at.warning)
         at.button(key="wvl_reset").click().run()
         self.assertFalse(at.exception, str(at.exception))
-        self.assertEqual(at.metric[0].value, "560.0 h")
+        self.assertEqual(at.metric[0].value, "480.0 h")
         at.button(key="wvl_demo_preset_review").click().run()
         self.assertFalse(at.exception, str(at.exception))
-        self.assertEqual(at.metric[1].value, "30,000 SEK")
+        self.assertEqual(at.metric[1].value, "15,120 SEK")
         at.selectbox(key="wvl_demo_mode_5").select("AI-assisted").run()
         self.assertFalse(at.exception, str(at.exception))
         self.assertTrue(any("HOLD" in str(m.value) for m in at.markdown))
         at.button(key="wvl_reset").click().run()
-        self.assertEqual(at.metric[1].value, "-10,000 SEK")
+        self.assertEqual(at.metric[1].value, "-8,880 SEK")
 
     def test_article_native_button_opens_demo_in_session(self):
         source = (
@@ -113,7 +119,7 @@ class WorkValueDemoTests(unittest.TestCase):
         at.button(key="wvl_article_demo_open").click().run()
         self.assertFalse(at.exception, str(at.exception))
         self.assertEqual(at.query_params.get("page"), ["work-value-demo"])
-        self.assertEqual(at.metric[0].value, "560.0 h")
+        self.assertEqual(at.metric[0].value, "480.0 h")
 
     def test_article_hero_split_preserves_wrappers(self):
         from page_work_value_demo import split_article_at_hero
@@ -137,7 +143,9 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertIn("New personal requests currently paused", rendered)
         self.assertNotIn(">Discuss a process</a>", rendered)
         self.assertIn("Business Value Contract", rendered)
-        self.assertIn("560 h", rendered)
+        self.assertIn("480 h", rendered)
+        self.assertIn("Commercial property maintenance coordination",rendered)
+        self.assertNotIn("warranty",rendered.casefold())
         self.assertIn("not an empirically validated framework", rendered)
         with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("advisory_service_visibility.service_enabled", return_value=True):
             available = work_value_loop()

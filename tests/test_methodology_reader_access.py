@@ -1,0 +1,82 @@
+"""Regression coverage for permanent membership and direct asset routes."""
+from __future__ import annotations
+
+import base64
+import hashlib
+import sys
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from starlette.requests import Request
+from methodology_reader_access import (
+    ACCESS_COOKIE, EXPIRY_COOKIE, REFRESH_COOKIE, READER_URL,
+    load_resource, registered_resource,
+)
+
+
+def request(cookie=""):
+    headers = [(b"cookie", cookie.encode())] if cookie else []
+    return Request({"type":"http","method":"GET","path":"/methodology/work-value-loop/workbench",
+                    "scheme":"https","server":("jairribeiro.com",443),
+                    "headers":headers,"query_string":b""})
+
+
+def session_cookie():
+    return f"{ACCESS_COOKIE}=test; {REFRESH_COOKIE}=test-refresh; {EXPIRY_COOKIE}={int(time.time())+600}"
+
+
+class MethodologyReaderTests(unittest.IsolatedAsyncioTestCase):
+    async def test_no_session_no_private_payload(self):
+        with patch("methodology_reader_access.load_resource") as load:
+            response = await registered_resource(request(), "workbench")
+            self.assertEqual(response.status_code, 303)
+            self.assertEqual(response.headers["location"], READER_URL)
+            self.assertIn("no-store", response.headers["cache-control"])
+            load.assert_not_called()
+
+    async def test_inactive_session_fails_closed(self):
+        with patch("methodology_reader_access._verified_member", side_effect=RuntimeError("inactive")), patch("methodology_reader_access.load_resource") as load:
+            response = await registered_resource(request(session_cookie()), "guide")
+            self.assertEqual(response.status_code, 303)
+            load.assert_not_called()
+
+    async def test_member_download_requires_integrity_and_is_not_cached(self):
+        payload=b"%PDF-1.4 test fixture"
+        row={"filename":"decision-map.pdf","media_type":"application/pdf","content_b64":base64.b64encode(payload).decode(),"sha256":hashlib.sha256(payload).hexdigest()}
+        with patch("methodology_reader_access._verified_member", return_value={"id":"test"}), patch("methodology_reader_access._request_json", return_value=[row]):
+            response = await registered_resource(request(session_cookie()), "decision-map.pdf")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.body, payload)
+            self.assertIn("attachment", response.headers["content-disposition"])
+            self.assertIn("no-store", response.headers["cache-control"])
+
+    async def test_verified_identity_without_rls_row_denied(self):
+        with patch("methodology_reader_access._verified_member", return_value={"id":"test"}), patch("methodology_reader_access._request_json", return_value=[]):
+            response = await registered_resource(request(session_cookie()), "guide-pdf")
+            self.assertEqual(response.status_code, 303)
+
+    async def test_corrupt_content_never_served(self):
+        row={"filename":"guide.html","media_type":"text/html","content_b64":base64.b64encode(b"<!doctype html>test").decode(),"sha256":"0"*64}
+        with patch("methodology_reader_access._verified_member", return_value={"id":"test"}), patch("methodology_reader_access._request_json", return_value=[row]):
+            response = await registered_resource(request(session_cookie()), "guide")
+            self.assertEqual(response.status_code, 303)
+
+    async def test_unknown_resource_does_not_query_backend(self):
+        with patch("methodology_reader_access._request_json") as query:
+            response = await registered_resource(request(session_cookie()), "../secret")
+            self.assertEqual(response.status_code, 404)
+            query.assert_not_called()
+
+    def test_public_branch_contains_only_overview_demo_and_preview(self):
+        static = ROOT / "static" / "work-value-loop"
+        for filename in ("workbench.html","guide.html","methodology-guide.pdf","decision-map.pdf"):
+            self.assertFalse((static / filename).exists(), filename)
+        for filename in ("index.html","demo.html","decision-map.html"):
+            self.assertTrue((static / filename).is_file(), filename)
+
+if __name__=="__main__":
+    unittest.main()

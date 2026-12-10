@@ -25,7 +25,7 @@ HOME_KEYWORDS = (
 )
 
 DESCRIPTIONS = {
-    "work-value-demo": "Explore a complete synthetic warranty assessment, change work allocation, quality and investment assumptions, and see the decision respond. Public AI Decision Studio case lab.",
+    "work-value-demo": "Explore a complete synthetic commercial property maintenance assessment, change work allocation, quality and investment assumptions, and see the decision respond. Public AI Decision Studio case lab.",
     "home": HOME_DESCRIPTION,
     "impact": "Enterprise AI leadership in practice: GenAI prototypes, portfolio assessment, distributed governance, 100+ AI learning sessions and shared analytics capacity.",
     "thinking": "Articles by Jair Ribeiro on enterprise AI and data leadership, governance, adoption, portfolio decisions, operating models and business value.",

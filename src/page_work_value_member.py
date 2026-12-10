@@ -54,7 +54,7 @@ def render_entry():
         st.button("Open the workbench", key="wvl_entry_workbench", type="primary", width="stretch", on_click=_open, args=("Workbench",))
         left, right = st.columns(2)
         with left:
-            st.button("Read the guide", key="wvl_entry_guide", width="stretch", on_click=_open, args=("Guide",))
+            st.button("Read the user handbook", key="wvl_entry_guide", width="stretch", on_click=_open, args=("Guide",))
             st.button("Run an assessment", key="wvl_entry_assess", width="stretch", on_click=_open, args=("Assessment",))
         with right:
             st.button("Open workshop tools", key="wvl_entry_workshop", width="stretch", on_click=_open, args=("Workshop",))
@@ -159,7 +159,7 @@ def render_workspace(session: dict, user: dict):
             left, right = st.columns(2)
             with left:
                 st.button("Open the workbench", type="primary", width="stretch", key="wvl_open_workbench", on_click=_open, args=("Workbench",))
-                st.button("Read the guide", width="stretch", key="wvl_open_guide", on_click=_open, args=("Guide",))
+                st.button("Read the user handbook", width="stretch", key="wvl_open_guide", on_click=_open, args=("Guide",))
             with right:
                 st.button("Run an assessment", width="stretch", key="wvl_open_assess", on_click=_open, args=("Assessment",))
                 st.button("Open workshop tools", width="stretch", key="wvl_open_workshop", on_click=_open, args=("Workshop",))
@@ -167,6 +167,9 @@ def render_workspace(session: dict, user: dict):
             st.caption("The toolkit opens within this Reader session. No additional sign-in or separate subscription is needed.")
         elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
             from work_value_online_component import render_online_workspace
+            with st.expander("Need help using the workbench?"):
+                st.write("Start with one process, record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
+                st.download_button("Download the user handbook for reference while you work (HTML)", __import__("work_value_handbook").handbook_html().encode("utf-8"), file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_while_working", on_click="ignore", width="stretch")
             st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")
             example = _resource(token, "example")
@@ -186,20 +189,19 @@ def render_workspace(session: dict, user: dict):
                                        mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
                 st.caption("Offline copies do not support online saving. The member workspace uses your current verified session. Do not enter confidential or personal information without authorization.")
         elif view == "Guide":
-            data = _resource(token, "guide")
-            if data:
-                try:
-                    pages = guide_pages(data)
-                except (ValueError, UnicodeError):
-                    st.error("The guide could not be displayed.")
-                else:
-                    index = st.selectbox("Guide section", range(len(pages)), format_func=lambda i: f"Section {i+1} of {len(pages)}", key="wvl_guide_page")
-                    st.html('<article class="wvl-guide-page"><pre>' + escape(pages[index]) + '</pre></article>')
-                    st.caption("Proposed methodology; empirical validation pending. Foundations: Lean, DMAIC and NIST AI RMF.")
-            _download(token, "guide-pdf", "Download complete methodology guide (PDF)")
+            from work_value_handbook import render_handbook
+            render_handbook(member=True, key_prefix="wvl_member_handbook")
+            with st.expander("Original methodology reference"):
+                st.caption("Framework version 1.0, before the online decision engine and case lab. Use the updated handbook for current product instructions.")
+                _download(token, "guide-pdf", "Download original methodology reference (PDF)")
         elif view == "Downloads":
+            from work_value_handbook import handbook_html
             st.markdown("### Your printable resources")
-            _download(token, "guide-pdf", "Download methodology guide (PDF)")
+            st.download_button("Download the current user handbook (HTML)", handbook_html().encode("utf-8"),
+                               file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_offline",
+                               width="stretch", on_click="ignore")
+            st.caption("The handbook opens offline in a browser and can be printed or saved as PDF.")
+            _download(token, "guide-pdf", "Download original methodology reference (PDF)")
             _download(token, "decision-map-pdf", "Download executive decision map (A4 PDF)")
         st.divider()
         left, middle, right = st.columns(3)

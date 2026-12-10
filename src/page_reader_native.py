@@ -1606,7 +1606,8 @@ def render_reader_native() -> None:
     # or any external media. The token must never leak in a Referer header.
     _consume_query_verification()
     staging = _host_origin().startswith("https://jairribeiro-reader-test.")
-    st.html(reader_header(staging=staging))
+    methodology = str(st.query_params.get("methodology") or "") == "work-value-loop"
+    st.html(reader_header(staging=staging, methodology=True) if methodology else reader_header(staging=staging))
     with st.container(key="reader_flow"):
         # Same-page editorial CTA lands directly at the real Streamlit form.
         st.html('<span id="reader-access" aria-hidden="true"></span>')
@@ -1656,7 +1657,7 @@ def render_reader_native() -> None:
             )
             st.markdown("[Read the full privacy notice](?page=privacy)"
             )
-    st.html(reader_footer())
+    st.html(reader_footer(methodology=True) if methodology else reader_footer())
     # The branded masked domain can expose a desktop-sized iframe on phones.
     # Reader registration uses native Streamlit forms, so correct the whole app.
     from site_embedded_mobile import mount_native_masked_mobile_fix

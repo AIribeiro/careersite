@@ -29,7 +29,7 @@ window.addEventListener("message",e=>{
   }
   if(e.data.type!=="wvl-request")return;
   const r=e.data.request;
-  if(!r||typeof r.request_id!=="string"||r.request_id.length>80||!["list","save","load","delete"].includes(r.action)||pending)return;
+  if(!r||typeof r.request_id!=="string"||r.request_id.length>80||!["list","save","load","delete","process","retain_result","result_history"].includes(r.action)||pending)return;
   try{if(JSON.stringify(r).length>300000)return;}catch(_){return;}
   pending=r.request_id;
   host("streamlit:setComponentValue",{value:r,dataType:"json"});

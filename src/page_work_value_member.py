@@ -51,7 +51,7 @@ def render_entry():
     _header()
     with st.container(key="wvl_member_controls"):
         st.button("Explore the example assessment", key="wvl_entry_example", type="primary", width="stretch", on_click=_open, args=("Example assessment",))
-        st.caption("See a completed fictional industrial warranty assessment before starting your own.")
+        st.caption("See a completed fictional commercial property maintenance assessment before starting your own.")
         st.button("Open the workbench", key="wvl_entry_workbench", type="primary", width="stretch", on_click=_open, args=("Workbench",))
         left, right = st.columns(2)
         with left:
@@ -164,7 +164,7 @@ def render_workspace(session: dict, user: dict):
         view = st.radio("Choose your workspace", VIEWS, horizontal=True, key=VIEW_KEY)
         if view == "Overview":
             st.markdown("### Choose a starting point")
-            st.info("New to the toolkit? Explore the completed synthetic industrial warranty case first. It demonstrates every tool, including why an AI release can be held.")
+            st.info("New to the toolkit? Explore the completed synthetic commercial property maintenance case first. It demonstrates every tool, including why an AI release can be held.")
             st.button("Explore the example assessment", type="primary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
             with left:
@@ -190,12 +190,12 @@ def render_workspace(session: dict, user: dict):
                     st.error("The interactive workspace could not be prepared. Your saved online assessments have not been changed.")
                 if view == "Example assessment":
                     with st.expander("How the example was tested"):
-                        st.write("The original synthetic example passed 40/40 browser checks on 10 December 2026: five management instruments, evidence gates, work allocation, eight financial outputs, workshop, import/export, reset, print content and mobile Chromium. This is functional software validation, not real client evidence or empirical methodology validation. The Supabase Decision Engine v1.0.1 also processed this exact synthetic source and passed 13 decision scenarios, including mandatory safeguard precedence, incomplete costs and negative incremental AI economics. Use Example → Results → Process assessment to reproduce the current result.")
+                        st.write("The fictional property maintenance case was processed against the live Decision Engine v1.1.1. It checks aggregate and cohort quality, urgent escalation, unresolved exceptions and separate investment economics. Use Example → Results → Process assessment to reproduce the baseline. Synthetic software validation does not establish real client outcomes.")
                     st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
                 st.download_button("Download offline workbench (HTML)", data=_branded_offline(data), file_name="AI_Decision_Studio_Workbench.html",
                                    mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
                 if example:
-                    st.download_button("Download offline example (HTML)", data=_branded_offline(example), file_name="AI_Decision_Studio_Warranty_Example.html",
+                    st.download_button("Download offline example (HTML)", data=_branded_offline(example), file_name="AI_Decision_Studio_Property_Maintenance_Example.html",
                                        mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
                 st.caption("Offline copies do not support online saving. The member workspace uses your current verified session. Do not enter confidential or personal information without authorization.")
         elif view == "Guide":
@@ -207,7 +207,7 @@ def render_workspace(session: dict, user: dict):
         elif view == "Downloads":
             st.markdown("### Your printable resources")
             st.download_button("Download the current user handbook (HTML)", handbook_html().encode("utf-8"),
-                               file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_offline",
+                               file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html", key="wvl_handbook_offline",
                                width="stretch", on_click="ignore")
             st.caption("The handbook opens offline in a browser and can be printed or saved as PDF.")
             _download(token, "guide-pdf", "Download original methodology reference (PDF)")

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Work–Value Loop</title><style>html,body{margin:0;padding:0;width:100%;height:100%;background:transparent}iframe{display:block;width:100%;height:1120px;border:0}</style></head><body><iframe id="workbench" title="Work–Value Loop interactive decision toolkit" sandbox="allow-scripts allow-downloads allow-modals"></iframe><script>
+"use strict";
+const frame=document.getElementById("workbench");
+let initialized=false,channel="",lastReply="",pending="";
+const host=(type,fields={})=>window.parent.postMessage({isStreamlitMessage:true,type,...fields},"*");
+window.addEventListener("message",e=>{
+  if(e.source===window.parent&&e.data&&e.data.type==="streamlit:render"){
+    const args=e.data.args||{};
+    if(!initialized||channel!==args.channel){
+      if(typeof args.document!=="string"||typeof args.channel!=="string")return;
+      channel=args.channel;initialized=true;lastReply="";pending="";
+      frame.srcdoc=args.document;
+    }
+    const r=args.reply;
+    if(r&&typeof r.request_id==="string"&&r.request_id!==lastReply&&r.request_id===pending){
+      lastReply=r.request_id;pending="";
+      frame.contentWindow.postMessage({type:"wvl-reply",channel,reply:r},"*");
+    }
+    host("streamlit:setFrameHeight",{height:1120});
+    return;
+  }
+  if(e.source!==frame.contentWindow||!e.data||e.data.type!=="wvl-request"||e.data.channel!==channel||!initialized)return;
+  const r=e.data.request;
+  if(!r||typeof r.request_id!=="string"||r.request_id.length>80||!["list","save","load","delete"].includes(r.action)||pending)return;
+  try{if(JSON.stringify(r).length>300000)return;}catch(_){return;}
+  pending=r.request_id;
+  host("streamlit:setComponentValue",{value:r,dataType:"json"});
+});
+host("streamlit:componentReady",{apiVersion:1});
+host("streamlit:setFrameHeight",{height:1120});
+</script></body></html>

@@ -8,6 +8,7 @@ from home_whats_new import home_whats_new
 from home_employer_strip import home_employer_strip
 from home_pathways import home_pathways
 from portfolio_operating_evidence import home_evidence
+from page_work_value_loop import work_value_feature
 from career_facts import PROFILE_TECH_YEARS, MSX_PUBLIC_DATES
 
 
@@ -51,6 +52,8 @@ def home() -> str:
 {home_pathways()}
 
 {home_evidence()}
+
+{work_value_feature('home')}
 
 <section class="section soft" id="professional-network-summary" style="scroll-margin-top:6rem"><div class="container"><div class="head"><div><p class="eyebrow">Professional network &amp; community</p><h2>A network built over 18 years.</h2></div><p>Across countries, industries and disciplines, LinkedIn has helped me stay connected to the people shaping business, technology and AI.</p></div>
 <div class="grid3">

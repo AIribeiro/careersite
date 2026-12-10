@@ -81,7 +81,8 @@ def render_work_value_demo():
       .st-key-wvl_demo_content [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}
     }</style>""")
     with st.container(key="wvl_demo_content"):
-        st.markdown("### Compare three ways of doing the same work")
+        st.markdown("### Try the Work–Value Loop with a process example")
+        st.markdown("Start with the prefilled warranty example, or change the numbers to explore a hypothetical recurring process. Compare what redesign can achieve by itself with the additional effect of AI.")
         st.caption("Use hypothetical figures only. The inputs are processed in the current app session; this demo does not save scenarios to your account or database.")
         with st.container(border=True):
             volume = st.number_input("Monthly transactions", min_value=1, max_value=1_000_000, value=1000, step=100, key="wvl_volume")
@@ -94,7 +95,7 @@ def render_work_value_demo():
                 ai = st.number_input("C · Redesigned with AI (minutes)", min_value=0.0, max_value=1440.0, value=12.0, step=1.0, key="wvl_ai", format="%.1f")
             st.button("Reset example", key="wvl_reset", on_click=_reset)
         result = capacity_result(volume, baseline, redesign, ai)
-        st.markdown("### Estimated monthly effect")
+        st.markdown("### Your comparison")
         left, right = st.columns(2)
         with left:
             st.metric("Net hours released", f"{result['total_gain']:,.1f} h")
@@ -115,4 +116,4 @@ def render_work_value_demo():
         if result["redesign_gain"] < 0:
             st.warning("Redesign alone increases handling effort in this scenario.")
         st.caption("Illustrative comparison, not observed performance or financial savings. Compare equivalent cases, including review and rework; quality, risk, demand and waiting time require separate evidence.")
-        st.html("""<section class="wvl-next"><h3>Complete the investment assessment</h3><p>The full methodology guide, financial scenarios, work allocation matrix, five instruments and downloadable resources are permanent benefits of free Reader membership.</p><a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the full toolkit</a><p><a style="background:transparent;color:#17354d!important;padding:0" href="?page=work-value-loop" target="_self">← Return to the methodology</a></p></section>""")
+        st.html("""<section class="wvl-next"><small>CONTINUE WITH YOUR OWN PROCESS</small><h3>Turn this comparison into an investment decision.</h3><p>The example isolates handling effort. The complete Work–Value Loop toolkit helps you examine quality, controls, costs, capture of value and operational readiness before making a decision.</p><a href="?page=readers&amp;methodology=work-value-loop" target="_self">Get the complete toolkit</a><p style="font-size:12px">Included with free Reader membership. No separate subscription.</p><p><a style="background:transparent;color:#17354d!important;padding:0" href="?page=work-value-loop" target="_self">← Product overview</a></p></section>""")

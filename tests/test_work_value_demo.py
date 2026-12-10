@@ -110,8 +110,28 @@ class WorkValueDemoTests(unittest.TestCase):
             self.assertIn('href="?page=work-value-loop"', featured)
             self.assertIn('href="?page=work-value-demo"', featured)
             self.assertIn("Free Reader membership".lower(), featured.lower())
-        self.assertIn("work_value_feature('home')", (ROOT / "src/page_home.py").read_text())
-        self.assertIn("work_value_feature('advisory')", (ROOT / "src/page_public_services.py").read_text())
+        self.assertNotIn("work_value_feature", (ROOT / "src/page_home.py").read_text())
+
+    def test_advisory_toolkit_is_single_and_governance_links_to_it(self):
+        from page_ai_data_governance import ai_data_governance
+        from page_public_services import advisory
+        with patch("page_ai_data_governance.nav", return_value="<nav>Portfolio</nav>"), patch("page_ai_data_governance.footer", return_value=""):
+            governance = ai_data_governance()
+        self.assertIn('href="?page=advisory&amp;section=work-value-loop#work-value-loop"', governance)
+        self.assertIn("governance-work-value-advisory", governance)
+        self.assertEqual(_parse_portfolio_route("?page=advisory&section=work-value-loop"), {"page":"advisory","section":"work-value-loop"})
+        self.assertIsNone(_parse_portfolio_route("?page=home&section=work-value-loop"))
+        self.assertIsNone(_parse_portfolio_route("?page=advisory&section=unknown"))
+        self.assertIsNone(_parse_portfolio_route("?page=advisory&section=work-value-loop&section=other"))
+        for params in ({}, {"section":"work-value-loop"}):
+            with patch("page_public_services.st.query_params", params), patch("page_public_services.viewer_is_admin", return_value=False), patch("page_public_services.service_enabled", return_value=False), patch("page_public_services.nav", return_value="<nav>Portfolio</nav>"), patch("page_public_services.footer", return_value=""):
+                rendered = advisory()
+            self.assertEqual(rendered.count('id="work-value-loop"'), 1)
+            self.assertIn('data-analytics-section="advisory-work-value-loop"', rendered)
+            if params:
+                self.assertLess(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-title"'))
+            else:
+                self.assertGreater(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-services"'))
 
 
 if __name__ == "__main__":

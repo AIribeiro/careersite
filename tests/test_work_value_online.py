@@ -78,6 +78,12 @@ class OnlineTests(unittest.TestCase):
         self.assertIn('class="wvl-method-note noprint"',result)
         self.assertIn("Methodology limitations",result)
         self.assertIn('type:"wvl-height"',result)
+        fallback = online_document(original.encode(), None, "test-channel", "Example assessment")
+        self.assertIn('"seed": null', fallback)
+        self.assertIn('"startExample": false', fallback)
+        self.assertIn('id="onlineOpen"', fallback)
+        self.assertIn('$("exampleToggle").disabled=true', fallback)
+
 
     def test_shared_methodology_portfolio_shell(self):
         from site_reader_shell import reader_header, reader_footer

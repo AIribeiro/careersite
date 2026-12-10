@@ -385,6 +385,20 @@ def _destinations_for(page: str) -> tuple[Destination, ...]:
         for index, route in enumerate(routes[:3], 1)
     )
 
+_CARDS.update({
+    "work-value-loop": ("Signature methodology", "Enterprise AI Work–Value Loop", "Explore the five stages and their decision instruments.", "Explore the methodology"),
+    "work-value-demo": ("Public demonstration", "Compare three ways of doing the work", "Estimate the separate contributions of redesign and AI.", "Try the calculator"),
+})
+_PAGE_ROUTES.update({
+    "work-value-loop": ("work-value-demo", "readers", "advisory"),
+    "work-value-demo": ("work-value-loop", "readers", "advisory"),
+})
+_PAGE_COPY.update({
+    "work-value-loop": ("Put the methodology into practice.", "Explore the demonstration, complete Reader resources or executive Advisory."),
+    "work-value-demo": ("Go beyond the illustrative comparison.", "Read the methodology, access the complete toolkit or explore Advisory."),
+})
+
+
 def portfolio_next_navigation(page: str) -> str:
     """Render the same three-card closing design, tailored to the current page."""
     if page not in _PAGE_COPY:

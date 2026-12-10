@@ -49,9 +49,13 @@ function report(parent,o,historical=false){
  if(!f.model_confirmed)add(fin,"p","The model inputs are not confirmed; numerical outputs are illustrations, not investment evidence.","warn");
  const grid=add(fin,"div",undefined,"grid3");for(const [l,v] of [["Redesign hours/month",fmt(f.redesign_hours)],["AI hours/month",fmt(f.incremental_ai_hours)],["Total hours/month",fmt(f.total_hours)],["Redesign gross/month",currency(f.redesign_gross)],["AI gross/month",currency(f.ai_gross)],["AI net/month",currency(f.ai_monthly_net)],["Redesign net/month",currency(f.redesign_monthly_net)],["AI first-year net",currency(f.ai_first_year_net)],["Redesign first-year net",currency(f.redesign_first_year_net)],["AI break-even capture",f.ai_break_even_capture==null?"Not established":fmt(f.ai_break_even_capture)+"%"]])kv(grid,l,v);
  add(fin,"p",f.note||"Complete the value model and confirm assumptions.","small");
- if(f.legacy_combined_net!=null)add(fin,"p","Legacy combined illustration: "+currency(f.legacy_combined_net)+"/month, "+currency(f.legacy_first_year)+" first-year net. This is not a full comparative return.","small");
+ kv(grid,"Full combined monthly net",currency(f.combined_full_monthly_net));
+ kv(grid,"Full combined first-year net",currency(f.combined_full_first_year_net));
+ kv(grid,"Full combined payback (months)",fmt(f.combined_full_payback_months));
+ if(f.combined_full_monthly_net==null||f.combined_full_first_year_net==null)add(fin,"p","Full combined economics not established. Enter both recurring costs and reconcile both one-time investments. Older retained reports must be reprocessed to obtain the corrected figures.","warn");
+ if(o.engine_version==="1.0.0"||o.engine_version==="1.0.1")add(fin,"p","Historical engine version: the former combined illustration omitted separately recorded redesign recurring costs and is intentionally not displayed. Reprocess the current assessment for an updated decision.","warn");
  const act=section(parent,"Prioritized action register");for(const a of o.actions||[]){add(act,"h4",a.priority+" · "+a.title);add(act,"p",a.action);add(act,"p","Suggested / recorded owner: "+a.owner+" · "+a.when,"small");}
- const kb=section(parent,"Relevant methodology guidance");add(kb,"p","Pattern matches are hypotheses to validate, not findings or approvals. No generative model was used.","small");for(const a of o.knowledge_matches||[]){add(kb,"h4",a.code+" · "+a.title);add(kb,"p",a.recommendation);add(kb,"p","Evidence to collect: "+a.evidence_needed+" · "+a.owner,"small");add(kb,"p","Matched phrase: "+a.matched_phrase+" · "+a.source_field+" — "+a.evidence_excerpt,"small");}
+ const kb=section(parent,"Relevant methodology guidance");add(kb,"p","Pattern matches are hypotheses to validate. Simple negation and scope filters reduce false matches, but absence of a match is not proof of safety. No generative model was used.","small");for(const a of o.knowledge_matches||[]){add(kb,"h4",a.code+" · "+a.title);add(kb,"p",a.recommendation);add(kb,"p","Evidence to collect: "+a.evidence_needed+" · "+a.owner,"small");add(kb,"p","Matched phrase: "+a.matched_phrase+" · "+a.source_field+" — "+a.evidence_excerpt,"small");}
  add(parent,"p",o.limitations,"small");
  const tools=add(parent,"div",undefined,"toolbar");button(tools,"Download result JSON",()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({result:o,stale,historical},null,2)],{type:"application/json"}));const a=node("a");a.href=u;a.download="Work_Value_Loop_decision_result.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);});
  button(tools,"Print executive result",()=>{const pack=node("div");pack.id="printpack";pack.className="printonly";const clone=parent.cloneNode(true);for(const b of clone.querySelectorAll("button,input,textarea,select"))b.remove();pack.append(clone);$("content").classList.add("hide");$("content").after(pack);window.print();pack.remove();$("content").classList.remove("hide");});
@@ -64,6 +68,10 @@ window.wvlRenderResults=()=>{
  inputNumber(grid,"quality_required","Required AI accuracy (%)",0,100,0.1);
  inputNumber(grid,"quality_observed","Observed AI accuracy (%)",0,100,0.1);
  inputNumber(grid,"unowned_exceptions","Unresolved exception scenarios",0,1000000000,1);
+ inputNumber(grid,"subgroup_required","Required quality for worst relevant cohort (%)",0,100,0.1);
+ inputNumber(grid,"subgroup_observed","Observed quality for worst relevant cohort (%)",0,100,0.1);
+ inputNumber(grid,"critical_misses","Unresolved critical missed events",0,1000000000,1);
+ add(panel,"p","Where subgroup performance is relevant, enter the required and observed result for the worst-performing comparable cohort. Record all cohort details and evidence in the Prove instrument. Unknown values remain blank; zero critical events means explicitly none. These inputs supplement, not replace, accountable assurance.","small");
  inputNumber(grid,"redesign_run","Redesign recurring cost (SEK/month)",0,1e15,1);
  inputNumber(grid,"redesign_investment","Redesign one-time investment (SEK)",0,1e15,1);
  inputNumber(grid,"ai_investment","Incremental AI one-time investment (SEK)",0,1e15,1);

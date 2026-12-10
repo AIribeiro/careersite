@@ -8,11 +8,6 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.colors import HexColor
-from html.parser import HTMLParser
-from xml.sax.saxutils import escape
 from build_briefing_artwork_bundle import bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,46 +119,6 @@ def draw_variant(mobile, portrait):
     wrapped(d,"Enterprise AI Adoption · Governance · Business Transformation",pad+118,footer+94,W-pad*2-120,18,"#d0dde6")
     return im
 
-class GuideParser(HTMLParser):
-    def __init__(self): super().__init__();self.inpre=False;self.parts=[];self.buffer=[]
-    def handle_starttag(self,tag,attrs):
-        if tag=="pre":self.inpre=True;self.buffer=[]
-    def handle_endtag(self,tag):
-        if tag=="pre" and self.inpre:self.parts.append("".join(self.buffer).strip());self.inpre=False
-    def handle_data(self,data):
-        if self.inpre:self.buffer.append(data)
-
-def public_pdfs():
-    target=ROOT/"static/work-value-loop"
-    parser=GuideParser();parser.feed((target/"guide.html").read_text())
-    assert len(parser.parts)==10
-    assert not any(t in "\n".join(parser.parts).lower() for t in ("volvo","msx international","private experience mapping"))
-    styles=getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="WVLBody",fontName="Helvetica",fontSize=10.4,leading=14.5,textColor=HexColor(INK),spaceAfter=8))
-    styles.add(ParagraphStyle(name="WVLTitle",fontName="Helvetica-Bold",fontSize=22,leading=26,textColor=HexColor(NAVY),spaceAfter=18))
-    story=[Paragraph("Enterprise AI Work–Value Loop",styles["WVLTitle"]),Paragraph("Public methodology guide · Jair Ribeiro · v1.0",styles["WVLBody"])]
-    for i,part in enumerate(parser.parts):
-        if i:story.append(PageBreak())
-        for block in part.split("\n\n"):
-            p=" ".join(block.split())
-            if p:story.append(Paragraph(escape(p),styles["WVLBody"]))
-    story.append(Paragraph("Proposed AI-assisted methodology; empirical validation pending. Foundations: Lean Enterprise Institute, ASQ DMAIC and NIST AI RMF. Development prompted by a LinkedIn discussion by Sergei Krasulya on engineering process redesign.",styles["WVLBody"]))
-    SimpleDocTemplate(str(target/"methodology-guide.pdf"),pagesize=A4,leftMargin=42,rightMargin=42,topMargin=40,bottomMargin=40).build(story)
-    c=canvas.Canvas(str(target/"decision-map.pdf"),pagesize=A4)
-    w,h=A4;c.setFillColor(HexColor(NAVY));c.rect(0,h-140,w,140,fill=1,stroke=0)
-    c.setFillColor(HexColor("#ffffff"));c.setFont("Helvetica-Bold",25);c.drawString(34,h-58,"Enterprise AI Work–Value Loop")
-    c.setFont("Helvetica",12);c.drawString(34,h-82,"Executive decision map · Jair Ribeiro · v1.0")
-    stages=[("Frame the outcome","What outcome justifies changing this work?","Business Value Contract / Business sponsor"),("Diagnose the system","What actually limits the performance of this system?","Process Evidence Map / Process owner"),("Reconstruct the work","How should people, rules and intelligence share the work?","Future-State Work Architecture / Process owner"),("Prove the operation","Can the process perform and recover under real conditions?","Operational Assurance Case / Release authority"),("Realize the value","Who captures the benefit, and can it be sustained?","Value Realization Ledger / Benefits owner + Finance")]
-    y=h-158
-    for i,(name,q,e) in enumerate(stages,1):
-        c.setFillColor(HexColor(WARM));c.roundRect(34,y-94,w-68,88,8,fill=1,stroke=0)
-        c.setFillColor(HexColor(TEAL));c.setFont("Helvetica-Bold",18);c.drawString(48,y-29,f"{i:02}")
-        c.setFillColor(HexColor(INK));c.setFont("Helvetica-Bold",15);c.drawString(87,y-28,name)
-        c.setFont("Helvetica",11);c.drawString(87,y-47,q);c.drawString(87,y-65,e);y-=100
-    c.setFillColor(HexColor(NAVY));c.setFont("Helvetica-Bold",13);c.drawString(34,y-22,"Proceed / Redesign / Hold / Stop")
-    c.setFont("Helvetica",10);c.drawString(34,y-41,"Preserve mandatory controls, evidence, data stewardship and human accountability.")
-    c.drawString(34,y-56,"Proposed methodology; not an empirically validated performance guarantee.")
-    c.save()
 
 def main():
     photo=Image.open(BytesIO(base64.b64decode((ROOT/"images/advisory-portrait.webp.b64").read_text().strip()))).convert("RGB")
@@ -186,5 +141,4 @@ def main():
         for f in (tmp/"verified"/SLUG).iterdir():
             shutil.copyfile(f,target/f.name)
         print(json.dumps(result,indent=2))
-    public_pdfs()
 if __name__=="__main__":main()

@@ -46,6 +46,7 @@ window.addEventListener("message",e=>{
  if(action==="delete"){if(current&&current.id===r.deleted){current=null;updateCurrent();}status("Saved copy deleted.");list();}
 });
 function showExample(){
+ if(!onlineConfig.seed){$("status").textContent="Example temporarily unavailable. Your personal assessment is unaffected.";return;}
  if(pending){$("status").textContent="Finish the current online operation before opening the example.";return;}
  if(!exampleMode){
   personal=clone(state);state=clone(onlineConfig.seed);exampleMode=true;
@@ -97,6 +98,7 @@ $("file").onchange=async e=>{
 };
 // Prevent the original in-memory save handler from claiming a cloud save.
 state.tab=onlineConfig.initial;render();updateCurrent();
+if(!onlineConfig.seed){$("exampleToggle").disabled=true;$("exampleToggle").title="Example temporarily unavailable";}
 if(onlineConfig.startExample)showExample();
 // Match the portfolio's outer document scroll rather than a fixed inner pane.
 let lastHeight=0,resizeQueued=false,printing=false;

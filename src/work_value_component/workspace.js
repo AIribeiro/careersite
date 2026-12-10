@@ -1,0 +1,101 @@
+/* Executed only in the opaque workbench iframe. No tokens or HTTP calls. */
+(()=>{
+"use strict";
+const clone=x=>JSON.parse(JSON.stringify(x));
+let personal=null,exampleMode=false,current=null,pending=null,seq=0;
+const panel=$("onlinePanel"),notice=$("onlineStatus"),banner=$("exampleBanner");
+const stateSnapshot=()=>({version:"1.0",...clone(state),example:exampleMode});
+function updateCurrent(){
+ $("onlineCurrent").textContent=current?"Current saved version: "+current.title+" (revision "+current.revision+")":"This is a new, unsaved online assessment.";
+ $("onlineSave").disabled=!!pending||exampleMode;
+ $("onlineNew").disabled=!!pending||exampleMode;
+ $("onlineRefresh").disabled=!!pending||exampleMode;
+}
+function status(s){notice.textContent=s}
+function request(action,fields={}){
+ if(exampleMode||pending)return;
+ const request_id=onlineConfig.channel+"-"+(++seq)+"-"+Date.now();
+ pending={request_id,action};
+ updateCurrent();status("Contacting your private online storage…");
+ parent.postMessage({type:"wvl-request",channel:onlineConfig.channel,request:{request_id,action,...fields}},"*");
+}
+function list(){request("list")}
+function displayList(items){
+ const el=$("onlineList");el.replaceChildren();
+ const h=document.createElement("h3");h.textContent="Your saved assessments";el.append(h);
+ if(!items.length){const p=document.createElement("p");p.textContent="No saved assessments yet.";el.append(p);return;}
+ for(const item of items){
+  const row=document.createElement("div");row.className="box";
+  const title=document.createElement("b");title.textContent=item.title;row.append(title);
+  const info=document.createElement("p");info.className="small";info.textContent="Revision "+item.revision+" · "+new Date(item.updated_at).toLocaleString();row.append(info);
+  const open=document.createElement("button");open.textContent="Reopen";open.onclick=()=>{if(confirm("Replace the current workspace with this saved assessment? Export unsaved changes first if needed."))request("load",{id:item.id})};row.append(open);
+  const del=document.createElement("button");del.textContent="Delete saved copy";del.onclick=()=>{if(confirm("Delete this saved online assessment? This does not delete exported files."))request("delete",{id:item.id,revision:item.revision,confirmed:true})};row.append(del);el.append(row);
+ }
+}
+window.addEventListener("message",e=>{
+ if(e.source!==parent||!e.data||e.data.type!=="wvl-reply"||e.data.channel!==onlineConfig.channel)return;
+ const r=e.data.reply;if(!pending||r.request_id!==pending.request_id)return;
+ const action=pending.action;pending=null;updateCurrent();
+ if(!r.ok){status(r.message||"Online action failed. Your current work has been retained.");return;}
+ if(action==="list"){displayList(r.items||[]);status("Saved assessments refreshed.");return;}
+ if(action==="load"){
+  if(!valid(r.state)||r.state.example===true){status("Saved data could not be opened safely.");return;}
+  state=clone(r.state);current=r.item;render();updateCurrent();status("Assessment reopened.");return;
+ }
+ if(action==="save"){current=r.item;updateCurrent();status("Saved online successfully. Revision "+current.revision+".");list();return;}
+ if(action==="delete"){if(current&&current.id===r.deleted){current=null;updateCurrent();}status("Saved copy deleted.");list();}
+});
+function showExample(){
+ if(pending){$("status").textContent="Finish the current online operation before opening the example.";return;}
+ if(!exampleMode){
+  personal=clone(state);state=clone(onlineConfig.seed);exampleMode=true;
+  panel.hidden=true;banner.hidden=false;$("exampleToggle").textContent="Back to my assessment";
+ }else{
+  state=personal||defaults();personal=null;exampleMode=false;banner.hidden=true;$("exampleToggle").textContent="Example";
+ }
+ $("onlineOpen").disabled=exampleMode;$("save").disabled=exampleMode;$("import").disabled=exampleMode;
+ $("reset").textContent=exampleMode?"Restore example":"Reset";
+ render();updateCurrent();
+ $("status").textContent=exampleMode?"Synthetic example only. Your own assessment is kept separately in this workspace.":"Your own assessment is restored. Save online or export before leaving.";
+}
+$("exampleToggle").onclick=showExample;
+$("exampleRestore").onclick=()=>{if(exampleMode&&confirm("Restore the original synthetic example?")){state=clone(onlineConfig.seed);render();}};
+$("onlineOpen").onclick=()=>{if(exampleMode)return;panel.hidden=!panel.hidden;if(!panel.hidden){updateCurrent();list();}};
+$("onlineClose").onclick=()=>{panel.hidden=true;};
+$("onlineRefresh").onclick=list;
+function saveOnline(newCopy){
+ if(!$("onlineConsent").checked){status("Confirm the privacy and authorization notice first.");return;}
+ if(!state.project.trim()){status("Enter a process or project name before saving.");return;}
+ request("save",{state:stateSnapshot(),consent:true,...(!newCopy&&current?{id:current.id,revision:current.revision}:{})});
+}
+$("onlineSave").onclick=()=>saveOnline(false);
+$("onlineNew").onclick=()=>saveOnline(true);
+function download(){
+ const data=stateSnapshot(),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download=exampleMode?"Work_Value_Loop_SYNTHETIC_example.json":"Work_Value_Loop_assessment.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$("export").onclick=download;
+$("save").onclick=()=>{
+ if(exampleMode)return;
+ try{localStorage.setItem(KEY,JSON.stringify(stateSnapshot()));$("status").textContent="Saved in this browser. Export a copy for portability.";}
+ catch(_){download();$("status").textContent="Browser storage unavailable. A local JSON copy was requested instead; check your downloads.";}
+};
+$("reset").onclick=()=>{
+ if(pending)return;
+ if(exampleMode){$("exampleRestore").click();return;}
+ if(confirm("Reset this workspace? Saved online copies are not deleted.")){state=defaults();current=null;render();updateCurrent();$("status").textContent="Blank assessment ready.";}
+};
+$("file").onchange=async e=>{
+ try{
+  if(exampleMode||pending)throw Error("Return to your own assessment first.");
+  const file=e.target.files[0];if(!file)return;
+  if(file.size>250000)throw Error("Assessment file is too large.");
+  const x=JSON.parse(await file.text());
+  if(!valid(x)||x.example===true)throw Error("Use a personal assessment JSON, not the synthetic example.");
+  if(confirm("Replace the current workspace with this imported file?")){state=x;current=null;render();updateCurrent();$("status").textContent="Imported a local copy. Save online to create a new record.";}
+ }catch(err){$("status").textContent="Import failed: "+err.message;}finally{e.target.value="";}
+};
+// Prevent the original in-memory save handler from claiming a cloud save.
+state.tab=onlineConfig.initial;render();updateCurrent();
+if(onlineConfig.startExample)showExample();
+})();

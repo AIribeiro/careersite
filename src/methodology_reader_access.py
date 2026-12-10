@@ -51,7 +51,7 @@ def load_resource(token: str, resource: str) -> bytes | None:
         return None
     row = rows[0]
     encoded = row.get("content_b64")
-    if (row.get("filename") != filename and not (resource == "example" and row.get("filename") == "synthetic-warranty-example.html")) or row.get("media_type") != media:
+    if row.get("filename") != filename or row.get("media_type") != media:
         raise ValueError("Invalid resource metadata.")
     if not isinstance(encoded, str) or len(encoded) > MAX_BYTES * 2:
         raise ValueError("Invalid resource size.")

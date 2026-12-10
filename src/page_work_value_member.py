@@ -4,6 +4,7 @@ from __future__ import annotations
 from html import escape
 from html.parser import HTMLParser
 import re
+import logging
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -65,11 +66,15 @@ def _resource(token, name):
     """No global cache, service credential, public URL or unverified fallback."""
     try:
         data = load_resource(token, name)
-    except (RuntimeError, ValueError, TimeoutError, OSError, KeyError, TypeError):
-        st.error("This resource could not be loaded. Your account is still signed in; retry the resource or contact Reader support.")
+    except (RuntimeError, ValueError, TimeoutError, OSError, KeyError, TypeError) as exc:
+        # Never log assessment content, credentials, or raw HTTP error bodies.
+        logging.getLogger(__name__).warning("Work–Value Loop resource %s failed: %s", name, type(exc).__name__)
+        st.error(f"Could not load {ASSETS[name][0]}. Your account remains signed in.")
+        if st.button("Retry resource", key="wvl_retry_" + name):
+            st.rerun()
         return None
     if data is None:
-        st.warning("Access to this resource could not be verified. Return to your Reader Library and sign in again if required.")
+        st.warning(f"Access to {ASSETS[name][0]} could not be verified. Return to your Reader Library and sign in again if required.")
     return data
 
 
@@ -165,7 +170,7 @@ def render_workspace(session: dict, user: dict):
             st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")
             example = _resource(token, "example")
-            if data and example:
+            if data:
                 try:
                     render_online_workspace(session, user, data, example, view)
                 except (ValueError, UnicodeError, OSError):
@@ -176,8 +181,9 @@ def render_workspace(session: dict, user: dict):
                     st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
                 st.download_button("Download offline workbench (HTML)", data=data, file_name="workbench.html",
                                    mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
-                st.download_button("Download offline example (HTML)", data=example, file_name="synthetic-warranty-example.html",
-                                   mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
+                if example:
+                    st.download_button("Download offline example (HTML)", data=example, file_name="synthetic-warranty-example.html",
+                                       mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
                 st.caption("Offline copies do not support online saving. The member workspace uses your current verified session. Do not enter confidential or personal information without authorization.")
         elif view == "Guide":
             data = _resource(token, "guide")

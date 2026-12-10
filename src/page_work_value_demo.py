@@ -2,9 +2,45 @@
 from __future__ import annotations
 
 import math
+import re
 import streamlit as st
 
 DEFAULTS = {"wvl_volume": 1000, "wvl_baseline": 30.0, "wvl_redesign": 20.0, "wvl_ai": 12.0}
+
+
+ARTICLE_SLUG = "redesigning-work-before-investing-in-enterprise-ai"
+
+
+def split_article_at_hero(document: str) -> tuple[str, str] | None:
+    """Place a native action immediately after the article hero, in both editions."""
+    main = re.search(r"<main(?:\s[^>]*)?>", document, re.I)
+    if main is None:
+        return None
+    section_end = document.find("</section>", main.end())
+    if section_end < 0:
+        return None
+    cut = section_end + len("</section>")
+    if document.find("</main>", main.end()) < cut:
+        return None
+    return document[:cut] + "</main>", main.group(0) + document[cut:]
+
+
+def open_public_demo() -> None:
+    # Native widget callback runs before the next script execution.
+    # No external navigation, frame reload or authentication required.
+    st.query_params.from_dict({"page": "work-value-demo"})
+
+
+def render_article_demo_action() -> None:
+    st.html("""<style>
+    .st-key-wvl_article_action{width:min(1050px,calc(100% - 44px));margin:16px auto 8px;padding:8px 0}
+    .st-key-wvl_article_action button{min-height:48px;background:#17354d!important;color:#fff!important;border:1px solid #17354d!important;font-weight:700}
+    .st-key-wvl_article_action button:hover{background:#254c61!important}
+    </style>""")
+    with st.container(key="wvl_article_action"):
+        st.button("Try the public demonstration", key="wvl_article_demo_open",
+                  on_click=open_public_demo, use_container_width=True)
+        st.caption("Interactive capacity calculator · Public access · No registration required")
 
 
 def capacity_result(volume: int, baseline: float, redesign: float, ai: float) -> dict:

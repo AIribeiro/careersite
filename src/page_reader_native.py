@@ -939,6 +939,13 @@ def _library(session: dict, user: dict) -> None:
         st.error("Your verified account could not be loaded.")
         return
 
+    # Focused native product workspace: verified session and registered profile
+    # already established. No custom browser route or cookie handoff is needed.
+    if str(st.query_params.get("methodology") or "") == "work-value-loop":
+        from page_work_value_member import render_workspace
+        render_workspace(session, user)
+        return
+
     first = str(profile.get("first_name") or "").strip()
     welcome = ("Welcome back, " + first + "." if first else "Welcome to your reader library.")
     st.html(
@@ -1106,40 +1113,10 @@ def _library(session: dict, user: dict) -> None:
         _reader_section_header(
             "DECISION TOOLKITS · INCLUDED WITH YOUR FREE MEMBERSHIP",
             "Work–Value Loop",
-            "Take one business process from a question about AI to a structured decision. Start with the guide or open the workbench to organize your own assessment.",
+            "Take one business process from a question about AI to a structured decision.",
         )
-        st.html("""
-        <style>
-        .wvl-reader-pack{background:#fffdf9;border:1px solid #ded8ce;color:#173149;margin:12px 0 24px;line-height:1.6}
-        .wvl-reader-pack .wvl-reader-top{background:#132d43;color:#fff;padding:clamp(20px,3vw,34px)}
-        .wvl-reader-top small{color:#e2b894;font-weight:800;letter-spacing:.11em}
-        .wvl-reader-pack h3{margin:8px 0 12px;font:500 27px/1.2 Georgia,serif;color:inherit}
-        .wvl-reader-pack p{font-size:14px;line-height:1.65;margin:10px 0}
-        .wvl-reader-pack .wvl-reader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ded8ce}
-        .wvl-reader-pack article{padding:clamp(17px,2.4vw,25px);background:#fffdf9}
-        .wvl-reader-pack article h4{font:500 23px/1.2 Georgia,serif;margin:8px 0;color:#173149}
-        .wvl-reader-pack article small{color:#966242;font-weight:800}
-        .wvl-reader-pack a{color:#173b50;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-        .wvl-reader-top a.wvl-reader-start{display:inline-flex;min-height:44px;align-items:center;background:#e2b894;color:#142b40!important;padding:10px 17px;text-decoration:none}
-        .wvl-reader-pack .wvl-reader-bottom{padding:20px;font-size:13px;color:#526477}
-        @media(max-width:620px),(max-device-width:620px){.wvl-reader-pack .wvl-reader-grid{grid-template-columns:1fr}}
-        </style>
-        <section class="wvl-reader-pack" aria-label="Work–Value Loop complete toolkit">
-          <div class="wvl-reader-top">
-            <small>WORK–VALUE LOOP / VERSION 1.0</small>
-            <h3>Your process decision toolkit</h3>
-            <p>Compare alternatives, record evidence, assess readiness and estimate the business case. Use the same instruments independently or with a team.</p>
-            <a class="wvl-reader-start" href="/methodology/work-value-loop/workbench" target="_self" data-hq-event="wvl_member_workbench">Open the workbench →</a>
-          </div>
-          <div class="wvl-reader-grid">
-            <article><small>01 / LEARN THE METHOD</small><h4>Read the guide</h4><p>Understand the five stages, instruments, decision gates and how to interpret the evidence.</p><a href="/methodology/work-value-loop/guide" target="_self">Read online</a> · <a href="/methodology/work-value-loop/guide-pdf" target="_self">Download PDF</a></article>
-            <article><small>02 / APPLY TO A PROCESS</small><h4>Run an assessment</h4><p>Use the workbench for the five instruments, Work Allocation Matrix, financial scenarios and export.</p><a href="/methodology/work-value-loop/workbench" target="_self">Open assessment tools</a></article>
-            <article><small>03 / WORK WITH A TEAM</small><h4>Facilitate a discussion</h4><p>The workbench includes a 90-minute self-guided workshop. Bring one process, an accountable owner and a measurable outcome.</p><a href="/methodology/work-value-loop/workbench" target="_self">Open the workshop tools</a></article>
-            <article><small>04 / KEEP THE DECISION VISIBLE</small><h4>Print the decision map</h4><p>Use the A4 executive reference in a review meeting and keep the five stages and decision gates in view.</p><a href="/methodology/work-value-loop/decision-map-pdf" target="_self">Download decision map (PDF)</a></article>
-          </div>
-          <div class="wvl-reader-bottom"><p>Your access is included with Reader membership. The workbench saves locally in your browser when permitted. Do not enter confidential or personal information without authorization.</p><p><a href="?page=work-value-loop" target="_self">Product overview</a> · <a href="?page=work-value-demo" target="_self">Public example</a> · <a href="?page=advisory" target="_self">Explore Advisory options</a></p></div>
-        </section>""")
-        st.caption("If a protected resource returns you to sign-in, sign in again before opening it. Individual Advisory requests retain their existing approval rules.")
+        from page_work_value_member import render_entry
+        render_entry()
     with weekly_tab:
         _reader_section_header(
             "WEEKLY AI · EXECUTIVE PERSPECTIVES",

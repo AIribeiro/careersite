@@ -15,6 +15,7 @@ PRODUCT_CSS = """
 .site .wvl-hero .wvl-lede{font-size:clamp(16px,1.7vw,20px);color:#c7d4df;max-width:680px;margin:20px 0}
 .site .wvl-micro{font-size:12px;color:var(--wvl-muted);margin:12px 0 0}
 .site .wvl-hero .wvl-micro{color:#b6c4d2}
+.site .wvl-hero .wvl-sample .wvl-micro{color:#536779}
 .site .wvl-actions{display:flex;flex-wrap:wrap;gap:10px;margin:23px 0 10px;align-items:center}
 .site .wvl-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;background:#193b50;color:#fff!important;text-decoration:none!important;font:750 13px/1.35 Arial,sans-serif;border:1px solid #193b50;text-align:center}
 .site .wvl-link:hover{background:#28556a}

@@ -65,6 +65,28 @@ class MethodologyReaderTests(unittest.IsolatedAsyncioTestCase):
             response = await registered_resource(request(session_cookie()), "guide")
             self.assertEqual(response.status_code, 303)
 
+    def test_postgresql_wrapped_base64_example_loads(self):
+        payload = b"<!doctype html><html>" + b"synthetic exercise " * 200 + b"</html>"
+        row = {"filename":"synthetic-warranty-example.html","media_type":"text/html",
+               "content_b64":base64.encodebytes(payload).decode("ascii"),
+               "sha256":hashlib.sha256(payload).hexdigest()}
+        self.assertIn("\n", row["content_b64"])
+        with patch("methodology_reader_access._request_json", return_value=[row]):
+            self.assertEqual(load_resource("member-token", "example"), payload)
+            row["content_b64"] = row["content_b64"].replace("\n", "\r\n")
+            self.assertEqual(load_resource("member-token", "example"), payload)
+            row["content_b64"] += "!"
+            with self.assertRaises(ValueError):
+                load_resource("member-token", "example")
+
+    def test_normalization_does_not_bypass_integrity(self):
+        payload = b"<!doctype html>synthetic example"
+        row = {"filename":"synthetic-warranty-example.html","media_type":"text/html",
+               "content_b64":base64.encodebytes(payload).decode("ascii"),"sha256":"0"*64}
+        with patch("methodology_reader_access._request_json", return_value=[row]):
+            with self.assertRaisesRegex(ValueError, "integrity"):
+                load_resource("member-token", "example")
+
     async def test_unknown_resource_does_not_query_backend(self):
         with patch("methodology_reader_access._request_json") as query:
             response = await registered_resource(request(session_cookie()), "../secret")

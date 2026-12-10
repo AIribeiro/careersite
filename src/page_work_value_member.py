@@ -31,7 +31,7 @@ def _leave(page="readers"):
     st.query_params.from_dict({"page": page})
 
 
-def _header():
+def _header(*, show_hero=True):
     st.html("""<style>
     .wvl-member-hero{background:#132d43!important;border:1px solid #132d43;padding:clamp(20px,4vw,36px);border-radius:8px;margin:12px 0;color:#fff!important}
     .wvl-member-hero h2,.wvl-member-hero h3{color:#fff!important;font:500 clamp(26px,4vw,36px)/1.2 Georgia,serif!important;margin:10px 0!important}
@@ -41,7 +41,7 @@ def _header():
     .wvl-guide-page{background:#fffdf9!important;color:#173149!important;border:1px solid #ddd7cb;padding:clamp(16px,3vw,26px);margin:10px 0}
     .wvl-guide-page pre{font:400 14px/1.65 system-ui,sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;color:#173149!important;background:transparent!important;margin:0!important}
     @media(max-width:620px),(max-device-width:620px){.st-key-wvl_member_controls [data-testid="stHorizontalBlock"]{flex-direction:column!important;gap:12px!important}.st-key-wvl_member_controls [data-testid="stColumn"]{flex:0 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}}
-    </style><section class="wvl-member-hero"><small>WORK–VALUE LOOP / VERSION 1.0</small><h2>Your process decision toolkit</h2><p>Compare alternatives, record evidence, assess readiness and estimate the business case. Use the same instruments independently or with a team.</p></section>""")
+    </style>""" + ("""<section class="wvl-member-hero"><small>WORK–VALUE LOOP / VERSION 1.0</small><h2>Your process decision toolkit</h2><p>Compare alternatives, record evidence, assess readiness and estimate the business case. Use the same instruments independently or with a team.</p></section>""" if show_hero else ""))
 
 
 def render_entry():
@@ -141,6 +141,7 @@ def render_workspace(session: dict, user: dict):
         st.info("Verify your Reader account to open the toolkit.")
         return
     # The canonical Reader shell already supplies the product header and footer.
+    _header(show_hero=False)
     with st.container(key="wvl_member_controls"):
         st.button("← Back to Reader Library", key="wvl_back_library", on_click=_leave)
         if st.session_state.get(VIEW_KEY) not in VIEWS:

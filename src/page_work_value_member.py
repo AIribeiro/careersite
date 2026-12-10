@@ -11,7 +11,7 @@ import streamlit.components.v1 as components
 from methodology_reader_access import ASSETS, load_resource
 
 VIEW_KEY = "wvl_member_view"
-VIEWS = ("Overview", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
+VIEWS = ("Overview", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
 METHOD = "work-value-loop"
 
 
@@ -46,6 +46,8 @@ def render_entry():
     """Methods collection entry; actions use Streamlit, never private HTTP links."""
     _header()
     with st.container(key="wvl_member_controls"):
+        st.button("Explore the example assessment", key="wvl_entry_example", type="primary", width="stretch", on_click=_open, args=("Example assessment",))
+        st.caption("See a completed fictional industrial warranty assessment before starting your own.")
         st.button("Open the workbench", key="wvl_entry_workbench", type="primary", width="stretch", on_click=_open, args=("Workbench",))
         left, right = st.columns(2)
         with left:
@@ -106,7 +108,7 @@ def workbench_document(data: bytes, view: str) -> str:
     parent cookies, DOM or shared browser storage. Export/import remains local.
     """
     html = data.decode("utf-8")
-    initial = {"Workbench": "Overview", "Assessment": "Assessment", "Workshop": "Workshop"}.get(view)
+    initial = {"Workbench": "Overview", "Assessment": "Assessment", "Workshop": "Workshop", "Example assessment": "Overview"}.get(view)
     if initial is None or "<head>" not in html or "render();\n</script>" not in html:
         raise ValueError("Unexpected workbench format.")
     if not html.lstrip().lower().startswith("<!doctype html>"):
@@ -144,6 +146,8 @@ def render_workspace(session: dict, user: dict):
         view = st.radio("Choose your workspace", VIEWS, horizontal=True, key=VIEW_KEY)
         if view == "Overview":
             st.markdown("### Choose a starting point")
+            st.info("New to the toolkit? Explore the completed synthetic industrial warranty case first. It demonstrates every tool, including why an AI release can be held.")
+            st.button("Explore the example assessment", type="primary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
             with left:
                 st.button("Open the workbench", type="primary", width="stretch", key="wvl_open_workbench", on_click=_open, args=("Workbench",))
@@ -153,6 +157,26 @@ def render_workspace(session: dict, user: dict):
                 st.button("Open workshop tools", width="stretch", key="wvl_open_workshop", on_click=_open, args=("Workshop",))
             st.button("Open PDF downloads", width="stretch", key="wvl_open_downloads", on_click=_open, args=("Downloads",))
             st.caption("The toolkit opens within this Reader session. No additional sign-in or separate subscription is needed.")
+        elif view == "Example assessment":
+            st.html("""<section class="wvl-member-hero"><small>GUIDED EXAMPLE · SYNTHETIC DATA</small><h3>Industrial equipment warranty claims</h3><p>2,400 eligible cases per month. Compare three ways of doing the work, examine the recorded evidence and see why the simulated AI release remains on hold.</p></section>""")
+            st.caption("This is an isolated, editable learning copy, not a real client or an empirical validation study. All evidence, roles, dates and numbers are fictional.")
+            left, right = st.columns(2)
+            with left:
+                st.metric("Estimated released capacity", "560 h/month")
+            with right:
+                st.metric("Recorded simulated proceed gates", "3/5")
+            st.markdown("**Decision:** Hold AI release. The simulated AI cohort falls below the 97% accuracy threshold, two exception scenarios have no confirmed fallback owner, and incremental AI economics are negative before one-time costs. Combined financial results are not incremental AI ROI.")
+            data = _resource(token, "example")
+            if data:
+                try:
+                    document = workbench_document(data, view)
+                except (ValueError, UnicodeError):
+                    st.error("The example assessment could not be prepared.")
+                else:
+                    components.html(document, height=1120, scrolling=True)
+                    st.download_button("Download offline example (HTML)", data=data, file_name="synthetic-warranty-example.html", mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
+            st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
+            st.caption("The example never writes to the regular assessment storage. Export a JSON copy within the example if you want to retain your changes.")
         elif view in ("Workbench", "Assessment", "Workshop"):
             data = _resource(token, "workbench")
             if data:

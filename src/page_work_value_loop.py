@@ -137,13 +137,13 @@ def work_value_loop() -> str:
 <div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_product_library">Get the complete toolkit</a></div>
 <p class="wvl-micro">No account needed for the example. Free Reader membership unlocks the complete toolkit.</p>
 </div>
-<aside class="wvl-sample" aria-label="Illustrative output of the public capacity comparison"><div class="wvl-sample-head"><span>WORK–VALUE LOOP / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
+<aside class="wvl-sample" aria-label="Illustrative output of the interactive assessment case"><div class="wvl-sample-head"><span>WORK–VALUE LOOP / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
 <h2>Warranty claim preparation</h2><p class="wvl-micro">2,400 eligible claims per month</p>
 <div class="wvl-sample-metrics"><div><strong>560 h</strong><span>Estimated monthly capacity released</span></div><div><strong>50%</strong><span>Lower handling time in this scenario</span></div></div>
 <div class="wvl-barline"><span>Current operation</span><b>1,120 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:100%;background:#738398"></span></div>
 <div class="wvl-barline"><span>Redesigned without AI</span><b>760 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:67.86%;background:#2d6d73"></span></div>
 <div class="wvl-barline"><span>Redesigned with AI</span><b>560 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:50%;background:#b17b58"></span></div>
-<div class="wvl-sample-note"><strong>What to examine next</strong><br>About 167 hours come from redesign and 133 from AI. Would the additional AI contribution justify its cost and risk? Capacity is not cash savings.</div>
+<div class="wvl-sample-note"><strong>What to examine next</strong><br>360 hours come from redesign and 200 from AI. The original case still fails release conditions and has negative incremental AI economics. Explore how the decision changes. Capacity is not cash savings.</div>
 </div></aside></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-fit"><div class="container">

@@ -2,6 +2,7 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,7 +92,26 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertIn('RedirectResponse("/?page=work-value-demo", status_code=307', app)
         page = (ROOT / "src/page_work_value_loop.py").read_text()
         self.assertNotIn('href="/methodology/work-value-loop/demo"', page)
-        self.assertIn('href="?page=work-value-demo"', page)
+        from page_work_value_loop import work_value_loop, work_value_feature
+        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("advisory_service_visibility.service_enabled", return_value=False):
+            rendered = work_value_loop()
+        self.assertIn('href="?page=work-value-demo"', rendered)
+        self.assertIn('href="?page=readers&amp;methodology=work-value-loop"', rendered)
+        self.assertIn("New personal requests currently paused", rendered)
+        self.assertNotIn(">Discuss a process</a>", rendered)
+        self.assertIn("Business Value Contract", rendered)
+        self.assertIn("300 h", rendered)
+        self.assertIn("not an empirically validated framework", rendered)
+        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("advisory_service_visibility.service_enabled", return_value=True):
+            available = work_value_loop()
+        self.assertIn(">Discuss a process</a>", available)
+        for origin in ("home", "advisory"):
+            featured = work_value_feature(origin)
+            self.assertIn('href="?page=work-value-loop"', featured)
+            self.assertIn('href="?page=work-value-demo"', featured)
+            self.assertIn("Free Reader membership".lower(), featured.lower())
+        self.assertIn("work_value_feature('home')", (ROOT / "src/page_home.py").read_text())
+        self.assertIn("work_value_feature('advisory')", (ROOT / "src/page_public_services.py").read_text())
 
 
 if __name__ == "__main__":

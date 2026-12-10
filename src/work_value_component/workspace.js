@@ -4,7 +4,7 @@
 const clone=x=>JSON.parse(JSON.stringify(x));
 let personal=null,exampleMode=false,current=null,pending=null,seq=0;
 const panel=$("onlinePanel"),notice=$("onlineStatus"),banner=$("exampleBanner");
-const stateSnapshot=()=>({version:"1.0",...clone(state),example:exampleMode});
+const stateSnapshot=()=>({version:"1.0",...clone(state),tab:state.tab==="Results"?"Overview":state.tab,example:exampleMode});
 function updateCurrent(){
  $("onlineCurrent").textContent=current?"Current saved version: "+current.title+" (revision "+current.revision+")":"This is a new, unsaved online assessment.";
  $("onlineSave").disabled=!!pending||exampleMode;
@@ -13,11 +13,12 @@ function updateCurrent(){
 }
 function status(s){notice.textContent=s}
 function request(action,fields={}){
- if(exampleMode||pending)return;
+ if((exampleMode&&action!=="process")||pending)return false;
  const request_id=onlineConfig.channel+"-"+(++seq)+"-"+Date.now();
  pending={request_id,action};
  updateCurrent();status("Contacting your private online storage…");
  parent.postMessage({type:"wvl-request",channel:onlineConfig.channel,request:{request_id,action,...fields}},"*");
+ return true;
 }
 function list(){request("list")}
 function displayList(items){
@@ -36,11 +37,12 @@ window.addEventListener("message",e=>{
  if(e.source!==parent||!e.data||e.data.type!=="wvl-reply"||e.data.channel!==onlineConfig.channel)return;
  const r=e.data.reply;if(!pending||r.request_id!==pending.request_id)return;
  const action=pending.action;pending=null;updateCurrent();
+ if(["process","retain_result","result_history"].includes(action)){if(typeof window.wvlDecisionResult==="function")window.wvlDecisionResult(action,r);return;}
  if(!r.ok){status(r.message||"Online action failed. Your current work has been retained.");return;}
  if(action==="list"){displayList(r.items||[]);status("Saved assessments refreshed.");return;}
  if(action==="load"){
   if(!valid(r.state)||r.state.example===true){status("Saved data could not be opened safely.");return;}
-  state=clone(r.state);current=r.item;render();updateCurrent();status("Assessment reopened.");return;
+  state=clone(r.state);current=r.item;if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();render();updateCurrent();status("Assessment reopened.");return;
  }
  if(action==="save"){current=r.item;updateCurrent();status("Saved online successfully. Revision "+current.revision+".");list();return;}
  if(action==="delete"){if(current&&current.id===r.deleted){current=null;updateCurrent();}status("Saved copy deleted.");list();}
@@ -54,13 +56,14 @@ function showExample(){
  }else{
   state=personal||defaults();personal=null;exampleMode=false;banner.hidden=true;$("exampleToggle").textContent="Example";
  }
+ if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();
  $("onlineOpen").disabled=exampleMode;$("save").disabled=exampleMode;$("import").disabled=exampleMode;
  $("reset").textContent=exampleMode?"Restore example":"Reset";
  render();updateCurrent();
  $("status").textContent=exampleMode?"Synthetic example only. Your own assessment is kept separately in this workspace.":"Your own assessment is restored. Save online or export before leaving.";
 }
 $("exampleToggle").onclick=showExample;
-$("exampleRestore").onclick=()=>{if(exampleMode&&confirm("Restore the original synthetic example?")){state=clone(onlineConfig.seed);render();}};
+$("exampleRestore").onclick=()=>{if(exampleMode&&confirm("Restore the original synthetic example?")){state=clone(onlineConfig.seed);if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();render();}};
 $("onlineOpen").onclick=()=>{if(exampleMode)return;panel.hidden=!panel.hidden;if(!panel.hidden){updateCurrent();list();}};
 $("onlineClose").onclick=()=>{panel.hidden=true;};
 $("onlineRefresh").onclick=list;
@@ -84,7 +87,7 @@ $("save").onclick=()=>{
 $("reset").onclick=()=>{
  if(pending)return;
  if(exampleMode){$("exampleRestore").click();return;}
- if(confirm("Reset this workspace? Saved online copies are not deleted.")){state=defaults();current=null;render();updateCurrent();$("status").textContent="Blank assessment ready.";}
+ if(confirm("Reset this workspace? Saved online copies are not deleted.")){state=defaults();current=null;if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();render();updateCurrent();$("status").textContent="Blank assessment ready.";}
 };
 $("file").onchange=async e=>{
  try{
@@ -93,9 +96,10 @@ $("file").onchange=async e=>{
   if(file.size>250000)throw Error("Assessment file is too large.");
   const x=JSON.parse(await file.text());
   if(!valid(x)||x.example===true)throw Error("Use a personal assessment JSON, not the synthetic example.");
-  if(confirm("Replace the current workspace with this imported file?")){state=x;current=null;render();updateCurrent();$("status").textContent="Imported a local copy. Save online to create a new record.";}
+  if(confirm("Replace the current workspace with this imported file?")){state=x;current=null;if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();render();updateCurrent();$("status").textContent="Imported a local copy. Save online to create a new record.";}
  }catch(err){$("status").textContent="Import failed: "+err.message;}finally{e.target.value="";}
 };
+window.wvlDecisionBridge={snapshot:stateSnapshot,request,current:()=>current,isExample:()=>exampleMode};
 // Prevent the original in-memory save handler from claiming a cloud save.
 state.tab=onlineConfig.initial;render();updateCurrent();
 if(!onlineConfig.seed){$("exampleToggle").disabled=true;$("exampleToggle").title="Example temporarily unavailable";}

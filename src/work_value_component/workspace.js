@@ -98,4 +98,28 @@ $("file").onchange=async e=>{
 // Prevent the original in-memory save handler from claiming a cloud save.
 state.tab=onlineConfig.initial;render();updateCurrent();
 if(onlineConfig.startExample)showExample();
+// Match the portfolio's outer document scroll rather than a fixed inner pane.
+let lastHeight=0,resizeQueued=false,printing=false;
+function reportHeight(){
+ if(resizeQueued||printing)return;
+ resizeQueued=true;
+ requestAnimationFrame(()=>{
+  resizeQueued=false;if(printing)return;
+  const main=document.querySelector("main"),note=document.querySelector(".wvl-method-note");
+  if(!main)return;
+  const bottom=Math.max(main.getBoundingClientRect().bottom,note?note.getBoundingClientRect().bottom:0);
+  const height=Math.ceil(bottom+window.scrollY+12);
+  if(Number.isFinite(height)&&Math.abs(height-lastHeight)>2){
+   lastHeight=height;parent.postMessage({type:"wvl-height",channel:onlineConfig.channel,height},"*");
+  }
+ });
+}
+if(typeof ResizeObserver!=="undefined"){
+ const observer=new ResizeObserver(reportHeight);
+ for(const node of document.querySelectorAll("main,.wvl-method-note"))observer.observe(node);
+}
+window.addEventListener("resize",reportHeight);
+window.addEventListener("beforeprint",()=>{printing=true;});
+window.addEventListener("afterprint",()=>{printing=false;reportHeight();});
+reportHeight();
 })();

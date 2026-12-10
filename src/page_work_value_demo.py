@@ -200,7 +200,7 @@ def render_work_value_demo():
       .st-key-wvl_demo_content [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}
     }</style>""")
     with st.container(key="wvl_demo_content"):
-        st.html("""<section class="wvl-demo-hero"><small>WORK–VALUE LOOP · INTERACTIVE CASE LAB</small><h2>Would you invest in AI for warranty claims?</h2><p>Explore a complete fictional industrial assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
+        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI for warranty claims?</h2><p>Explore a complete fictional industrial assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
         st.caption("The original evidence is the same synthetic case used in the Reader workbench. What-if changes are hypothetical and stay in this app session. This public preview uses bounded rules, not the full member decision engine.")
         st.markdown("[Read the user handbook](?page=work-value-demo&view=guide) · What the tools do, how to use them and how to interpret the results.")
         controls = st.columns(4)

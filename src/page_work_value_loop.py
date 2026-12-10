@@ -27,6 +27,7 @@ PRODUCT_CSS = """
 .site .wvl-sample-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;background:#e8eeed;border-bottom:1px solid #d5dddd;font:750 11px/1.5 Arial,sans-serif}
 .site .wvl-sample-head span:last-child{font-weight:500;color:#526477;text-align:right}
 .site .wvl-sample-body{padding:clamp(18px,3vw,30px)}
+.site .wvl-sample-context{font-size:14px;line-height:1.6;color:#536779;margin:12px 0 18px;overflow-wrap:anywhere}
 .site .wvl-sample-body h2{font:500 26px/1.2 Georgia,serif;color:#142b40;margin:0 0 8px}
 .site .wvl-sample-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #ddd7cb;border-bottom:1px solid #ddd7cb;padding:18px 0;margin:20px 0}
 .site .wvl-sample-metrics strong{display:block;font:500 clamp(32px,3.8vw,48px)/1 Georgia,serif;color:#173b50}
@@ -140,6 +141,7 @@ def work_value_loop() -> str:
 </div>
 <aside class="wvl-sample" aria-label="Illustrative output of the interactive assessment case"><div class="wvl-sample-head"><span>WORK–VALUE LOOP / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
 <h2>Warranty claim preparation</h2><p class="wvl-micro">2,400 eligible claims per month</p>
+<p class="wvl-sample-context">A fictional industrial equipment manufacturer wants to reduce the time its warranty team spends checking dealer claims and preparing evidence for approval. The case compares simpler forms and rules-based checks with AI-assisted classification and summary drafting. Final claim approval remains with an authorized human.</p>
 <div class="wvl-sample-metrics"><div><strong>560 h</strong><span>Estimated monthly capacity released</span></div><div><strong>50%</strong><span>Lower handling time in this scenario</span></div></div>
 <div class="wvl-barline"><span>Current operation</span><b>1,120 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:100%;background:#738398"></span></div>
 <div class="wvl-barline"><span>Redesigned without AI</span><b>760 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:67.86%;background:#2d6d73"></span></div>

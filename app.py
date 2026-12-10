@@ -587,10 +587,9 @@ async def _work_value_loop(request):
         return await registered_resource(request, resource)
     if resource in {"demo", "demo.html"}:
         return RedirectResponse("/?page=work-value-demo", status_code=307, headers={"Cache-Control": "no-store"})
-    resources = {
-        "": "index.html",
-        "decision-map": "decision-map.html",
-    }
+    if resource in {"", "index.html"}:
+        return RedirectResponse("/?page=work-value-loop", status_code=307, headers={"Cache-Control": "no-store"})
+    resources = {"decision-map": "decision-map.html"}
     name = resources.get(resource)
     if name is None:
         return PlainTextResponse("Resource not found", status_code=404)

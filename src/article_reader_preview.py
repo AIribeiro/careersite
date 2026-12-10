@@ -57,7 +57,7 @@ def _methodology_public_highlight(article) -> str:
         'are permanent benefits of free Reader membership.</p>'
         '<div class="wvl-highlight-links">'
         '<a href="?page=work-value-loop" target="_self" data-hq-event="article_wvl_overview">Explore the methodology</a>'
-        '<a href="/methodology/work-value-loop/demo" target="_self" data-hq-event="article_wvl_demo">Try the public calculator</a>'
+        '<a href="?page=work-value-demo" target="_self" data-hq-event="article_wvl_demo">Try the public calculator</a>'
         '<a href="?page=readers&amp;methodology=work-value-loop" target="_self" data-hq-event="article_wvl_toolkit">Access the full toolkit</a>'
         '</div></section>'
     )

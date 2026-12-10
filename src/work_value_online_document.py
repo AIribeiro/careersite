@@ -26,6 +26,21 @@ def online_document(workbench: bytes, example: bytes, channel: str, view: str) -
     if "<head>" not in html or '<button id="export">' not in html or "render();\n</script>" not in html:
         raise ValueError("Unexpected workbench version.")
     html = html.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
+    # The surrounding authenticated Reader page provides the actual portfolio chrome.
+    # Preserve the original standalone HTML downloads, and retain the methodology note.
+    html = re.sub(r"<header>[\\s\\S]*?</header>", "", html, count=1)
+    html = re.sub(r"<footer>([\\s\\S]*?)</footer>",
+                  r'<aside class="wvl-method-note noprint" aria-label="Methodology limitations">\\1</aside>', html, count=1)
+    html = html.replace("</head>", """<style>
+body{background:#fffdf9}
+main{max-width:none;padding:0 2px 8px}
+.wvl-method-note{font-size:12px;color:#536779;line-height:1.55;border-top:1px solid #ddd7cb;padding:12px 2px;margin:6px 0 0}
+.toolbar button,.tabs button{min-height:44px;font:600 13px/1.35 system-ui,sans-serif}
+.panel,.box{border-color:#ddd7cb}
+[hidden]{display:none!important}
+@media(max-width:700px){main{padding:0 2px 8px}.toolbar input{flex-basis:100%;min-width:0}.toolbar button{min-height:44px}.tabs{padding-bottom:8px}}
+@media print{body{background:white}.wvl-method-note{display:none!important}}
+</style></head>""", 1)
     html = html.replace('<button id="export">', '<button id="exampleToggle">Example</button><button id="export">', 1)
     html = html.replace('<button id="import">', '<button id="onlineOpen" class="primary">Save online</button><button id="import">', 1)
     html = html.replace('<nav class="tabs"', '''

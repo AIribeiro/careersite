@@ -68,7 +68,7 @@ def validate_assessment(data, *, processing=False):
     if "decision_inputs" in data:
         d = data["decision_inputs"]
         flags = {"assurance_confirmed", "model_confirmed", "ai_run_attributed", "finance_verified"}
-        numbers = {"quality_required", "quality_observed", "unowned_exceptions", "redesign_run", "redesign_investment", "ai_investment"}
+        numbers = {"quality_required", "quality_observed", "unowned_exceptions", "redesign_run", "redesign_investment", "ai_investment", "subgroup_required", "subgroup_observed", "critical_misses"}
         if not isinstance(d, dict) or set(d) - flags - numbers:
             raise ValueError("Invalid decision inputs.")
         for k, v in d.items():
@@ -77,8 +77,8 @@ def validate_assessment(data, *, processing=False):
             if k in numbers and v is not None:
                 if type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= 1e15:
                     raise ValueError("Invalid decision measure.")
-                if k.startswith("quality_") and v > 100 or k == "unowned_exceptions" and v != int(v):
-                    raise ValueError("Quality must be 0–100%; exceptions must be a whole number.")
+                if (k.startswith(("quality_", "subgroup_")) and v > 100) or (k in {"unowned_exceptions", "critical_misses"} and v != int(v)):
+                    raise ValueError("Quality must be 0–100%; exceptions and critical events must be whole numbers.")
     if len(json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")) > MAX_BYTES:
         raise ValueError("Assessment exceeds the online storage limit. Export JSON instead.")
     return {**data, "example": data.get("example") is True if processing else False, "project": project.strip()}

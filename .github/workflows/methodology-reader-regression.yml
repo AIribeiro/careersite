@@ -8,6 +8,7 @@ on:
       - 'src/page_work_value_demo.py'
       - 'src/page_work_value_loop.py'
       - 'src/page_work_value_member.py'
+      - 'src/site_reader_shell.py'
       - 'src/work_value_online*.py'
       - 'src/work_value_component/**'
       - 'tests/test_work_value_online.py'

@@ -411,6 +411,7 @@ async def _sitemap(_request):
         (PUBLIC_ORIGIN + "/?page=about", "2026-09-17"),
         (PUBLIC_ORIGIN + "/?page=contact", "2026-09-17"),
         (PUBLIC_ORIGIN + "/?page=advisory", "2026-11-13"),
+        (PUBLIC_ORIGIN + "/methodology/work-value-loop", "2026-12-10"),
         (PUBLIC_ORIGIN + "/?page=privacy", "2026-11-13"),
         (PUBLIC_ORIGIN + "/?page=ai-data-governance", "2026-09-27"),
     ]
@@ -578,6 +579,28 @@ async def _weekly_ai_evergreen_image(_request):
 
 
 
+async def _work_value_loop(request):
+    """Public, self-contained methodology resources; no member or owner data."""
+    resources = {
+        "": "index.html",
+        "workbench": "workbench.html",
+        "guide": "guide.html",
+        "decision-map": "decision-map.html",
+    }
+    resource = str(request.path_params.get("resource", "") or "")
+    name = resources.get(resource)
+    if name is None:
+        return PlainTextResponse("Resource not found", status_code=404)
+    path = ROOT / "static" / "work-value-loop" / name
+    if not path.is_file():
+        return PlainTextResponse("Resource unavailable", status_code=404)
+    return FileResponse(path, media_type="text/html; charset=utf-8", headers={
+        "Cache-Control": "public, max-age=300",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+    })
+
+
 async def _cv_download(request):
     variants = {
         "ats-pdf": ("Jair_Ribeiro_CV_ATS.pdf", "application/pdf"),
@@ -648,6 +671,8 @@ app = App(
     "main.py",
     middleware=[Middleware(_SocialMetadataMiddleware)],
     routes=[
+        Route("/methodology/work-value-loop", _work_value_loop, methods=["GET", "HEAD"]),
+        Route("/methodology/work-value-loop/{resource}", _work_value_loop, methods=["GET", "HEAD"]),
         Route("/cv-download/{variant}", _cv_download, methods=["GET", "HEAD"]),
         Route("/owner-auth/{action}", owner_auth_route, methods=["GET", "POST"]),
         Route("/member-auth/{action}", member_auth_route, methods=["POST"]),

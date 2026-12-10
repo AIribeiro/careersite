@@ -28,9 +28,9 @@ def online_document(workbench: bytes, example: bytes, channel: str, view: str) -
     html = html.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
     # The surrounding authenticated Reader page provides the actual portfolio chrome.
     # Preserve the original standalone HTML downloads, and retain the methodology note.
-    html = re.sub(r"<header>[\\s\\S]*?</header>", "", html, count=1)
-    html = re.sub(r"<footer>([\\s\\S]*?)</footer>",
-                  r'<aside class="wvl-method-note noprint" aria-label="Methodology limitations">\\1</aside>', html, count=1)
+    html = re.sub(r"<header>[\s\S]*?</header>", "", html, count=1)
+    html = re.sub(r"<footer>([\s\S]*?)</footer>",
+                  r'<aside class="wvl-method-note noprint" aria-label="Methodology limitations">\1</aside>', html, count=1)
     html = html.replace("</head>", """<style>
 body{background:#fffdf9}
 main{max-width:none;padding:0 2px 8px}

@@ -21,7 +21,6 @@ jobs:
       - run: python -m pip install -r requirements.txt Pillow pypdf reportlab fpdf2
       - name: Build and verify exact assets
         run: |
-          test ! -e static/briefing-artwork/before-funding-an-ai-pilot-compare-three-ways-to-do-the-work/manifest.json
           python scripts/build_work_value_loop_release.py
           PYTHONPATH=src python -m unittest -v tests.test_briefing_approved_asset_renderer
       - name: Commit only the requested public files

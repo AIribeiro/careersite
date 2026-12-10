@@ -61,8 +61,8 @@ class OnlineTests(unittest.TestCase):
 
     def test_toolbar_and_no_network(self):
         original = ("<!doctype html><html><head></head><body>"
-            '<button id="save">Save locally</button><button id="export">Export assessment</button><button id="import">Import</button>'
-            '<nav class="tabs"></nav><script>'
+            '<header><h1>Standalone</h1></header><main><button id="save">Save locally</button><button id="export">Export assessment</button><button id="import">Import</button>'
+            '<nav class="tabs"></nav></main><footer>Methodology limitations</footer><script>'
             "function save(quiet=true){try{localStorage.setItem(KEY,JSON.stringify(state));$('status').textContent=quiet?'Changes stored in this browser (export for a portable copy).':'Assessment saved in this browser.'}catch(e){$('status').textContent='Local storage unavailable. Export the assessment before closing.'}}"
             "render();\n</script></body></html>")
         demo = "const exampleSeed="+json.dumps({**sample(),"example":True})+";let state=JSON.parse"
@@ -73,6 +73,33 @@ class OnlineTests(unittest.TestCase):
         self.assertIn("connect-src 'none'",result)
         self.assertIn("Privacy and storage",result)
         self.assertIn("personal=clone(state)",result)
+        self.assertNotIn("<header><h1>Standalone",result)
+        self.assertNotIn("<footer>",result)
+        self.assertIn('class="wvl-method-note noprint"',result)
+        self.assertIn("Methodology limitations",result)
+        self.assertIn('type:"wvl-height"',result)
+
+    def test_shared_methodology_portfolio_shell(self):
+        from site_reader_shell import reader_header, reader_footer
+        with patch("site_reader_shell.nav", return_value='<nav class="portfolio-test-menu">Shared navigation</nav>'), patch("site_reader_shell.footer", return_value='<footer class="footer">Shared footer</footer>'):
+            header = reader_header(methodology=True)
+            foot = reader_footer(methodology=True)
+        self.assertIn("portfolio-test-menu", header)
+        self.assertIn("wvl-portfolio-hero", header)
+        self.assertIn("?page=readers", header)
+        self.assertIn("?page=work-value-loop", header)
+        self.assertIn("Shared footer", foot)
+        self.assertIn("?page=privacy", foot)
+        self.assertIn("?page=work-value-demo", foot)
+        self.assertNotIn("YOUR PERSONAL READING SPACE", header)
+
+    def test_height_messages_are_isolated_and_bounded(self):
+        bridge = (ROOT / "src/work_value_component/index.html").read_text()
+        self.assertIn("e.source!==frame.contentWindow", bridge)
+        self.assertIn("e.data.channel!==channel", bridge)
+        self.assertIn("Math.min(24000,Math.max(300", bridge)
+        self.assertIn('host("streamlit:setFrameHeight",{height:currentHeight})', bridge)
+
 
 
 if __name__=="__main__":

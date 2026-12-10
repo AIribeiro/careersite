@@ -56,7 +56,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     .wvl-handbook-intro p{color:#e1ebf2!important;line-height:1.6}
     .wvl-handbook-intro small{color:#efc29c!important;letter-spacing:.08em;font-weight:700}
     .wvl-handbook-nav a{color:#18536c!important;text-decoration:underline}
-    .st-key-wvl_guide_content{min-width:0}
+    .st-key-wvl_guide_content{min-width:0;width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.st-key-wvl_guide_content [data-testid="stMarkdownContainer"]{overflow-wrap:anywhere;line-height:1.65}.st-key-wvl_guide_content button{min-height:44px}
     </style><section class="wvl-handbook-intro"><small>WORK–VALUE LOOP / USER HANDBOOK</small><h2>Understand the method. Make your own decision.</h2><p>Start with the questions that matter to your process. No technical background is required. Read in order or find the chapter you need.</p></section>""")
     st.caption("Handbook "+HANDBOOK["version"]+" · "+HANDBOOK["updated"]+" · Framework "+HANDBOOK["framework_version"]+" · Decision engine "+HANDBOOK["engine_version"])
     query = st.text_input("Find a topic in the handbook", placeholder="For example: payback, exceptions, save online", key=key_prefix+"_search")

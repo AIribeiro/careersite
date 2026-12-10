@@ -603,6 +603,7 @@ def privacy() -> str:
   <a href="#privacy-controller">Responsible contact</a>
   <a href="#privacy-collection">Information and purposes</a>
   <a href="#privacy-providers">Service providers</a>
+  <a href="#privacy-work-value">Online assessments</a>
   <a href="#privacy-storage">Statistics and retention</a>
   <a href="#privacy-rights">Your rights</a>
  </nav>
@@ -620,6 +621,11 @@ def privacy() -> str:
   <section id="privacy-providers"><h2>Service providers</h2>
    <p>The website runs on Streamlit Community Cloud, which hosts apps in the United States. The Supabase database is in an EU region. Authentication, domain and transactional email services and their subprocessors may process information needed for those functions. External links, including LinkedIn, have separate privacy practices.</p>
    <p>Some processing may take place outside the European Economic Area. Supabase describes international transfers and its contractual safeguards in its <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" target="_blank" rel="noopener noreferrer">data-processing agreement</a>. Other provider arrangements may differ. For details relevant to your information, contact <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
+  </section>
+  <section id="privacy-work-value"><h2>Work–Value Loop online assessments</h2>
+   <p>Reader members can choose to save named assessment drafts online, to reopen them on another device. The stored data include your account identifier, project name, instrument responses, evidence text, work allocation, financial assumptions, workshop notes, timestamps and revision number. Only explicit saves are stored; the learning example is separate and is not saved to your account. Local copies and exports are your responsibility.</p>
+   <p>The purpose is to provide the requested private workspace. Supabase row-level access rules limit reader access to their own records. Authorized administrators and service providers may process stored records where necessary for operation, security, support or legal obligations. Online saving does not submit your assessment to Advisory, publish it or subscribe you to marketing. Do not enter personal information, trade secrets or client material without proper authorization and appropriate handling arrangements.</p>
+   <p>You may reopen, export and delete individual saved assessments. Records remain available until deleted or account closure is completed, subject to security and legal requirements. Database backups may retain deleted information temporarily under provider retention policies. Request account-related deletion or other privacy assistance via <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>. The toolkit is not a confidential enterprise document repository.</p>
   </section>
   <section id="privacy-storage"><h2>Statistics, cookies and retention</h2>
    <p>When you visit this portfolio, first-party website analytics record page and publication opens, source and campaign tags, the referring domain where available, clicked links and calls to action, reading and session duration, scroll depth, section exposure, reading interactions, audio milestones, and technical performance. Browser-derived context may include browser and operating-system family, device class, language, timezone, viewport and screen dimensions, network category, orientation and device capability indicators. A randomly generated, temporary per-tab session identifier links events within a visit; it is held in browser session storage. This site does not use advertising trackers or record passwords, authentication codes, private form contents or private message contents as website-analytics events.</p>

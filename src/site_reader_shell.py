@@ -424,7 +424,7 @@ def _portfolio_link(page: str, *, staging: bool) -> str:
     return "?page=" + page
 
 
-def reader_header(*, staging: bool = False) -> str:
+def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
     """Portfolio-native executive library front door; account-aware copy."""
     import streamlit as st
 
@@ -435,6 +435,40 @@ def reader_header(*, staging: bool = False) -> str:
     thinking = _portfolio_link("thinking", staging=staging)
     briefings = _portfolio_link("briefings", staging=staging)
     is_member = isinstance(st.session_state.get("reader_native_session"), dict)
+
+    if methodology:
+        library = _portfolio_link("readers", staging=staging)
+        product = _portfolio_link("work-value-loop", staging=staging)
+        title = "Work–Value Loop"
+        intro = (
+            "Your private process decision workspace. Assess evidence, compare operating "
+            "alternatives and record investment decisions."
+            if is_member else
+            "Try the complete AI process decision toolkit with your free verified Reader account."
+        )
+        return (
+            support_masked_mobile_media(CSS + IMAGE_CSS + READER_SHELL_CSS + """
+<style>
+.reader-shell .reader-hero.wvl-portfolio-hero{padding:30px 0 42px}
+.reader-shell .wvl-portfolio-hero h1{font-size:clamp(34px,4.2vw,54px);max-width:100%}
+.reader-shell .wvl-portfolio-hero .reader-crumb{margin-bottom:15px}
+.reader-shell .wvl-portfolio-hero p.reader-intro{margin:12px 0 0;max-width:85ch}
+.reader-shell .wvl-portfolio-hero .reader-hero-actions{margin-top:16px}
+.st-key-reader_flow:has(.st-key-wvl_member_controls){width:min(1240px,calc(100% - 44px))!important;max-width:1240px!important;margin:-15px auto 42px!important;padding:clamp(16px,2.4vw,32px)!important}
+.st-key-reader_flow:has(.st-key-wvl_member_controls) [data-testid="stCustomComponentV1"]{min-width:0;width:100%}
+@media(max-width:650px){.reader-shell .reader-hero.wvl-portfolio-hero{padding:24px 0 32px}.st-key-reader_flow:has(.st-key-wvl_member_controls){width:calc(100% - 16px)!important;padding:12px!important;margin:-8px auto 28px!important}}
+</style>""")
+            + '<div class="site reader-shell">' + top
+            + '<header class="pagehero reader-hero wvl-portfolio-hero" data-analytics-section="wvl-member-hero"><div class="container">'
+            + '<nav class="reader-crumb" aria-label="Breadcrumb">'
+            + f'<a href="{library}" target="_self">Reader Library</a><span aria-hidden="true">/</span>'
+            + f'<a href="{product}" target="_self">Work–Value Loop product</a><span aria-hidden="true">/</span>'
+            + '<span aria-current="page">Workspace</span></nav>'
+            + '<span class="reader-hero-kicker">AI PROCESS DECISION TOOLKIT · BY JAIR RIBEIRO</span>'
+            + '<h1>' + title + '</h1><p class="reader-intro">' + intro + '</p>'
+            + ('<div class="reader-hero-actions"><a class="reader-hero-join" href="#reader-access">Open workspace ↓</a></div>' if not is_member else '')
+            + '</div></header></div>'
+        )
 
     if is_member:
         headline = "Your reading, in one place."
@@ -508,7 +542,7 @@ def reader_header(*, staging: bool = False) -> str:
     )
 
 
-def reader_footer() -> str:
+def reader_footer(*, methodology: bool = False) -> str:
     support = (
         '<div class="reader-account-help" role="note">'
         'Need help with your reader account or available downloads? '
@@ -516,5 +550,5 @@ def reader_footer() -> str:
         '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
         '</div>'
     )
-    return ('<div class="site reader-shell-footer">' + portfolio_next_navigation("readers")
+    return ('<div class="site reader-shell-footer">' + portfolio_next_navigation("work-value-loop" if methodology else "readers")
             + support + footer() + '</div>')

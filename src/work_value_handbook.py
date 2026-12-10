@@ -46,7 +46,7 @@ def handbook_html():
     sources = "".join(f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>' for label,url in HANDBOOK["sources"])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(HANDBOOK['title'])}</title><style>
     *{{box-sizing:border-box}}html{{scroll-behavior:auto}}body{{margin:0;background:#f6f3ed;color:#173149;font:17px/1.68 system-ui,sans-serif}}main{{max-width:860px;margin:auto;padding:clamp(16px,5vw,56px)}}header{{background:#132d43;color:#fff;padding:clamp(20px,5vw,44px);border-bottom:4px solid #b17b58}}header p{{color:#e1ebf2}}h1,h2{{font-family:Georgia,serif;font-weight:500;line-height:1.2}}h1{{font-size:clamp(32px,6vw,48px)}}h2{{font-size:clamp(26px,4vw,36px)}}h3{{font-size:1.15rem;line-height:1.4;margin-top:1.8rem}}section,nav{{background:#fffdf9;border:1px solid #ddd7cb;padding:clamp(18px,4vw,36px);margin:18px 0;overflow-wrap:anywhere}}a{{color:#18536c;text-decoration:underline;text-underline-offset:.18em}}a:focus-visible{{outline:3px solid #a36b48;outline-offset:4px}}li{{margin:.55em 0}}.back{{font-size:.875rem}}small{{font-size:.8rem}}@media print{{body{{background:#fff;color:#111;font-size:11pt}}main{{max-width:none;padding:0}}header{{background:#fff;color:#111;border-bottom:1px solid #555;padding:0}}header p{{color:#111}}section,nav{{background:#fff;border:0;padding:0}}section{{break-before:page}}h2,h3{{break-after:avoid}}.back{{display:none}}a{{color:#111}}@page{{margin:17mm}}}}
-    </style></head><body><main><header><small>JAIR RIBEIRO · ENTERPRISE AI METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>What it does, why it matters, when to use it and how to make a decision.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header><nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
+    </style></head><body><main><header><small>JAIR RIBEIRO · WORK–VALUE LOOP METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>What it does, why it matters, when to use it and how to make a decision.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header><nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
 
 
 def render_handbook(*, member=False, key_prefix="wvl_guide"):
@@ -57,7 +57,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     .wvl-handbook-intro small{color:#efc29c!important;letter-spacing:.08em;font-weight:700}
     .wvl-handbook-nav a{color:#18536c!important;text-decoration:underline}
     .st-key-wvl_guide_content{min-width:0;width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.st-key-wvl_guide_content [data-testid="stMarkdownContainer"]{overflow-wrap:anywhere;line-height:1.65}.st-key-wvl_guide_content button{min-height:44px}
-    </style><section class="wvl-handbook-intro"><small>WORK–VALUE LOOP / USER HANDBOOK</small><h2>Understand the method. Make your own decision.</h2><p>Start with the questions that matter to your process. No technical background is required. Read in order or find the chapter you need.</p></section>""")
+    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Understand the method. Make your own decision.</h2><p>Start with the questions that matter to your process. No technical background is required. Read in order or find the chapter you need.</p></section>""")
     st.caption("Handbook "+HANDBOOK["version"]+" · "+HANDBOOK["updated"]+" · Framework "+HANDBOOK["framework_version"]+" · Decision engine "+HANDBOOK["engine_version"])
     query = st.text_input("Find a topic in the handbook", placeholder="For example: payback, exceptions, save online", key=key_prefix+"_search")
     matches = search_chapters(query)
@@ -76,7 +76,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
                 st.markdown(f"[{label}]({url})")
     st.divider()
     st.download_button("Download the complete handbook (HTML)", handbook_html().encode("utf-8"),
-                       file_name="Work_Value_Loop_User_Handbook.html", mime="text/html",
+                       file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html",
                        key=key_prefix+"_download", on_click="ignore", width="stretch")
     st.caption("Open the downloaded handbook in your browser. It works offline and can be printed or saved as PDF using your browser's print menu.")
     if not member:

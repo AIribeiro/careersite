@@ -387,7 +387,7 @@ def _destinations_for(page: str) -> tuple[Destination, ...]:
 
 _CARDS.update({
     "work-value-loop": ("Decision-support product", "AI Decision Studio", "Explore the Work–Value Loop methodology and its decision instruments.", "Explore AI Decision Studio"),
-    "work-value-demo": ("Public case lab", "Challenge a complete assessment", "Explore the property maintenance example and change its evidence, controls and economics.", "Explore the interactive case"),
+    "work-value-demo": ("Public case lab", "Challenge a complete assessment", "Explore the vehicle turnaround example and change its evidence, controls and economics.", "Explore the interactive case"),
 })
 _PAGE_ROUTES.update({
     "work-value-loop": ("work-value-demo", "readers", "advisory"),

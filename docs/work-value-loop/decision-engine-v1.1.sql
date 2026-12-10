@@ -117,7 +117,7 @@ begin
   findings:=findings||jsonb_build_array(jsonb_build_object('code','Q06','priority','P0','title','Adverse release evidence in narrative requires reconciliation','evidence',left(narrative,500),'basis','Conservative phrase detection; not semantic verification'));
   actions:=actions||jsonb_build_array(jsonb_build_object('priority','P0','title','Reconcile adverse release evidence','owner','Release authority / control owner','action','Resolve the adverse findings, obtain comparable subgroup and exception evidence and reconcile the release decision with the actual test record.','when','Before release'));
  end if;
- for phrase_pair in select regexp_matches(narrative,'(?:cohort|subgroup|group)[^.;%]{0,80}([0-9]+(?:[.][0-9]+)?)[[:space:]]*%[[:space:]]*(?:vs[.]?|versus|against)[[:space:]]*([0-9]+(?:[.][0-9]+)?)[[:space:]]*%','g') loop
+ for phrase_pair in select regexp_matches(narrative,'(?:cohort|subgroup|group)[^.;%]{0,80}?([0-9]+(?:[.][0-9]+)?)[[:space:]]*%[[:space:]]*(?:vs[.]?|versus|against)[[:space:]]*([0-9]+(?:[.][0-9]+)?)[[:space:]]*%','g') loop
   if phrase_pair[1]::numeric<phrase_pair[2]::numeric then
    quality_block:=true;
    findings:=findings||jsonb_build_array(jsonb_build_object('code','Q07','priority','P0','title','Narrative subgroup comparison indicates a shortfall','evidence',phrase_pair[1]||'% vs '||phrase_pair[2]||'%','basis','Extracted comparison; confirm cohort, direction and threshold'));

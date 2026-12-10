@@ -191,7 +191,10 @@ if not st.query_params.get("token_hash"):
 # through the portfolio's HTML cards, header and footer. Ordinary HTML links
 # create new sessions and would otherwise require email authentication again.
 # Only mount this first-party navigation bridge for an existing Auth session.
-if isinstance(st.session_state.get("reader_native_session"), dict):
+# The public Work–Value Loop journey also uses in-session links: the
+# branded forwarding frame must not reload the outer website for a demo.
+WVL_ARTICLE = PAGE == "thinking" and str(ARTICLE_QUERY) == "redesigning-work-before-investing-in-enterprise-ai"
+if isinstance(st.session_state.get("reader_native_session"), dict) or WVL_ARTICLE or PAGE in {"work-value-loop", "work-value-demo"}:
     from site_reader_navigation import mount_reader_navigation
     mount_reader_navigation()
 
@@ -468,6 +471,17 @@ else:
         st.html(shared_styles + '<div class="site">' + demo_reading + '</div>')
         render_public_market_demo_download()
         st.html('<div class="site">' + demo_closing + '</div>')
+    elif WVL_ARTICLE and CMS_ARTICLE_META is not None:
+        from page_work_value_demo import split_article_at_hero, render_article_demo_action
+        article_parts = split_article_at_hero(responsive_document)
+        if article_parts:
+            opening, remaining = article_parts
+            st.html(shared_styles + '<div class="site">' + opening + '</div>')
+            render_article_demo_action()
+            st.html('<div class="site">' + remaining + '</div>')
+        else:
+            st.html(shared_styles + '<div class="site">' + responsive_document + '</div>')
+            render_article_demo_action()
     else:
         st.html(shared_styles + '<div class="site">' + responsive_document + '</div>')
     # Compensate for mobile devices whose masking-provider frame is ~980px wide.

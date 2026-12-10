@@ -485,6 +485,19 @@ def advisory() -> str:
  </div>
 </section>
 
+<section class="service-section service-section--white" id="work-value-loop" aria-labelledby="work-value-loop-title" data-analytics-section="advisory-work-value-loop">
+ <div class="container">
+  <div class="service-section-header">
+   <div><p class="service-eyebrow">Public methodology · Jair Ribeiro</p><h2 id="work-value-loop-title">The Enterprise AI Work–Value Loop</h2></div>
+   <p>Redesign one business process, compare alternatives with and without AI, and establish the evidence for responsible deployment and realized business value.</p>
+  </div>
+  <div class="service-grid">
+   <article class="service-card"><span>Methodology and executive tools</span><h3>From outcome to realized value</h3><p>Five stages, five management instruments and explicit investment decisions. Explore the guide, interactive workbench and printable executive decision map. Proposed methodology; empirical validation remains pending.</p><div class="advisory-actions"><a class="advisory-button" href="/methodology/work-value-loop" target="_self">Explore the methodology →</a></div></article>
+   <article class="service-card"><span>Independent public resource</span><h3>Compare the work, not just the technology</h3><p>The local-browser workbench documents evidence, task allocation, financial assumptions and decision gates. No Advisory membership is required for these public educational tools. Existing individual advice and service approval conditions remain unchanged.</p><div class="advisory-actions"><a class="advisory-button" href="/methodology/work-value-loop/workbench" target="_self">Open the workbench →</a></div></article>
+  </div>
+ </div>
+</section>
+
 <section class="service-section service-section--white" id="advisory-focus" data-analytics-section="advisory-focus">
  <div class="container">
   <p class="service-eyebrow">Where I contribute</p>

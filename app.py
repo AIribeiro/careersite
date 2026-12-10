@@ -585,10 +585,11 @@ async def _work_value_loop(request):
     resource = str(request.path_params.get("resource", "") or "")
     if resource in ASSETS or resource in ALIASES:
         return await registered_resource(request, resource)
+    if resource in {"demo", "demo.html"}:
+        return RedirectResponse("/?page=work-value-demo", status_code=307, headers={"Cache-Control": "no-store"})
     resources = {
         "": "index.html",
         "decision-map": "decision-map.html",
-        "demo": "demo.html",
     }
     name = resources.get(resource)
     if name is None:

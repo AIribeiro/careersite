@@ -17,6 +17,52 @@ from article_reader_video import render_article_video
 from thinking_core import THINKING_CSS
 
 
+def _methodology_public_highlight(article) -> str:
+    """Expose only the approved public methodology introduction and entry points.
+
+    The regular bounded opening remains plain text; never render restricted
+    CMS body HTML or derive arbitrary links from it.
+    """
+    if str(getattr(article, "slug", "") or "") != "redesigning-work-before-investing-in-enterprise-ai":
+        return ""
+    return (
+        '<style>.site .article-methodology-highlight{margin:28px 0 20px;'
+        'padding:clamp(20px,3vw,34px);background:#fffdf8;border:1px solid #ded7cb;'
+        'border-left:4px solid #b17b58;color:#173149}'
+        '.site .article-methodology-highlight .wvl-highlight-label{display:block;'
+        'font:800 11px/1.5 Arial,sans-serif;letter-spacing:.13em;color:#915f42}'
+        '.site .article-methodology-highlight h2{font:500 clamp(26px,3vw,36px)/1.2 Georgia,serif;'
+        'margin:10px 0 12px;color:#173149}'
+        '.site .article-methodology-highlight p{font:400 16px/1.7 Arial,sans-serif;'
+        'margin:10px 0;color:#435769}'
+        '.site .article-methodology-highlight .wvl-highlight-links{display:flex;'
+        'flex-wrap:wrap;gap:12px;margin:20px 0 0}'
+        '.site .article-methodology-highlight a{display:inline-flex;align-items:center;'
+        'min-height:44px;padding:10px 15px;border:1px solid #17354d;'
+        'color:#17354d!important;font:700 13px/1.5 Arial,sans-serif;'
+        'text-decoration:none!important}'
+        '.site .article-methodology-highlight a:first-child{background:#17354d;color:#fff!important}'
+        '.site .article-methodology-highlight a:focus-visible{outline:3px solid #b17b58;outline-offset:3px}'
+        '@media(max-width:600px){.site .article-methodology-highlight a{width:100%;justify-content:center}}</style>'
+        '<section class="article-methodology-highlight" aria-labelledby="wvl-public-title" '
+        'data-analytics-section="article-work-value-loop">'
+        '<span class="wvl-highlight-label">SIGNATURE METHODOLOGY · JAIR RIBEIRO</span>'
+        '<h2 id="wvl-public-title">The Enterprise AI Work–Value Loop</h2>'
+        '<p>A proposed five-stage decision methodology for redesigning business processes, '
+        'governing intelligence and realizing business value. Frame the outcome, Diagnose the system, '
+        'Reconstruct the work, Prove the operation and Realize the value. '
+        'The framework has not yet been empirically validated as a complete methodology.</p>'
+        '<p>Explore the framework and capacity demonstration without registering. '
+        'The complete guide, interactive workbench and downloadable decision instruments '
+        'are permanent benefits of free Reader membership.</p>'
+        '<div class="wvl-highlight-links">'
+        '<a href="?page=work-value-loop" target="_self" data-hq-event="article_wvl_overview">Explore the methodology</a>'
+        '<a href="/methodology/work-value-loop/demo" target="_self" data-hq-event="article_wvl_demo">Try the public calculator</a>'
+        '<a href="?page=readers&amp;methodology=work-value-loop" target="_self" data-hq-event="article_wvl_toolkit">Access the full toolkit</a>'
+        '</div></section>'
+    )
+
+
 def render_public_article_preview(article, read_metadata: str = "") -> str:
     slug = quote(str(article.slug or ""), safe="")
     title = escape(str(article.title or "Article"))
@@ -109,6 +155,7 @@ def render_public_article_preview(article, read_metadata: str = "") -> str:
         '<strong>Inside the full article</strong>' + inside
         + '<p>Register for free to read the full article.</p>'
         '</aside></div>'
+        + _methodology_public_highlight(article)
         + reader_access_invitation("article", destination,
             section="article-reader-free-access",
             register_event="article_unlock_register",

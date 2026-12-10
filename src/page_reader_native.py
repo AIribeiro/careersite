@@ -1091,12 +1091,34 @@ def _library(session: dict, user: dict) -> None:
     st.caption("Choose a collection below. Your membership stays active as you explore.")
     st.html(
         '<div class="reader-tab-hint"><strong>YOUR COLLECTIONS</strong>'
-        '<span>Swipe to see all six sections →</span></div>'
+        '<span>Swipe to see all seven sections →</span></div>'
     )
 
-    all_tab, articles_tab, weekly_tab, saved_tab, pdf_tab, profile_tab = st.tabs([
-        "All briefings", "Articles", "Weekly AI", "Saved", "My PDFs", "My profile",
-    ])
+    collections = ["All briefings", "Articles", "Weekly AI", "Methods", "Saved", "My PDFs", "My profile"]
+    if str(st.query_params.get("methodology") or "") == "work-value-loop":
+        collections.remove("Methods")
+        collections.insert(0, "Methods")
+    tabs = dict(zip(collections, st.tabs(collections)))
+    all_tab, articles_tab, weekly_tab, methods_tab, saved_tab, pdf_tab, profile_tab = (
+        tabs[label] for label in ("All briefings", "Articles", "Weekly AI", "Methods", "Saved", "My PDFs", "My profile")
+    )
+    with methods_tab:
+        _reader_section_header(
+            "SIGNATURE METHODOLOGIES · REGISTERED READER RESOURCES",
+            "Enterprise AI Work–Value Loop",
+            "Version 1.0 · Permanent free Reader access. Apply the five-stage methodology using the complete guide, interactive assessment and decision instruments.",
+        )
+        st.html("""
+        <section style="border:1px solid #ded8ce;background:#faf7f1;padding:20px;margin:12px 0;color:#173149;line-height:1.6">
+          <h3 style="margin:0 0 12px;font:500 24px/1.2 Georgia,serif">Your complete toolkit</h3>
+          <p><a href="/methodology/work-value-loop/guide" target="_self"><strong>Read the full methodology guide →</strong></a><br>Detailed stages, decision gates, measures and application guidance.</p>
+          <p><a href="/methodology/work-value-loop/guide-pdf" target="_self"><strong>Download the methodology guide (PDF) →</strong></a></p>
+          <p><a href="/methodology/work-value-loop/workbench" target="_self"><strong>Open the interactive executive workbench →</strong></a><br>Five management instruments, Work Allocation Matrix, advanced value calculator, assessment export and self-guided workshop.</p>
+          <p><a href="/methodology/work-value-loop/decision-map-pdf" target="_self"><strong>Download the executive decision map (A4 PDF) →</strong></a></p>
+          <p style="font-size:13px;color:#526477">These resources require an active verified Reader session. The workbench saves locally in your browser when permitted. Do not enter confidential or personal information without authorization. Individual Advisory requests retain their existing approval rules.</p>
+          <p><a href="?page=work-value-loop" target="_self">Public methodology overview</a></p>
+        </section>""")
+        st.caption("If a resource returns you to sign-in, your browser may not be retaining the first-party member cookie. Sign in again before opening it.")
     with weekly_tab:
         _reader_section_header(
             "WEEKLY AI · EXECUTIVE PERSPECTIVES",

@@ -26,6 +26,8 @@ class DocumentParser(HTMLParser):
 
 class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
+        self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
+        self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
         self.assertEqual(len(CHAPTERS),15)
         self.assertEqual(len({c["id"] for c in CHAPTERS}),15)
         doc = handbook_html()
@@ -72,6 +74,9 @@ class HandbookTests(unittest.TestCase):
         member=(ROOT/"src/page_work_value_member.py").read_text()
         demo=(ROOT/"src/page_work_value_demo.py").read_text()
         self.assertIn("?page=work-value-demo&amp;view=guide",public)
+        self.assertIn("AI Decision Studio",public)
+        self.assertIn("AI DECISION STUDIO",demo)
+        self.assertIn("AI_Decision_Studio_User_Handbook.html",member)
         self.assertIn("render_handbook(member=True",member)
         self.assertIn("handbook_html()",member)
         self.assertIn('render_handbook(key_prefix="wvl_public_handbook")',demo)

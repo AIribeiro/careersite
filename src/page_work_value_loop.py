@@ -97,8 +97,8 @@ def work_value_feature(origin: str = "home") -> str:
 <div class="wvl-feature-shell"><div>
 <span class="wvl-kicker">Featured decision toolkit · By Jair Ribeiro</span>
 <h2>Work–Value Loop</h2>
-<p class="wvl-feature-copy">Considering AI for a business process? Compare what a better workflow could achieve on its own with what AI could add. Use a public example, then bring the complete toolkit to your own process.</p>
-<div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore the toolkit</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Try an example</a></div>
+<p class="wvl-feature-copy">Considering AI for a business process? Compare what a better workflow could achieve on its own with what AI could add. Explore a completed industrial case, challenge its assumptions and see the decision change. Then bring the complete toolkit to your own process.</p>
+<div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore the toolkit</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Explore the interactive case</a></div>
 <p class="wvl-micro">Public example · Full toolkit included with free Reader membership</p>
 </div><div class="wvl-feature-outcome">
 <span>Designed for process owners and AI leaders</span><strong>One process. Three alternatives. A clearer investment decision.</strong>
@@ -134,15 +134,15 @@ def work_value_loop() -> str:
 <p class="wvl-name">Enterprise AI Work–Value Loop</p>
 <h1>Know what AI should change before you invest in it.</h1>
 <p class="wvl-lede">Take one business process. Compare the work you do today, what a better workflow could achieve and what AI might add. Build an investment decision around evidence rather than a promising pilot.</p>
-<div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Try an example</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_product_library">Get the complete toolkit</a></div>
+<div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_product_library">Get the complete toolkit</a></div>
 <p class="wvl-micro">No account needed for the example. Free Reader membership unlocks the complete toolkit.</p>
 </div>
 <aside class="wvl-sample" aria-label="Illustrative output of the public capacity comparison"><div class="wvl-sample-head"><span>WORK–VALUE LOOP / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
-<h2>Warranty claim preparation</h2><p class="wvl-micro">1,000 comparable claims per month</p>
-<div class="wvl-sample-metrics"><div><strong>300 h</strong><span>Estimated monthly capacity released</span></div><div><strong>60%</strong><span>Lower handling time in this scenario</span></div></div>
-<div class="wvl-barline"><span>Current operation</span><b>500 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:100%;background:#738398"></span></div>
-<div class="wvl-barline"><span>Redesigned without AI</span><b>333.3 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:66.67%;background:#2d6d73"></span></div>
-<div class="wvl-barline"><span>Redesigned with AI</span><b>200 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:40%;background:#b17b58"></span></div>
+<h2>Warranty claim preparation</h2><p class="wvl-micro">2,400 eligible claims per month</p>
+<div class="wvl-sample-metrics"><div><strong>560 h</strong><span>Estimated monthly capacity released</span></div><div><strong>50%</strong><span>Lower handling time in this scenario</span></div></div>
+<div class="wvl-barline"><span>Current operation</span><b>1,120 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:100%;background:#738398"></span></div>
+<div class="wvl-barline"><span>Redesigned without AI</span><b>760 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:67.86%;background:#2d6d73"></span></div>
+<div class="wvl-barline"><span>Redesigned with AI</span><b>560 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:50%;background:#b17b58"></span></div>
 <div class="wvl-sample-note"><strong>What to examine next</strong><br>About 167 hours come from redesign and 133 from AI. Would the additional AI contribution justify its cost and risk? Capacity is not cash savings.</div>
 </div></aside></div></section>
 
@@ -152,7 +152,7 @@ def work_value_loop() -> str:
 
 <section class="wvl-section" data-analytics-section="wvl-product-offer"><div class="container"><span class="wvl-kicker">Choose how to use it</span><h2>Start with an example. Continue at your own pace.</h2><p class="wvl-intro">The same methodology supports three levels of involvement, depending on the decision you are facing.</p>
 <div class="wvl-modes">
-<article class="wvl-mode"><span class="wvl-mode-access">01 / Open access · No account</span><h3>Explore</h3><p>Get a feel for the method before committing to a full assessment.</p><ul><li>Interactive comparison of three workflows</li><li>Public five-stage framework and decision map</li><li>Illustrative capacity estimate</li></ul><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_offer_explore">Try an example</a></article>
+<article class="wvl-mode"><span class="wvl-mode-access">01 / Open access · No account</span><h3>Explore</h3><p>Get a feel for the method before committing to a full assessment.</p><ul><li>Explore all five instruments in a completed fictional assessment</li><li>Change work allocation, quality and financial assumptions</li><li>See the decision and actions respond to your scenario</li></ul><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_offer_explore">Explore the interactive case</a></article>
 <article class="wvl-mode"><span class="wvl-mode-access">02 / Free Reader membership</span><h3>Apply</h3><p>Work through a process independently or with your team.</p><ul><li>Complete guide and executive workbench</li><li>Five editable management instruments</li><li>Work allocation, financial scenarios and export</li><li>Private online assessments, reopened across devices</li><li>Decision engine, prioritized actions and versioned results</li><li>90-minute self-guided workshop and printable resources</li></ul><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Get the complete toolkit</a></article>
 <article class="wvl-mode"><span class="wvl-mode-access">03 / {advisory_status}</span><h3>Work with Jair</h3><p>For a real decision where an independent senior perspective could help.</p><ul><li>Describe one business process and its decision</li><li>Review the options and evidence gaps together if selected</li><li>Agree scope, information boundaries and the next step</li></ul>{advisory_cta}</article>
 </div><p class="wvl-micro">No payment or separate subscription is required for the Reader toolkit. Advisory is a distinct, selective service; membership does not guarantee a personal session.</p></div></section>
@@ -165,5 +165,5 @@ def work_value_loop() -> str:
 <details><summary>Is this a software subscription or a consulting engagement?</summary><p>The Work–Value Loop is a self-guided decision toolkit and proposed methodology. You can try the example publicly, use the complete toolkit with a free Reader account, and separately explore selective personal Advisory. It is not a hosted enterprise process-management platform.</p></details>
 <details><summary>Do I need to share company data?</summary><p>No. Use hypothetical figures in the public example. The example runs in the current app session. The member workbench can export JSON, save a local copy and, when you explicitly choose Save online, keep private named assessments under your verified Reader account so you can reopen them on another device. Online saving is optional. Do not enter confidential or personal information without authorization. See the portfolio privacy notice for storage and deletion details. Individual Advisory requests follow the existing privacy and approval rules.</p></details>
 <details><summary>Is the methodology validated?</summary><p>This is version 1.0 of a proposed methodology, not an empirically validated framework or a guarantee of savings. It draws on <a href="https://www.lean.org/explore-lean/what-is-lean/">Lean practice</a>, <a href="https://asq.org/quality-resources/dmaic">DMAIC</a> and <a href="https://airc.nist.gov/airmf-resources/airmf/">NIST AI risk-management guidance</a>. Development was prompted by a LinkedIn discussion by Sergei Krasulya about engineering process redesign. Developed with AI assistance for Jair Ribeiro.</p></details>
-</div><div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_footer_demo">Try an example</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_footer_library">Open the Reader toolkit</a></div></div></section>
+</div><div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_footer_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_footer_library">Open the Reader toolkit</a></div></div></section>
 </main>""" + footer()

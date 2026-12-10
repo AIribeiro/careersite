@@ -142,7 +142,7 @@ TITLES = {
     "cv": "Contact & CV | Jair Ribeiro",
     "advisory": "Executive AI & Data Advisory | Jair Ribeiro",
     "work-value-loop": "Enterprise AI Work–Value Loop | Jair Ribeiro",
-    "work-value-demo": "Work–Value Loop | Public Capacity Demonstration | Jair Ribeiro",
+    "work-value-demo": "Work–Value Loop | Interactive Case Lab | Jair Ribeiro",
     "advisory-access": "Executive Advisory Account | Jair Ribeiro",
     "advisory-scorecard": "AI Portfolio Prioritization Scorecard | Jair Ribeiro",
     "advisory-rollout": "Enterprise AI Rollout Readiness Advisor | Jair Ribeiro",

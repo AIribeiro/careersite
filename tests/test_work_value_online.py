@@ -87,7 +87,7 @@ class OnlineTests(unittest.TestCase):
         with patch("work_value_online._request_json", return_value=[]) as req:
             self.assertEqual(perform("reader-token", {"action":"result_history","id":ID})["results"],[])
             self.assertIn("assessment_id=eq."+ID, req.call_args.args[1])
-        for bad in ({"quality_required":101},{"unowned_exceptions":1.5},{"model_confirmed":"true"},{"redesign_run":-1},{"unexpected":1}):
+        for bad in ({"quality_required":101},{"unowned_exceptions":1.5},{"subgroup_required":101},{"subgroup_observed":-1},{"critical_misses":1.5},{"model_confirmed":"true"},{"redesign_run":-1},{"unexpected":1}):
             with self.assertRaises(ValueError):
                 validate_assessment({**state,"decision_inputs":bad})
 
@@ -112,6 +112,9 @@ class OnlineTests(unittest.TestCase):
         self.assertIn('type:"wvl-height"',result)
         self.assertIn("window.wvlRenderResults",result)
         self.assertIn("Process assessment",result)
+        self.assertIn("subgroup_observed",result)
+        self.assertIn("combined_full_first_year_net",result)
+        self.assertNotIn("Legacy combined illustration:",result)
         self.assertIn("Retain result for saved revision",result)
         self.assertIn("No external model",result)
         fallback = online_document(original.encode(), None, "test-channel", "Example assessment")

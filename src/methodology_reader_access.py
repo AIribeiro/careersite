@@ -23,6 +23,7 @@ from site_member_http_auth import (
 READER_URL = "/?page=readers&methodology=work-value-loop"
 ASSETS = {
     "workbench": ("workbench.html", "text/html"),
+    "example": ("synthetic-warranty-example.html", "text/html"),
     "guide": ("guide.html", "text/html"),
     "guide-pdf": ("methodology-guide.pdf", "application/pdf"),
     "decision-map-pdf": ("decision-map.pdf", "application/pdf"),

@@ -144,7 +144,7 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertNotIn(">Discuss a process</a>", rendered)
         self.assertIn("Business Value Contract", rendered)
         self.assertIn("480 h", rendered)
-        self.assertIn("Commercial property maintenance coordination",rendered)
+        self.assertIn("Multi-brand rental vehicle turnaround",rendered)
         self.assertNotIn("warranty",rendered.casefold())
         self.assertIn("not an empirically validated framework", rendered)
         with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("advisory_service_visibility.service_enabled", return_value=True):

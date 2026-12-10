@@ -85,6 +85,7 @@ PRODUCT_CSS = """
 """
 
 DEMO = '?page=work-value-demo'
+HANDBOOK = '?page=work-value-demo&amp;view=guide'
 PRODUCT = '?page=work-value-loop'
 LIBRARY = '?page=readers&amp;methodology=work-value-loop'
 
@@ -98,7 +99,7 @@ def work_value_feature(origin: str = "home") -> str:
 <span class="wvl-kicker">Featured decision toolkit · By Jair Ribeiro</span>
 <h2>Work–Value Loop</h2>
 <p class="wvl-feature-copy">Considering AI for a business process? Compare what a better workflow could achieve on its own with what AI could add. Explore a completed industrial case, challenge its assumptions and see the decision change. Then bring the complete toolkit to your own process.</p>
-<div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore the toolkit</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Explore the interactive case</a></div>
+<div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore the toolkit</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
 <p class="wvl-micro">Public example · Full toolkit included with free Reader membership</p>
 </div><div class="wvl-feature-outcome">
 <span>Designed for process owners and AI leaders</span><strong>One process. Three alternatives. A clearer investment decision.</strong>
@@ -134,7 +135,7 @@ def work_value_loop() -> str:
 <p class="wvl-name">Enterprise AI Work–Value Loop</p>
 <h1>Know what AI should change before you invest in it.</h1>
 <p class="wvl-lede">Take one business process. Compare the work you do today, what a better workflow could achieve and what AI might add. Build an investment decision around evidence rather than a promising pilot.</p>
-<div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_product_library">Get the complete toolkit</a></div>
+<div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_product_library">Get the complete toolkit</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
 <p class="wvl-micro">No account needed for the example. Free Reader membership unlocks the complete toolkit.</p>
 </div>
 <aside class="wvl-sample" aria-label="Illustrative output of the interactive assessment case"><div class="wvl-sample-head"><span>WORK–VALUE LOOP / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
@@ -152,8 +153,8 @@ def work_value_loop() -> str:
 
 <section class="wvl-section" data-analytics-section="wvl-product-offer"><div class="container"><span class="wvl-kicker">Choose how to use it</span><h2>Start with an example. Continue at your own pace.</h2><p class="wvl-intro">The same methodology supports three levels of involvement, depending on the decision you are facing.</p>
 <div class="wvl-modes">
-<article class="wvl-mode"><span class="wvl-mode-access">01 / Open access · No account</span><h3>Explore</h3><p>Get a feel for the method before committing to a full assessment.</p><ul><li>Explore all five instruments in a completed fictional assessment</li><li>Change work allocation, quality and financial assumptions</li><li>See the decision and actions respond to your scenario</li></ul><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_offer_explore">Explore the interactive case</a></article>
-<article class="wvl-mode"><span class="wvl-mode-access">02 / Free Reader membership</span><h3>Apply</h3><p>Work through a process independently or with your team.</p><ul><li>Complete guide and executive workbench</li><li>Five editable management instruments</li><li>Work allocation, financial scenarios and export</li><li>Private online assessments, reopened across devices</li><li>Decision engine, prioritized actions and versioned results</li><li>90-minute self-guided workshop and printable resources</li></ul><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Get the complete toolkit</a></article>
+<article class="wvl-mode"><span class="wvl-mode-access">01 / Open access · No account</span><h3>Explore</h3><p>Get a feel for the method before committing to a full assessment.</p><ul><li>Explore all five instruments in a completed fictional assessment</li><li>Change work allocation, quality and financial assumptions</li><li>See the decision and actions respond to your scenario</li><li>Complete public user handbook, online and offline</li></ul><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_offer_explore">Explore the interactive case</a></article>
+<article class="wvl-mode"><span class="wvl-mode-access">02 / Free Reader membership</span><h3>Apply</h3><p>Work through a process independently or with your team.</p><ul><li>Complete user handbook and executive workbench</li><li>Five editable management instruments</li><li>Work allocation, financial scenarios and export</li><li>Private online assessments, reopened across devices</li><li>Decision engine, prioritized actions and versioned results</li><li>90-minute self-guided workshop and printable resources</li></ul><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Get the complete toolkit</a></article>
 <article class="wvl-mode"><span class="wvl-mode-access">03 / {advisory_status}</span><h3>Work with Jair</h3><p>For a real decision where an independent senior perspective could help.</p><ul><li>Describe one business process and its decision</li><li>Review the options and evidence gaps together if selected</li><li>Agree scope, information boundaries and the next step</li></ul>{advisory_cta}</article>
 </div><p class="wvl-micro">No payment or separate subscription is required for the Reader toolkit. Advisory is a distinct, selective service; membership does not guarantee a personal session.</p></div></section>
 

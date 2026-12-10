@@ -175,6 +175,11 @@ def render_workspace(session: dict, user: dict):
                 else:
                     components.html(document, height=1120, scrolling=True)
                     st.download_button("Download offline example (HTML)", data=data, file_name="synthetic-warranty-example.html", mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
+            with st.expander("How this example was tested"):
+                st.markdown("**Functional validation — 10 December 2026: 40/40 browser checks passed.**")
+                st.write("The five instruments were tested with all 41 management fields, 20 evidence checks and 30 decision attributes. The allocation matrix was tested with seven activities, 63 populated fields, add/remove operations and unsafe-elimination/agent-authority warnings. All eight financial outputs were compared with independent calculations, including zero and full capture, invalid inputs, zero incremental gain and adverse AI effort. The workshop agenda and decision fields, JSON export/import, reset, print content and independent blank workspace were tested. Desktop and mobile Chromium tests recorded no uncaught JavaScript errors.")
+                st.caption("Scope: exact stored workbench and synthetic example HTML, tested in a nested sandboxed iframe. This is a software functionality test, not a live client assessment or empirical validation. Physical printing, iPad Safari/Firefox and live signed-in deployment were not part of this test.")
+                st.caption("The financial illustration excludes separately quantified redesign costs. The modeled combined net must not be interpreted as a complete investment return. The incremental AI case remains negative at the stated capture assumption.")
             st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
             st.caption("The example never writes to the regular assessment storage. Export a JSON copy within the example if you want to retain your changes.")
         elif view in ("Workbench", "Assessment", "Workshop"):

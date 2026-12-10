@@ -1,0 +1,98 @@
+"""Native protected resource entry, workspace actions, download preparation."""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from html.parser import HTMLParser
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from page_work_value_member import guide_pages, workbench_document
+
+WORKBENCH = b"<!doctype html><html><head></head><body><script>let state={};function render(){};render();\n</script></body></html>"
+GUIDE = b"<!doctype html><html><head></head><body><pre>First &amp; second</pre><pre>Third</pre></body></html>"
+PDF = b"%PDF-1.4 fixture"
+SOURCE = (
+    "import sys\n"
+    f"sys.path.insert(0, {str(ROOT / 'src')!r})\n"
+    "import streamlit as st\n"
+    "from page_work_value_member import render_entry, render_workspace\n"
+    "if st.query_params.get('methodology') == 'work-value-loop':\n"
+    "    render_workspace({'access_token':'member-token'}, {'id':'test','email_confirmed_at':'verified'})\n"
+    "else:\n"
+    "    render_entry()\n"
+)
+
+
+class FrameParser(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == "iframe":
+            self.frame = dict(attrs)
+
+
+class WorkValueMemberTests(unittest.TestCase):
+    def test_workspace_uses_verified_session_without_cookie_route(self):
+        def read(token, name):
+            self.assertEqual(token, "member-token")
+            return {"workbench": WORKBENCH, "guide": GUIDE, "guide-pdf": PDF, "decision-map-pdf": PDF}[name]
+        with patch("page_work_value_member.load_resource", side_effect=read) as resource:
+            at = AppTest.from_string(SOURCE, default_timeout=20).run()
+            self.assertFalse(at.exception, str(at.exception))
+            resource.assert_not_called()
+            at.button(key="wvl_entry_workbench").click().run()
+            self.assertFalse(at.exception, str(at.exception))
+            self.assertEqual(at.radio(key="wvl_member_view").value, "Workbench")
+            resource.assert_called_with("member-token", "workbench")
+            at.radio(key="wvl_member_view").set_value("Workshop").run()
+            self.assertFalse(at.exception, str(at.exception))
+            resource.assert_called_with("member-token", "workbench")
+            at.radio(key="wvl_member_view").set_value("Guide").run()
+            self.assertFalse(at.exception, str(at.exception))
+            self.assertEqual(at.selectbox(key="wvl_guide_page").value, 0)
+            resource.assert_called_with("member-token", "guide-pdf")
+            at.radio(key="wvl_member_view").set_value("Downloads").run()
+            self.assertFalse(at.exception, str(at.exception))
+            resource.assert_called_with("member-token", "decision-map-pdf")
+            at.button(key="wvl_back_library").click().run()
+            self.assertFalse(at.exception, str(at.exception))
+            self.assertIsNone(at.query_params.get("methodology"))
+
+    def test_missing_identity_never_loads_payload(self):
+        source = (
+            "import sys\n"
+            f"sys.path.insert(0, {str(ROOT / 'src')!r})\n"
+            "from page_work_value_member import render_workspace\n"
+            "render_workspace({'access_token':'test'}, {'id':'test'})\n"
+        )
+        with patch("page_work_value_member.load_resource") as load:
+            at = AppTest.from_string(source).run()
+            self.assertFalse(at.exception, str(at.exception))
+            load.assert_not_called()
+
+    def test_workbench_isolation_and_initial_views(self):
+        for view, tab in (("Workbench","Overview"), ("Assessment","Assessment"), ("Workshop","Workshop")):
+            parser = FrameParser()
+            parser.feed(workbench_document(WORKBENCH, view))
+            sandbox = parser.frame["sandbox"].split()
+            self.assertIn("allow-scripts", sandbox)
+            self.assertIn("allow-downloads", sandbox)
+            self.assertNotIn("allow-same-origin", sandbox)
+            self.assertIn("connect-src 'none'", parser.frame["srcdoc"])
+            self.assertIn("state.tab=" + repr(tab) + ";render();", parser.frame["srcdoc"])
+        with self.assertRaises(ValueError):
+            workbench_document(b"invalid", "Workbench")
+
+    def test_guide_sections_and_no_direct_private_links(self):
+        self.assertEqual(guide_pages(GUIDE), ["First & second", "Third"])
+        s = (ROOT / "src/page_work_value_member.py").read_text()
+        self.assertNotIn('href="/methodology/work-value-loop/', s)
+        library = (ROOT / "src/page_reader_native.py").read_text()
+        self.assertIn("render_workspace(session, user)", library)
+        self.assertIn("render_entry()", library)
+
+
+if __name__ == "__main__":
+    unittest.main()

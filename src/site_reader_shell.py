@@ -449,17 +449,26 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
         return (
             support_masked_mobile_media(CSS + IMAGE_CSS + READER_SHELL_CSS + """
 <style>
-.reader-shell .reader-hero.wvl-portfolio-hero{padding:30px 0 42px}
-.reader-shell .wvl-portfolio-hero h1{font-size:clamp(34px,4.2vw,54px);max-width:100%}
+.reader-shell .reader-hero.wvl-portfolio-hero{display:block!important;visibility:visible!important;padding:30px 0 42px;background:#132d43!important;color:#fff!important}
+.reader-shell .wvl-portfolio-hero h1{font-size:clamp(34px,4.2vw,54px);max-width:100%;color:#fff!important}
 .reader-shell .wvl-portfolio-hero .reader-crumb{margin-bottom:15px}
-.reader-shell .wvl-portfolio-hero p.reader-intro{margin:12px 0 0;max-width:85ch}
+.reader-shell .wvl-portfolio-hero p.reader-intro{margin:12px 0 0;max-width:85ch;color:#e0e4e8!important}
 .reader-shell .wvl-portfolio-hero .reader-hero-actions{margin-top:16px}
 .st-key-reader_flow:has(.st-key-wvl_member_controls){width:min(1240px,calc(100% - 44px))!important;max-width:1240px!important;margin:-15px auto 42px!important;padding:clamp(16px,2.4vw,32px)!important}
 .st-key-reader_flow:has(.st-key-wvl_member_controls) [data-testid="stCustomComponentV1"]{min-width:0;width:100%}
+.st-key-reader_flow .st-key-wvl_member_controls button[kind="primary"]{background:#19364c!important;border-color:#19364c!important;color:#fff!important}
+.st-key-reader_flow .st-key-wvl_member_controls button[kind="primary"] p,.st-key-reader_flow .st-key-wvl_member_controls button[kind="primary"] span{color:#fff!important;opacity:1!important}
+.st-key-reader_flow .st-key-wvl_member_controls button[kind="secondary"]{background:#fffdf9!important;color:#173149!important;border:1px solid #9aabb7!important}
+.st-key-reader_flow .st-key-wvl_member_controls button[kind="secondary"] p,.st-key-reader_flow .st-key-wvl_member_controls button[kind="secondary"] span{color:#173149!important;opacity:1!important}
+.st-key-reader_flow .st-key-wvl_member_controls [role="radiogroup"]{flex-wrap:wrap!important;gap:8px 14px!important}
+.st-key-reader_flow .st-key-wvl_member_controls [role="radiogroup"] label{min-height:44px;align-items:center}
+.st-key-reader_flow .st-key-wvl_member_controls{min-width:0}
+.st-key-reader_flow .st-key-wvl_member_controls [data-testid="stHorizontalBlock"]{min-width:0}
+
 @media(max-width:650px){.reader-shell .reader-hero.wvl-portfolio-hero{padding:24px 0 32px}.st-key-reader_flow:has(.st-key-wvl_member_controls){width:calc(100% - 16px)!important;padding:12px!important;margin:-8px auto 28px!important}}
 </style>""")
             + '<div class="site reader-shell">' + top
-            + '<header class="pagehero reader-hero wvl-portfolio-hero" data-analytics-section="wvl-member-hero"><div class="container">'
+            + '<section class="pagehero reader-hero wvl-portfolio-hero" aria-label="Work–Value Loop workspace" data-analytics-section="wvl-member-hero"><div class="container">'
             + '<nav class="reader-crumb" aria-label="Breadcrumb">'
             + f'<a href="{library}" target="_self">Reader Library</a><span aria-hidden="true">/</span>'
             + f'<a href="{product}" target="_self">Work–Value Loop product</a><span aria-hidden="true">/</span>'
@@ -467,7 +476,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
             + '<span class="reader-hero-kicker">AI PROCESS DECISION TOOLKIT · BY JAIR RIBEIRO</span>'
             + '<h1>' + title + '</h1><p class="reader-intro">' + intro + '</p>'
             + ('<div class="reader-hero-actions"><a class="reader-hero-join" href="#reader-access">Open workspace ↓</a></div>' if not is_member else '')
-            + '</div></header></div>'
+            + '</div></section></div>'
         )
 
     if is_member:

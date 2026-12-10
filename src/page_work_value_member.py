@@ -140,7 +140,7 @@ def render_workspace(session: dict, user: dict):
     if not token or not user.get("id") or not user.get("email_confirmed_at"):
         st.info("Verify your Reader account to open the toolkit.")
         return
-    _header()
+    # The canonical Reader shell already supplies the product header and footer.
     with st.container(key="wvl_member_controls"):
         st.button("← Back to Reader Library", key="wvl_back_library", on_click=_leave)
         if st.session_state.get(VIEW_KEY) not in VIEWS:

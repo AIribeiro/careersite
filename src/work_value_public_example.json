@@ -1,6 +1,6 @@
 {
   "source": "Independently authored fictional commercial-property maintenance case; no real company, employer documents, data, or actual client results.",
-  "case_version": "property-maintenance-2026-12-10-v1",
+  "case_version": "property-maintenance-2026-12-10-v1.1",
   "seed": {
     "version": "1.0",
     "example": true,
@@ -469,5 +469,5 @@
       }
     ]
   },
-  "source_sha256": "f36e0afad188510d47dcc8aff20d44fd9c4d6148d3142fe4246e9f71347176b9"
+  "source_sha256": "798c4df73b486ec703ae4100b16cdea65a6fea21bf6b45c4ac49f0aaa0af420f"
 }

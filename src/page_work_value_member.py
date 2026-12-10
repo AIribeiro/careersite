@@ -51,7 +51,7 @@ def render_entry():
     _header()
     with st.container(key="wvl_member_controls"):
         st.button("Explore the example assessment", key="wvl_entry_example", type="primary", width="stretch", on_click=_open, args=("Example assessment",))
-        st.caption("See a completed fictional commercial property maintenance assessment before starting your own.")
+        st.caption("See a completed fictional multi-brand rental vehicle turnaround assessment before starting your own.")
         st.button("Open the workbench", key="wvl_entry_workbench", type="primary", width="stretch", on_click=_open, args=("Workbench",))
         left, right = st.columns(2)
         with left:
@@ -164,7 +164,7 @@ def render_workspace(session: dict, user: dict):
         view = st.radio("Choose your workspace", VIEWS, horizontal=True, key=VIEW_KEY)
         if view == "Overview":
             st.markdown("### Choose a starting point")
-            st.info("New to the toolkit? Explore the completed synthetic commercial property maintenance case first. It demonstrates every tool, including why an AI release can be held.")
+            st.info("New to the toolkit? Explore the completed synthetic multi-brand rental vehicle turnaround case first. It demonstrates every tool, including why an AI release can be held.")
             st.button("Explore the example assessment", type="primary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
             with left:
@@ -190,19 +190,19 @@ def render_workspace(session: dict, user: dict):
                     st.error("The interactive workspace could not be prepared. Your saved online assessments have not been changed.")
                 if view == "Example assessment":
                     with st.expander("How the example was tested"):
-                        st.write("The fictional property maintenance case was processed against the live Decision Engine v1.1.1. It checks aggregate and cohort quality, urgent escalation, unresolved exceptions and separate investment economics. Use Example → Results → Process assessment to reproduce the baseline. Synthetic software validation does not establish real client outcomes.")
+                        st.write("The fictional vehicle turnaround case was processed against the live Decision Engine v1.1.1. It checks aggregate and cohort quality, urgent escalation, unresolved exceptions and separate investment economics. Use Example → Results → Process assessment to reproduce the baseline. Synthetic software validation does not establish real client outcomes.")
                     st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
                 st.download_button("Download offline workbench (HTML)", data=_branded_offline(data), file_name="AI_Decision_Studio_Workbench.html",
                                    mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
                 if example:
-                    st.download_button("Download offline example (HTML)", data=_branded_offline(example), file_name="AI_Decision_Studio_Property_Maintenance_Example.html",
+                    st.download_button("Download offline example (HTML)", data=_branded_offline(example), file_name="AI_Decision_Studio_Vehicle_Turnaround_Example.html",
                                        mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
                 st.caption("Offline copies do not support online saving. The member workspace uses your current verified session. Do not enter confidential or personal information without authorization.")
         elif view == "Guide":
             from work_value_handbook import render_handbook
             render_handbook(member=True, key_prefix="wvl_member_handbook")
             with st.expander("Printable user handbook"):
-                st.caption("The complete current handbook v1.3 includes the independently constructed property maintenance example.")
+                st.caption("The complete current handbook v1.4 includes the independently constructed vehicle turnaround example.")
                 _download(token, "guide-pdf", "Download current user handbook (PDF)")
         elif view == "Downloads":
             st.markdown("### Your printable resources")

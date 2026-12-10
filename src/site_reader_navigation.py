@@ -101,7 +101,7 @@ export default function(component) {
     const article = route.get('article');
     if (article && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article)) return;
     const view = route.get('view');
-    if (view && (page !== 'advisory-access' || !advisoryViews.has(view))) return;
+    if (view && !((page === 'advisory-access' && advisoryViews.has(view)) || (page === 'work-value-demo' && view === 'guide'))) return;
     const request = route.get('request');
     if (request && (page !== 'advisory-access' || view !== 'messages' ||
         !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(request))) return;
@@ -145,9 +145,9 @@ def _parse_portfolio_route(query: object) -> dict[str, str] | None:
         r"[a-z0-9]+(?:-[a-z0-9]+)*", params["article"]
     )):
         return None
-    if "view" in params and (
-        params["page"] != "advisory-access" or
-        params["view"] not in {"overview", "requests", "messages", "scorecard", "rollout", "decision", "renewal", "workshop", "market-signals", "account"}
+    if "view" in params and not (
+        (params["page"] == "advisory-access" and params["view"] in {"overview", "requests", "messages", "scorecard", "rollout", "decision", "renewal", "workshop", "market-signals", "account"})
+        or (params["page"] == "work-value-demo" and params["view"] == "guide")
     ):
         return None
     if "request" in params and (

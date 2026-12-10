@@ -492,7 +492,7 @@ def advisory() -> str:
    <p>Redesign one business process, compare alternatives with and without AI, and establish the evidence for responsible deployment and realized business value.</p>
   </div>
   <div class="service-grid">
-   <article class="service-card"><span>Methodology and executive tools</span><h3>From outcome to realized value</h3><p>Five stages, five management instruments and explicit investment decisions. Explore the guide, interactive workbench and printable executive decision map. Proposed methodology; empirical validation remains pending.</p><div class="advisory-actions"><a class="advisory-button" href="/methodology/work-value-loop" target="_self">Explore the methodology →</a></div></article>
+   <article class="service-card"><span>Methodology and executive tools</span><h3>From outcome to realized value</h3><p>Five stages, five management instruments and explicit investment decisions. Explore the guide, interactive workbench and printable executive decision map. Proposed methodology; empirical validation remains pending.</p><div class="advisory-actions"><a class="advisory-button" href="?page=work-value-loop" target="_self">Explore the methodology →</a></div></article>
    <article class="service-card"><span>Independent public resource</span><h3>Compare the work, not just the technology</h3><p>The local-browser workbench documents evidence, task allocation, financial assumptions and decision gates. No Advisory membership is required for these public educational tools. Existing individual advice and service approval conditions remain unchanged.</p><div class="advisory-actions"><a class="advisory-button" href="/methodology/work-value-loop/workbench" target="_self">Open the workbench →</a></div></article>
   </div>
  </div>

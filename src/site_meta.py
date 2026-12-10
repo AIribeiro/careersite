@@ -25,6 +25,7 @@ HOME_KEYWORDS = (
 )
 
 DESCRIPTIONS = {
+    "work-value-demo": "Public interactive capacity comparison of existing work, process redesign and AI-enabled work. Part of Jair Ribeiro’s Enterprise AI Work–Value Loop.",
     "home": HOME_DESCRIPTION,
     "impact": "Enterprise AI leadership in practice: GenAI prototypes, portfolio assessment, distributed governance, 100+ AI learning sessions and shared analytics capacity.",
     "thinking": "Articles by Jair Ribeiro on enterprise AI and data leadership, governance, adoption, portfolio decisions, operating models and business value.",

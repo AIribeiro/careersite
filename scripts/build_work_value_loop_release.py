@@ -67,10 +67,10 @@ def card(d, x,y,w,h,record,fs):
     yy=wrapped(d,detail,x+22,yy,w-44,fs-6,MUTED)
     assert yy<=y+h-12,(title,yy,y+h)
 def draw_variant(mobile, portrait):
-    W,H=(1080,2170) if mobile else (1600,1520)
+    W,H=(1080,2440) if mobile else (1600,1710)
     im=Image.new("RGB",(W,H),WARM);d=ImageDraw.Draw(im)
     pad=52 if mobile else 64
-    header=270 if mobile else 250
+    header=340 if mobile else 290
     gradient(im,0,0,W-1,header,"#082238","#14466a")
     d=ImageDraw.Draw(im)
     d.line((pad,42,pad+100,42),fill="#0dc5e4",width=5)
@@ -89,7 +89,7 @@ def draw_variant(mobile, portrait):
         y+=320
     y+=15
     y=wrapped(d,"02  /  Evidence the investment committee needs",pad,y,W-2*pad,30,INK,True)+12
-    rh=116 if mobile else 91
+    rh=140 if mobile else 100
     for i,(name,owner,criterion) in enumerate(CHECKS):
         d.rounded_rectangle((pad,y,W-pad,y+rh-8),radius=12,fill=WHITE,outline="#dce3e6",width=2)
         d.text((pad+18,y+17),f"{i+1:02}",font=font(24,True),fill=TEAL,anchor="lt")

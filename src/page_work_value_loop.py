@@ -99,7 +99,7 @@ def work_value_feature(origin: str = "home") -> str:
 <div class="wvl-feature-shell"><div>
 <span class="wvl-kicker">Featured decision toolkit · By Jair Ribeiro</span>
 <h2>AI Decision Studio</h2>
-<p class="wvl-feature-copy">Considering AI for a business process? Compare what a better workflow could achieve on its own with what AI could add. Explore a completed industrial case, challenge its assumptions and see the decision change. Then bring the complete toolkit to your own process.</p>
+<p class="wvl-feature-copy">Considering AI for a business process? Compare what a better workflow could achieve on its own with what AI could add. Explore a completed commercial property maintenance case, challenge its assumptions and see the decision change. Then bring the complete toolkit to your own process.</p>
 <div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore the toolkit</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
 <p class="wvl-micro">Public example · Full toolkit included with free Reader membership</p>
 </div><div class="wvl-feature-outcome">
@@ -140,13 +140,13 @@ def work_value_loop() -> str:
 <p class="wvl-micro">No account needed for the example. Free Reader membership unlocks the complete toolkit.</p>
 </div>
 <aside class="wvl-sample" aria-label="Illustrative output of the interactive assessment case"><div class="wvl-sample-head"><span>AI DECISION STUDIO / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
-<h2>Warranty claim preparation</h2><p class="wvl-micro">2,400 eligible claims per month</p>
-<p class="wvl-sample-context">A fictional industrial equipment manufacturer wants to reduce the time its warranty team spends checking dealer claims and preparing evidence for approval. The case compares simpler forms and rules-based checks with AI-assisted classification and summary drafting. Final claim approval remains with an authorized human.</p>
-<div class="wvl-sample-metrics"><div><strong>560 h</strong><span>Estimated monthly capacity released</span></div><div><strong>50%</strong><span>Lower handling time in this scenario</span></div></div>
-<div class="wvl-barline"><span>Current operation</span><b>1,120 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:100%;background:#738398"></span></div>
-<div class="wvl-barline"><span>Redesigned without AI</span><b>760 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:67.86%;background:#2d6d73"></span></div>
-<div class="wvl-barline"><span>Redesigned with AI</span><b>560 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:50%;background:#b17b58"></span></div>
-<div class="wvl-sample-note"><strong>What to examine next</strong><br>360 hours come from redesign and 200 from AI. The original case still fails release conditions and has negative incremental AI economics. Explore how the decision changes. Capacity is not cash savings.</div>
+<h2>Commercial property maintenance coordination</h2><p class="wvl-micro">1,800 eligible maintenance requests per month</p>
+<p class="wvl-sample-context">A fictional property management company wants to respond to tenant maintenance requests more quickly. Compare standardized intake and shared scheduling with AI-assisted routing and message drafting. Accessible human support, urgent safety escalation and authorized dispatch remain essential.</p>
+<div class="wvl-sample-metrics"><div><strong>480 h</strong><span>Estimated monthly capacity released</span></div><div><strong>47.1%</strong><span>Lower handling time in this scenario</span></div></div>
+<div class="wvl-barline"><span>Current operation</span><b>1,020 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:100%;background:#738398"></span></div>
+<div class="wvl-barline"><span>Redesigned without AI</span><b>720 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:70.59%;background:#2d6d73"></span></div>
+<div class="wvl-barline"><span>Redesigned with AI</span><b>540 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:52.94%;background:#b17b58"></span></div>
+<div class="wvl-sample-note"><strong>What to examine next</strong><br>300 hours come from redesign and 180 from AI. The simulated AI option still fails overall and cohort quality, urgent escalation and incremental economic conditions. Explore how the decision changes. Capacity is not cash savings.</div>
 </div></aside></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-fit"><div class="container">

@@ -28,6 +28,9 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
+        self.assertEqual(HANDBOOK["version"],"1.3")
+        self.assertNotIn("warranty", handbook_html().casefold())
+        self.assertIn("property maintenance", handbook_html().casefold())
         self.assertEqual(len(CHAPTERS),15)
         self.assertEqual(len({c["id"] for c in CHAPTERS}),15)
         doc = handbook_html()
@@ -40,7 +43,7 @@ class HandbookTests(unittest.TestCase):
         self.assertNotIn("<script",doc)
         for c in CHAPTERS:
             self.assertIn(c["id"],p.ids)
-        for term in ("Business Value Contract","Process Evidence Map","Future-State Work Architecture","Operational Assurance Case","Value Realization Ledger","59.09%","Retain result for saved revision","Save online","privacy@jairribeiro.com"):
+        for term in ("Business Value Contract","Process Evidence Map","Future-State Work Architecture","Operational Assurance Case","Value Realization Ledger","50.72%","Retain result for saved revision","Save online","privacy@jairribeiro.com"):
             self.assertIn(term,doc)
 
     def test_search_and_navigation(self):

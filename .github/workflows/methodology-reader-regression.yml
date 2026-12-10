@@ -6,6 +6,7 @@ on:
       - 'app.py'
       - 'src/methodology_reader_access.py'
       - 'src/page_work_value_demo.py'
+      - 'src/work_value_public_example.json'
       - 'src/page_work_value_loop.py'
       - 'src/page_home.py'
       - 'src/page_public_services.py'

@@ -76,7 +76,7 @@ $("onlineSave").onclick=()=>saveOnline(false);
 $("onlineNew").onclick=()=>saveOnline(true);
 function download(){
  const data=stateSnapshot(),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
- const a=document.createElement("a");a.href=url;a.download=exampleMode?"Work_Value_Loop_SYNTHETIC_example.json":"Work_Value_Loop_assessment.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const a=document.createElement("a");a.href=url;a.download=exampleMode?"AI_Decision_Studio_SYNTHETIC_example.json":"AI_Decision_Studio_assessment.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 $("export").onclick=download;
 $("save").onclick=()=>{

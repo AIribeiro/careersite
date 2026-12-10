@@ -15,6 +15,7 @@ import streamlit as st
 from site_assets import ADVISORY_EMAIL, EMAIL, PRIVACY_EMAIL, READERS_EMAIL
 from site_media import IMAGE_DIR
 from site_components import footer, nav
+from page_work_value_loop import work_value_feature
 from site_analytics import ANALYTICS_URL
 from site_analytics_public import public_analytics_rpc_headers
 from advisory_service_visibility import public_service_cta, service_enabled, viewer_is_admin
@@ -485,18 +486,7 @@ def advisory() -> str:
  </div>
 </section>
 
-<section class="service-section service-section--white" id="work-value-loop" aria-labelledby="work-value-loop-title" data-analytics-section="advisory-work-value-loop">
- <div class="container">
-  <div class="service-section-header">
-   <div><p class="service-eyebrow">Public methodology · Jair Ribeiro</p><h2 id="work-value-loop-title">The Enterprise AI Work–Value Loop</h2></div>
-   <p>Redesign one business process, compare alternatives with and without AI, and establish the evidence for responsible deployment and realized business value.</p>
-  </div>
-  <div class="service-grid">
-   <article class="service-card"><span>Methodology and executive tools</span><h3>From outcome to realized value</h3><p>Five stages, five management instruments and explicit investment decisions. Explore the public overview; the full guide, interactive workbench and downloadable executive decision map are included in free Reader membership. Proposed methodology; empirical validation remains pending.</p><div class="advisory-actions"><a class="advisory-button" href="?page=work-value-loop" target="_self">Explore the methodology →</a></div></article>
-   <article class="service-card"><span>Registered Reader toolkit</span><h3>Compare the work, not just the technology</h3><p>The local-browser workbench documents evidence, task allocation, financial assumptions and decision gates. Free Reader registration and verified sign-in are required for the complete toolkit. A public demonstration is available without registration. Existing individual advice and service approval conditions remain unchanged.</p><div class="advisory-actions"><a class="advisory-button" href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Reader toolkit →</a></div></article>
-  </div>
- </div>
-</section>
+{work_value_feature('advisory')}
 
 <section class="service-section service-section--white" id="advisory-focus" data-analytics-section="advisory-focus">
  <div class="container">

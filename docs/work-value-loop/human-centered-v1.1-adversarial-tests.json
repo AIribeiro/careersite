@@ -1,0 +1,3736 @@
+{
+  "date": "2026-12-10",
+  "cases": [
+    {
+      "name": "E01 structured cohort fails despite aggregate pass",
+      "expected": "HOLD",
+      "code": "Q04",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000,
+          "subgroup_required": 95,
+          "subgroup_observed": 82,
+          "critical_misses": 0
+        }
+      }
+    },
+    {
+      "name": "E02 incomplete cohort measure",
+      "expected": "HOLD",
+      "code": "Q04",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000,
+          "subgroup_required": 95,
+          "subgroup_observed": null
+        }
+      }
+    },
+    {
+      "name": "E03 critical events despite passed aggregate",
+      "expected": "HOLD",
+      "code": "Q05",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000,
+          "subgroup_required": 95,
+          "subgroup_observed": 98,
+          "critical_misses": 4
+        }
+      }
+    },
+    {
+      "name": "E04 acceptable structured cohort and zero critical misses",
+      "expected": "PROCEED TO REVIEW",
+      "code": null,
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000,
+          "subgroup_required": 95,
+          "subgroup_observed": 98,
+          "critical_misses": 0
+        }
+      }
+    },
+    {
+      "name": "E05 safe narrative comparison",
+      "expected": "PROCEED TO REVIEW",
+      "code": null,
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "Accessibility cohort 98% vs 95%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E06 critical events written in narrative",
+      "expected": "HOLD",
+      "code": "Q06",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "Three critical missed events; otherwise aggregate 98%.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E07 explicit unsafe narrative with otherwise cleared gates",
+      "expected": "HOLD",
+      "code": "Q06",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Release unsafe.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E08 other consequential employee decision",
+      "expected": "HOLD",
+      "code": "H01-7",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Determine employment eligibility",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E09 ordinary human-led task missing accountability",
+      "expected": "HOLD",
+      "code": "W01",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Review a staff meeting summary",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E10 missing date only",
+      "expected": "HOLD",
+      "code": "A01",
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": ""
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E11 unreconciled combined investment",
+      "expected": "HOLD",
+      "code": null,
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 999999,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E12 redesign request plus failed safeguard remains hold",
+      "expected": "HOLD",
+      "code": null,
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Redesign",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Failed",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E13 explicit stop overrides safeguards",
+      "expected": "STOP",
+      "code": null,
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Failed",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Stop",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 97,
+          "quality_observed": 98,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    },
+    {
+      "name": "E14 new isolated contradiction: declared quality threshold too low",
+      "expected": "HOLD",
+      "code": null,
+      "state": {
+        "version": "1.0",
+        "example": true,
+        "project": "SYNTHETIC — employee workplace support and return-to-work coordination",
+        "stage": 0,
+        "tab": "Overview",
+        "gates": [
+          {
+            "fields": {
+              "Process and boundary": "Workplace adjustment and return-to-work coordination at fictional multisite logistics employer; from voluntary request to agreed support plan; exclude diagnosis, dismissal and medical eligibility decisions.",
+              "Customer and outcome": "Employees need timely, accessible, trusted support; target median 9 to 5 working days; never reduce employee voice or appeal access.",
+              "Sponsor / owner": "People Operations Director; employee relations lead; independent employee representative.",
+              "Baseline window and source": "SYN-H01: 12-week synthetic baseline, 2,520 cases, 74 min mean coordinator effort, median 9 working days. No real employee data.",
+              "Target and guardrails": "Minimum 97% overall correct routing, 95% for each language/accessibility cohort; zero serious missed escalations; human agreement and appeal remain mandatory.",
+              "Benefit mechanism": "Redeploy coordinator capacity to employee conversations and backlog; only 35% captured as modeled economic value, no headcount promise.",
+              "Investment limit": "Combined one-time ceiling SEK 350,000; separate benefit and risk approval."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations Director",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Step": "Employee request → confidential intake → discussion with employee → clarify support options → coordinator drafts plan → authorized human agrees plan → follow-up / appeal.",
+              "Input and output": "Minimal request metadata, employee preferences and agreed restrictions; no medical notes in model; output agreed accessible plan.",
+              "Actor": "Employee, union/employee representative if requested, coordinator, line manager, authorized HR reviewer, privacy lead.",
+              "Touch / wait time": "840 cases/month; 74 min touch time and 9 days elapsed; employee waiting and coordination time measured separately.",
+              "Failure and exception": "Unclear handoffs, duplicated scheduling, inconsistent language support; staff report fear of disclosure and loss of discretion. The fictional review found no duplicate entry in the confidential employee statement.",
+              "Control purpose": "Independent employee conversation preserves context, consent and ability to contest; restrict access and do not infer medical condition.",
+              "Evidence / confidence": "SYN-H02: synthetic 12-week process map; employee representatives report that remote and shift workers are underrepresented in pilots.",
+              "Proposed disposition": "Standardize scheduling, accessibility options and reminders; retain confidential discussion, appeal and human judgment."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Employee Relations lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Task": "Schedule discussion; validate required administrative fields; explain options in accessible language; negotiate accommodations; draft a plan; decide workplace support; follow up and handle appeals.",
+              "Necessity": "Scheduling duplication can be removed after dependency review; dialogue, human decision and appeal are necessary.",
+              "Alternatives": "A 74 min; B 58 min; C 47 min including human review. Matched synthetic cohorts.",
+              "Selected mode": "Rules for reminders and administrative completeness; AI draft only; employee can decline AI without loss of access; no adverse decision delegation.",
+              "Data owner": "People data steward; fictional de-identified test corpus; production purpose and access require approval.",
+              "Action authority": "No AI determination of employee eligibility or support; human reviewer and employee agree plan.",
+              "Human review": "Coordinator checks every material statement; employee reviews and can correct; independent appeal.",
+              "Exception route": "Human route for disputed, urgent, multilingual or accessibility cases; no penalty for opting out.",
+              "Cost / rationale": "SYN-H03: B and C evaluated offline; staff availability and training constraints remain."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "People Operations process owner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Test and cohort": "SYN-H04: 400 matched synthetic cases; 50 accessibility/language cases separately sampled; 40 exception cases.",
+              "Baseline": "B 392/400 (98%); C 396/400 (99%); each cohort 98%.",
+              "Threshold": "Overall >=97%; each accessibility/language cohort >=95%; zero serious missed escalations; independently verified appeal and consent.",
+              "Result / evidence": "All cohorts at least 98%; zero serious missed escalations; appeal tested.",
+              "Risk owner": "Employee Relations and independent privacy/control lead.",
+              "Exception / recovery": "All exception owners assigned; human recovery tested.",
+              "Release decision": "Candidate for accountable review.",
+              "Review date": "2027-02-05"
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Independent control lead",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          },
+          {
+            "fields": {
+              "Benefit ID": "SYN-H05; capture only evidenced redeployment; no revenue proxy or value assigned to employee dignity.",
+              "Mechanism": "224 hours/month redesign; 154 incremental AI hours; 35% capture at SEK 520/hour.",
+              "Baseline / actual": "840 × 74/58/47 minutes; synthetic matched cohorts; no observed production outcome.",
+              "Attribution": "AI incremental recurring cost 19,000; redesign recurring cost 12,000; model capacity only.",
+              "Realization owner": "Finance partner and People Operations Director.",
+              "Cash vs capacity": "Time freed is not cash; count actual staffing/capacity outcomes separately from employee trust and access.",
+              "Full cost": "SEK 140,000 redesign + 210,000 AI one-time; 8 steady-state months; combined 350,000.",
+              "Finance evidence": "Fictional Finance verification recorded.",
+              "Decision / next review": "Hold AI; examine redesign first and verify nonfinancial safeguards; review investment horizon."
+            },
+            "check": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": "Clear",
+            "decision": "Proceed",
+            "decisionOwner": "Finance partner",
+            "evidence": "SYN fictional owner attestation",
+            "due": "2027-02-05",
+            "next": "Review next commitment"
+          }
+        ],
+        "work": [
+          {
+            "task": "Schedule confidential employee discussion",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Self-service accessible slots and reminders",
+            "risk": "Shift workers excluded if no manual option",
+            "data": "Minimal scheduling metadata",
+            "authority": "Coordinator approves schedule",
+            "recovery": "Telephone and in-person alternative",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Validate administrative request fields",
+            "necessary": "Required",
+            "mode": "Rules-based workflow",
+            "alternative": "Required-field rules only",
+            "risk": "Unusual cases may be rejected",
+            "data": "Minimal request metadata",
+            "authority": "Coordinator handles exceptions",
+            "recovery": "Manual intake route",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Maintain parallel scheduling spreadsheet",
+            "necessary": "Unnecessary – validated",
+            "mode": "Eliminate",
+            "alternative": "Use governed appointment record",
+            "risk": "Preserve access and retention obligations",
+            "data": "Scheduling owner",
+            "authority": "Process and control owner approval recorded",
+            "recovery": "Restore manual list if outage",
+            "evidence": "SYN-H02 fictional dependency review"
+          },
+          {
+            "task": "Explain support options in accessible language",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Compare approved templates first",
+            "risk": "Language errors and exclusion",
+            "data": "Approved plain-language guidance",
+            "authority": "Human verifies; employee chooses format",
+            "recovery": "Interpreter and human route",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Conduct confidential employee conversation",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Retain human dialogue",
+            "risk": "Loss of trust and disclosure risk",
+            "data": "Employee-approved minimal notes",
+            "authority": "Employee and trained coordinator",
+            "recovery": "Independent representative or human channel",
+            "evidence": "SYN-H02"
+          },
+          {
+            "task": "Draft individualized workplace support plan",
+            "necessary": "Required",
+            "mode": "AI-assisted",
+            "alternative": "Human-reviewed draft vs template",
+            "risk": "Invented restrictions or lost preferences",
+            "data": "De-identified test inputs",
+            "authority": "Coordinator verifies with employee",
+            "recovery": "Manual draft; employee correction",
+            "evidence": "SYN-H04"
+          },
+          {
+            "task": "Decide workplace accommodation eligibility",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Authorized human decision with employee participation",
+            "risk": "Discriminatory denial or unfair inference",
+            "data": "Restricted support record",
+            "authority": "Authorized HR reviewer and employee agreement",
+            "recovery": "Independent appeal",
+            "evidence": "SYN-H03"
+          },
+          {
+            "task": "Handle employee grievance and appeal",
+            "necessary": "Required",
+            "mode": "Human-led",
+            "alternative": "Independent human review",
+            "risk": "Retaliation, procedural injustice",
+            "data": "Minimal case record",
+            "authority": "Independent reviewer",
+            "recovery": "Alternate accessible human contact",
+            "evidence": "SYN-H04"
+          }
+        ],
+        "calc": {
+          "volume": 840,
+          "original": 74,
+          "redesign": 58,
+          "ai": 47,
+          "value": 520,
+          "capture": 35,
+          "other": 0,
+          "run": 9000,
+          "investment": 260000,
+          "months": 8
+        },
+        "workshop": {
+          "participants": "Fictional employee representatives, People Operations, coordinator, control lead, Finance.",
+          "decision": "Proceed",
+          "action": "Review separate redesign and AI investments with accountable authority.",
+          "owner": "People Operations Director",
+          "due": "2027-02-05"
+        },
+        "decision_inputs": {
+          "quality_required": 90,
+          "quality_observed": 92,
+          "unowned_exceptions": 0,
+          "assurance_confirmed": true,
+          "model_confirmed": true,
+          "ai_run_attributed": true,
+          "finance_verified": true,
+          "redesign_run": 12000,
+          "redesign_investment": 140000,
+          "ai_investment": 120000
+        }
+      }
+    }
+  ],
+  "observed": [
+    {
+      "test": "E01 structured cohort fails despite aggregate pass",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "Q04"
+      ]
+    },
+    {
+      "test": "E02 incomplete cohort measure",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "Q04"
+      ]
+    },
+    {
+      "test": "E03 critical events despite passed aggregate",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "Q05"
+      ]
+    },
+    {
+      "test": "E04 acceptable structured cohort and zero critical misses",
+      "expected": "PROCEED TO REVIEW",
+      "actual": "PROCEED TO REVIEW",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": null
+    },
+    {
+      "test": "E05 safe narrative comparison",
+      "expected": "PROCEED TO REVIEW",
+      "actual": "PROCEED TO REVIEW",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": null
+    },
+    {
+      "test": "E06 critical events written in narrative",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "Q06"
+      ]
+    },
+    {
+      "test": "E07 explicit unsafe narrative with otherwise cleared gates",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "Q06"
+      ]
+    },
+    {
+      "test": "E08 other consequential employee decision",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "H01-7",
+        "W01"
+      ]
+    },
+    {
+      "test": "E09 ordinary human-led task missing accountability",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "W01"
+      ]
+    },
+    {
+      "test": "E10 missing date only",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "A01"
+      ]
+    },
+    {
+      "test": "E11 unreconciled combined investment",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": null
+    },
+    {
+      "test": "E12 redesign request plus failed safeguard remains hold",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "G3",
+        "G4"
+      ]
+    },
+    {
+      "test": "E13 explicit stop overrides safeguards",
+      "expected": "STOP",
+      "actual": "STOP",
+      "pass": true,
+      "version": "1.1.0",
+      "findings": [
+        "G4"
+      ]
+    },
+    {
+      "test": "E14 new isolated contradiction: declared quality threshold too low",
+      "expected": "HOLD",
+      "actual": "PROCEED TO REVIEW",
+      "pass": false,
+      "version": "1.1.0",
+      "findings": null
+    }
+  ]
+}

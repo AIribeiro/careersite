@@ -43,7 +43,7 @@ def _header(*, show_hero=True):
     .wvl-guide-page{background:#fffdf9!important;color:#173149!important;border:1px solid #ddd7cb;padding:clamp(16px,3vw,26px);margin:10px 0}
     .wvl-guide-page pre{font:400 14px/1.65 system-ui,sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;color:#173149!important;background:transparent!important;margin:0!important}
     @media(max-width:620px),(max-device-width:620px){.st-key-wvl_member_controls [data-testid="stHorizontalBlock"]{flex-direction:column!important;gap:12px!important}.st-key-wvl_member_controls [data-testid="stColumn"]{flex:0 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}}
-    </style>""" + ("""<section class="wvl-member-hero"><small>WORK–VALUE LOOP / VERSION 1.0</small><h2>Your process decision toolkit</h2><p>Compare alternatives, record evidence, assess readiness and estimate the business case. Use the same instruments independently or with a team.</p></section>""" if show_hero else ""))
+    </style>""" + ("""<section class="wvl-member-hero"><small>AI DECISION STUDIO / WORK–VALUE LOOP METHOD</small><h2>Your process decision toolkit</h2><p>Compare alternatives, record evidence, assess readiness and estimate the business case. Use the same instruments independently or with a team.</p></section>""" if show_hero else ""))
 
 
 def render_entry():
@@ -129,7 +129,7 @@ def workbench_document(data: bytes, view: str) -> str:
     if not marker:
         raise ValueError("Workbench entry point not found.")
     html = before + "state.tab=" + repr(initial) + ";render();\n</script>" + after
-    return '<iframe title="Work–Value Loop interactive workbench" sandbox="allow-scripts allow-downloads allow-modals" style="border:0;width:100%;height:100%;min-height:1050px;background:#f0f4f6" srcdoc="' + escape(html, quote=True) + '"></iframe>'
+    return '<iframe title="AI Decision Studio interactive workbench" sandbox="allow-scripts allow-downloads allow-modals" style="border:0;width:100%;height:100%;min-height:1050px;background:#f0f4f6" srcdoc="' + escape(html, quote=True) + '"></iframe>'
 
 
 def _download(token, name, label):
@@ -138,6 +138,15 @@ def _download(token, name, label):
         filename, mime = ASSETS[name]
         st.download_button(label, data=data, file_name=filename, mime=mime,
                            key="wvl_native_download_" + name, width="stretch", on_click="ignore")
+
+
+def _branded_offline(data: bytes) -> bytes:
+    # Only display branding; keep verified database bytes and example seed unchanged.
+    html = data.decode("utf-8")
+    html = html.replace("<title>Work–Value Loop |", "<title>AI Decision Studio |", 1)
+    html = html.replace("<h1>The Work–Value Loop</h1>", "<h1>AI Decision Studio</h1>", 1)
+    html = html.replace("Jair Ribeiro / Enterprise AI methodology / v1.0", "Jair Ribeiro / Work–Value Loop methodology / v1.0", 1)
+    return html.encode("utf-8")
 
 
 def render_workspace(session: dict, user: dict):
@@ -170,7 +179,7 @@ def render_workspace(session: dict, user: dict):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):
                 st.write("Start with one process, record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
-                st.download_button("Download the user handbook for reference while you work (HTML)", handbook_html().encode("utf-8"), file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_while_working", on_click="ignore", width="stretch")
+                st.download_button("Download the user handbook for reference while you work (HTML)", handbook_html().encode("utf-8"), file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html", key="wvl_handbook_while_working", on_click="ignore", width="stretch")
             st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")
             example = _resource(token, "example")
@@ -183,10 +192,10 @@ def render_workspace(session: dict, user: dict):
                     with st.expander("How the example was tested"):
                         st.write("The original synthetic example passed 40/40 browser checks on 10 December 2026: five management instruments, evidence gates, work allocation, eight financial outputs, workshop, import/export, reset, print content and mobile Chromium. This is functional software validation, not real client evidence or empirical methodology validation. The Supabase Decision Engine v1.0.1 also processed this exact synthetic source and passed 13 decision scenarios, including mandatory safeguard precedence, incomplete costs and negative incremental AI economics. Use Example → Results → Process assessment to reproduce the current result.")
                     st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
-                st.download_button("Download offline workbench (HTML)", data=data, file_name="workbench.html",
+                st.download_button("Download offline workbench (HTML)", data=_branded_offline(data), file_name="AI_Decision_Studio_Workbench.html",
                                    mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
                 if example:
-                    st.download_button("Download offline example (HTML)", data=example, file_name="synthetic-warranty-example.html",
+                    st.download_button("Download offline example (HTML)", data=_branded_offline(example), file_name="AI_Decision_Studio_Warranty_Example.html",
                                        mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
                 st.caption("Offline copies do not support online saving. The member workspace uses your current verified session. Do not enter confidential or personal information without authorization.")
         elif view == "Guide":

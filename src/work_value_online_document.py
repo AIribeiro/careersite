@@ -11,16 +11,18 @@ CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline
        "img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
 
 
-def online_document(workbench: bytes, example: bytes, channel: str, view: str) -> str:
+def online_document(workbench: bytes, example: bytes | None, channel: str, view: str) -> str:
     html = workbench.decode("utf-8")
-    demo = example.decode("utf-8")
-    match = re.search(r"const exampleSeed=(\{[\s\S]*?\});let state=JSON\.parse", demo)
-    if not match:
-        raise ValueError("Missing example data.")
-    seed = json.loads(match.group(1))
-    if seed.get("example") is not True:
-        raise ValueError("Example label missing.")
-    validate_assessment({**seed, "example": False})
+    seed = None
+    if example:
+        demo = example.decode("utf-8")
+        match = re.search(r"const exampleSeed=(\{[\s\S]*?\});let state=JSON\.parse", demo)
+        if not match:
+            raise ValueError("Missing example data.")
+        seed = json.loads(match.group(1))
+        if seed.get("example") is not True:
+            raise ValueError("Example label missing.")
+        validate_assessment({**seed, "example": False})
     initial = {"Workbench":"Overview", "Assessment":"Assessment", "Workshop":"Workshop",
                "Example assessment":"Overview"}.get(view, "Overview")
     if "<head>" not in html or '<button id="export">' not in html or "render();\n</script>" not in html:
@@ -67,5 +69,5 @@ main{max-width:none;padding:0 2px 8px}
         raise ValueError("Missing workbench initialization.")
     def js(value):
         return json.dumps(value, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
-    config = {"channel": channel, "initial": initial, "startExample": view == "Example assessment", "seed": seed}
+    config = {"channel": channel, "initial": initial, "startExample": view == "Example assessment" and seed is not None, "seed": seed}
     return before + "render();\nconst onlineConfig=" + js(config) + ";\n" + SCRIPT.read_text(encoding="utf-8") + "\n</script>" + after

@@ -177,7 +177,7 @@ def render_workspace(session: dict, user: dict):
                     st.error("The interactive workspace could not be prepared. Your saved online assessments have not been changed.")
                 if view == "Example assessment":
                     with st.expander("How the example was tested"):
-                        st.write("The original synthetic example passed 40/40 browser checks on 10 December 2026: five management instruments, evidence gates, work allocation, eight financial outputs, workshop, import/export, reset, print content and mobile Chromium. This is functional software validation, not real client evidence or empirical methodology validation.")
+                        st.write("The original synthetic example passed 40/40 browser checks on 10 December 2026: five management instruments, evidence gates, work allocation, eight financial outputs, workshop, import/export, reset, print content and mobile Chromium. This is functional software validation, not real client evidence or empirical methodology validation. The Supabase Decision Engine v1.0.1 also processed this exact synthetic source and passed 13 decision scenarios, including mandatory safeguard precedence, incomplete costs and negative incremental AI economics. Use Example → Results → Process assessment to reproduce the current result.")
                     st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
                 st.download_button("Download offline workbench (HTML)", data=data, file_name="workbench.html",
                                    mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")

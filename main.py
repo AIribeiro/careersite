@@ -92,7 +92,7 @@ LEGACY_ADMIN_LINK = PAGE == "admin"
 if LEGACY_ADMIN_LINK:
     PAGE = "analytics"
 
-PUBLIC_VALID = {"work-value-loop", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers"}
+PUBLIC_VALID = {"work-value-loop", "work-value-demo", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers"}
 VALID = PUBLIC_VALID | {"analytics", "admin"}
 PAGE = PAGE if PAGE in VALID else "home"
 
@@ -142,6 +142,7 @@ TITLES = {
     "cv": "Contact & CV | Jair Ribeiro",
     "advisory": "Executive AI & Data Advisory | Jair Ribeiro",
     "work-value-loop": "Enterprise AI Work–Value Loop | Jair Ribeiro",
+    "work-value-demo": "Work–Value Loop | Public Capacity Demonstration | Jair Ribeiro",
     "advisory-access": "Executive Advisory Account | Jair Ribeiro",
     "advisory-scorecard": "AI Portfolio Prioritization Scorecard | Jair Ribeiro",
     "advisory-rollout": "Enterprise AI Rollout Readiness Advisor | Jair Ribeiro",
@@ -250,6 +251,16 @@ if PAGE == "readers":
     # Do not mount page analytics before one-time token hashes are consumed.
     from page_reader_native import render_reader_native
     render_reader_native()
+elif PAGE == "work-value-demo":
+    from page_work_value_demo import render_work_value_demo
+    from site_native_shell import native_header, native_footer
+    from site_embedded_mobile import mount_native_masked_mobile_fix
+    inject_metadata(PAGE, PAGE_TITLE)
+    st.html(native_header(PAGE))
+    render_work_value_demo()
+    st.html(native_footer(PAGE))
+    mount_native_masked_mobile_fix()
+    inject_analytics(PAGE, source="streamlit")
 elif PAGE == "advisory-access":
     # Dedicated verified membership. Advisory members inherit Reader access;
     # existing Reader sign-in never grants Advisory membership.
@@ -541,7 +552,7 @@ if PAGE in {"readers", "advisory-access"} and not st.query_params.get("token_has
 # exist, so never access those variables outside the public HTML branch.
 elapsed_ms = round((perf_counter() - RUN_STARTED) * 1000)
 if elapsed_ms >= 750:
-    if PAGE in {"readers", "analytics", "advisory-access"}:
+    if PAGE in {"readers", "analytics", "advisory-access", "work-value-demo"}:
         timings = (0, 0, 0)
         html_kib = 0
     else:

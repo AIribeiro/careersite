@@ -28,9 +28,9 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
-        self.assertEqual(HANDBOOK["version"],"1.3")
+        self.assertEqual(HANDBOOK["version"],"1.4")
         self.assertNotIn("warranty", handbook_html().casefold())
-        self.assertIn("property maintenance", handbook_html().casefold())
+        self.assertIn("vehicle turnaround", handbook_html().casefold())
         self.assertEqual(len(CHAPTERS),15)
         self.assertEqual(len({c["id"] for c in CHAPTERS}),15)
         doc = handbook_html()

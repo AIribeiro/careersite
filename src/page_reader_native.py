@@ -1112,7 +1112,7 @@ def _library(session: dict, user: dict) -> None:
     with methods_tab:
         _reader_section_header(
             "DECISION TOOLKITS · INCLUDED WITH YOUR FREE MEMBERSHIP",
-            "Work–Value Loop",
+            "AI Decision Studio",
             "Take one business process from a question about AI to a structured decision.",
         )
         from page_work_value_member import render_entry
@@ -1649,7 +1649,7 @@ def render_reader_native() -> None:
                 "preference in the reader library."
             )
             st.write(
-                "Work–Value Loop: Save online stores your project name, assessment instruments, evidence text, work allocation, financial assumptions and workshop notes under your verified Reader account. Saving is explicit, not automatic. Other readers cannot access these records; authorized administrators and providers may access them for necessary operations, security or legal requirements. Reopen, export or delete your saved copies in the toolkit. Use de-identified information and never save confidential or personal material without authorization. Backups may retain deleted information temporarily."
+                "AI Decision Studio: Save online stores your project name, assessment instruments, evidence text, work allocation, financial assumptions and workshop notes under your verified Reader account. Saving is explicit, not automatic. Other readers cannot access these records; authorized administrators and providers may access them for necessary operations, security or legal requirements. Reopen, export or delete your saved copies in the toolkit. Use de-identified information and never save confidential or personal material without authorization. Backups may retain deleted information temporarily."
             )
             st.write(
                 f"For account help, email {READERS_EMAIL}. For access, "

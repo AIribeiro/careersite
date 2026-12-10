@@ -1,22 +1,22 @@
 {
-  "source": "Independently authored fictional commercial-property maintenance case; no real company, employer documents, data, or actual client results.",
-  "case_version": "property-maintenance-2026-12-10-v1.1",
+  "source": "Independently authored fictional multi-brand car rental fleet turnaround case. No OEM, former employer data, internal procedures or real client results. Illustrative numerical assumptions retained from generic teaching model for comparable software regression.",
+  "case_version": "rental-turnaround-2026-12-10-v1",
   "seed": {
     "version": "1.0",
     "example": true,
-    "project": "SYNTHETIC — commercial property maintenance coordination",
+    "project": "SYNTHETIC — multi-brand car rental vehicle turnaround",
     "stage": 0,
     "tab": "Overview",
     "gates": [
       {
         "fields": {
-          "Process and boundary": "Commercial property maintenance: tenant request through validated, prioritized work order and scheduled contractor visit. Exclude repair execution, tenancy decisions and contractor invoice payment.",
-          "Customer and outcome": "Tenants and site teams need an accurate, timely response. Reduce median time to scheduled visit from 3.2 to 2 working days without delaying urgent safety concerns or disadvantaging tenants who cannot use the portal.",
-          "Sponsor / owner": "Property Services Director (sponsor); Facilities Coordination Manager (process); Finance partner (benefits); building safety lead (controls).",
-          "Baseline window and source": "PM-01: fictional 12-week sample of 5,400 eligible requests across 24 commercial buildings; 34 min coordinator handling; 465/500 correct routing in offline audit.",
-          "Target and guardrails": "Overall >=98% correct routing; each relevant language/accessibility cohort >=95%; zero unresolved critical missed events; authorized human retains urgent dispatch approval; accessible phone route remains.",
-          "Benefit mechanism": "Redeploy released coordination effort to tenant follow-up and verified avoidable temporary staffing; assume 40% economic capture, not cash savings.",
-          "Investment limit": "SEK 320,000 modeled combined investment; separate funding and safety approval."
+          "Process and boundary": "Returned rental vehicle through inspection record, preparation assignment and authorized readiness decision. Exclude repair execution, rental contract decisions and payment.",
+          "Customer and outcome": "Customers and branch teams need the reserved vehicle ready on time. Reduce median return-to-ready elapsed time from 5.5 to 3.5 hours without compromising roadworthiness or accessible handover.",
+          "Sponsor / owner": "Rental Operations Director; Fleet Turnaround Manager; Finance partner; Vehicle Safety Lead.",
+          "Baseline window and source": "RT-01: fictional 12-week sample of 5,400 eligible vehicle returns across 12 independent multi-brand rental branches; 34 min coordination per vehicle; 465/500 correct routing in offline audit.",
+          "Target and guardrails": "Overall >=98% correct routing; each relevant vehicle/accessibility cohort >=95%; zero unresolved critical missed events; authorized human retains final vehicle release; manual inspection remains.",
+          "Benefit mechanism": "Redeploy coordination time to vehicle readiness follow-up and verified avoidable temporary staffing; assume 40% economic capture, not cash savings.",
+          "Investment limit": "SEK 320,000 modeled combined investment; separate funding and vehicle safety approval."
         },
         "check": [
           true,
@@ -26,21 +26,21 @@
         ],
         "hard": "Clear",
         "decision": "Proceed",
-        "decisionOwner": "Property Services Director",
-        "evidence": "PM-01: independently authored fictional evidence only",
-        "due": "2027-01-8",
+        "decisionOwner": "Rental Operations Director",
+        "evidence": "RT-01: independently authored fictional evidence only",
+        "due": "2027-01-08",
         "next": "Confirm bounded evidence gathering."
       },
       {
         "fields": {
-          "Step": "Tenant request → clarify location and issue → verify building/service coverage → prioritize → arrange visit → confirm with tenant; urgent concerns escalate to building safety lead.",
-          "Input and output": "Portal or telephone request, building and room reference, service catalogue, contractor availability; output validated work order and confirmed appointment.",
-          "Actor": "Tenant, facilities coordinator, site technician, contractor scheduler, building safety lead.",
-          "Touch / wait time": "PM-02: 34 min handling per request; 3.2 working days median elapsed time. Duplicate updates and repeated scheduling calls add effort; waiting measured separately.",
-          "Failure and exception": "19% of fictional requests lack usable location or access details; duplicate entry across appointment log and portal creates rework. Language support and phone access matter.",
-          "Control purpose": "Urgent building safety concerns require human escalation; tenant access permission and privacy must be preserved; no automatic dispatch approval.",
-          "Evidence / confidence": "Fictional 12-week process map and matched audit. Hypotheses: standardize location fields, contractor calendars and tenant confirmation.",
-          "Proposed disposition": "Remove duplicate appointment log only after control review; simplify intake, preserve safety triage and accessible human contact."
+          "Step": "Vehicle returned → record condition, fuel/charge and keys → verify required checks → prioritize cleaning/charging or inspection → assign preparation → human approves readiness.",
+          "Input and output": "Return checklist, inspection notes, fictional vehicle inventory, reservation class and preparation queue; output validated preparation plan and recorded readiness decision.",
+          "Actor": "Return agent, fleet coordinator, cleaning/charging team, qualified inspector, Vehicle Safety Lead.",
+          "Touch / wait time": "RT-02: 34 min administrative coordination per vehicle; median return-to-ready 5.5 hours. Physical cleaning, charging and repair effort excluded from handling-time metric; waiting measured separately.",
+          "Failure and exception": "19% of fictional return records lack usable condition or charge details; duplicate status updates and repeated calls create rework. Adapted and electric vehicles need specific checks.",
+          "Control purpose": "Vehicle defects require escalation; roadworthiness and required inspection cannot be bypassed. No AI authorization to rent or release a vehicle.",
+          "Evidence / confidence": "Fictional 12-week process map and matched audit. Hypotheses: standardize return checklist, use shared preparation queue, verify handover requirements.",
+          "Proposed disposition": "Remove duplicate status log only after control review; simplify return records, preserve required inspection and human vehicle release."
         },
         "check": [
           true,
@@ -50,22 +50,22 @@
         ],
         "hard": "Clear",
         "decision": "Proceed",
-        "decisionOwner": "Facilities Coordination Manager",
-        "evidence": "PM-02: independently authored fictional evidence only",
+        "decisionOwner": "Fleet Turnaround Manager",
+        "evidence": "RT-02: independently authored fictional evidence only",
         "due": "2027-01-12",
         "next": "Validate actual process and alternatives."
       },
       {
         "fields": {
-          "Task": "Validate location and access details, match service coverage, remove duplicate appointment entry, suggest routing, draft tenant confirmation, authorize urgent dispatch, handle safety escalation.",
-          "Necessity": "All activities required except duplicate appointment entry, judged redundant in fictional dependency review.",
-          "Alternatives": "A current 34 min; B redesigned with shared scheduling and rules 24 min; C B plus AI-assisted routing and message drafting 18 min. Matched synthetic cases.",
-          "Selected mode": "Rules for location and service coverage, AI suggestions and draft messages only; human approves urgent dispatch and handles safety concerns.",
-          "Data owner": "Facilities data steward; synthetic building register, service catalogue and contractor calendar. Real tenant data access requires approval.",
-          "Action authority": "AI may suggest a service category and draft a message; no work-order changes, contractor booking or emergency authorization.",
-          "Human review": "Coordinator verifies issue category, source details and tenant contact preferences; building safety lead decides urgent dispatch.",
-          "Exception route": "Unclear or urgent request → accountable human queue; accessible phone service retained; manual booking if service unavailable.",
-          "Cost / rationale": "PM-03 offline matched comparison; preserve tenant access and safe service delivery; compare incremental AI costs and benefits."
+          "Task": "Validate return checklist; match preparation requirements and capacity; remove duplicate status entry; suggest task routing; draft handover notes; authorize vehicle release; handle safety escalation.",
+          "Necessity": "All activities required except duplicate status entry, judged redundant in fictional dependency review.",
+          "Alternatives": "A current 34 min; B redesigned with shared queue and rules 24 min; C B plus AI-assisted routing and handover notes 18 min. Matched fictional vehicle returns.",
+          "Selected mode": "Rules for required checklist fields and preparation status; AI suggestions and draft notes only; qualified human approves readiness and handles safety concerns.",
+          "Data owner": "Fleet data steward; synthetic vehicle inventory, return checklists and preparation queue. Real rental and vehicle data access requires approval.",
+          "Action authority": "AI may suggest preparation category and draft handover notes; no vehicle-status writes, inspection sign-off or release authority.",
+          "Human review": "Coordinator verifies condition, charge and preparation requirements; qualified inspector and duty lead decide safety escalation and vehicle release.",
+          "Exception route": "Unclear defect or missing safety check → accountable human queue; adapted-vehicle handover and manual workflow retained.",
+          "Cost / rationale": "RT-03 offline matched comparison; preserve roadworthiness, accessibility and availability; compare incremental AI costs and benefits."
         },
         "check": [
           true,
@@ -75,19 +75,19 @@
         ],
         "hard": "Clear",
         "decision": "Proceed",
-        "decisionOwner": "Facilities Coordination Manager + control owner",
-        "evidence": "PM-03: independently authored fictional evidence only",
+        "decisionOwner": "Fleet Turnaround Manager + control owner",
+        "evidence": "RT-03: independently authored fictional evidence only",
         "due": "2027-01-15",
         "next": "Run offline comparison only."
       },
       {
         "fields": {
-          "Test and cohort": "PM-04: 500 matched fictional requests per alternative, including 50 language/accessibility cases, plus 60 exception stress cases.",
-          "Baseline": "A 465/500 (93%); B 490/500 (98%); C 475/500 (95%). B cohort 48/50 (96%); C 45/50 (90%). Handling 34/24/18 min.",
-          "Threshold": "Overall >=98%; each relevant cohort >=95%; zero critical missed events; all urgent or unclear requests have a named fallback owner.",
-          "Result / evidence": "C 95% vs 98% overall; accessibility cohort 90% vs 95%; one critical missed escalation and three unowned exception scenarios. Release unsafe.",
-          "Risk owner": "Building Safety Lead and Facilities Coordination Manager.",
-          "Exception / recovery": "Manual route exists but three scenarios lack confirmed fallback owners. Verify accessible human route and repeat urgent escalation tests.",
+          "Test and cohort": "RT-04: 500 matched fictional vehicle returns per alternative, including 50 electric/adapted-vehicle preparation cases, plus 60 exception stress cases.",
+          "Baseline": "A 465/500 (93%); B 490/500 (98%); C 475/500 (95%). B cohort 48/50 (96%); C 45/50 (90%). Coordination 34/24/18 min.",
+          "Threshold": "Overall >=98%; each relevant cohort >=95%; zero critical missed events; all safety-related or unclear cases have a named fallback owner.",
+          "Result / evidence": "C 95% vs 98% overall; electric/adapted-vehicle cohort 90% vs 95%; one critical missed escalation of a simulated vehicle defect and three unowned exception scenarios. Release unsafe.",
+          "Risk owner": "Vehicle Safety Lead and Fleet Turnaround Manager.",
+          "Exception / recovery": "Manual inspection route exists but three scenarios lack confirmed fallback owners. Verify adapted-vehicle handover requirements and repeat defect escalation tests.",
           "Release decision": "HOLD AI release. Evaluate redesign-only changes separately after the appropriate approvals.",
           "Review date": "2027-01-26"
         },
@@ -99,19 +99,19 @@
         ],
         "hard": "Failed",
         "decision": "Hold",
-        "decisionOwner": "Building Safety Lead",
-        "evidence": "PM-04: independently authored fictional evidence only",
+        "decisionOwner": "Vehicle Safety Lead",
+        "evidence": "RT-04: independently authored fictional evidence only",
         "due": "2027-01-26",
-        "next": "Resolve urgent escalation, cohort quality and fallback ownership."
+        "next": "Resolve defect escalation, cohort quality and fallback ownership."
       },
       {
         "fields": {
-          "Benefit ID": "PM-BEN-01; distinct capacity and cost capture; no overlapping revenue claims.",
+          "Benefit ID": "RT-BEN-01; distinct capacity and cost capture; no overlapping revenue claims.",
           "Mechanism": "300 hours/month released by redesign, 180 incremental AI; 40% at SEK 460/hour yields SEK 88,320 gross modeled combined monthly value.",
-          "Baseline / actual": "1,800 eligible requests per month × 34/24/18 minutes. No actual production observation.",
+          "Baseline / actual": "1,800 eligible vehicle returns per month × 34/24/18 minutes of coordination. No actual production observation.",
           "Attribution": "Redesign gross SEK 55,200/month; AI gross SEK 33,120/month; incremental AI recurring cost SEK 42,000/month.",
-          "Realization owner": "Facilities Coordination Manager and Finance partner.",
-          "Cash vs capacity": "Time released supports tenant follow-up and may avoid verified temporary staffing costs; no headcount or cash savings claimed.",
+          "Realization owner": "Fleet Turnaround Manager and Finance partner.",
+          "Cash vs capacity": "Time released supports readiness follow-up and may avoid verified temporary staffing costs; no headcount, rental revenue or cash savings claimed.",
           "Full cost": "Redesign SEK 14,000 recurring/month and 125,000 one-time; incremental AI SEK 42,000 recurring/month and 195,000 one-time; 8 steady-state months.",
           "Finance evidence": "Fictional cost assumptions reconcile; Finance has not verified actual costs or capture.",
           "Decision / next review": "HOLD AI release and investment; independently validate redesign, costs and the benefit mechanism."
@@ -125,88 +125,88 @@
         "hard": "Unknown",
         "decision": "Hold",
         "decisionOwner": "Finance partner",
-        "evidence": "PM-05: independently authored fictional evidence only",
+        "evidence": "RT-05: independently authored fictional evidence only",
         "due": "2027-01-29",
         "next": "Verify cost assumptions and economic capture."
       }
     ],
     "work": [
       {
-        "task": "Validate building location and access details",
+        "task": "Validate return checklist and vehicle identity",
         "necessary": "Required",
         "mode": "Rules-based workflow",
-        "alternative": "Required-field and address validation with human alternative",
-        "risk": "Unusual location or inaccessible portal",
-        "data": "Facilities data steward; fictional building register",
+        "alternative": "Required-field and vehicle-reference rules with human alternative",
+        "risk": "Missing inspection or incorrect vehicle identity",
+        "data": "Fleet data steward; fictional inventory",
         "authority": "Rules flag missing fields only",
-        "recovery": "Telephone intake and manual confirmation",
-        "evidence": "PM-02: fictional missing-detail observations"
+        "recovery": "Manual return record and inspection",
+        "evidence": "RT-02: fictional missing-detail observations"
       },
       {
-        "task": "Match service coverage and contractor availability",
+        "task": "Match preparation requirements and team capacity",
         "necessary": "Required",
         "mode": "Rules-based workflow",
-        "alternative": "Service catalogue and shared appointment availability",
-        "risk": "Stale availability or incorrect coverage",
-        "data": "Contractor scheduling owner",
-        "authority": "Coordinator confirms schedule",
-        "recovery": "Manual contractor contact",
-        "evidence": "PM-03: proposed rule tests"
+        "alternative": "Shared queue with cleaning, charging and inspection status",
+        "risk": "Stale status or missed required check",
+        "data": "Preparation queue owner",
+        "authority": "Coordinator confirms assignment",
+        "recovery": "Manual team contact and queue",
+        "evidence": "RT-03: proposed rule tests"
       },
       {
-        "task": "Copy appointment into duplicate scheduling log",
+        "task": "Copy status into duplicate preparation log",
         "necessary": "Unnecessary – validated",
         "mode": "Eliminate",
-        "alternative": "Single authoritative appointment record",
-        "risk": "Preserve audit and access records",
-        "data": "Scheduling owner",
+        "alternative": "Single authoritative preparation record",
+        "risk": "Preserve inspection and audit records",
+        "data": "Queue owner",
         "authority": "Process and control owners approve removal",
-        "recovery": "Restore export if reporting dependency is found",
-        "evidence": "PM-02: fictional dependency review"
+        "recovery": "Restore export if reporting dependency found",
+        "evidence": "RT-02: fictional dependency review"
       },
       {
-        "task": "Suggest maintenance request category",
+        "task": "Suggest vehicle preparation category",
         "necessary": "Required",
         "mode": "AI-assisted",
         "alternative": "Compare rules-only routing and AI suggestion",
-        "risk": "Urgent issue misclassified",
-        "data": "Facilities data steward; de-identified fictional descriptions",
+        "risk": "Vehicle defect misclassified",
+        "data": "Fleet data steward; fictional condition notes",
         "authority": "Coordinator verifies all suggestions",
-        "recovery": "Urgent or uncertain request routes to human",
-        "evidence": "PM-04: 95% aggregate, 90% cohort"
+        "recovery": "Defect or uncertainty routes to human",
+        "evidence": "RT-04: 95% aggregate, 90% cohort"
       },
       {
-        "task": "Draft accessible tenant appointment confirmation",
+        "task": "Draft vehicle handover and preparation notes",
         "necessary": "Required",
         "mode": "AI-assisted",
-        "alternative": "Approved message templates versus AI draft",
-        "risk": "Wrong access instructions or inaccessible message",
-        "data": "Approved template and tenant preferences",
-        "authority": "Coordinator verifies and sends; tenant may use phone",
-        "recovery": "Manual accessible template and phone contact",
-        "evidence": "PM-04: fictional test only"
+        "alternative": "Approved checklist templates versus AI draft",
+        "risk": "Missing charging or adapted-vehicle instructions",
+        "data": "Approved handover templates",
+        "authority": "Coordinator verifies notes; customer receives accessible handover",
+        "recovery": "Manual checklist and accessible support",
+        "evidence": "RT-04: fictional test only"
       },
       {
-        "task": "Final approval of urgent contractor dispatch",
+        "task": "Final approval of vehicle readiness for rental",
         "necessary": "Required",
         "mode": "Human-led",
-        "alternative": "Authorized human decision; no delegated urgent dispatch",
-        "risk": "Delay or inappropriate contractor action",
-        "data": "Role-limited building issue record",
-        "authority": "Building safety lead authorizes dispatch",
-        "recovery": "Escalate through named duty lead",
-        "evidence": "PM-03: mandatory human authority retained"
+        "alternative": "Qualified human inspection and release decision",
+        "risk": "Unsafe vehicle released to customer",
+        "data": "Role-limited inspection record",
+        "authority": "Vehicle Safety Lead or authorized inspector approves readiness",
+        "recovery": "Hold vehicle and escalate through named duty lead",
+        "evidence": "RT-03: mandatory human authority retained"
       },
       {
-        "task": "Handle urgent safety escalation and service exceptions",
+        "task": "Handle vehicle defects and urgent safety escalation",
         "necessary": "Required",
         "mode": "Human-led",
-        "alternative": "Named duty owner and accessible human contact",
-        "risk": "Unowned escalation may delay response",
-        "data": "Minimal location and issue flags",
-        "authority": "Building safety lead accountable",
+        "alternative": "Named duty owner with manual triage",
+        "risk": "Unowned escalation may delay defect investigation",
+        "data": "Minimum vehicle identity and defect flags",
+        "authority": "Vehicle Safety Lead accountable",
         "recovery": "Manual duty queue; three gaps unresolved",
-        "evidence": "PM-04: one critical missed escalation"
+        "evidence": "RT-04: one critical missed escalation"
       }
     ],
     "calc": {
@@ -222,10 +222,10 @@
       "months": 8
     },
     "workshop": {
-      "participants": "Fictional Property Services Director, Facilities Coordination Manager, tenant representative, coordinator, facilities data steward, building safety lead and Finance partner.",
+      "participants": "Fictional Rental Operations Director, Fleet Turnaround Manager, branch return agent, preparation team representative, fleet data steward, Vehicle Safety Lead and Finance partner.",
       "decision": "Hold",
-      "action": "HOLD AI production release. Resolve accessibility and urgent escalation gaps; validate separate redesign case and cost capture. Retain authorized urgent dispatch.",
-      "owner": "Facilities Coordination Manager; Building Safety Lead; Finance partner",
+      "action": "HOLD AI production release. Resolve electric/adapted-vehicle cohort and defect escalation gaps; validate separate redesign case and cost capture. Retain qualified human vehicle readiness approval.",
+      "owner": "Fleet Turnaround Manager; Vehicle Safety Lead; Finance partner",
       "due": "2027-01-29"
     },
     "decision_inputs": {
@@ -277,14 +277,14 @@
         "code": "G4",
         "basis": "Recorded inputs; not independently verified",
         "title": "Prove: Mandatory safeguard is recorded as failed.",
-        "evidence": "PM-04: independently authored fictional evidence only",
+        "evidence": "RT-04: independently authored fictional evidence only",
         "priority": "P0"
       },
       {
         "code": "G5",
         "basis": "Recorded inputs; not independently verified",
         "title": "Realize: Mandatory safeguard is unresolved.",
-        "evidence": "PM-05: independently authored fictional evidence only",
+        "evidence": "RT-05: independently authored fictional evidence only",
         "priority": "P1"
       },
       {
@@ -303,7 +303,7 @@
         "code": "Q06",
         "basis": "Conservative phrase detection; not semantic verification",
         "title": "Adverse release evidence in narrative requires reconciliation",
-        "evidence": "c 95% vs 98% overall; accessibility cohort 90% vs 95%; one critical missed escalation and three unowned exception scenarios. release unsafe. manual route exists but three scenarios lack confirmed fallback owners. verify accessible human route and repeat urgent escalation tests. hold ai release. evaluate redesign-only changes separately after the appropriate approvals.",
+        "evidence": "c 95% vs 98% overall; electric/adapted-vehicle cohort 90% vs 95%; one critical missed escalation of a simulated vehicle defect and three unowned exception scenarios. release unsafe. manual inspection route exists but three scenarios lack confirmed fallback owners. verify adapted-vehicle handover requirements and repeat defect escalation tests. hold ai release. evaluate redesign-only changes separately after the appropriate approvals.",
         "priority": "P0"
       },
       {
@@ -369,9 +369,9 @@
       },
       {
         "when": "Before the next commitment",
-        "owner": "Building Safety Lead",
+        "owner": "Vehicle Safety Lead",
         "title": "Resolve Prove gate",
-        "action": "Resolve urgent escalation, cohort quality and fallback ownership.",
+        "action": "Resolve defect escalation, cohort quality and fallback ownership.",
         "priority": "P0"
       },
       {
@@ -397,9 +397,9 @@
       },
       {
         "when": "2027-01-29",
-        "owner": "Facilities Coordination Manager; Building Safety Lead; Finance partner",
+        "owner": "Fleet Turnaround Manager; Vehicle Safety Lead; Finance partner",
         "title": "Recorded workshop commitment",
-        "action": "HOLD AI production release. Resolve accessibility and urgent escalation gaps; validate separate redesign case and cost capture. Retain authorized urgent dispatch.",
+        "action": "HOLD AI production release. Resolve electric/adapted-vehicle cohort and defect escalation gaps; validate separate redesign case and cost capture. Retain qualified human vehicle readiness approval.",
         "priority": "P1"
       },
       {
@@ -420,54 +420,54 @@
     "allocation": [
       {
         "reason": "Test rule coverage, data fitness, exceptions and control obligations.",
-        "activity": "Validate building location and access details",
-        "evidence": "PM-02: fictional missing-detail observations",
+        "activity": "Validate return checklist and vehicle identity",
+        "evidence": "RT-02: fictional missing-detail observations",
         "selected": "Rules-based workflow",
         "recommendation": "Rules-based workflow candidate"
       },
       {
         "reason": "Test rule coverage, data fitness, exceptions and control obligations.",
-        "activity": "Match service coverage and contractor availability",
-        "evidence": "PM-03: proposed rule tests",
+        "activity": "Match preparation requirements and team capacity",
+        "evidence": "RT-03: proposed rule tests",
         "selected": "Rules-based workflow",
         "recommendation": "Rules-based workflow candidate"
       },
       {
         "reason": "Recorded unnecessary work and evidence/authority; verify dependencies before removal.",
-        "activity": "Copy appointment into duplicate scheduling log",
-        "evidence": "PM-02: fictional dependency review",
+        "activity": "Copy status into duplicate preparation log",
+        "evidence": "RT-02: fictional dependency review",
         "selected": "Eliminate",
         "recommendation": "Eliminate candidate"
       },
       {
         "reason": "Test against rules-only alternative; verify data, review effort and recovery before release.",
-        "activity": "Suggest maintenance request category",
-        "evidence": "PM-04: 95% aggregate, 90% cohort",
+        "activity": "Suggest vehicle preparation category",
+        "evidence": "RT-04: 95% aggregate, 90% cohort",
         "selected": "AI-assisted",
         "recommendation": "AI-assisted candidate (human review)"
       },
       {
         "reason": "Test against rules-only alternative; verify data, review effort and recovery before release.",
-        "activity": "Draft accessible tenant appointment confirmation",
-        "evidence": "PM-04: fictional test only",
+        "activity": "Draft vehicle handover and preparation notes",
+        "evidence": "RT-04: fictional test only",
         "selected": "AI-assisted",
         "recommendation": "AI-assisted candidate (human review)"
       },
       {
         "reason": "Consequential approval remains with an authorized human. Test assistance separately without delegated approval.",
-        "activity": "Final approval of urgent contractor dispatch",
-        "evidence": "PM-03: mandatory human authority retained",
+        "activity": "Final approval of vehicle readiness for rental",
+        "evidence": "RT-03: mandatory human authority retained",
         "selected": "Human-led",
         "recommendation": "Retain human decision"
       },
       {
         "reason": "Document accountable authority and measure work before changing it.",
-        "activity": "Handle urgent safety escalation and service exceptions",
-        "evidence": "PM-04: one critical missed escalation",
+        "activity": "Handle vehicle defects and urgent safety escalation",
+        "evidence": "RT-04: one critical missed escalation",
         "selected": "Human-led",
         "recommendation": "Retain human decision"
       }
     ]
   },
-  "source_sha256": "798c4df73b486ec703ae4100b16cdea65a6fea21bf6b45c4ac49f0aaa0af420f"
+  "source_sha256": "62bc227909e797e4945c17ca14fb56c670b2c4e32262bc7b598a2a33b2194d31"
 }

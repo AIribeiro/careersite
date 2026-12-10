@@ -59,6 +59,32 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertFalse(at.exception, str(at.exception))
         self.assertEqual(at.metric[0].value, "300.0 h")
 
+    def test_article_native_button_opens_demo_in_session(self):
+        source = (
+            "import sys\n"
+            f"sys.path.insert(0, {str(ROOT / 'src')!r})\n"
+            "import streamlit as st\n"
+            "from page_work_value_demo import render_article_demo_action, render_work_value_demo\n"
+            "if st.query_params.get('page') == 'work-value-demo':\n"
+            "    render_work_value_demo()\n"
+            "else:\n"
+            "    render_article_demo_action()\n"
+        )
+        at = AppTest.from_string(source, default_timeout=20).run()
+        self.assertFalse(at.exception, str(at.exception))
+        at.button(key="wvl_article_demo_open").click().run()
+        self.assertFalse(at.exception, str(at.exception))
+        self.assertEqual(at.query_params.get("page"), ["work-value-demo"])
+        self.assertEqual(at.metric[0].value, "300.0 h")
+
+    def test_article_hero_split_preserves_wrappers(self):
+        from page_work_value_demo import split_article_at_hero
+        html = '<nav>Menu</nav><main class="article-early-preview"><section>Hero</section><section>Body</section></main><footer>Footer</footer>'
+        opening, closing = split_article_at_hero(html)
+        self.assertEqual(opening, '<nav>Menu</nav><main class="article-early-preview"><section>Hero</section></main>')
+        self.assertEqual(closing, '<main class="article-early-preview"><section>Body</section></main><footer>Footer</footer>')
+        self.assertIsNone(split_article_at_hero("<p>No article</p>"))
+
     def test_old_route_has_compatibility_redirect(self):
         app = (ROOT / "app.py").read_text()
         self.assertIn('if resource in {"demo", "demo.html"}:', app)

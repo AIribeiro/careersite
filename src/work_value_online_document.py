@@ -14,6 +14,7 @@ CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline
 
 def online_document(workbench: bytes, example: bytes | None, channel: str, view: str) -> str:
     html = workbench.decode("utf-8")
+    html = html.replace("<title>Work–Value Loop |", "<title>AI Decision Studio |", 1)
     seed = None
     if example:
         demo = example.decode("utf-8")

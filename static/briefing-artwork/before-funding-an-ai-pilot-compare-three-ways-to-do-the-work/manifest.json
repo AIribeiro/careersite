@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slug": "before-funding-an-ai-pilot-compare-three-ways-to-do-the-work",
+  "article_fingerprint": "aff0b61bbccc06e5642f2f46f4bdabb522404c3c1827f184b64ae0e2fd62ac3c",
+  "revision": "v1-2026-12-10",
+  "heading": "Compare three ways to do the work",
+  "deck": "Before funding an AI pilot, test what redesign alone can achieve.",
+  "desktop": {
+    "file": "desktop.webp",
+    "sha256": "415b2cbc815d97bfec40679a9e4e934421eda14396be484a3d74af4e6b0a5560",
+    "width": 1600,
+    "height": 1810,
+    "bytes": 180884
+  },
+  "mobile": {
+    "file": "mobile.webp",
+    "sha256": "6b856a6172f33aa65a530e9d7a3bd3397bd9b16a68ae9a98444dcc6640f34088",
+    "width": 1080,
+    "height": 2600,
+    "bytes": 178140
+  },
+  "pdf": {
+    "file": "infographic.pdf",
+    "sha256": "874c262391563d4deb7ed89ddc0b0b5631cdc6c8cc1ee34070deaec65f42bcd3",
+    "pages": 1,
+    "bytes": 230433
+  },
+  "release_note": "Exact source content and premium design require editorial approval in CMS."
+}

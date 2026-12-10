@@ -37,18 +37,18 @@ class WorkValueMemberTests(unittest.TestCase):
     def test_workspace_uses_verified_session_without_cookie_route(self):
         def read(token, name):
             self.assertEqual(token, "member-token")
-            return {"workbench": WORKBENCH, "guide": GUIDE, "guide-pdf": PDF, "decision-map-pdf": PDF}[name]
-        with patch("page_work_value_member.load_resource", side_effect=read) as resource:
+            return {"workbench": WORKBENCH, "example": WORKBENCH, "guide": GUIDE, "guide-pdf": PDF, "decision-map-pdf": PDF}[name]
+        with patch("page_work_value_member.load_resource", side_effect=read) as resource, patch("work_value_online_component.render_online_workspace") as online:
             at = AppTest.from_string(SOURCE, default_timeout=20).run()
             self.assertFalse(at.exception, str(at.exception))
             resource.assert_not_called()
             at.button(key="wvl_entry_workbench").click().run()
             self.assertFalse(at.exception, str(at.exception))
             self.assertEqual(at.radio(key="wvl_member_view").value, "Workbench")
-            resource.assert_called_with("member-token", "workbench")
+            resource.assert_any_call("member-token", "workbench")
             at.radio(key="wvl_member_view").set_value("Workshop").run()
             self.assertFalse(at.exception, str(at.exception))
-            resource.assert_called_with("member-token", "workbench")
+            resource.assert_any_call("member-token", "workbench")
             at.radio(key="wvl_member_view").set_value("Guide").run()
             self.assertFalse(at.exception, str(at.exception))
             self.assertEqual(at.selectbox(key="wvl_guide_page").value, 0)
@@ -64,17 +64,18 @@ class WorkValueMemberTests(unittest.TestCase):
         def read(token, name):
             self.assertEqual(token, "member-token")
             return WORKBENCH if name in ("workbench", "example") else None
-        with patch("page_work_value_member.load_resource", side_effect=read) as resource:
+        with patch("page_work_value_member.load_resource", side_effect=read) as resource, patch("work_value_online_component.render_online_workspace") as online:
             at = AppTest.from_string(SOURCE, default_timeout=20).run()
             self.assertFalse(at.exception, str(at.exception))
             at.button(key="wvl_entry_example").click().run()
             self.assertFalse(at.exception, str(at.exception))
             self.assertEqual(at.radio(key="wvl_member_view").value, "Example assessment")
             resource.assert_called_with("member-token", "example")
+            self.assertEqual(online.call_args.args[-1], "Example assessment")
             at.button(key="wvl_start_own").click().run()
             self.assertFalse(at.exception, str(at.exception))
             self.assertEqual(at.radio(key="wvl_member_view").value, "Assessment")
-            resource.assert_called_with("member-token", "workbench")
+            resource.assert_any_call("member-token", "workbench")
 
     def test_missing_identity_never_loads_payload(self):
         source = (

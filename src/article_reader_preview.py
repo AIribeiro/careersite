@@ -59,6 +59,7 @@ def _methodology_public_highlight(article) -> str:
         '<a href="?page=work-value-loop" target="_self" data-hq-event="article_wvl_overview">Explore AI Decision Studio</a>'
         '<a href="?page=work-value-demo" target="_self" data-hq-event="article_wvl_demo">Explore the interactive case</a>'
         '<a href="?page=readers&amp;methodology=work-value-loop" target="_self" data-hq-event="article_wvl_toolkit">Get the complete toolkit</a>'
+        '<a href="?page=work-value-demo&amp;view=guide" target="_self">Read the public user handbook</a>'
         '</div></section>'
     )
 

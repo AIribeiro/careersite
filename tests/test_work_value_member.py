@@ -60,6 +60,22 @@ class WorkValueMemberTests(unittest.TestCase):
             self.assertFalse(at.exception, str(at.exception))
             self.assertIsNone(at.query_params.get("methodology"))
 
+    def test_example_entry_and_blank_assessment_are_separate(self):
+        def read(token, name):
+            self.assertEqual(token, "member-token")
+            return WORKBENCH if name in ("workbench", "example") else None
+        with patch("page_work_value_member.load_resource", side_effect=read) as resource:
+            at = AppTest.from_string(SOURCE, default_timeout=20).run()
+            self.assertFalse(at.exception, str(at.exception))
+            at.button(key="wvl_entry_example").click().run()
+            self.assertFalse(at.exception, str(at.exception))
+            self.assertEqual(at.radio(key="wvl_member_view").value, "Example assessment")
+            resource.assert_called_with("member-token", "example")
+            at.button(key="wvl_start_own").click().run()
+            self.assertFalse(at.exception, str(at.exception))
+            self.assertEqual(at.radio(key="wvl_member_view").value, "Assessment")
+            resource.assert_called_with("member-token", "workbench")
+
     def test_missing_identity_never_loads_payload(self):
         source = (
             "import sys\n"

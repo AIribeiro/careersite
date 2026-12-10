@@ -227,9 +227,9 @@ def native_header(page: str, *, navigation_locked: bool = False,
     elif page == "work-value-demo":
         active = "advisory"
         title = "Where does the performance gain come from?"
-        kicker = "JAIR RIBEIRO / ENTERPRISE AI WORK–VALUE LOOP / PUBLIC DEMONSTRATION"
+        kicker = "WORK–VALUE LOOP / AI PROCESS DECISION TOOLKIT / PUBLIC EXAMPLE"
         introduction = "Compare existing work, process redesign and the incremental contribution of AI. No registration is required for this capacity illustration."
-        trail = (('?page=home', 'Home'), ('?page=work-value-loop', 'Methodology'), ('', 'Public demonstration'))
+        trail = (('?page=home', 'Home'), ('?page=work-value-loop', 'Methodology'), ('', 'Public example'))
         included = ""
         compact = " native-hero--compact"
     elif page == "analytics":

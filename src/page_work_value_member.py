@@ -26,6 +26,8 @@ def _leave(page="readers"):
     if page not in {"readers", "work-value-loop", "work-value-demo", "advisory"}:
         return
     st.session_state.pop(VIEW_KEY, None)
+    from work_value_online_component import clear_workspace
+    clear_workspace()
     st.query_params.from_dict({"page": page})
 
 
@@ -157,44 +159,25 @@ def render_workspace(session: dict, user: dict):
                 st.button("Open workshop tools", width="stretch", key="wvl_open_workshop", on_click=_open, args=("Workshop",))
             st.button("Open PDF downloads", width="stretch", key="wvl_open_downloads", on_click=_open, args=("Downloads",))
             st.caption("The toolkit opens within this Reader session. No additional sign-in or separate subscription is needed.")
-        elif view == "Example assessment":
-            st.html("""<section class="wvl-member-hero"><small>GUIDED EXAMPLE · SYNTHETIC DATA</small><h3>Industrial equipment warranty claims</h3><p>2,400 eligible cases per month. Compare three ways of doing the work, examine the recorded evidence and see why the simulated AI release remains on hold.</p></section>""")
-            st.caption("This is an isolated, editable learning copy, not a real client or an empirical validation study. All evidence, roles, dates and numbers are fictional.")
-            left, right = st.columns(2)
-            with left:
-                st.metric("Estimated released capacity", "560 h/month")
-            with right:
-                st.metric("Recorded simulated proceed gates", "3/5")
-            st.markdown("**Decision:** Hold AI release. The simulated AI cohort falls below the 97% accuracy threshold, two exception scenarios have no confirmed fallback owner, and incremental AI economics are negative before one-time costs. Combined financial results are not incremental AI ROI.")
-            data = _resource(token, "example")
-            if data:
-                try:
-                    document = workbench_document(data, view)
-                except (ValueError, UnicodeError):
-                    st.error("The example assessment could not be prepared.")
-                else:
-                    components.html(document, height=1120, scrolling=True)
-                    st.download_button("Download offline example (HTML)", data=data, file_name="synthetic-warranty-example.html", mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
-            with st.expander("How this example was tested"):
-                st.markdown("**Functional validation — 10 December 2026: 40/40 browser checks passed.**")
-                st.write("The five instruments were tested with all 41 management fields, 20 evidence checks and 30 decision attributes. The allocation matrix was tested with seven activities, 63 populated fields, add/remove operations and unsafe-elimination/agent-authority warnings. All eight financial outputs were compared with independent calculations, including zero and full capture, invalid inputs, zero incremental gain and adverse AI effort. The workshop agenda and decision fields, JSON export/import, reset, print content and independent blank workspace were tested. Desktop and mobile Chromium tests recorded no uncaught JavaScript errors.")
-                st.caption("Scope: exact stored workbench and synthetic example HTML, tested in a nested sandboxed iframe. This is a software functionality test, not a live client assessment or empirical validation. Physical printing, iPad Safari/Firefox and live signed-in deployment were not part of this test.")
-                st.caption("The financial illustration excludes separately quantified redesign costs. The modeled combined net must not be interpreted as a complete investment return. The incremental AI case remains negative at the stated capture assumption.")
-            st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
-            st.caption("The example never writes to the regular assessment storage. Export a JSON copy within the example if you want to retain your changes.")
-        elif view in ("Workbench", "Assessment", "Workshop"):
+        elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
+            from work_value_online_component import render_online_workspace
+            st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")
-            if data:
+            example = _resource(token, "example")
+            if data and example:
                 try:
-                    document = workbench_document(data, view)
-                except (ValueError, UnicodeError):
-                    st.error("The interactive workbench could not be prepared.")
-                else:
-                    st.caption("Export your assessment as JSON before leaving or changing this workspace. The embedded workbench keeps edits only in its current view; it does not save to your account. Import the JSON to resume.")
-                    components.html(document, height=1120, scrolling=True)
-                    st.download_button("Download offline workbench (HTML)", data=data, file_name="workbench.html",
-                                       mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
-                    st.caption("The offline copy can use browser-local storage where supported. Do not enter confidential or personal information without authorization.")
+                    render_online_workspace(session, user, data, example, view)
+                except (ValueError, UnicodeError, OSError):
+                    st.error("The interactive workspace could not be prepared. Your saved online assessments have not been changed.")
+                if view == "Example assessment":
+                    with st.expander("How the example was tested"):
+                        st.write("The original synthetic example passed 40/40 browser checks on 10 December 2026: five management instruments, evidence gates, work allocation, eight financial outputs, workshop, import/export, reset, print content and mobile Chromium. This is functional software validation, not real client evidence or empirical methodology validation.")
+                    st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
+                st.download_button("Download offline workbench (HTML)", data=data, file_name="workbench.html",
+                                   mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
+                st.download_button("Download offline example (HTML)", data=example, file_name="synthetic-warranty-example.html",
+                                   mime="text/html", key="wvl_example_offline", on_click="ignore", width="stretch")
+                st.caption("Offline copies do not support online saving. The member workspace uses your current verified session. Do not enter confidential or personal information without authorization.")
         elif view == "Guide":
             data = _resource(token, "guide")
             if data:

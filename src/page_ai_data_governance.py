@@ -51,8 +51,8 @@ def ai_data_governance() -> str:
 <article class="card" style="border-left:4px solid #a36b48;padding:clamp(22px,4vw,36px)">
 <p class="eyebrow">Governance in practice · Executive Advisory</p>
 <h2>Put the decision criteria to work.</h2>
-<p>Use the Work–Value Loop to compare process redesign with AI, assess human oversight and operational safeguards, and examine whether the incremental investment is justified. The toolkit produces a recommendation and next actions based on the evidence you enter.</p>
-<div class="actions"><a class="btn dark" href="?page=advisory&amp;section=work-value-loop#work-value-loop" target="_self" data-hq-event="governance_work_value_advisory">Explore Work–Value Loop in Advisory →</a></div>
+<p>Use AI Decision Studio to compare process redesign with AI, assess human oversight and operational safeguards, and examine whether the incremental investment is justified. The toolkit produces a recommendation and next actions based on the evidence you enter.</p>
+<div class="actions"><a class="btn dark" href="?page=advisory&amp;section=work-value-loop#work-value-loop" target="_self" data-hq-event="governance_work_value_advisory">Explore AI Decision Studio in Advisory →</a></div>
 <p style="font-size:.875rem;margin-bottom:0">Public demonstration · Complete toolkit included with free Reader membership</p>
 </article></div></section>
 

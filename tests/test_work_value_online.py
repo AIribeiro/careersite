@@ -1,0 +1,79 @@
+"""Online assessment validation, explicit saves, optimistic revisions and toolbar tests."""
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from work_value_online import validate_assessment, perform, GATE_FIELDS, WORK, CALC, WORKSHOP
+from work_value_online_document import online_document
+
+ID = "00000000-0000-4000-8000-000000000001"
+def sample():
+    return {"version":"1.0", "project":"Synthetic test", "stage":0, "tab":"Overview",
+            "gates":[{"fields":dict.fromkeys(f.split("|"),""),"check":[False]*4,
+                      "hard":"Unknown","decision":"Undecided","decisionOwner":"","evidence":"","due":"","next":""}
+                     for f in GATE_FIELDS],
+            "work":[dict.fromkeys(WORK,"")],"calc":dict.fromkeys(CALC,0),
+            "workshop":dict.fromkeys(WORKSHOP,"")}
+
+
+class OnlineTests(unittest.TestCase):
+    def test_explicit_save_and_no_example(self):
+        for value in ({"action":"save","state":sample()}, {"action":"save","state":{**sample(),"example":True},"consent":True}):
+            with patch("work_value_online._request_json") as req:
+                with self.assertRaises(ValueError):
+                    perform("token",value)
+                req.assert_not_called()
+        self.assertFalse(validate_assessment(sample())["example"])
+
+    def test_validation(self):
+        for mutation in ({"project":""},{"work":[{}]},{"gates":[]},{"calc":{**sample()["calc"],"capture":101}},{"owner_id":"spoof"}):
+            with self.assertRaises(ValueError):
+                validate_assessment({**sample(),**mutation})
+
+    def test_create_and_update(self):
+        meta={"id":ID,"title":"Synthetic test","revision":1,"updated_at":"2026-12-10T12:00:00Z"}
+        event={"action":"save","state":sample(),"consent":True}
+        with patch("work_value_online._request_json",return_value=[meta]) as req:
+            self.assertEqual(perform("reader-token",event)["item"],meta)
+            self.assertEqual(req.call_args.args[0],"POST")
+            self.assertEqual(req.call_args.kwargs["token"],"reader-token")
+            self.assertNotIn("user_id",req.call_args.kwargs["payload"])
+        with patch("work_value_online._request_json",return_value=[]) as req:
+            with self.assertRaisesRegex(ValueError,"changed elsewhere"):
+                perform("reader-token",{**event,"id":ID,"revision":1})
+            self.assertEqual(req.call_args.args[0],"PATCH")
+            self.assertIn("revision=eq.1",req.call_args.args[1])
+
+    def test_reopen_delete_and_list(self):
+        meta={"id":ID,"title":"Synthetic test","revision":1,"updated_at":"2026-12-10T12:00:00Z"}
+        with patch("work_value_online._request_json",return_value=[{**meta,"assessment":sample()}]):
+            self.assertEqual(perform("token",{"action":"load","id":ID})["state"]["project"],"Synthetic test")
+        with patch("work_value_online._request_json",return_value=[meta]) as req:
+            self.assertEqual(perform("token",{"action":"list"})["items"],[meta])
+            self.assertNotIn(",assessment",req.call_args.args[1])
+            with self.assertRaises(ValueError):
+                perform("token",{"action":"delete","id":ID,"revision":1})
+            self.assertEqual(perform("token",{"action":"delete","id":ID,"revision":1,"confirmed":True})["deleted"],ID)
+
+    def test_toolbar_and_no_network(self):
+        original = ("<!doctype html><html><head></head><body>"
+            '<button id="save">Save locally</button><button id="export">Export assessment</button><button id="import">Import</button>'
+            '<nav class="tabs"></nav><script>'
+            "function save(quiet=true){try{localStorage.setItem(KEY,JSON.stringify(state));$('status').textContent=quiet?'Changes stored in this browser (export for a portable copy).':'Assessment saved in this browser.'}catch(e){$('status').textContent='Local storage unavailable. Export the assessment before closing.'}}"
+            "render();\n</script></body></html>")
+        demo = "const exampleSeed="+json.dumps({**sample(),"example":True})+";let state=JSON.parse"
+        result = online_document(original.encode(),demo.encode(),"test-channel","Workbench")
+        self.assertLess(result.index('id="save"'),result.index('id="exampleToggle"'))
+        self.assertLess(result.index('id="exampleToggle"'),result.index('id="export"'))
+        self.assertIn('id="onlineOpen"',result)
+        self.assertIn("connect-src 'none'",result)
+        self.assertIn("Privacy and storage",result)
+        self.assertIn("personal=clone(state)",result)
+
+
+if __name__=="__main__":
+    unittest.main()

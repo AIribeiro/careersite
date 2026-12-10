@@ -580,14 +580,16 @@ async def _weekly_ai_evergreen_image(_request):
 
 
 async def _work_value_loop(request):
-    """Public, self-contained methodology resources; no member or owner data."""
+    """Public overview and demo; full resources require an active reader."""
+    from methodology_reader_access import ASSETS, ALIASES, registered_resource
+    resource = str(request.path_params.get("resource", "") or "")
+    if resource in ASSETS or resource in ALIASES:
+        return await registered_resource(request, resource)
     resources = {
         "": "index.html",
-        "workbench": "workbench.html",
-        "guide": "guide.html",
         "decision-map": "decision-map.html",
+        "demo": "demo.html",
     }
-    resource = str(request.path_params.get("resource", "") or "")
     name = resources.get(resource)
     if name is None:
         return PlainTextResponse("Resource not found", status_code=404)

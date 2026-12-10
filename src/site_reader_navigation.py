@@ -31,6 +31,8 @@ _ALLOWED_PAGES = frozenset({
     "advisory-renewal",
     "advisory-market-signals",
     "advisory-market-demo",
+    "work-value-loop",
+    "work-value-demo",
     "advisory-access",
     "privacy",
     "enterprise",
@@ -62,13 +64,14 @@ _ALLOWED_QUERY = frozenset({
     "view",
     "request",
     "workspace",
+    "methodology",
 })
 
 _JS = r"""
 export default function(component) {
   const { setTriggerValue } = component;
-  const allowedPages = new Set(["home","impact","thinking","briefings","briefing","about","certifications","contact","welcome","advisory","advisory-scorecard","advisory-rollout","advisory-decision","advisory-leadership","advisory-renewal","advisory-market-signals","advisory-market-demo","advisory-access","privacy","enterprise","transformation","governance","consulting","ai-data-governance","readers","analytics"]);
-  const allowedParams = new Set(["page","article","briefings_page","weekly_ai","access","pdf","worksheet","signin","download","utm_source","utm_medium","utm_campaign","utm_content","utm_term","source","role","go","view","request","workspace"]);
+  const allowedPages = new Set(["home","impact","thinking","briefings","briefing","about","certifications","contact","welcome","advisory","advisory-scorecard","advisory-rollout","advisory-decision","advisory-leadership","advisory-renewal","advisory-market-signals","advisory-market-demo","work-value-loop","work-value-demo","advisory-access","privacy","enterprise","transformation","governance","consulting","ai-data-governance","readers","analytics"]);
+  const allowedParams = new Set(["page","article","briefings_page","weekly_ai","access","pdf","worksheet","signin","download","utm_source","utm_medium","utm_campaign","utm_content","utm_term","source","role","go","view","request","workspace","methodology"]);
   const advisoryViews = new Set(["overview","requests","messages","scorecard","rollout","decision","renewal","workshop","market-signals","account"]);
   const brandedHosts = new Set(['jairribeiro.com', 'advisory.jairribeiro.com']);
   const onPortfolioClick = (event) => {
@@ -102,6 +105,7 @@ export default function(component) {
     if (request && (page !== 'advisory-access' || view !== 'messages' ||
         !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(request))) return;
     if (route.has('workspace') && page !== 'analytics') return;
+    if (route.has('methodology') && (page !== 'readers' || route.get('methodology') !== 'work-value-loop')) return;
     // Only the published Renewal briefing can open the protected A4 worksheet.
     if (route.has('worksheet') &&
         !(page === 'briefing' &&
@@ -148,6 +152,8 @@ def _parse_portfolio_route(query: object) -> dict[str, str] | None:
         params["page"] != "advisory-access" or params.get("view") != "messages" or
         not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", params["request"])
     ):
+        return None
+    if "methodology" in params and (params["page"] != "readers" or params["methodology"] != "work-value-loop"):
         return None
     if "workspace" in params and params["page"] != "analytics":
         return None

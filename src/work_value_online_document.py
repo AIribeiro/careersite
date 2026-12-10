@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from pathlib import Path
 from work_value_online import validate_assessment
@@ -23,6 +24,16 @@ def online_document(workbench: bytes, example: bytes | None, channel: str, view:
         if seed.get("example") is not True:
             raise ValueError("Example label missing.")
         validate_assessment({**seed, "example": False})
+        # Explicit structured transcription of the reviewed synthetic source;
+        # never attach these values to another revision or to personal inputs.
+        if hashlib.sha256(example).hexdigest() == "6a5684e19151ea0921ccfab6d48e7bf1958ededf79bc7c3a6e1eb66bbb5617a0":
+            seed["decision_inputs"] = {
+                "quality_required": 97, "quality_observed": 96, "unowned_exceptions": 2,
+                "assurance_confirmed": False, "model_confirmed": True,
+                "ai_run_attributed": True, "finance_verified": False,
+                "redesign_run": None, "redesign_investment": None, "ai_investment": None,
+            }
+
     initial = {"Workbench":"Overview", "Assessment":"Assessment", "Workshop":"Workshop",
                "Example assessment":"Overview"}.get(view, "Overview")
     if "<head>" not in html or '<button id="export">' not in html or "render();\n</script>" not in html:
@@ -57,17 +68,21 @@ main{max-width:none;padding:0 2px 8px}
 <p id="onlineStatus" role="status" aria-live="polite" class="small"></p><div id="onlineList"></div>
 </section>
 <nav class="tabs"''', 1)
+    # Only the online member version gains server processing. Offline copies stay independent.
+    html = html.replace("['Overview','Assessment','Work allocation','Value model','Workshop']", "['Overview','Assessment','Work allocation','Value model','Workshop','Results']")
+    html = html.replace("if(state.tab==='Value model')calcRender()}", "if(state.tab==='Value model')calcRender();if(state.tab==='Results'&&typeof window.wvlRenderResults==='function')window.wvlRenderResults()}", 1)
+    html = html.replace("Edits stay in this workspace until you explicitly save online or export.", "Edits stay in this workspace until you explicitly process, save online or export.")
     # Opaque iframe storage is not reliable. Keep edits in memory; explicit local save
     # downloads a portable JSON if browser-local storage is unavailable.
     old = "function save(quiet=true){try{localStorage.setItem(KEY,JSON.stringify(state));$('status').textContent=quiet?'Changes stored in this browser (export for a portable copy).':'Assessment saved in this browser.'}catch(e){$('status').textContent='Local storage unavailable. Export the assessment before closing.'}}"
     if old not in html:
         raise ValueError("Unexpected local save implementation.")
     html = html.replace(old, "function save(quiet=true){$('status').textContent='Changes are in this workspace. Use Save online or export JSON before leaving.'}", 1)
-    html = html.replace("No data is transmitted. Use Export to keep a portable copy.", "Edits stay in this workspace until you explicitly save online or export.", 1)
+    html = html.replace("No data is transmitted. Use Export to keep a portable copy.", "Edits stay in this workspace until you explicitly process, save online or export.", 1)
     before, marker, after = html.rpartition("render();\n</script>")
     if not marker:
         raise ValueError("Missing workbench initialization.")
     def js(value):
         return json.dumps(value, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
     config = {"channel": channel, "initial": initial, "startExample": view == "Example assessment" and seed is not None, "seed": seed}
-    return before + "render();\nconst onlineConfig=" + js(config) + ";\n" + SCRIPT.read_text(encoding="utf-8") + "\n</script>" + after
+    return before + "render();\nconst onlineConfig=" + js(config) + ";\n" + SCRIPT.read_text(encoding="utf-8") + "\n" + SCRIPT.with_name("decision_results.js").read_text(encoding="utf-8") + "\n</script>" + after

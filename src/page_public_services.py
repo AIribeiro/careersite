@@ -445,8 +445,12 @@ def advisory() -> str:
         "advisory-renewal": renewal_card,
         "advisory-market-signals": market_card,
     })
+    # A query-based deep link works with both masked-domain and same-session navigation.
+    focused_toolkit = str(st.query_params.get("section", "")) == "work-value-loop"
+    toolkit_feature = work_value_feature("advisory")
     return f'''{SERVICES_CSS}{nav("advisory")}
 <main class="advisory-page">
+{toolkit_feature if focused_toolkit else ""}
 <section class="advisory-hero" aria-labelledby="advisory-title">
  <div class="container advisory-hero-grid">
   <div>
@@ -486,7 +490,7 @@ def advisory() -> str:
  </div>
 </section>
 
-{work_value_feature('advisory')}
+{toolkit_feature if not focused_toolkit else ""}
 
 <section class="service-section service-section--white" id="advisory-focus" data-analytics-section="advisory-focus">
  <div class="container">

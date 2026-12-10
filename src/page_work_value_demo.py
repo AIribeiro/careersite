@@ -180,6 +180,8 @@ def render_work_value_demo():
     .st-key-wvl_demo_content .wvl-demo-hero p{color:#dce7ec;margin:8px 0;line-height:1.55}
     .st-key-wvl_demo_content .wvl-demo-hero small{color:#e2b894;font-weight:700;letter-spacing:.11em}
     .st-key-wvl_demo_content [data-testid="stNumberInput"] input{font-size:16px!important}
+    .st-key-wvl_demo_content [data-testid="stText"] pre{white-space:pre-wrap!important;overflow-wrap:anywhere!important;font:inherit!important;line-height:1.55!important}
+    .st-key-wvl_demo_content [data-testid="stText"]{white-space:pre-wrap!important;overflow-wrap:anywhere!important}
     .st-key-wvl_demo_content [data-testid="stMetricValue"]{font-size:clamp(20px,3vw,30px)!important}
     .st-key-wvl_demo_content button{min-height:44px}
     .st-key-wvl_demo_content button[kind="primary"]{background:#17354d!important;color:#fff!important}
@@ -223,7 +225,7 @@ def render_work_value_demo():
             st.markdown("### Industrial warranty claims · the starting point")
             for k in ("Process and boundary","Customer and outcome","Baseline window and source","Target and guardrails"):
                 st.markdown("**"+k+"**")
-                st.text(SEED["gates"][0]["fields"][k])
+                st.write(SEED["gates"][0]["fields"][k])
             st.caption("The fictional case is explicitly limited to intake and adjudicator-ready evidence. Final claim approval remains human.")
             a,b,c = st.columns(3)
             for col,label,time in zip((a,b,c),("A · Existing","B · Redesigned","C · With AI"),(v["wvl_baseline"],v["wvl_redesign"],v["wvl_ai"])):
@@ -237,7 +239,7 @@ def render_work_value_demo():
                     st.caption(f"{sum(gate['check'])}/4 evidence checks · {gate['hard']} safeguards · Owner: {gate['decisionOwner']}")
                     for name,value in gate["fields"].items():
                         st.markdown("**"+name+"**")
-                        st.text(value)
+                        st.write(value)
                     st.write("Recorded next commitment: "+gate["next"])
                     if i<3:
                         st.checkbox("Assume this stage's evidence remains valid in the simulation",key=f"wvl_demo_evidence_{i}")
@@ -298,7 +300,7 @@ def render_work_value_demo():
             st.markdown("### Executive workshop")
             for name in ("participants","owner","action","due"):
                 st.markdown("**"+name.title()+"**")
-                st.text(SEED["workshop"][name])
+                st.write(SEED["workshop"][name])
             st.selectbox("Hypothetical accountable decision",("Hold","Redesign","Stop","Proceed"),key="wvl_demo_workshop")
             st.caption("A simulated Proceed decision never overrides an unresolved safeguard.")
         with tabs[6]:

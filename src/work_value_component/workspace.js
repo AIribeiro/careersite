@@ -44,8 +44,8 @@ window.addEventListener("message",e=>{
   if(!valid(r.state)||r.state.example===true){status("Saved data could not be opened safely.");return;}
   state=clone(r.state);current=r.item;if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();render();updateCurrent();status("Assessment reopened.");return;
  }
- if(action==="save"){current=r.item;updateCurrent();status("Saved online successfully. Revision "+current.revision+".");list();return;}
- if(action==="delete"){if(current&&current.id===r.deleted){current=null;updateCurrent();}status("Saved copy deleted.");list();}
+ if(action==="save"){current=r.item;updateCurrent();if(state.tab==="Results"&&typeof window.wvlRenderResults==="function")window.wvlRenderResults();status("Saved online successfully. Revision "+current.revision+".");list();return;}
+ if(action==="delete"){if(current&&current.id===r.deleted){current=null;updateCurrent();if(state.tab==="Results"&&typeof window.wvlRenderResults==="function")window.wvlRenderResults();}status("Saved copy deleted.");list();}
 });
 function showExample(){
  if(!onlineConfig.seed){$("status").textContent="Example temporarily unavailable. Your personal assessment is unaffected.";return;}

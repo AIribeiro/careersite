@@ -10,6 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from methodology_reader_access import ASSETS, load_resource
+from work_value_handbook import handbook_html
 
 VIEW_KEY = "wvl_member_view"
 VIEWS = ("Overview", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
@@ -169,7 +170,7 @@ def render_workspace(session: dict, user: dict):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):
                 st.write("Start with one process, record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
-                st.download_button("Download the user handbook for reference while you work (HTML)", __import__("work_value_handbook").handbook_html().encode("utf-8"), file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_while_working", on_click="ignore", width="stretch")
+                st.download_button("Download the user handbook for reference while you work (HTML)", handbook_html().encode("utf-8"), file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_while_working", on_click="ignore", width="stretch")
             st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")
             example = _resource(token, "example")
@@ -195,7 +196,6 @@ def render_workspace(session: dict, user: dict):
                 st.caption("Framework version 1.0, before the online decision engine and case lab. Use the updated handbook for current product instructions.")
                 _download(token, "guide-pdf", "Download original methodology reference (PDF)")
         elif view == "Downloads":
-            from work_value_handbook import handbook_html
             st.markdown("### Your printable resources")
             st.download_button("Download the current user handbook (HTML)", handbook_html().encode("utf-8"),
                                file_name="Work_Value_Loop_User_Handbook.html", mime="text/html", key="wvl_handbook_offline",

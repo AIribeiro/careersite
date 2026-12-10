@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
-  "source_sha256": "f36e0afad188510d47dcc8aff20d44fd9c4d6148d3142fe4246e9f71347176b9",
-  "case_version": "property-maintenance-2026-12-10-v1",
+  "source_sha256": "798c4df73b486ec703ae4100b16cdea65a6fea21bf6b45c4ac49f0aaa0af420f",
+  "case_version": "property-maintenance-2026-12-10-v1.1",
   "engine_version": "1.1.1",
   "cases": [
     {
@@ -5778,5 +5778,32 @@
         "F02"
       ]
     }
-  ]
+  ],
+  "regression": {
+    "new_cases": 22,
+    "prior_cases": 37,
+    "total": 59,
+    "passed": 59,
+    "registered_rpc_passed": 22,
+    "anonymous_rpc_denied": true,
+    "test_results_retained": 0,
+    "calculator_checks": 5,
+    "protected_script_syntax": [
+      {
+        "resource": "example",
+        "scriptSyntax": "PASS",
+        "fingerprint": "798c4df73b486ec703ae4100b16cdea65a6fea21bf6b45c4ac49f0aaa0af420f",
+        "revision": "property-maintenance-2026-12-10-v1.1",
+        "no_retired_case": true
+      },
+      {
+        "resource": "workbench",
+        "scriptSyntax": "PASS",
+        "fingerprint": "02b9ac45427992dabfe321903740dc703a53f8b405867ab4b11992c7177c833b",
+        "revision": "v1.0-member-full-cost",
+        "no_retired_case": true
+      }
+    ]
+  },
+  "note": "Independent fictional example. Protected example source revised to v1.1 to correct local full-cost calculator; original seed unchanged. Actual database engine v1.1.1 unchanged."
 }

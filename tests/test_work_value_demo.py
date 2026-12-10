@@ -1,0 +1,72 @@
+"""Public calculator, native rendering and same-session link regression checks."""
+import sys
+import unittest
+from pathlib import Path
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from page_work_value_demo import capacity_result
+from site_reader_navigation import _parse_portfolio_route
+
+
+class WorkValueDemoTests(unittest.TestCase):
+    def test_default_and_additivity(self):
+        r = capacity_result(1000, 30, 20, 12)
+        self.assertAlmostEqual(r["total_gain"], 300)
+        self.assertAlmostEqual(r["redesign_gain"], 1000 * 10 / 60)
+        self.assertAlmostEqual(r["ai_gain"], 1000 * 8 / 60)
+        self.assertAlmostEqual(r["percent"], 60)
+        self.assertAlmostEqual(r["redesign_gain"] + r["ai_gain"], r["total_gain"])
+
+    def test_zero_and_adverse_scenarios(self):
+        self.assertEqual(capacity_result(100, 30, 30, 30)["total_gain"], 0)
+        self.assertEqual(capacity_result(100, 30, 20, 32)["ai_gain"], -20)
+        self.assertLess(capacity_result(100, 30, 20, 32)["total_gain"], 0)
+        self.assertEqual(capacity_result(100, 30, 0, 0)["percent"], 100)
+        with self.assertRaises(ValueError):
+            capacity_result(100, 0, 20, 12)
+
+    def test_native_navigation_allowlist(self):
+        self.assertEqual(_parse_portfolio_route("?page=work-value-demo"), {"page":"work-value-demo"})
+        self.assertEqual(_parse_portfolio_route("?page=work-value-loop"), {"page":"work-value-loop"})
+        self.assertEqual(_parse_portfolio_route("?page=readers&methodology=work-value-loop"), {"page":"readers","methodology":"work-value-loop"})
+        self.assertIsNone(_parse_portfolio_route("?page=home&methodology=work-value-loop"))
+        self.assertIsNone(_parse_portfolio_route("?page=readers&methodology=unknown"))
+
+    def test_native_widget_rerun_and_reset(self):
+        source = (
+            "import sys\n"
+            f"sys.path.insert(0, {str(ROOT / 'src')!r})\n"
+            "import streamlit as st\n"
+            "from site_native_shell import native_header, native_footer\n"
+            "from page_work_value_demo import render_work_value_demo\n"
+            "st.html(native_header('work-value-demo'))\n"
+            "render_work_value_demo()\n"
+            "st.html(native_footer('work-value-demo'))\n"
+        )
+        at = AppTest.from_string(source, default_timeout=20).run()
+        self.assertFalse(at.exception, str(at.exception))
+        self.assertEqual(at.metric[0].value, "300.0 h")
+        self.assertEqual(at.metric[1].value, "60.0%")
+        at.number_input(key="wvl_volume").set_value(2000).run()
+        self.assertFalse(at.exception, str(at.exception))
+        self.assertEqual(at.metric[0].value, "600.0 h")
+        at.number_input(key="wvl_ai").set_value(35.0).run()
+        self.assertFalse(at.exception, str(at.exception))
+        self.assertTrue(at.warning)
+        at.button(key="wvl_reset").click().run()
+        self.assertFalse(at.exception, str(at.exception))
+        self.assertEqual(at.metric[0].value, "300.0 h")
+
+    def test_old_route_has_compatibility_redirect(self):
+        app = (ROOT / "app.py").read_text()
+        self.assertIn('if resource in {"demo", "demo.html"}:', app)
+        self.assertIn('RedirectResponse("/?page=work-value-demo", status_code=307', app)
+        page = (ROOT / "src/page_work_value_loop.py").read_text()
+        self.assertNotIn('href="/methodology/work-value-loop/demo"', page)
+        self.assertIn('href="?page=work-value-demo"', page)
+
+
+if __name__ == "__main__":
+    unittest.main()

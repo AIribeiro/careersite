@@ -67,7 +67,7 @@ def card(d, x,y,w,h,record,fs):
     yy=wrapped(d,detail,x+22,yy,w-44,fs-6,MUTED)
     assert yy<=y+h-12,(title,yy,y+h)
 def draw_variant(mobile, portrait):
-    W,H=(1080,2440) if mobile else (1600,1710)
+    W,H=(1080,2600) if mobile else (1600,1810)
     im=Image.new("RGB",(W,H),WARM);d=ImageDraw.Draw(im)
     pad=52 if mobile else 64
     header=340 if mobile else 290
@@ -82,11 +82,11 @@ def draw_variant(mobile, portrait):
     wrapped(d,"01  /  Compare alternatives on the same business outcome",pad,y,W-2*pad,30,INK,True)
     y+=57
     if mobile:
-        for record in CARDS: card(d,pad,y,W-2*pad,224,record,34);y+=242
+        for record in CARDS: card(d,pad,y,W-2*pad,255,record,34);y+=273
     else:
         gap=20;cw=(W-2*pad-2*gap)//3
-        for i,record in enumerate(CARDS):card(d,pad+i*(cw+gap),y,cw,300,record,31)
-        y+=320
+        for i,record in enumerate(CARDS):card(d,pad+i*(cw+gap),y,cw,355,record,31)
+        y+=375
     y+=15
     y=wrapped(d,"02  /  Evidence the investment committee needs",pad,y,W-2*pad,30,INK,True)+12
     rh=140 if mobile else 100

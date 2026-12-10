@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import binascii
+import re
 import time
 
 from starlette.concurrency import run_in_threadpool
@@ -51,9 +53,17 @@ def load_resource(token: str, resource: str) -> bytes | None:
     encoded = row.get("content_b64")
     if row.get("filename") != filename or row.get("media_type") != media:
         raise ValueError("Invalid resource metadata.")
-    if not isinstance(encoded, str) or len(encoded) > MAX_BYTES * 4 // 3 + 8:
+    if not isinstance(encoded, str) or len(encoded) > MAX_BYTES * 2:
         raise ValueError("Invalid resource size.")
-    data = base64.b64decode(encoded, validate=True)
+    # PostgreSQL encode(bytea, 'base64') wraps output at 76 characters.
+    # Accept only ASCII transport whitespace, then strictly verify the payload.
+    encoded = re.sub(r"[ \t\r\n]", "", encoded)
+    if len(encoded) > MAX_BYTES * 4 // 3 + 8:
+        raise ValueError("Invalid resource size.")
+    try:
+        data = base64.b64decode(encoded, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError("Invalid resource encoding.") from exc
     if not data or len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != row.get("sha256"):
         raise ValueError("Resource integrity check failed.")
     if media == "application/pdf" and not data.startswith(b"%PDF-"):

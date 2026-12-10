@@ -224,6 +224,14 @@ def native_header(page: str, *, navigation_locked: bool = False,
             )
         # Authenticated workspace content starts below a restrained account header.
         compact = " native-hero--compact"
+    elif page == "work-value-demo":
+        active = "advisory"
+        title = "Where does the performance gain come from?"
+        kicker = "JAIR RIBEIRO / ENTERPRISE AI WORK–VALUE LOOP / PUBLIC DEMONSTRATION"
+        introduction = "Compare existing work, process redesign and the incremental contribution of AI. No registration is required for this capacity illustration."
+        trail = (('?page=home', 'Home'), ('?page=work-value-loop', 'Methodology'), ('', 'Public demonstration'))
+        included = ""
+        compact = " native-hero--compact"
     elif page == "analytics":
         active = "analytics"
         title = "Portfolio intelligence."
@@ -296,6 +304,8 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
             f'<a href="mailto:{PRIVACY_EMAIL}">Privacy contact</a> · '
             '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
         )
+    elif page == "work-value-demo":
+        note = '<a href="?page=work-value-loop" target="_self">Methodology overview</a> · <a href="?page=privacy" target="_self">Privacy &amp; data</a>'
     elif page == "analytics":
         note = (
             '<a href="?page=home" target="_self">Return to portfolio</a> · '

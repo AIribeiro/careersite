@@ -1,0 +1,34 @@
+name: Build Work-Value Loop release assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/work-value-loop-release.yml'
+      - 'scripts/build_work_value_loop_release.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow pypdf reportlab
+      - name: Build and verify exact assets
+        run: |
+          test ! -e static/briefing-artwork/before-funding-an-ai-pilot-compare-three-ways-to-do-the-work/manifest.json
+          python scripts/build_work_value_loop_release.py
+          PYTHONPATH=src python -m unittest -v tests.test_briefing_approved_asset_renderer
+      - name: Commit only the requested public files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/briefing-artwork/before-funding-an-ai-pilot-compare-three-ways-to-do-the-work/ static/work-value-loop/methodology-guide.pdf static/work-value-loop/decision-map.pdf
+          git commit -m "Add source-locked Work-Value Loop artwork and printable resources"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow pypdf reportlab
+      - run: python -m pip install Pillow pypdf reportlab fpdf2
       - name: Build and verify exact assets
         run: |
           test ! -e static/briefing-artwork/before-funding-an-ai-pilot-compare-three-ways-to-do-the-work/manifest.json

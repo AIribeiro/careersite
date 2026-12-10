@@ -1,244 +1,247 @@
 {
-  "source_sha256": "6a5684e19151ea0921ccfab6d48e7bf1958ededf79bc7c3a6e1eb66bbb5617a0",
-  "source": "Approved synthetic warranty example from protected methodology resources; public data snapshot only, no member records or protected workbench code.",
+  "source": "Independently authored fictional commercial-property maintenance case; no real company, employer documents, data, or actual client results.",
+  "case_version": "property-maintenance-2026-12-10-v1",
   "seed": {
+    "version": "1.0",
+    "example": true,
+    "project": "SYNTHETIC — commercial property maintenance coordination",
+    "stage": 0,
     "tab": "Overview",
-    "calc": {
-      "ai": 14,
-      "run": 65000,
-      "other": 0,
-      "value": 550,
-      "months": 9,
-      "volume": 2400,
-      "capture": 50,
-      "original": 28,
-      "redesign": 19,
-      "investment": 480000
-    },
-    "work": [
-      {
-        "data": "Warranty Data Steward; minimum mandatory fields",
-        "mode": "Rules-based workflow",
-        "risk": "Reject valid unusual files; exception review",
-        "task": "Validate required documents",
-        "evidence": "SIM-02: 16% baseline missing-evidence returns; synthetic",
-        "recovery": "Manual queue for nonstandard evidence",
-        "authority": "Rule may flag, not adjudicate",
-        "necessary": "Required",
-        "alternative": "Required-field and format rules; avoids incomplete claims"
-      },
-      {
-        "data": "Product master owner; approved lookup",
-        "mode": "Rules-based workflow",
-        "risk": "Stale product/contract data; no auto denial",
-        "task": "Check serial, warranty eligibility and coverage",
-        "evidence": "SIM-03: proposed rule tests",
-        "recovery": "Escalate conflicting coverage to control owner",
-        "authority": "Human adjudicator decides exceptions",
-        "necessary": "Required",
-        "alternative": "Deterministic lookup against product master and policy"
-      },
-      {
-        "data": "Case management owner; controlled fields",
-        "mode": "Eliminate",
-        "risk": "Retain audit trail and required evidence",
-        "task": "Copy same fields into duplicate spreadsheet",
-        "evidence": "SIM-02: fictional duplicate-control review",
-        "recovery": "Restore export if reporting dependency found",
-        "authority": "Process owner approves removal only",
-        "necessary": "Unnecessary – validated",
-        "alternative": "Single authoritative case record after fictional control-owner review"
-      },
-      {
-        "data": "Warranty Data Steward; synthetic redacted input",
-        "mode": "AI-assisted",
-        "risk": "Wrong class may route safety issue incorrectly",
-        "task": "Suggest claim classification",
-        "evidence": "SIM-04: 2/80 simulated fallback gaps",
-        "recovery": "Low confidence or safety flag → named human queue; gaps unresolved",
-        "authority": "AI suggests; analyst confirms",
-        "necessary": "Required",
-        "alternative": "Compare rules-only classification with AI suggestions"
-      },
-      {
-        "data": "Approved warranty evidence; no customer identifiers in example",
-        "mode": "AI-assisted",
-        "risk": "Omission, fabricated or stale evidence",
-        "task": "Draft evidence-linked claim summary",
-        "evidence": "SIM-04: 576/600 correct overall, below threshold",
-        "recovery": "Use manual template if source missing or model unavailable",
-        "authority": "Analyst verifies every material assertion",
-        "necessary": "Required",
-        "alternative": "Retrieve source documents and draft a reviewable summary"
-      },
-      {
-        "data": "Role-limited claim file",
-        "mode": "Human-led",
-        "risk": "Improper denial or payment; segregation of duties",
-        "task": "Adjudicate eligibility and approve claim",
-        "evidence": "SIM-03: mandatory approval retained",
-        "recovery": "Escalate policy dispute or safety claim",
-        "authority": "Authorized adjudicator alone approves",
-        "necessary": "Required",
-        "alternative": "Authorized human decision; no delegated payment authority"
-      },
-      {
-        "data": "Minimum required flags and references",
-        "mode": "Human-led",
-        "risk": "Unowned escalation may delay or misroute critical claim",
-        "task": "Route high-risk and unusual claims",
-        "evidence": "SIM-04: assurance gate HOLD",
-        "recovery": "Fallback manual queue; 2 gaps to remediate",
-        "authority": "Control owner accountable for exception disposition",
-        "necessary": "Required",
-        "alternative": "Named exception owner with manual triage"
-      }
-    ],
     "gates": [
       {
-        "due": "2027-01-08",
-        "hard": "Clear",
-        "next": "Authorize evidence gathering, not investment.",
+        "fields": {
+          "Process and boundary": "Commercial property maintenance: tenant request through validated, prioritized work order and scheduled contractor visit. Exclude repair execution, tenancy decisions and contractor invoice payment.",
+          "Customer and outcome": "Tenants and site teams need an accurate, timely response. Reduce median time to scheduled visit from 3.2 to 2 working days without delaying urgent safety concerns or disadvantaging tenants who cannot use the portal.",
+          "Sponsor / owner": "Property Services Director (sponsor); Facilities Coordination Manager (process); Finance partner (benefits); building safety lead (controls).",
+          "Baseline window and source": "PM-01: fictional 12-week sample of 5,400 eligible requests across 24 commercial buildings; 34 min coordinator handling; 465/500 correct routing in offline audit.",
+          "Target and guardrails": "Overall >=98% correct routing; each relevant language/accessibility cohort >=95%; zero unresolved critical missed events; authorized human retains urgent dispatch approval; accessible phone route remains.",
+          "Benefit mechanism": "Redeploy released coordination effort to tenant follow-up and verified avoidable temporary staffing; assume 40% economic capture, not cash savings.",
+          "Investment limit": "SEK 320,000 modeled combined investment; separate funding and safety approval."
+        },
         "check": [
           true,
           true,
           true,
           true
         ],
-        "fields": {
-          "Sponsor / owner": "Aftermarket Operations Director (sponsor); Warranty Operations Manager (process); Finance Business Partner (benefits).",
-          "Investment limit": "SEK 480,000 illustrative combined investment ceiling; incremental AI requires separate approval.",
-          "Benefit mechanism": "Redeploy released capacity to aged backlog and avoid approved contractor hours only where Finance verifies; 50% capture is an assumption.",
-          "Customer and outcome": "Dealer service teams need complete, timely, correctly classified files; reduce median lead time from 2.5 to 1.5 business days.",
-          "Process and boundary": "Warranty claim intake to adjudicator-ready file; exclude safety recalls, litigation and payment authorization.",
-          "Target and guardrails": "Target <=19 min redesign handling; >=97% first-pass accuracy; zero critical erroneous releases; authorized adjudicator retains approval; retention and access controls unchanged.",
-          "Baseline window and source": "SIM-01: 8-week synthetic baseline, 4,800 eligible claims across pumps, compressors and drives; 28 min mean handling; 94.2% first-pass accuracy (565/600 synthetic audit)."
-        },
+        "hard": "Clear",
         "decision": "Proceed",
-        "evidence": "SIM-01 synthetic baseline and signed-scope scenario",
-        "decisionOwner": "Aftermarket Operations Director"
+        "decisionOwner": "Property Services Director",
+        "evidence": "PM-01: independently authored fictional evidence only",
+        "due": "2027-01-8",
+        "next": "Confirm bounded evidence gathering."
       },
       {
+        "fields": {
+          "Step": "Tenant request → clarify location and issue → verify building/service coverage → prioritize → arrange visit → confirm with tenant; urgent concerns escalate to building safety lead.",
+          "Input and output": "Portal or telephone request, building and room reference, service catalogue, contractor availability; output validated work order and confirmed appointment.",
+          "Actor": "Tenant, facilities coordinator, site technician, contractor scheduler, building safety lead.",
+          "Touch / wait time": "PM-02: 34 min handling per request; 3.2 working days median elapsed time. Duplicate updates and repeated scheduling calls add effort; waiting measured separately.",
+          "Failure and exception": "19% of fictional requests lack usable location or access details; duplicate entry across appointment log and portal creates rework. Language support and phone access matter.",
+          "Control purpose": "Urgent building safety concerns require human escalation; tenant access permission and privacy must be preserved; no automatic dispatch approval.",
+          "Evidence / confidence": "Fictional 12-week process map and matched audit. Hypotheses: standardize location fields, contractor calendars and tenant confirmation.",
+          "Proposed disposition": "Remove duplicate appointment log only after control review; simplify intake, preserve safety triage and accessible human contact."
+        },
+        "check": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hard": "Clear",
+        "decision": "Proceed",
+        "decisionOwner": "Facilities Coordination Manager",
+        "evidence": "PM-02: independently authored fictional evidence only",
         "due": "2027-01-12",
-        "hard": "Clear",
-        "next": "Authorize comparative offline design.",
+        "next": "Validate actual process and alternatives."
+      },
+      {
+        "fields": {
+          "Task": "Validate location and access details, match service coverage, remove duplicate appointment entry, suggest routing, draft tenant confirmation, authorize urgent dispatch, handle safety escalation.",
+          "Necessity": "All activities required except duplicate appointment entry, judged redundant in fictional dependency review.",
+          "Alternatives": "A current 34 min; B redesigned with shared scheduling and rules 24 min; C B plus AI-assisted routing and message drafting 18 min. Matched synthetic cases.",
+          "Selected mode": "Rules for location and service coverage, AI suggestions and draft messages only; human approves urgent dispatch and handles safety concerns.",
+          "Data owner": "Facilities data steward; synthetic building register, service catalogue and contractor calendar. Real tenant data access requires approval.",
+          "Action authority": "AI may suggest a service category and draft a message; no work-order changes, contractor booking or emergency authorization.",
+          "Human review": "Coordinator verifies issue category, source details and tenant contact preferences; building safety lead decides urgent dispatch.",
+          "Exception route": "Unclear or urgent request → accountable human queue; accessible phone service retained; manual booking if service unavailable.",
+          "Cost / rationale": "PM-03 offline matched comparison; preserve tenant access and safe service delivery; compare incremental AI costs and benefits."
+        },
         "check": [
           true,
           true,
           true,
           true
         ],
-        "fields": {
-          "Step": "Intake → validate serial/contract → classify → collect proof → prepare recommendation → human adjudication → payment outside scope.",
-          "Actor": "Dealer, intake coordinator, warranty analyst, control owner, authorized adjudicator.",
-          "Control purpose": "Serial/contract checks prevent ineligible claims; evidence retention and approval segregation are mandatory. Never remove these controls without authorization.",
-          "Input and output": "Dealer form, product master, service history, warranty policy, claim evidence; output a complete evidence bundle.",
-          "Touch / wait time": "SIM-02: 28 min touch time (4+5+6+9+4); median end-to-end 2.5 business days; waiting measured separately; 2,400 eligible cases/month.",
-          "Proposed disposition": "Remove duplicate transcription only after control-owner check; standardize required documents; retain eligibility and payment approval.",
-          "Evidence / confidence": "Synthetic process log and 600-case audit; hypothesis: standardized forms and deterministic lookup remove avoidable handling. Real deployment requires actual logs and sample validation.",
-          "Failure and exception": "Incomplete uploads and duplicate entry drive rework; 16% synthetic baseline returns for missing evidence; complex claims routed manually."
-        },
+        "hard": "Clear",
         "decision": "Proceed",
-        "evidence": "SIM-02 fictional process map and audit",
-        "decisionOwner": "Warranty Operations Manager"
-      },
-      {
+        "decisionOwner": "Facilities Coordination Manager + control owner",
+        "evidence": "PM-03: independently authored fictional evidence only",
         "due": "2027-01-15",
-        "hard": "Clear",
-        "next": "Run offline evaluation and exception tests.",
-        "check": [
-          true,
-          true,
-          true,
-          true
-        ],
-        "fields": {
-          "Task": "Intake, eligibility check, evidence retrieval, duplicate transcription, classification, summary drafting, adjudication, exceptions.",
-          "Necessity": "All listed work necessary except duplicate transcription, validated as redundant in the fictional exercise.",
-          "Data owner": "Warranty Data Steward; approved synthetic service history and product master; production access and retention approval still required.",
-          "Alternatives": "A current 28 min; B redesigned with required fields/rules 19 min; C B plus AI-assisted summaries/classification 14 min. Matched synthetic samples.",
-          "Human review": "Analyst verifies evidence and recommendation; adjudicator retains final approval.",
-          "Selected mode": "Rules for eligibility; AI-assisted draft only; no autonomous approval; human checks source references and uncertain output.",
-          "Exception route": "Low confidence, missing evidence, policy conflicts or safety signals route to named human queue; release requires tested failover.",
-          "Action authority": "AI may suggest a category and draft text; no write, approval or payment authority.",
-          "Cost / rationale": "SIM-03: 600 synthetic cases per alternative; controlled offline test only. Incremental AI benefit subject to economics and release thresholds."
-        },
-        "decision": "Proceed",
-        "evidence": "SIM-03 design-only comparative test plan; no production authorization",
-        "decisionOwner": "Warranty Operations Manager + control owner"
+        "next": "Run offline comparison only."
       },
       {
-        "due": "2027-01-22",
+        "fields": {
+          "Test and cohort": "PM-04: 500 matched fictional requests per alternative, including 50 language/accessibility cases, plus 60 exception stress cases.",
+          "Baseline": "A 465/500 (93%); B 490/500 (98%); C 475/500 (95%). B cohort 48/50 (96%); C 45/50 (90%). Handling 34/24/18 min.",
+          "Threshold": "Overall >=98%; each relevant cohort >=95%; zero critical missed events; all urgent or unclear requests have a named fallback owner.",
+          "Result / evidence": "C 95% vs 98% overall; accessibility cohort 90% vs 95%; one critical missed escalation and three unowned exception scenarios. Release unsafe.",
+          "Risk owner": "Building Safety Lead and Facilities Coordination Manager.",
+          "Exception / recovery": "Manual route exists but three scenarios lack confirmed fallback owners. Verify accessible human route and repeat urgent escalation tests.",
+          "Release decision": "HOLD AI release. Evaluate redesign-only changes separately after the appropriate approvals.",
+          "Review date": "2027-01-26"
+        },
+        "check": [
+          false,
+          false,
+          true,
+          false
+        ],
         "hard": "Failed",
-        "next": "Repair exception ownership and retest; do not release AI.",
-        "check": [
-          false,
-          false,
-          true,
-          false
-        ],
-        "fields": {
-          "Baseline": "A 565/600 correct (94.2%); B 582/600 (97.0%); C 576/600 (96.0%). Touch times 28/19/14 minutes respectively.",
-          "Threshold": "At least 97% correct; zero critical erroneous releases; all high-risk exceptions route to a named owner; no unauthorized writes.",
-          "Risk owner": "Quality & Compliance Manager with Warranty Operations Manager.",
-          "Review date": "2027-01-22",
-          "Test and cohort": "SIM-04: 600 matched fictional cases per alternative plus 80 exception stress cases; synthetic role/access and failover test plan.",
-          "Release decision": "HOLD AI release. Controlled offline remediation only; process-only changes may be considered separately with actual approvals.",
-          "Result / evidence": "B meets modeled accuracy; C misses accuracy threshold and 2/80 simulated exception cases lack a confirmed fallback owner. No production evidence.",
-          "Exception / recovery": "Manual queue fallback designed; two missing-owner scenarios must be resolved and retested; retain human adjudication."
-        },
         "decision": "Hold",
-        "evidence": "SIM-04: 96% vs 97% threshold; 2/80 fallback gaps",
-        "decisionOwner": "Quality & Compliance Manager"
+        "decisionOwner": "Building Safety Lead",
+        "evidence": "PM-04: independently authored fictional evidence only",
+        "due": "2027-01-26",
+        "next": "Resolve urgent escalation, cohort quality and fallback ownership."
       },
       {
-        "due": "2027-01-29",
-        "hard": "Unknown",
-        "next": "Build separate A/B/C full-cost models and validate capture.",
+        "fields": {
+          "Benefit ID": "PM-BEN-01; distinct capacity and cost capture; no overlapping revenue claims.",
+          "Mechanism": "300 hours/month released by redesign, 180 incremental AI; 40% at SEK 460/hour yields SEK 88,320 gross modeled combined monthly value.",
+          "Baseline / actual": "1,800 eligible requests per month × 34/24/18 minutes. No actual production observation.",
+          "Attribution": "Redesign gross SEK 55,200/month; AI gross SEK 33,120/month; incremental AI recurring cost SEK 42,000/month.",
+          "Realization owner": "Facilities Coordination Manager and Finance partner.",
+          "Cash vs capacity": "Time released supports tenant follow-up and may avoid verified temporary staffing costs; no headcount or cash savings claimed.",
+          "Full cost": "Redesign SEK 14,000 recurring/month and 125,000 one-time; incremental AI SEK 42,000 recurring/month and 195,000 one-time; 8 steady-state months.",
+          "Finance evidence": "Fictional cost assumptions reconcile; Finance has not verified actual costs or capture.",
+          "Decision / next review": "HOLD AI release and investment; independently validate redesign, costs and the benefit mechanism."
+        },
         "check": [
           false,
           true,
           false,
           false
         ],
-        "fields": {
-          "Full cost": "Combined ceiling SEK 480,000; assumed incremental AI recurring cost SEK 65,000/month; 9 steady-state months; separate redesign cost not supplied, so no complete comparative cash-flow claim.",
-          "Mechanism": "Model: 560 hours/month total; 360 redesign, 200 incremental AI. Capture 50% at SEK 550/hour = SEK 154,000/month gross modeled.",
-          "Benefit ID": "SIM-BEN-01; distinct capacity and cost-capture mechanism; no overlapping revenue benefit.",
-          "Attribution": "Separate redesign and incremental AI. Assuming equal 50% capture, incremental AI generates SEK 55,000/month gross versus assumed SEK 65,000 incremental recurring cost.",
-          "Cash vs capacity": "Released capacity is not cash; verify avoidable contractor hours and backlog use before counting realized savings.",
-          "Finance evidence": "SIM-05 assumption sheet only; Finance has not verified actual costs, capture or observed benefit.",
-          "Baseline / actual": "Baseline 2,400 cases × 28 min; B 19 min; C 14 min. No actual production observation or Finance sign-off.",
-          "Realization owner": "Finance Business Partner and Warranty Operations Manager.",
-          "Decision / next review": "HOLD scale; separately cost redesign and AI, test capture, and re-evaluate after assurance conditions clear."
-        },
+        "hard": "Unknown",
         "decision": "Hold",
-        "evidence": "SIM-05 modeled assumptions, no realized benefits",
-        "decisionOwner": "Finance Business Partner"
+        "decisionOwner": "Finance partner",
+        "evidence": "PM-05: independently authored fictional evidence only",
+        "due": "2027-01-29",
+        "next": "Verify cost assumptions and economic capture."
       }
     ],
-    "stage": 0,
-    "example": true,
-    "project": "SYNTHETIC — industrial equipment warranty claims",
-    "version": "1.0",
+    "work": [
+      {
+        "task": "Validate building location and access details",
+        "necessary": "Required",
+        "mode": "Rules-based workflow",
+        "alternative": "Required-field and address validation with human alternative",
+        "risk": "Unusual location or inaccessible portal",
+        "data": "Facilities data steward; fictional building register",
+        "authority": "Rules flag missing fields only",
+        "recovery": "Telephone intake and manual confirmation",
+        "evidence": "PM-02: fictional missing-detail observations"
+      },
+      {
+        "task": "Match service coverage and contractor availability",
+        "necessary": "Required",
+        "mode": "Rules-based workflow",
+        "alternative": "Service catalogue and shared appointment availability",
+        "risk": "Stale availability or incorrect coverage",
+        "data": "Contractor scheduling owner",
+        "authority": "Coordinator confirms schedule",
+        "recovery": "Manual contractor contact",
+        "evidence": "PM-03: proposed rule tests"
+      },
+      {
+        "task": "Copy appointment into duplicate scheduling log",
+        "necessary": "Unnecessary – validated",
+        "mode": "Eliminate",
+        "alternative": "Single authoritative appointment record",
+        "risk": "Preserve audit and access records",
+        "data": "Scheduling owner",
+        "authority": "Process and control owners approve removal",
+        "recovery": "Restore export if reporting dependency is found",
+        "evidence": "PM-02: fictional dependency review"
+      },
+      {
+        "task": "Suggest maintenance request category",
+        "necessary": "Required",
+        "mode": "AI-assisted",
+        "alternative": "Compare rules-only routing and AI suggestion",
+        "risk": "Urgent issue misclassified",
+        "data": "Facilities data steward; de-identified fictional descriptions",
+        "authority": "Coordinator verifies all suggestions",
+        "recovery": "Urgent or uncertain request routes to human",
+        "evidence": "PM-04: 95% aggregate, 90% cohort"
+      },
+      {
+        "task": "Draft accessible tenant appointment confirmation",
+        "necessary": "Required",
+        "mode": "AI-assisted",
+        "alternative": "Approved message templates versus AI draft",
+        "risk": "Wrong access instructions or inaccessible message",
+        "data": "Approved template and tenant preferences",
+        "authority": "Coordinator verifies and sends; tenant may use phone",
+        "recovery": "Manual accessible template and phone contact",
+        "evidence": "PM-04: fictional test only"
+      },
+      {
+        "task": "Final approval of urgent contractor dispatch",
+        "necessary": "Required",
+        "mode": "Human-led",
+        "alternative": "Authorized human decision; no delegated urgent dispatch",
+        "risk": "Delay or inappropriate contractor action",
+        "data": "Role-limited building issue record",
+        "authority": "Building safety lead authorizes dispatch",
+        "recovery": "Escalate through named duty lead",
+        "evidence": "PM-03: mandatory human authority retained"
+      },
+      {
+        "task": "Handle urgent safety escalation and service exceptions",
+        "necessary": "Required",
+        "mode": "Human-led",
+        "alternative": "Named duty owner and accessible human contact",
+        "risk": "Unowned escalation may delay response",
+        "data": "Minimal location and issue flags",
+        "authority": "Building safety lead accountable",
+        "recovery": "Manual duty queue; three gaps unresolved",
+        "evidence": "PM-04: one critical missed escalation"
+      }
+    ],
+    "calc": {
+      "volume": 1800,
+      "original": 34,
+      "redesign": 24,
+      "ai": 18,
+      "value": 460,
+      "capture": 40,
+      "other": 0,
+      "run": 42000,
+      "investment": 320000,
+      "months": 8
+    },
     "workshop": {
-      "due": "2027-01-29",
-      "owner": "Warranty Operations Manager (coordination); Quality & Compliance (release); Finance (economics)",
-      "action": "HOLD AI production release. Validate missing exception ownership and repeat matched offline test; separately estimate redesign-only vs incremental AI full costs and benefits. Preserve adjudicator approval.",
+      "participants": "Fictional Property Services Director, Facilities Coordination Manager, tenant representative, coordinator, facilities data steward, building safety lead and Finance partner.",
       "decision": "Hold",
-      "participants": "Fictional roles: Aftermarket Operations Director, Warranty Operations Manager, frontline analyst, Warranty Data Steward, IT architect, Quality & Compliance Manager, Finance Business Partner."
+      "action": "HOLD AI production release. Resolve accessibility and urgent escalation gaps; validate separate redesign case and cost capture. Retain authorized urgent dispatch.",
+      "owner": "Facilities Coordination Manager; Building Safety Lead; Finance partner",
+      "due": "2027-01-29"
     },
     "decision_inputs": {
-      "quality_required": 97,
-      "quality_observed": 96,
-      "unowned_exceptions": 2,
+      "quality_required": 98,
+      "quality_observed": 95,
+      "unowned_exceptions": 3,
+      "subgroup_required": 95,
+      "subgroup_observed": 90,
+      "critical_misses": 1,
       "assurance_confirmed": false,
       "model_confirmed": true,
       "ai_run_attributed": true,
       "finance_verified": false,
-      "redesign_run": null,
-      "redesign_investment": null,
-      "ai_investment": null
+      "redesign_run": 14000,
+      "redesign_investment": 125000,
+      "ai_investment": 195000
     }
   },
   "reference": {
@@ -248,74 +251,113 @@
     "proceed_gates": 3,
     "finance": {
       "note": "SEK; modeled, not realized. Full combined net includes both recurring costs when known; first-year net requires reconciled one-time costs. Other benefits remain unallocated to either alternative. Historical legacy fields are incomplete and must not be used for investment comparison.",
-      "ai_gross": 55000,
-      "total_hours": 560,
-      "ai_monthly_net": -10000,
-      "combined_gross": 154000,
-      "redesign_gross": 99000,
-      "redesign_hours": 360,
+      "ai_gross": 33120,
+      "total_hours": 480,
+      "ai_monthly_net": -8880,
+      "combined_gross": 88320,
+      "redesign_gross": 55200,
+      "redesign_hours": 300,
       "model_confirmed": true,
-      "ai_first_year_net": null,
-      "legacy_first_year": 321000,
-      "legacy_combined_net": 89000,
-      "incremental_ai_hours": 200,
-      "redesign_monthly_net": null,
-      "ai_break_even_capture": 59.09,
-      "investment_reconciled": false,
-      "legacy_payback_months": 5.39,
-      "redesign_first_year_net": null,
-      "combined_full_monthly_net": null,
+      "ai_first_year_net": -266040,
+      "legacy_first_year": 50560,
+      "legacy_combined_net": 46320,
+      "incremental_ai_hours": 180,
+      "redesign_monthly_net": 41200,
+      "ai_break_even_capture": 50.72,
+      "investment_reconciled": true,
+      "legacy_payback_months": 6.91,
+      "redesign_first_year_net": 204600,
+      "combined_full_monthly_net": 32320,
       "complete_costs_and_evidence": false,
-      "combined_full_first_year_net": null,
-      "combined_full_payback_months": null
+      "combined_full_first_year_net": -61440,
+      "combined_full_payback_months": 9.9
     },
     "findings": [
       {
         "code": "G4",
         "basis": "Recorded inputs; not independently verified",
         "title": "Prove: Mandatory safeguard is recorded as failed.",
-        "evidence": "SIM-04: 96% vs 97% threshold; 2/80 fallback gaps",
+        "evidence": "PM-04: independently authored fictional evidence only",
         "priority": "P0"
       },
       {
         "code": "G5",
         "basis": "Recorded inputs; not independently verified",
         "title": "Realize: Mandatory safeguard is unresolved.",
-        "evidence": "SIM-05 modeled assumptions, no realized benefits",
+        "evidence": "PM-05: independently authored fictional evidence only",
         "priority": "P1"
+      },
+      {
+        "code": "Q04",
+        "title": "Subgroup quality is below threshold or unresolved",
+        "evidence": "90% observed vs 95% required",
+        "priority": "P0"
+      },
+      {
+        "code": "Q05",
+        "title": "Critical missed events recorded",
+        "evidence": "1 unresolved critical events",
+        "priority": "P0"
       },
       {
         "code": "Q06",
         "basis": "Conservative phrase detection; not semantic verification",
         "title": "Adverse release evidence in narrative requires reconciliation",
-        "evidence": "b meets modeled accuracy; c misses accuracy threshold and 2/80 simulated exception cases lack a confirmed fallback owner. no production evidence. manual queue fallback designed; two missing-owner scenarios must be resolved and retested; retain human adjudication. hold ai release. controlled offline remediation only; process-only changes may be considered separately with actual approvals.",
+        "evidence": "c 95% vs 98% overall; accessibility cohort 90% vs 95%; one critical missed escalation and three unowned exception scenarios. release unsafe. manual route exists but three scenarios lack confirmed fallback owners. verify accessible human route and repeat urgent escalation tests. hold ai release. evaluate redesign-only changes separately after the appropriate approvals.",
+        "priority": "P0"
+      },
+      {
+        "code": "Q07",
+        "basis": "Extracted comparison; confirm cohort, direction and threshold",
+        "title": "Narrative subgroup comparison indicates a shortfall",
+        "evidence": "90% vs 95%",
         "priority": "P0"
       },
       {
         "code": "Q01",
         "title": "AI quality below threshold",
-        "evidence": "96% observed vs 97% required",
+        "evidence": "95% observed vs 98% required",
         "priority": "P0"
       },
       {
         "code": "Q02",
         "title": "Unowned exception scenarios",
-        "evidence": "2 unresolved",
+        "evidence": "3 unresolved",
         "priority": "P0"
+      },
+      {
+        "code": "F03",
+        "title": "Combined first-year net is negative after both recurring costs",
+        "evidence": "-61440.00 SEK modeled full combined first-year net",
+        "priority": "P1"
       },
       {
         "code": "F01",
         "title": "Incremental AI recurring benefit does not cover cost",
-        "evidence": "-10000.00 SEK/month before one-time costs",
+        "evidence": "-8880.00 SEK/month before one-time costs",
         "priority": "P1"
       }
     ],
     "actions": [
       {
         "when": "Before release",
+        "owner": "Quality / affected stakeholder representative",
+        "title": "Confirm and remediate subgroup shortfall",
+        "action": "Confirm the metric and threshold with the accountable owner; investigate disparity and retest.",
+        "priority": "P0"
+      },
+      {
+        "when": "Before release",
         "owner": "Release authority / control owner",
         "title": "Reconcile adverse release evidence",
         "action": "Resolve the adverse findings, obtain comparable subgroup and exception evidence and reconcile the release decision with the actual test record.",
+        "priority": "P0"
+      },
+      {
+        "when": "Before release",
+        "owner": "Release authority / control owner",
+        "title": "Resolve critical missed events",
+        "action": "Investigate each event, verify corrective controls and retest before release.",
         "priority": "P0"
       },
       {
@@ -327,9 +369,9 @@
       },
       {
         "when": "Before the next commitment",
-        "owner": "Quality & Compliance Manager",
+        "owner": "Building Safety Lead",
         "title": "Resolve Prove gate",
-        "action": "Repair exception ownership and retest; do not release AI.",
+        "action": "Resolve urgent escalation, cohort quality and fallback ownership.",
         "priority": "P0"
       },
       {
@@ -337,6 +379,13 @@
         "owner": "Quality / solution owner",
         "title": "Retest AI quality",
         "action": "Investigate errors and repeat representative matched evaluation against the required threshold.",
+        "priority": "P0"
+      },
+      {
+        "when": "Before release",
+        "owner": "Quality / affected stakeholder representative",
+        "title": "Validate subgroup performance",
+        "action": "Resolve the worst-performing relevant cohort; test comparable samples and accessible alternatives.",
         "priority": "P0"
       },
       {
@@ -348,16 +397,16 @@
       },
       {
         "when": "2027-01-29",
-        "owner": "Warranty Operations Manager (coordination); Quality & Compliance (release); Finance (economics)",
+        "owner": "Facilities Coordination Manager; Building Safety Lead; Finance partner",
         "title": "Recorded workshop commitment",
-        "action": "HOLD AI production release. Validate missing exception ownership and repeat matched offline test; separately estimate redesign-only vs incremental AI full costs and benefits. Preserve adjudicator approval.",
+        "action": "HOLD AI production release. Resolve accessibility and urgent escalation gaps; validate separate redesign case and cost capture. Retain authorized urgent dispatch.",
         "priority": "P1"
       },
       {
         "when": "Before the next commitment",
-        "owner": "Finance Business Partner",
+        "owner": "Finance partner",
         "title": "Resolve Realize gate",
-        "action": "Build separate A/B/C full-cost models and validate capture.",
+        "action": "Verify cost assumptions and economic capture.",
         "priority": "P1"
       },
       {
@@ -371,50 +420,50 @@
     "allocation": [
       {
         "reason": "Test rule coverage, data fitness, exceptions and control obligations.",
-        "activity": "Validate required documents",
-        "evidence": "SIM-02: 16% baseline missing-evidence returns; synthetic",
+        "activity": "Validate building location and access details",
+        "evidence": "PM-02: fictional missing-detail observations",
         "selected": "Rules-based workflow",
         "recommendation": "Rules-based workflow candidate"
       },
       {
         "reason": "Test rule coverage, data fitness, exceptions and control obligations.",
-        "activity": "Check serial, warranty eligibility and coverage",
-        "evidence": "SIM-03: proposed rule tests",
+        "activity": "Match service coverage and contractor availability",
+        "evidence": "PM-03: proposed rule tests",
         "selected": "Rules-based workflow",
         "recommendation": "Rules-based workflow candidate"
       },
       {
         "reason": "Recorded unnecessary work and evidence/authority; verify dependencies before removal.",
-        "activity": "Copy same fields into duplicate spreadsheet",
-        "evidence": "SIM-02: fictional duplicate-control review",
+        "activity": "Copy appointment into duplicate scheduling log",
+        "evidence": "PM-02: fictional dependency review",
         "selected": "Eliminate",
         "recommendation": "Eliminate candidate"
       },
       {
         "reason": "Test against rules-only alternative; verify data, review effort and recovery before release.",
-        "activity": "Suggest claim classification",
-        "evidence": "SIM-04: 2/80 simulated fallback gaps",
+        "activity": "Suggest maintenance request category",
+        "evidence": "PM-04: 95% aggregate, 90% cohort",
         "selected": "AI-assisted",
         "recommendation": "AI-assisted candidate (human review)"
       },
       {
         "reason": "Test against rules-only alternative; verify data, review effort and recovery before release.",
-        "activity": "Draft evidence-linked claim summary",
-        "evidence": "SIM-04: 576/600 correct overall, below threshold",
+        "activity": "Draft accessible tenant appointment confirmation",
+        "evidence": "PM-04: fictional test only",
         "selected": "AI-assisted",
         "recommendation": "AI-assisted candidate (human review)"
       },
       {
         "reason": "Consequential approval remains with an authorized human. Test assistance separately without delegated approval.",
-        "activity": "Adjudicate eligibility and approve claim",
-        "evidence": "SIM-03: mandatory approval retained",
+        "activity": "Final approval of urgent contractor dispatch",
+        "evidence": "PM-03: mandatory human authority retained",
         "selected": "Human-led",
         "recommendation": "Retain human decision"
       },
       {
         "reason": "Document accountable authority and measure work before changing it.",
-        "activity": "Route high-risk and unusual claims",
-        "evidence": "SIM-04: assurance gate HOLD",
+        "activity": "Handle urgent safety escalation and service exceptions",
+        "evidence": "PM-04: one critical missed escalation",
         "selected": "Human-led",
         "recommendation": "Retain human decision"
       }

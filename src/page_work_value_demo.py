@@ -170,6 +170,11 @@ def _money(x):
 
 
 def render_work_value_demo():
+    if str(st.query_params.get("view", "")) == "guide":
+        from work_value_handbook import render_handbook
+        with st.container(key="wvl_guide_content"):
+            render_handbook(key_prefix="wvl_public_handbook")
+        return
     for key, value in DEFAULTS.items():
         if key not in st.session_state:
             st.session_state[key] = value
@@ -197,6 +202,7 @@ def render_work_value_demo():
     with st.container(key="wvl_demo_content"):
         st.html("""<section class="wvl-demo-hero"><small>WORK–VALUE LOOP · INTERACTIVE CASE LAB</small><h2>Would you invest in AI for warranty claims?</h2><p>Explore a complete fictional industrial assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
         st.caption("The original evidence is the same synthetic case used in the Reader workbench. What-if changes are hypothetical and stay in this app session. This public preview uses bounded rules, not the full member decision engine.")
+        st.markdown("[Read the user handbook](?page=work-value-demo&view=guide) · What the tools do, how to use them and how to interpret the results.")
         controls = st.columns(4)
         for col, label, name in zip(controls, ("Original example","Lower AI costs","Improve assurance","Test investment review"), ("original","cheaper","quality","review")):
             with col:

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import hashlib
 import re
 from pathlib import Path
 from work_value_online import validate_assessment
@@ -25,15 +24,6 @@ def online_document(workbench: bytes, example: bytes | None, channel: str, view:
         if seed.get("example") is not True:
             raise ValueError("Example label missing.")
         validate_assessment({**seed, "example": False})
-        # Explicit structured transcription of the reviewed synthetic source;
-        # never attach these values to another revision or to personal inputs.
-        if hashlib.sha256(example).hexdigest() == "6a5684e19151ea0921ccfab6d48e7bf1958ededf79bc7c3a6e1eb66bbb5617a0":
-            seed["decision_inputs"] = {
-                "quality_required": 97, "quality_observed": 96, "unowned_exceptions": 2,
-                "assurance_confirmed": False, "model_confirmed": True,
-                "ai_run_attributed": True, "finance_verified": False,
-                "redesign_run": None, "redesign_investment": None, "ai_investment": None,
-            }
 
     initial = {"Workbench":"Overview", "Assessment":"Assessment", "Workshop":"Workshop",
                "Example assessment":"Overview"}.get(view, "Overview")

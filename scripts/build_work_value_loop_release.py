@@ -3,7 +3,7 @@ No publication or CMS approval is performed by this script.
 """
 from pathlib import Path
 from io import BytesIO
-import base64, tempfile, hashlib, json
+import base64, tempfile, hashlib, json, shutil
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -67,51 +67,51 @@ def card(d, x,y,w,h,record,fs):
     yy=wrapped(d,detail,x+22,yy,w-44,fs-6,MUTED)
     assert yy<=y+h-12,(title,yy,y+h)
 def draw_variant(mobile, portrait):
-    W,H=(1080,2600) if mobile else (1600,1810)
+    W,H=(800,3180) if mobile else (1600,1850)
     im=Image.new("RGB",(W,H),WARM);d=ImageDraw.Draw(im)
-    pad=52 if mobile else 64
-    header=340 if mobile else 290
+    pad=32 if mobile else 64
+    header=325 if mobile else 290
     gradient(im,0,0,W-1,header,"#082238","#14466a")
     d=ImageDraw.Draw(im)
     d.line((pad,42,pad+100,42),fill="#0dc5e4",width=5)
     wrapped(d,"EXECUTIVE AI BRIEFING  /  INVESTMENT DECISION",pad,60,W-2*pad,24,"#a8d7e5",True)
-    y=wrapped(d,TITLE,pad,105,W-2*pad,58 if mobile else 70,WHITE,True)
-    y=wrapped(d,DECK,pad,y+10,W-2*pad,27 if mobile else 32,"#d4e5ef")
+    y=wrapped(d,TITLE,pad,105,W-2*pad,49 if mobile else 70,WHITE,True)
+    y=wrapped(d,DECK,pad,y+10,W-2*pad,28 if mobile else 32,"#d4e5ef")
     assert y<header-12,(y,header)
     y=header+36
-    wrapped(d,"01  /  Compare alternatives on the same business outcome",pad,y,W-2*pad,30,INK,True)
-    y+=57
+    y=wrapped(d,"01  /  Compare alternatives on the same business outcome",pad,y,W-2*pad,29 if mobile else 30,INK,True)+18
     if mobile:
-        for record in CARDS: card(d,pad,y,W-2*pad,255,record,34);y+=273
+        for record in CARDS: card(d,pad,y,W-2*pad,290,record,35);y+=310
     else:
         gap=20;cw=(W-2*pad-2*gap)//3
         for i,record in enumerate(CARDS):card(d,pad+i*(cw+gap),y,cw,355,record,31)
         y+=375
     y+=15
     y=wrapped(d,"02  /  Evidence the investment committee needs",pad,y,W-2*pad,30,INK,True)+12
-    rh=140 if mobile else 100
+    rh=193 if mobile else 110
     for i,(name,owner,criterion) in enumerate(CHECKS):
         d.rounded_rectangle((pad,y,W-pad,y+rh-8),radius=12,fill=WHITE,outline="#dce3e6",width=2)
         d.text((pad+18,y+17),f"{i+1:02}",font=font(24,True),fill=TEAL,anchor="lt")
         if mobile:
-            yy=wrapped(d,name,pad+76,y+13,370,26,INK,True)
-            wrapped(d,owner,pad+76,yy+3,365,21,MUTED)
-            yy2=wrapped(d,criterion,pad+462,y+15,W-pad-(pad+462)-16,24,INK)
+            yy=wrapped(d,name,pad+76,y+13,W-2*pad-100,30,INK,True)
+            yy=wrapped(d,owner,pad+76,yy+4,W-2*pad-100,25,MUTED)
+            yy2=wrapped(d,criterion,pad+76,yy+8,W-2*pad-100,29,INK)
         else:
-            yy=wrapped(d,name,pad+76,y+15,330,25,INK,True)
-            wrapped(d,owner,pad+76,yy+2,330,20,MUTED)
-            yy2=wrapped(d,criterion,pad+442,y+19,W-pad-(pad+442)-20,26,INK)
+            yy=wrapped(d,name,pad+76,y+15,415,25,INK,True)
+            yy=wrapped(d,owner,pad+76,yy+2,415,20,MUTED)
+            assert yy<=y+rh-10,(name,yy,y+rh)
+            yy2=wrapped(d,criterion,pad+535,y+19,W-pad-(pad+535)-20,26,INK)
         assert yy2<=y+rh-7,(criterion,yy2,y+rh)
         y+=rh
     y+=14
-    d.rounded_rectangle((pad,y,W-pad,y+(150 if mobile else 142)),radius=16,fill="#e2edf0",outline="#b6d2d7",width=2)
+    d.rounded_rectangle((pad,y,W-pad,y+(205 if mobile else 142)),radius=16,fill="#e2edf0",outline="#b6d2d7",width=2)
     yy=wrapped(d,"03  /  Make the next commitment",pad+20,y+18,W-2*pad-40,29,INK,True)
     yy=wrapped(d,"Proceed, redesign, hold or stop. Fund the smallest fair experiment that protects quality and required controls.",pad+20,yy+8,W-2*pad-40,27,INK)
-    y+=166 if mobile else 158
+    y+=221 if mobile else 158
     d.line((pad,y,W-pad,y),fill="#b98058",width=3)
     y+=18
     yy=wrapped(d,"Do not count released hours as proven savings. Compare incremental AI cost and benefit against redesign alone.",pad,y,W-2*pad,24,MUTED)
-    footer=H-140
+    footer=H-(160 if mobile else 140)
     assert yy<=footer-12,(mobile,yy,footer)
     gradient(im,0,footer,W-1,H-1,"#112e48","#09253e")
     d=ImageDraw.Draw(im)
@@ -177,6 +177,14 @@ def main():
         scale=min((w-32)/desktop.width,(h-32)/desktop.height)
         ww,hh=desktop.width*scale,desktop.height*scale
         c.drawImage(ImageReader(desktop),(w-ww)/2,(h-hh)/2,ww,hh);c.save()
-        print(json.dumps(bundle(slug=SLUG,article_fingerprint=FP,revision="v1-2026-12-10",desktop=tmp/"desktop.png",mobile=tmp/"mobile.png",pdf=tmp/"infographic.pdf",heading=TITLE,deck=DECK),indent=2))
+        target=ROOT/"static/briefing-artwork"/SLUG
+        if target.exists():
+            prior=json.loads((target/"manifest.json").read_text())
+            assert prior["revision"]=="v1-2026-12-10" and prior["article_fingerprint"]==FP, "Refusing to overwrite an unrelated artwork revision"
+        result=bundle(slug=SLUG,article_fingerprint=FP,revision="v2-2026-12-10",desktop=tmp/"desktop.png",mobile=tmp/"mobile.png",pdf=tmp/"infographic.pdf",heading=TITLE,deck=DECK,out_root=tmp/"verified")
+        target.mkdir(parents=True,exist_ok=True)
+        for f in (tmp/"verified"/SLUG).iterdir():
+            shutil.copyfile(f,target/f.name)
+        print(json.dumps(result,indent=2))
     public_pdfs()
 if __name__=="__main__":main()

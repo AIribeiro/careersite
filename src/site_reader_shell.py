@@ -439,7 +439,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
     if methodology:
         library = _portfolio_link("readers", staging=staging)
         product = _portfolio_link("work-value-loop", staging=staging)
-        title = "Work–Value Loop"
+        title = "AI Decision Studio"
         intro = (
             "Your private process decision workspace. Assess evidence, compare operating "
             "alternatives and record investment decisions."
@@ -468,10 +468,10 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
 @media(max-width:650px){.reader-shell .reader-hero.wvl-portfolio-hero{padding:24px 0 32px}.st-key-reader_flow:has(.st-key-wvl_member_controls){width:calc(100% - 16px)!important;padding:12px!important;margin:-8px auto 28px!important}}
 </style>""")
             + '<div class="site reader-shell">' + top
-            + '<section class="pagehero reader-hero wvl-portfolio-hero" aria-label="Work–Value Loop workspace" data-analytics-section="wvl-member-hero"><div class="container">'
+            + '<section class="pagehero reader-hero wvl-portfolio-hero" aria-label="AI Decision Studio workspace" data-analytics-section="wvl-member-hero"><div class="container">'
             + '<nav class="reader-crumb" aria-label="Breadcrumb">'
             + f'<a href="{library}" target="_self">Reader Library</a><span aria-hidden="true">/</span>'
-            + f'<a href="{product}" target="_self">Work–Value Loop product</a><span aria-hidden="true">/</span>'
+            + f'<a href="{product}" target="_self">AI Decision Studio</a><span aria-hidden="true">/</span>'
             + '<span aria-current="page">Workspace</span></nav>'
             + '<span class="reader-hero-kicker">AI PROCESS DECISION TOOLKIT · BY JAIR RIBEIRO</span>'
             + '<h1>' + title + '</h1><p class="reader-intro">' + intro + '</p>'

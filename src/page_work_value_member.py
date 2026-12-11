@@ -11,7 +11,6 @@ import streamlit.components.v1 as components
 
 from methodology_reader_access import ASSETS, load_resource
 from work_value_handbook import download_handbook_pdf
-from work_value_handbook_images import illustrated_pdf
 
 VIEW_KEY = "wvl_member_view"
 VIEWS = ("Overview", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
@@ -134,12 +133,7 @@ def workbench_document(data: bytes, view: str) -> str:
 
 
 def _download(token, name, label):
-    # The illustrated PDF contains the same public chapter content.
-    data = illustrated_pdf() if name == "guide-pdf" else None
-    if data is None:
-        data = _resource(token, name)
-        if name == "guide-pdf":
-            label = "Download earlier text-only handbook (PDF)"
+    data = _resource(token, name)
     if data:
         filename, mime = ASSETS[name]
         st.download_button(label, data=data, file_name=filename, mime=mime,

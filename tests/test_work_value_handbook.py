@@ -109,6 +109,8 @@ class HandbookTests(unittest.TestCase):
                         self.assertEqual(im.size,(2480,3508))
                         self.assertEqual(im.format,"WEBP")
         self.assertIn("size:A4",doc)
+        self.assertIn("Download the complete handbook (PDF)", (ROOT/"src/work_value_handbook.py").read_text())
+        self.assertNotIn("Download the complete handbook (HTML)", (ROOT/"src/work_value_handbook.py").read_text())
 
 
 if __name__=="__main__":

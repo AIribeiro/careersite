@@ -38,7 +38,7 @@ class WorkValueMemberTests(unittest.TestCase):
         def read(token, name):
             self.assertEqual(token, "member-token")
             return {"workbench": WORKBENCH, "example": WORKBENCH, "guide": GUIDE, "guide-pdf": PDF, "decision-map-pdf": PDF}[name]
-        with patch("page_work_value_member.load_resource", side_effect=read) as resource, patch("work_value_online_component.render_online_workspace") as online, patch("page_work_value_member.illustrated_pdf", return_value=None):
+        with patch("page_work_value_member.load_resource", side_effect=read) as resource, patch("work_value_online_component.render_online_workspace") as online, patch("work_value_handbook.illustrated_pdf", return_value=PDF):
             at = AppTest.from_string(SOURCE, default_timeout=20).run()
             self.assertFalse(at.exception, str(at.exception))
             resource.assert_not_called()
@@ -55,7 +55,7 @@ class WorkValueMemberTests(unittest.TestCase):
             at.text_input(key="wvl_member_handbook_search").set_value("payback").run()
             self.assertFalse(at.exception, str(at.exception))
             self.assertIn(at.selectbox(key="wvl_member_handbook_chapter").value, {"finance","troubleshoot"})
-            resource.assert_called_with("member-token", "guide-pdf")
+            self.assertFalse(any(call.args[-1] == "guide-pdf" for call in resource.call_args_list))
             at.radio(key="wvl_member_view").set_value("Downloads").run()
             self.assertFalse(at.exception, str(at.exception))
             resource.assert_called_with("member-token", "decision-map-pdf")

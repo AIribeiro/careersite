@@ -27,6 +27,7 @@ import streamlit as st
 
 from reader_membership import (
     CONSENT_VERSION,
+    NEWSLETTER_CONSENT_VERSION,
     EMAIL,
     _clean_slug,
     _log_consent,
@@ -292,9 +293,10 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
     data = {} if returning else {
         "reader_first_name": first_name,
         "reader_editorial_opt_in": bool(subscribe),
-        "reader_notice_version": CONSENT_VERSION,
+        "reader_notice_version": NEWSLETTER_CONSENT_VERSION if st.query_params.get("page") == "newsletter" else CONSENT_VERSION,
         "reader_acquisition_source": (
             "advisory" if destination == "advisory-access"
+            else "newsletter" if st.query_params.get("page") == "newsletter"
             else "weekly_ai" if page == "thinking" and requested.startswith("weekly-ai-")
             else "articles" if page == "thinking" else "briefings"
         ),
@@ -455,7 +457,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         first = st.text_input("First name", max_chars=80, disabled=returning)
         email = st.text_input("Email address", max_chars=254, placeholder="you@example.com")
         subscribe = st.checkbox(
-            "Send me new briefings, articles and Weekly AI perspectives by email (optional).",
+            "Send me the Thinking newsletter: briefings, articles, Weekly AI and additional subscriber-only content (optional).",
             value=False, disabled=returning,
         )
         sent = st.form_submit_button(
@@ -661,7 +663,7 @@ def _render_preferences(session: dict, profile: dict, user: dict) -> None:
         st.divider()
         st.markdown("**Editorial communication**")
         subscribed = st.checkbox(
-            "Receive editorial emails",
+            "Receive the Thinking newsletter, including subscriber-only editorial content",
             value=bool(profile.get("newsletter_opt_in")),
             help="Optional. Changing your profile never subscribes you automatically.",
         )
@@ -691,7 +693,7 @@ def _render_preferences(session: dict, profile: dict, user: dict) -> None:
                     _utc_now() if subscribed and not before
                     else profile.get("newsletter_consent_at") if subscribed else None
                 ),
-                "consent_notice_version": CONSENT_VERSION if subscribed else None,
+                "consent_notice_version": ((profile.get("consent_notice_version") or CONSENT_VERSION) if before else NEWSLETTER_CONSENT_VERSION) if subscribed else None,
                 "updated_at": _utc_now(),
             }
             _request_json(
@@ -699,7 +701,7 @@ def _render_preferences(session: dict, profile: dict, user: dict) -> None:
                 token=str(session["access_token"]), payload=payload,
             )
             if before != bool(subscribed):
-                _log_consent(str(session["access_token"]), str(user["id"]), bool(subscribed), "preferences")
+                _log_consent(str(session["access_token"]), str(user["id"]), bool(subscribed), "preferences", version=NEWSLETTER_CONSENT_VERSION)
             st.success("Your profile has been updated.")
             st.rerun()
         except (RuntimeError, ValueError, TimeoutError):
@@ -968,6 +970,8 @@ def _library(session: dict, user: dict) -> None:
         'with complete editions, saved reading and original decision visuals '
         'within easy reach.</p></section>'
     )
+
+    st.html('<section style="background:#f9f7f2;border-left:3px solid #b17b58;padding:14px 20px;margin:12px 0 20px;color:#173149"><strong>Thinking newsletter</strong><p style="margin:5px 0 8px">Articles, Executive AI Briefings, Weekly AI and additional subscriber-only editorial material. Newsletter subscriptions are optional and separate from Reader access.</p><a href="/?page=newsletter" target="_self" style="color:#805137;font-weight:700">Manage my newsletter subscription →</a></section>')
 
     # Editorial handoff to the independent market-intelligence service.
     # Visibility is controlled by Advisory; Reader membership alone does not

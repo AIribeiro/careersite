@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "case_version": "rental-turnaround-2026-12-10-v1",
+  "source_commit": "3a490f295e46b72b57387bd01a9853c0c342be3d",
+  "capture": "Actual local Streamlit public renderer; Chromium; original fixture; portrait A4 2480x3508; public preview only",
+  "images": {
+    "overview": {
+      "file": "overview.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "d79b774d7b40104d73a33154085d868162b921cf807e34718350fd626d95c165",
+      "title": "Case overview",
+      "caption": "The boundary, baseline and three alternatives are the starting point. The 34, 24 and 18 minutes measure coordination effort, not total elapsed vehicle turnaround time.",
+      "capture_pixels": [
+        2320,
+        1368
+      ]
+    },
+    "experiments": {
+      "file": "experiments.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "6cb7c03fb46e635bae94352ab9f355e9352d71a1e0c84862c0fbe7693c2d0646",
+      "title": "Explore the four experiments",
+      "caption": "Restore Original example after changing assumptions. The public preview is a bounded simulation; the original HOLD remains justified by assurance and economics.",
+      "capture_pixels": [
+        2320,
+        630
+      ]
+    },
+    "frame": {
+      "file": "frame.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "6d732644b732fedbcf6fdefbfc6c07a0254985dd412908bd5b712a157a5ed4b8",
+      "title": "01 · Frame the outcome",
+      "caption": "The Business Value Contract defines the process boundary, customer outcome, ownership, baseline and guardrails before the next commitment.",
+      "capture_pixels": [
+        2320,
+        1724
+      ]
+    },
+    "diagnose": {
+      "file": "diagnose.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "0797c3f630650502e5042ddaa05b535411e83fd840a6be61782d7c1b6f0d8f1a",
+      "title": "02 · Diagnose the system",
+      "caption": "The Process Evidence Map records the fictional workflow evidence, observed sources of rework and control obligations.",
+      "capture_pixels": [
+        2320,
+        1890
+      ]
+    },
+    "reconstruct": {
+      "file": "reconstruct.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "bf9dd204bdcf31b4ae2633944147853e6dd7c2dd585032962f30f1b4ac3ee5ba",
+      "title": "03 · Reconstruct the work",
+      "caption": "The Future-State Work Architecture records credible alternatives, authority and the proposed allocation of work.",
+      "capture_pixels": [
+        2320,
+        1904
+      ]
+    },
+    "prove": {
+      "file": "prove.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "86c73be8ac12c4135557d0c2af2712d9c44518dd6c64eb5158e4d550f91cbec9",
+      "title": "04 · Prove the operation",
+      "caption": "The recorded original assurance evidence is adverse: 95% against 98% overall, 90% against 95% for the relevant cohort, three unowned exceptions and one critical missed escalation.",
+      "capture_pixels": [
+        2320,
+        1734
+      ]
+    },
+    "realize": {
+      "file": "realize.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "d1f342898baca8cfe8bcd89a8865b596bf862b31cb0230423962eed98a790f02",
+      "title": "05 · Realize the value",
+      "caption": "The ledger distinguishes modeled capacity, economic capture, recurring costs and the unresolved Finance verification.",
+      "capture_pixels": [
+        2320,
+        1850
+      ]
+    },
+    "gates": {
+      "file": "gates.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "ec01438ebe462591a552cc35ec5d837d197b30814a2d285554e21eaa84c09a55",
+      "title": "Evidence gates",
+      "caption": "The five recorded stage decisions are separate from the overall recommendation. Proceed on an earlier stage is not authorization to release AI.",
+      "capture_pixels": [
+        2320,
+        686
+      ]
+    },
+    "allocation": {
+      "file": "allocation.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "1e1636edf95b5483e630d40f993d404cebbb6dae3a72b92d1f37b8334284a724",
+      "title": "Work allocation",
+      "caption": "The original allocation retains qualified human approval and defect escalation, while using rules and AI assistance selectively. Execution modes are choices, not a maturity ladder.",
+      "capture_pixels": [
+        2320,
+        3730
+      ]
+    },
+    "finance": {
+      "file": "finance.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "4f140d7ebf9d1433479013e03e3cf793de58cc5a6fc546467d7ef988868b2a98",
+      "title": "Value model",
+      "caption": "The original comparison releases 300 hours from redesign and 180 additional hours from AI. At 40% capture, incremental AI monthly net is −8,880 SEK. Capacity is not cash saved.",
+      "capture_pixels": [
+        2320,
+        1888
+      ]
+    },
+    "assurance": {
+      "file": "assurance.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "27170038fc6656287334c591119d8b5956110403c4b23714d5083a948354b2e9",
+      "title": "Operational assurance",
+      "caption": "The public inputs reproduce the original 95% / 98% and 90% / 95% quality comparisons, three unresolved exceptions and one critical missed event. These are hypothetical controls, not approvals.",
+      "capture_pixels": [
+        2320,
+        1008
+      ]
+    },
+    "workshop": {
+      "file": "workshop.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "77f75af3d956b8d084b97c3e0d17688073c5d61a098650aaf54d592cdf54f20c",
+      "title": "Executive workshop",
+      "caption": "The fictional workshop records the accountable HOLD decision, named roles, next action and review date. A simulated Proceed cannot override an unresolved safeguard.",
+      "capture_pixels": [
+        2320,
+        1138
+      ]
+    },
+    "results": {
+      "file": "results.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "76d24504232c4b5c4c09aca07a8e500421cdb212add12a58606304f06070307b",
+      "title": "Executive decision preview",
+      "caption": "The local public calculation separates redesign from incremental AI and includes both recurring costs. The original recommendation remains HOLD; Finance must verify the assumptions.",
+      "capture_pixels": [
+        2320,
+        794
+      ]
+    },
+    "findings": {
+      "file": "findings.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "7158e2bf20794f4e8edeec5dfd00623fe45e1e84222fc980bad07318fb7ddcb4",
+      "title": "Why the decision remains HOLD",
+      "caption": "Read the actual findings rather than treating checked evidence items as approval. Resolve mandatory safeguards and test the incremental business case.",
+      "capture_pixels": [
+        2320,
+        604
+      ]
+    }
+  }
+}

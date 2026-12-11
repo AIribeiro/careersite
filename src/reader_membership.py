@@ -172,7 +172,7 @@ def _register_profile(session: dict, user: dict) -> dict:
     origin = str(metadata.get("reader_acquisition_source") or "").strip().casefold()
     if origin not in {"articles", "briefings", "weekly_ai", "advisory", "newsletter"}:
         origin = "briefings"
-    version = NEWSLETTER_CONSENT_VERSION if origin == "newsletter" else CONSENT_VERSION
+    version = NEWSLETTER_CONSENT_VERSION if (origin == "newsletter" or metadata.get("reader_notice_version") == NEWSLETTER_CONSENT_VERSION) else CONSENT_VERSION
     payload = {
         "user_id": user_id,
         "email": str(user["email"]).strip().lower(),

@@ -16,6 +16,13 @@ def _attempt(fn):
 def _save(token,item,p,row):
     saved=_attempt(lambda:save_plan(token,item,p,row))
     if saved:
+        from work_value_registration import mark
+        if row is None:
+            mark("plan_saved")
+            st.session_state.setdefault(PREFIX+"created_ids",set()).add(item["id"])
+        else:
+            mark("progress_saved")
+            if any(t["status"]!="Not started" for t in p["tasks"]):mark("first_action_saved")
         st.session_state[PREFIX+"notice"]="Improvement record saved."
         st.rerun()
 
@@ -71,6 +78,8 @@ def render_followthrough(token,open_view,open_saved):
         st.button("Open this saved assessment in the Workbench",on_click=open_saved,args=(aid,),key=PREFIX+"formal_empty")
         return
     p=validate_plan(row["plan"]);c=p["context"]
+    from work_value_registration import mark
+    if aid not in st.session_state.get(PREFIX+"created_ids",set()):mark("return_to_plan")
     st.subheader(item["title"])
     st.write(c["objective"] or "Objective not established")
     st.caption(c["depth"]+" · Plan revision "+str(row["revision"])+" · Assessment revision "+str(row["source_revision"]))
@@ -83,7 +92,14 @@ def render_followthrough(token,open_view,open_saved):
     done=sum(t["status"]=="Completed" for t in p["tasks"])
     st.progress(done/max(len(p["tasks"]),1),text=f"{done}/{len(p['tasks'])} actions completed (self-reported)")
     pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
-    st.caption("Next action: "+(pending["title"] if pending else "Review recorded results and agree the next decision."))
+    if pending:
+        with st.container(border=True):
+            st.caption("YOUR NEXT ACTION")
+            st.subheader(pending["title"])
+            st.write(pending["action"])
+            st.caption("Suggested owner: "+pending["owner"]+" · Set a target date or milestone below.")
+            st.button("Work on this action",key=PREFIX+"focus_action",on_click=lambda:st.session_state.update({PREFIX+"section":"Action plan"}))
+    else:st.caption("Next action: Review recorded results and agree the next decision.")
     advanced=c["depth"]!="Quick assessment" or st.toggle("Show comparative test tools",key=PREFIX+"advanced")
     sections=["Action plan","Evidence"]+(["Test plan"] if advanced else [])+["Review results","Decision documents"]
     if st.session_state.get(PREFIX+"section") not in sections:st.session_state[PREFIX+"section"]="Action plan"
@@ -203,5 +219,9 @@ def save_guided_plan(token,d,detailed,open_view):
     if row:
         st.session_state.pop(PREFIX+"pending",None)
         st.session_state[PREFIX+"open_id"]=item["id"]
-        st.session_state[PREFIX+"notice"]="Assessment and improvement plan saved."
+        from work_value_registration import finish_transfer
+        finish_transfer(token)
+        st.session_state.setdefault(PREFIX+"created_ids",set()).add(item["id"])
+        st.session_state[PREFIX+"section"]="Action plan"
+        st.session_state[PREFIX+"notice"]="Your improvement plan is saved. Start with the first recommended action below."
         open_view("My improvements");st.rerun()

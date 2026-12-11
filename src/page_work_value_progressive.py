@@ -28,7 +28,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
   max-width:980px!important;margin:24px auto 36px!important;min-width:0!important;
   color:#182c41;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
-.st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result) {
+.st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result,.st-key-wvl_progress_join_card,.st-key-wvl_progress_example_join,.st-key-wvl_progress_member_next) {
   box-sizing:border-box;min-width:0;padding:clamp(16px,2.4vw,28px)!important;
 }
 .st-key-wvl_progress_panel :is(h1,h2,h3,h4,h5,h6) {
@@ -55,12 +55,14 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
 }
 @media(max-width:480px) {
   .st-key-wvl_progress_panel {width:calc(100% - 32px)!important}
-  .st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result) {padding:16px!important}
+  .st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result,.st-key-wvl_progress_join_card,.st-key-wvl_progress_example_join,.st-key-wvl_progress_member_next) {padding:16px!important}
 }
 </style>""")
+    from work_value_registration import ready,preview,begin_join,mark,PREFIX as JOIN_PREFIX
+    if not member: mark("visit")
     with st.container(key="wvl_progress_panel"):
         st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
-        st.caption("Use fictional or de-identified information. Preliminary guidance is calculated in this app session; nothing is saved online unless you explicitly save in the verified workspace.")
+        st.caption("Use fictional or de-identified information. Guidance is calculated in this app session. Temporary transfer during registration is optional; permanent saving requires your explicit confirmation in the verified workspace.")
         st.caption("Loading a learning example or starting over replaces this temporary guided draft. Export your work first if you need it.")
         cols=st.columns(3)
         for col,label,example in zip(cols,("Try weekly reporting","Try invoice reconciliation","Start my own assessment"),("report","invoice",None)):
@@ -145,6 +147,9 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                         d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
         st.session_state[DRAFT]=deepcopy(d)
         r=preliminary(d,include_estimates=detailed)
+        if not member and not d["example"] and d["project"].strip():mark("assessment_started")
+        if not member and ready(d):mark("assessment_completed")
+        if not member and d["example"]:mark("example_explored")
         with st.container(key="wvl_progress_result",border=True):
             st.caption(r["depth"].upper()+" · PRELIMINARY GUIDANCE · NOT AN APPROVAL")
             st.caption("Updated as you change your answers.")
@@ -171,32 +176,53 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 missing=sum(v is None for v in r["estimate"].values())
                 if missing: st.caption("Missing estimates: "+str(missing)+" of 6 measures. Add the relevant time, cost and capture inputs above if you need an economic comparison; otherwise keep the decision focused on operational outcomes.")
             st.caption(r["scope"])
-        if d["project"].strip() and not d["example"]:
-            lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"Basis: "+r["basis"],"Measure success: "+r["measure"],"Next decision: "+r["decision"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
-            for k,v in r["estimate"].items():
-                if not detailed: break
-                lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
-            st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
-            st.download_button("Export guided draft (JSON)",json.dumps(d,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_Guided_Draft.json",mime="application/json",key=KEY+"guided_export",on_click="ignore")
-            seed=to_enterprise(d)
-            st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
-            if member and on_plan and d["outcome"].strip():
-                st.subheader("Turn your assessment into an improvement plan")
+        # Lead with the next useful activity, not file formats or advanced tools.
+        if not member and ready(d):
+            with st.container(border=True,key="wvl_progress_join_card"):
+                st.caption("YOUR NEXT STEP · FREE PRIVATE WORKSPACE")
+                st.subheader("Turn your assessment into a working improvement plan")
+                try: plan=preview(d,detailed)
+                except (ValueError,KeyError,TypeError):
+                    plan=None
+                if plan:
+                    st.write("**Your plan preview**")
+                    for task in plan["tasks"]:
+                        st.write("**"+task["title"]+"** — "+task["owner"])
+                    st.caption("Your plan carries forward your objective, proposed actions, measures and unresolved conditions. Set owners and milestones after saving.")
+                st.write("Save your work, track actions and evidence, compare actual outcomes and prepare decision documents. Use formal review only when needed.")
+                st.button("Create my free workspace and continue",type="primary",width="stretch",key=KEY+"join",on_click=begin_join,args=(d,detailed))
+                st.button("I already have an account — continue",width="stretch",key=KEY+"join_existing",on_click=begin_join,args=(d,detailed),kwargs={"returning":True})
+                st.caption("Free access · Email verification · No payment details. Temporary transfer is optional; permanent saving is separate.")
+        elif not member and d["example"]:
+            with st.container(border=True,key="wvl_progress_example_join"):
+                st.subheader("Apply this approach to your own work")
+                st.write("The example is fictional. Start your own assessment, or open a free workspace to create an improvement plan, collect evidence and track outcomes.")
+                st.button("Start my own business assessment",key=KEY+"example_own",type="primary",on_click=reset_progress)
+                st.button("Create my free workspace",key=KEY+"example_join",on_click=begin_join)
+        if member and ready(d) and on_plan:
+            with st.container(border=True,key="wvl_progress_member_next"):
+                st.subheader("Create your improvement plan")
+                if st.session_state.get(JOIN_PREFIX+"resumed"):
+                    st.success("Your assessment has been restored. Confirm the inputs above, then save your plan to begin the first action.")
                 st.write("Save your assessment, organize actions, record evidence and test results, and review actual outcomes in your private workspace.")
                 consent=st.checkbox("I understand my assessment and plan will be stored in my Reader account and I am authorized to save this information.",key=KEY+"plan_consent")
-                if st.button("Save assessment and create improvement plan",type="primary",disabled=not consent,key=KEY+"create_plan"):
+                if st.button("Save assessment and create improvement plan",type="primary",width="stretch",disabled=not consent,key=KEY+"create_plan"):
                     on_plan(d,detailed)
+        if d["project"].strip() and not d["example"]:
+            with st.expander("Download or export your assessment"):
+                lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"Basis: "+r["basis"],"Measure success: "+r["measure"],"Next decision: "+r["decision"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
+                for k,v in r["estimate"].items():
+                    if not detailed: break
+                    lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
+                st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
+                st.download_button("Export guided draft (JSON)",json.dumps(d,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_Guided_Draft.json",mime="application/json",key=KEY+"guided_export",on_click="ignore")
+                seed=to_enterprise(d)
+                st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
             if member and on_enterprise:
                 st.caption("This starts a new unsaved full Workbench draft. Save or export any previous unsaved Workbench first.")
                 if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):
                     on_enterprise(seed)
                     st.rerun()
-            else:
-                if not member and d["outcome"].strip():
-                    st.markdown("### Turn your assessment into a working improvement plan")
-                    st.write("Create a free Reader workspace to save your assessment, track actions, collect evidence, compare actual results and download decision documents. Export the guided draft before signing in; import it in Guided assessment in your free workspace.")
-                    st.link_button("Open my free workspace","?page=readers&methodology=work-value-loop",type="primary")
-                st.caption("To continue after registering or on another device, export the draft and import it in the full Workbench. If the same app session survives sign-in, your guided draft may still be available. All unverified evidence remains unresolved.")
         if not member:
             st.markdown("[Open the full Workbench](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
         elif depth==ENTERPRISE:

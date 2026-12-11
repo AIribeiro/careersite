@@ -1,3 +1,4 @@
+import json
 """Native Streamlit reader membership.
 
 Community Cloud can serve the Starlette GET pages but currently returns 500 on
@@ -107,6 +108,10 @@ def _accept_reader_session(session: dict) -> dict:
     # cookie. Never move Supabase refresh tokens into browser JavaScript.
     from site_member_persistence import queue_member_session_cookie
     queue_member_session_cookie(session, user)
+    if st.query_params.get("methodology") == "work-value-loop":
+        from work_value_registration import mark, PREFIX as JOIN_PREFIX
+        st.session_state[JOIN_PREFIX+"verified_now"]=True
+        mark("access_verified")
     return user
 
 
@@ -295,6 +300,7 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
         "reader_notice_version": CONSENT_VERSION,
         "reader_acquisition_source": (
             "advisory" if destination == "advisory-access"
+            else "decision_studio" if studio
             else "weekly_ai" if page == "thinking" and requested.startswith("weekly-ai-")
             else "articles" if page == "thinking" else "briefings"
         ),
@@ -318,6 +324,9 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
         "email": email, "create_user": not returning, "data": data,
     }, timeout=12)
     st.session_state["reader_native_sent_email"] = email
+    if studio:
+        from work_value_registration import mark
+        mark("signin_email_sent" if returning else "registration_email_sent")
 
 def _consume_query_verification() -> None:
     token = st.query_params.get("token_hash", "")
@@ -378,9 +387,17 @@ def _consume_query_verification() -> None:
 def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> None:
     studio = (st.query_params.get("page") == "readers" and st.query_params.get("methodology") == "work-value-loop")
     if studio:
+        from work_value_registration import PREFIX as JOIN_PREFIX, stage_for_email, bind_local_email, mark
         st.html("""<div class="reader-join-heading"><span class="reader-join-eyebrow">AI DECISION STUDIO · YOUR WORKSPACE</span>
-        <h2>Register for free or sign in to your workspace.</h2>
-        <p>Use your verified Reader account for formal assessment, decision processing and optional online saving. The guided assessment is public; no separate subscription is required.</p></div>""")
+        <h2>Continue working on your business problem.</h2>
+        <p>Create a free private workspace to save assessments and improvement plans, organize actions, record evidence and test results, review actual outcomes and download decision documents. Open the full Workbench when your decision requires formal review.</p></div>""")
+        local=st.session_state.get(JOIN_PREFIX+"local")
+        if local:
+            st.caption("YOUR CURRENT ASSESSMENT")
+            st.text(local["draft"]["project"])
+            st.text(local["draft"]["outcome"])
+            st.caption("After verification, resume these inputs and confirm your improvement plan. No permanent assessment is saved during registration.")
+            st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
@@ -439,6 +456,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
                 sign_in = st.form_submit_button("Sign in to my workspace" if studio else "Sign in to my library", type="primary")
             if sign_in:
                 try:
+                    if studio:bind_local_email(str(email or ""))
                     _password_signin(str(email or "").strip(), str(password or ""))
                     st.rerun()
                 except (RuntimeError, ValueError, TimeoutError, KeyError):
@@ -458,8 +476,12 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             "Send me new briefings, articles and Weekly AI perspectives by email (optional).",
             value=False, disabled=returning,
         )
+        keep_draft = False
+        if studio and local:
+            keep_draft = st.checkbox("Temporarily hold my de-identified assessment for this email address so I can resume after verification (expires after 24 hours). I am authorized to transfer these inputs.",value=False,key="wvl_progress_join_consent")
+            st.caption("If you decline, you can still register. Keep this tab open or export a backup before leaving; opening the verification link in a new tab may lose the draft.")
         sent = st.form_submit_button(
-            ("Send verification link · Open my workspace" if studio else "Send verification link · Continue reading") if not returning else "Email me a sign-in link",
+            ("Send verification link · Continue my work" if studio else "Send verification link · Continue reading") if not returning else "Email me a sign-in link",
             type="primary",
         )
     st.caption("We will email a verification link. No newsletter subscription is required.")
@@ -470,10 +492,16 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.error("Enter your first name and a valid email address.")
         else:
             try:
+                if studio:
+                    bind_local_email(email)
+                    if local and keep_draft:
+                        if not stage_for_email(email,returning):
+                            raise RuntimeError("Temporary transfer is unavailable.")
+                        st.session_state[JOIN_PREFIX+"staged"]=True
                 _request_email(first, email, bool(subscribe), returning)
                 st.success("Check your inbox for a verification email.")
             except (RuntimeError, ValueError, TimeoutError):
-                st.error("We couldn't send the verification email. Try again or contact reader support.")
+                st.error("We could not confirm the requested draft transfer or email. Try again, or continue without temporary transfer and keep a portable backup." if studio else "We couldn't send the verification email. Try again or contact reader support.")
     if st.session_state.get("reader_native_sent_email"):
         st.success("Open the secure link in your email. No code to type.")
         with st.expander("Having trouble with the link? Enter the email code."):
@@ -1661,7 +1689,7 @@ def render_reader_native() -> None:
                 "preference in the reader library."
             )
             st.write(
-                "AI Decision Studio: Save online stores your project name, assessment instruments, evidence text, work allocation, financial assumptions and workshop notes under your verified Reader account. Saving is explicit, not automatic. Other readers cannot access these records; authorized administrators and providers may access them for necessary operations, security or legal requirements. Reopen, export or delete your saved copies in the toolkit. Use de-identified information and never save confidential or personal material without authorization. Backups may retain deleted information temporarily."
+                "AI Decision Studio: If you choose temporary draft transfer during registration, your de-identified inputs are held for the specified verified email for up to 24 hours. Only that verified Reader can resume or discard them. Permanent saving is separate and explicit. Save online stores your project name, assessment instruments, evidence text, work allocation, financial assumptions and workshop notes under your verified Reader account. Other readers cannot access these records; authorized administrators and providers may access them for necessary operations, security or legal requirements. Reopen, export or delete your saved copies in the toolkit. Use de-identified information and never save confidential or personal material without authorization. Backups may retain deleted information temporarily."
             )
             st.write(
                 f"For account help, email {READERS_EMAIL}. For access, "

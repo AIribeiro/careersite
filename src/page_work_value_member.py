@@ -166,6 +166,9 @@ def render_workspace(session: dict, user: dict):
     # The canonical Reader shell already supplies the product header and footer.
     _header(show_hero=False)
     with st.container(key="wvl_member_controls"):
+        if user.get("email"):
+            from work_value_registration import resume_panel
+            resume_panel(token,user)
         st.button("Workspace overview", key="wvl_workspace_home", on_click=_open, args=("Overview",))
         if st.session_state.get(VIEW_KEY) not in VIEWS:
             st.session_state[VIEW_KEY] = "Overview"

@@ -1,0 +1,9 @@
+{
+  "version": "1.5",
+  "case_version": "rental-turnaround-2026-12-10-v1",
+  "capture_manifest_sha256": "ea97a0aa188ca4c098bbfb5d93bc22924cf88364e9e7c9fc96e00404174886e5",
+  "handbook_source_sha256": "4d0b2b43e52ae8a5015c0229eb81863ebc5ab220b8170a2ed7fdf47684a18c39",
+  "sha256": "9b51a98db39365efc0ac6308c28f7b31d5353fed0b56ec2eb9fc393c544d19f8",
+  "pages": 51,
+  "embedded_images": 15
+}

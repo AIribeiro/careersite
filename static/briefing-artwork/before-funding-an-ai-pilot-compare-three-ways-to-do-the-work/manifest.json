@@ -25,5 +25,13 @@
     "pages": 1,
     "bytes": 230433
   },
-  "release_note": "Exact source content and premium design require editorial approval in CMS."
+  "release_note": "Exact source content and premium design require editorial approval in CMS.",
+  "cover": {
+    "file": "cover.webp",
+    "sha256": "18e9f5fa38455bc4a41f9a741dc2c4486719af9a2c4544679a20f0609c5d8f9c",
+    "width": 1440,
+    "height": 720,
+    "bytes": 129256,
+    "alt": "Illustrative comparison of vehicle preparation using existing manual work, redesigned coordination and technology-assisted work."
+  }
 }

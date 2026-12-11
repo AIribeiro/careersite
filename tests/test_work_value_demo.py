@@ -225,5 +225,23 @@ class WorkValueDemoTests(unittest.TestCase):
             self.assertEqual(request.call_args.kwargs["payload"]["data"]["reader_editorial_opt_in"], False)
 
 
+    def test_decision_studio_editorial_photography(self):
+        from work_value_photography import ASSETS, studio_image, studio_photo
+        import base64
+        from io import BytesIO
+        from PIL import Image
+        for key in ASSETS:
+            uri = studio_image(key)
+            self.assertTrue(uri and uri.startswith("data:image/webp;base64,"))
+            raw = base64.b64decode(uri.split(",", 1)[1])
+            with Image.open(BytesIO(raw)) as im:
+                self.assertEqual(im.size, (1440, 720))
+                self.assertEqual(im.format, "WEBP")
+                im.verify()
+            rendered = studio_photo(key)
+            self.assertIn("AI-generated editorial illustration", rendered)
+            self.assertIn('width="1440" height="720"', rendered)
+        self.assertEqual(studio_photo("unknown"), "")
+
 if __name__ == "__main__":
     unittest.main()

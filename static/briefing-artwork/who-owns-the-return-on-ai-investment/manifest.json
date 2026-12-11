@@ -25,5 +25,13 @@
     "pages": 1,
     "bytes": 65363
   },
-  "release_note": "Editorial revision approved by owner: subtitle and complementary AI Decision Studio resource section only. The five-decision framework, visual copy, composition and all three binary assets are unchanged; source lock renewed for the revised manuscript."
+  "release_note": "Editorial revision approved by owner: subtitle and complementary AI Decision Studio resource section only. The five-decision framework, visual copy, composition and all three binary assets are unchanged; source lock renewed for the revised manuscript.",
+  "cover": {
+    "file": "cover.webp",
+    "sha256": "098175ddb74dd3cd778addfacb92c7ca5080261750693bb486c6abb3fa2c924a",
+    "width": 1440,
+    "height": 720,
+    "bytes": 74654,
+    "alt": "Illustrative scene of executives discussing investment evidence and business responsibilities."
+  }
 }

@@ -1,6 +1,7 @@
 """Work–Value Loop product experience: public evaluation, Reader tools, optional Advisory."""
 from site_components import nav, footer
 from work_value_navigation import studio_navigation
+from work_value_photography import studio_photo
 
 PRODUCT_CSS = """
 <style>
@@ -174,6 +175,7 @@ def work_value_loop() -> str:
 <p class="wvl-lede">You do not need a technical background in AI to use it. You can begin with a business process you know, an outcome you want to improve and the information available to you.</p>
 </div>
 <aside class="wvl-hero-guide" aria-label="Public resources">
+{studio_photo("methodology")}
 <h2>Explore the interactive case</h2>
 <p>Public access · No account required</p>
 <div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
@@ -210,7 +212,7 @@ def work_value_loop() -> str:
 <article class="wvl-component"><h3>Interactive Case Lab</h3><p>Follow an assessment of a fictional automotive rental operation. Experiment with different assumptions about work, costs, quality and operational controls to understand why an investment recommendation may change.</p><span class="wvl-mode-access">Public access · No account required</span></article>
 <article class="wvl-component"><h3>Executive Workbench</h3><p>Conduct an assessment of your own business process. Record evidence, compare alternatives, examine costs and potential benefits, and prepare the material for discussion with your colleagues.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
 <article class="wvl-component"><h3>Decision Engine</h3><p>Review the information entered during your assessment and receive a recommendation based on the documented conditions, unresolved questions and proposed alternatives.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
-<article class="wvl-component"><h3>Executive Advisory</h3><p>Request an independent review when you would benefit from discussing a particular business process, investment decision or unresolved question from your assessment.</p><span class="wvl-mode-access">Separate service · Subject to availability and individual approval</span><span class="wvl-mode-access">{advisory_status}</span>{advisory_cta}</article>
+<article class="wvl-component">{studio_photo("accountability", variant="advisory")}<h3>Executive Advisory</h3><p>Request an independent review when you would benefit from discussing a particular business process, investment decision or unresolved question from your assessment.</p><span class="wvl-mode-access">Separate service · Subject to availability and individual approval</span><span class="wvl-mode-access">{advisory_status}</span>{advisory_cta}</article>
 </div></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-case"><div class="container wvl-case-grid">

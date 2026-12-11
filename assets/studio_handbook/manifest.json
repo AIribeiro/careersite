@@ -204,56 +204,56 @@
       "file": "guided_choices.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "c06f769ca62482c9de31578354033e872b10f201bdc1bf3122e6e0e71847dd46",
+      "sha256": "d427e9026658470f9860bf29d3b96b34ca83ac56ef71e44793491cf8153e04bd",
       "title": "Choose a business process",
-      "caption": "Search the actual list or choose an appropriate process. The catalog includes Other — specify for an unlisted task; no default business facts are invented.",
+      "caption": "The selected fictional reporting task and outcome illustrate the searchable lists; select Other — specify for an unlisted situation.",
       "context": "public guided assessment",
-      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
       "capture_pixels": [
-        1936,
-        786
+        1960,
+        1332
       ]
     },
     "quick": {
       "file": "quick.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "01789513976650116cb7711c52557b824b00ed3c10f856967b9ff9ffc19126e2",
+      "sha256": "c4f24fee32d21145131ed0b716457982ae56f0027aff1ea391f9f0cc7b64cc9a",
       "title": "Quick assessment — weekly reporting",
-      "caption": "The actual guided result identifies a report preparation measurement, a comparison and the next decision. No formal release approval is implied.",
+      "caption": "The fully populated fictional reporting example separates redesign from incremental AI and provides concrete next steps. No investment approval is implied.",
       "context": "public guided assessment",
-      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
+      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
       "capture_pixels": [
         1960,
-        1788
+        2484
       ]
     },
     "guided_multi": {
       "file": "guided_multi.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "787fa180677c7531509e78848a04a9593742f30614b3e9f8951ff41e3d41c0c3",
+      "sha256": "6bc74ad43a45753299e60493d80d44a9d35fb4427c671a13c8576695f88e6d35",
       "title": "Select evidence and alternatives",
-      "caption": "The actual invoice example demonstrates the multi-select controls. A selection is a self-reported category, not independently verified evidence.",
+      "caption": "The original fictional invoice example demonstrates multi-select controls. Selections are self-reported, not independently verified evidence.",
       "context": "public guided assessment",
-      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
       "capture_pixels": [
-        1928,
-        360
+        1844,
+        328
       ]
     },
     "business": {
       "file": "business.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "86221e53ceab042851be6aec4f679f6e9be64e8eb69955ae3489d4de07a15b3e",
+      "sha256": "bce554a45e1f74d70af090f708ed8880f541b9478c506077fe8ac8229a047432",
       "title": "Business assessment — invoices",
-      "caption": "The negative modeled incremental AI result shifts the next decision toward a separate redesign comparison. The original fictional financial inputs are unchanged.",
+      "caption": "The negative modeled incremental AI result favors a separate redesign comparison. The original fictional financial inputs are unchanged.",
       "context": "public guided assessment",
-      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
+      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
       "capture_pixels": [
         1960,
-        2550
+        2532
       ]
     },
     "member_overview": {
@@ -330,14 +330,14 @@
       "file": "accounts_payable.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "cb6580493e21ecf195f5e104f233665389144c3d867a9b5a170a84f429709cd9",
+      "sha256": "6d3b5c29a19e0e33f855562d840f628c613ee93ad6cf26451e2e6804f399f52f",
       "title": "Accounts payable — next decision",
-      "caption": "Illustrative customer selections with no financial assumptions. The result gives concrete measurements and alternatives without inventing data or approving changes to payment authority.",
+      "caption": "Illustrative selections without financial assumptions. The result gives specific measurements and alternatives without inventing evidence.",
       "context": "public guided assessment",
-      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
+      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
       "capture_pixels": [
         1960,
-        2044
+        2034
       ]
     },
     "reference": {
@@ -408,6 +408,20 @@
       "capture_pixels": [
         2560,
         874
+      ]
+    },
+    "report_assumptions": {
+      "file": "report_assumptions.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "e17c98ef4234a41d9c732575e26e7a33559ad3651784b79f97059e4654e416e6",
+      "title": "Weekly reporting — financial assumptions",
+      "caption": "All fictional financial assumptions are populated. They are editable estimates, not measured or approved benefits.",
+      "context": "public guided assessment",
+      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "capture_pixels": [
+        1844,
+        1290
       ]
     }
   },

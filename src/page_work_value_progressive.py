@@ -116,7 +116,7 @@ def render_progressive(*, member=False, on_enterprise=None):
                 lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
             st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
             seed=to_enterprise(d)
-            st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"draft",on_click="ignore")
+            st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
             if member and on_enterprise:
                 st.caption("This starts a new unsaved full Workbench draft. Save or export any previous unsaved Workbench first.")
                 if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):

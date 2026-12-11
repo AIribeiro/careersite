@@ -2,6 +2,15 @@
   "schema_version": 1,
   "items": [
     {
+      "key": "page:newsletter",
+      "type": "New page",
+      "title": "Thinking Newsletter",
+      "description": "Subscribe to Thinking by Jair Ribeiro: articles, Executive AI Briefings, Weekly AI and subscriber-only editorial perspectives for enterprise leaders.",
+      "date": "2026-12-11T21:47:35+01:00",
+      "href": "?page=newsletter",
+      "cta": "Explore the page"
+    },
+    {
       "key": "page:welcome",
       "type": "New page",
       "title": "Welcome to my portfolio",

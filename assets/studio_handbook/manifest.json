@@ -120,14 +120,14 @@
       "file": "allocation.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "25fd2df2f42b0efdf7175f1fceb9551104a0c2c3f1f98b8362127a69d203e1ca",
+      "sha256": "efb8a862da5dde7e3a000dbcd8f0b3b48b4ed415cffa4d067607697b4c6a47ea",
       "title": "Work allocation — selected activities",
-      "caption": "Excerpt of the real public allocation controls: AI-assisted handover notes, qualified human readiness approval and human-led defect escalation. These are three of seven activities, not a complete allocation.",
+      "caption": "Actual public Case Lab excerpt showing validated duplicate work removal and two AI-assisted activities. Three of seven activities are shown; qualified human readiness approval and defect escalation remain mandatory, as explained in the chapter.",
       "context": "public Case Lab (selected activity excerpt)",
       "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
       "capture_pixels": [
-        2320,
-        1492
+        1562,
+        1004
       ]
     },
     "finance": {

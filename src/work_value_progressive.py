@@ -48,10 +48,10 @@ def estimate(d):
         return None if n is None or v["months"] is None or v[investment] is None else n*v["months"]-v[investment]
     return {"redesign_hours":rh,"incremental_ai_hours":ah,"redesign_monthly":rn,"incremental_ai_monthly":an,"redesign_first_year":first(rn,"red_inv"),"incremental_ai_first_year":first(an,"ai_inv")}
 
-def preliminary(d):
+def preliminary(d, *, include_estimates=True):
     from work_value_guidance import build_guidance
     depth=recommended_depth(d)
-    m=estimate(d)
+    m=estimate(d) if include_estimates else dict.fromkeys(estimate(d),None)
     advice=build_guidance(d,depth,m)
     if m["incremental_ai_monthly"] is not None and m["incremental_ai_monthly"]<=0:
         economic="The estimated recurring incremental AI benefit does not cover its cost. Challenge scope, costs and capture."

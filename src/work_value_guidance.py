@@ -91,6 +91,13 @@ def evidence_step(d, profile_data, measure):
         CONSTRAINTS[4]:("Process map or standard operating procedure","Exception and escalation logs"),
         CONSTRAINTS[5]:("Representative case sample","Quality assurance sample results"),
     }.get(c,("Representative case sample","Process walkthrough / observation"))
+    focus={
+        CONSTRAINTS[1]:"Separate repeatable work from exceptions and estimate avoidable handling effort.",
+        CONSTRAINTS[2]:"Find the longest queue or handoff using timestamps; distinguish waiting from active work.",
+        CONSTRAINTS[3]:"Group the errors by type and origin; find where correction work enters the flow.",
+        CONSTRAINTS[4]:"Trace who owns each handoff, approval and exception; check gaps and duplicated decisions.",
+        CONSTRAINTS[5]:"Group the information by source and format; check which cases need interpretation or review.",
+    }.get(c,"Observe actual work before choosing a suspected cause.")
     selected=lines(d.get("evidence"))
     present=[x for x in relevant if x in selected]
     # Contradictory 'no evidence' is treated as unknown, not as verified.
@@ -98,9 +105,9 @@ def evidence_step(d, profile_data, measure):
         present=[]
     if present:
         return ("Review the selected "+", ".join(present).lower()+" against representative cases. "
-                "Check coverage and reliability; establish "+measure+". Record a baseline and a target.")
+                "Check coverage and reliability; establish "+measure+". "+focus+" Record a baseline and a target.")
     return ("Sample representative cases across "+profile_data[1]+". Collect "+profile_data[2]+
-            "; establish "+measure+". Record the observed baseline and a target.")
+            "; establish "+measure+". "+focus+" Record the observed baseline and a target.")
 
 def comparison(d, p):
     selections=lines(d.get("alternatives"))
@@ -134,7 +141,7 @@ def build_guidance(d, depth, m):
     basis="You selected "+constraint.lower()+" as the main difficulty. This is a reported symptom or hypothesis, not a confirmed root cause."
     if depth==ENTERPRISE:
         title="Prepare an accountable review"
-        decision="Use the full Workbench before investment or production release; unresolved safeguards cannot be waived."
+        decision="Use the full Workbench for accountable review before the intended commitment; unresolved safeguards cannot be waived."
     elif constraint==CONSTRAINTS[0]:
         title="Measure the problem first"
         decision="Establish the baseline and identify the constraint before choosing a solution."
@@ -170,6 +177,8 @@ def build_guidance(d, depth, m):
                 "Material consequences or sensitive data require qualified review before testing. " if d["risk"]==RISKS[2] else "")
     step1=evidence_step(d,p,measure)
     step2=comparison(d,p)
+    if depth==ENTERPRISE or d["risk"]!=RISKS[1]:
+        step2="Plan the comparison; do not execute tests before required authorization. "+step2
     step3=safeguards+decision+" Record the comparison, evidence gaps, accountable owner and review point."
     return {"title":title,"basis":basis,"measure":measure,"decision":decision,
             "actions":[(owner,step1),(owner,step2),("Relevant control / process owner",step3)]}

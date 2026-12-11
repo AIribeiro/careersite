@@ -28,6 +28,33 @@ class NewsletterJourneyTests(unittest.TestCase):
         self.assertIn('target = _callback_origin(destination) + "/?page=" + destination', reader)
         self.assertIn('else "newsletter" if st.query_params.get("page") == "newsletter"', reader)
 
+    def test_real_native_chrome_renders(self):
+        from site_native_shell import native_header, native_footer
+        header = native_header("thinking")
+        footer = native_footer("thinking")
+        self.assertIn("native-shell-header", header)
+        self.assertIn("st-key-newsletter_landing", header)
+        self.assertNotIn("<h1>", header)  # Landing owns its editorial hero.
+        self.assertIn("Return to Thinking", footer)
+        self.assertIn("Reader Library", footer)
+        self.assertIn("Privacy &amp; data", footer)
+
+    def test_anonymous_newsletter_render(self):
+        from streamlit.testing.v1 import AppTest
+        # Exercise the actual Streamlit form and both real shell functions.
+        # No production authentication, network calls or email sends.
+        script = (
+            "from unittest.mock import patch\n"
+            "import page_newsletter as newsletter\n"
+            "with patch.object(newsletter, '_session', return_value=(None, None)), "
+            "patch.object(newsletter, 'mount_native_masked_mobile_fix'):\n"
+            "    newsletter.render_newsletter()\n"
+        )
+        app = AppTest.from_string(script, default_timeout=20).run()
+        self.assertEqual(len(app.exception), 0, [str(e.message) for e in app.exception])
+        self.assertIn("Email address", [widget.label for widget in app.text_input])
+        self.assertIn("Subscribe and confirm my email", [widget.label for widget in app.button])
+
     def test_new_and_existing_subscriber_consent(self):
         import page_newsletter as n
         session = {"access_token": "test-token"}

@@ -188,6 +188,18 @@ def _inert_links(markup: str) -> str:
 def native_header(page: str, *, navigation_locked: bool = False,
                   service: str = "") -> str:
     """Render the real site menu and a contextual editorial header."""
+    if page == "thinking":
+        # Newsletter provides its own editorial hero; reuse only portfolio chrome.
+        top_menu = nav("thinking")
+        if navigation_locked:
+            top_menu = _inert_links(top_menu)
+        return (
+            support_masked_mobile_media(NATIVE_SHELL_CSS)
+            + '<style>.st-key-newsletter_landing{width:min(1040px,calc(100% - 44px));margin:0 auto;padding:24px 0 42px}'
+            + '@media(max-width:700px){.st-key-newsletter_landing{width:calc(100% - 30px);padding:16px 0 28px}}</style>'
+            + '<div class="site native-shell native-shell-header">'
+            + top_menu + '</div>'
+        )
     if page == "advisory-access":
         active = "advisory-access"
         title = "Your executive advisory space."
@@ -298,7 +310,15 @@ def _shared_portfolio_next_css() -> str:
 
 def native_footer(page: str, *, navigation_locked: bool = False) -> str:
     """Real portfolio footer plus contextual support, never credentials."""
-    if page == "advisory-access":
+    if page == "thinking":
+        from site_assets import READERS_EMAIL
+        note = (
+            '<a href="?page=thinking" target="_self">Return to Thinking</a> · '
+            '<a href="?page=readers" target="_self">Reader Library</a> · '
+            '<a href="?page=privacy" target="_self">Privacy &amp; data</a> · '
+            f'<a href="mailto:{READERS_EMAIL}">Reader support</a>'
+        )
+    elif page == "advisory-access":
         from site_assets import ADVISORY_EMAIL, PRIVACY_EMAIL
         note = (
             'Need help with your advisory account? '

@@ -260,14 +260,14 @@
       "file": "member_overview.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "2b8983493b97ace819d6605f55596f6b97732a6892dd06965bd91b9db3bff583",
+      "sha256": "78d9ee96fc61a0139c8c80c5f939271ad49c60214deaab799da9888da9694527",
       "title": "My workspace — start with your decision",
-      "caption": "Actual registered-workspace renderer using an isolated synthetic identity. Guided assessment is the entry point; the full Workbench, example, workshop and guide remain available.",
+      "caption": "Actual member renderer with an isolated fictional identity. My assessments, plans and results opens the follow-through workspace.",
       "context": "member workspace (isolated test session)",
-      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
       "capture_pixels": [
         2560,
-        1604
+        1802
       ]
     },
     "member_inputs": {
@@ -352,6 +352,62 @@
       "capture_pixels": [
         2320,
         468
+      ]
+    },
+    "improvement_plan": {
+      "file": "improvement_plan.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "c822fd2623f234079343800c8e2493cbc2bd6b6984828324d3de889af5b6ac50",
+      "title": "Action plan — work and responsibility",
+      "caption": "Actual generated action for the fictional invoice case, with owner, milestone, progress and completion evidence. No action has been approved or performed.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "capture_pixels": [
+        2560,
+        1284
+      ]
+    },
+    "improvement_test": {
+      "file": "improvement_test.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "63aae037d15e26161ad679ef1c42277b122d0031cb49b178854247e3ef5cf263",
+      "title": "Comparative test design",
+      "caption": "The actual proposed non-AI comparison template remains Not run. Edit the sample, thresholds, safeguards and owner before an authorized test.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "capture_pixels": [
+        2560,
+        2008
+      ]
+    },
+    "improvement_review": {
+      "file": "improvement_review.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "51d5599ac1f2b4ad4601f7fd8eebe3e4acb63dc37cf78b6a59d3a992140332cd",
+      "title": "Record and review actual outcomes",
+      "caption": "Fictional 12-minute baseline, 8-minute target and 9-minute observation illustrate a reported improvement without meeting the target. No real client result is implied.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "capture_pixels": [
+        2560,
+        1928
+      ]
+    },
+    "improvement_docs": {
+      "file": "improvement_docs.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "07755b51ada30d0ce4c1de676a79884154b9008d0996caa1b3c0eaa7108e1423",
+      "title": "Decision documents",
+      "caption": "Actual download controls for the saved fictional improvement record. PDFs use reported information and never authorize release.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "capture_pixels": [
+        2560,
+        874
       ]
     }
   },

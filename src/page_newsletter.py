@@ -46,7 +46,7 @@ def _change_subscription(session: dict, user: dict, enabled: bool) -> None:
     token = str(session["access_token"])
     uid = str(user["id"])
     profile = _register_profile(session, user)
-    if bool(profile.get("newsletter_opt_in")) == enabled:
+    if bool(profile.get("newsletter_opt_in")) == enabled and (not enabled or profile.get("consent_notice_version") == NEWSLETTER_CONSENT_VERSION):
         return
     _request_json("PATCH", _rest_url("portfolio_reader_profiles?user_id=eq." + uid),
                   token=token, payload={"newsletter_opt_in": enabled,
@@ -66,14 +66,18 @@ def render_newsletter() -> None:
                 enabled = bool(profile.get("newsletter_opt_in"))
                 st.subheader("Your newsletter subscription")
                 st.caption("Signed in as " + str(user.get("email") or ""))
-                if enabled:
+                current = enabled and profile.get("consent_notice_version") == NEWSLETTER_CONSENT_VERSION
+                if current:
                     st.success("Your newsletter preference is on.")
-                    action = st.button("Unsubscribe from editorial emails", key="nl_unsubscribe")
+                elif enabled:
+                    st.info("You already receive editorial emails under an earlier notice. Confirm your choice for the Thinking newsletter, including subscriber-only content.")
                 else:
                     st.write("Subscribe to receive Thinking editions and additional subscriber-only editorial material by email.")
-                    action = st.button("Subscribe to the newsletter", type="primary", key="nl_subscribe_verified")
-                if action:
-                    _change_subscription(session, user, not enabled)
+                if not current and st.button("Confirm newsletter subscription" if enabled else "Subscribe to the newsletter", type="primary", key="nl_subscribe_verified"):
+                    _change_subscription(session, user, True)
+                    st.rerun()
+                if enabled and st.button("Unsubscribe from editorial emails", key="nl_unsubscribe"):
+                    _change_subscription(session, user, False)
                     st.rerun()
                 st.markdown("[Open my Reader Library and profile](?page=readers)")
             except (RuntimeError, ValueError, TimeoutError, KeyError):

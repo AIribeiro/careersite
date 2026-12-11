@@ -429,6 +429,9 @@ def _preview_document(
     else:
         rendered = render_cms_article(preview_article)
 
+    from editorial_newsletter_footer import append_newsletter_footer
+    rendered = append_newsletter_footer(rendered)
+
     return (
         '<!doctype html><html lang="en"><head>'
         '<meta charset="utf-8">'

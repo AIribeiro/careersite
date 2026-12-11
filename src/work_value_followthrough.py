@@ -6,7 +6,7 @@ import json
 import math
 import uuid
 from work_value_online import perform, _rows, _id, _revision, validate_assessment
-from work_value_progressive import preliminary, to_enterprise, ENTERPRISE, QUICK
+from work_value_progressive import preliminary, to_enterprise, ENTERPRISE, QUICK, DEFAULT, SCOPES, INTENTS, RISKS, CONSTRAINTS, MATERIALITY
 
 TABLE="portfolio_work_value_plans"
 META="assessment_id,source_revision,revision,plan,updated_at"
@@ -17,6 +17,18 @@ DIRECTIONS=("Lower is better","Higher is better","Maintain / meet threshold")
 TEST_RESULTS=("Not run","Inconclusive","Below threshold","Meets recorded threshold")
 PRIORITIES=("Not assigned","High","Medium","Low")
 NOTICE="Private, self-reported improvement record. No automatic authorization, validated benefits, or formal gate clearance."
+
+def validate_guided(d):
+    if not isinstance(d,dict) or set(d)!=set(DEFAULT) or d.get("example") is not False:
+        raise ValueError("Use a personal guided draft.")
+    for key,choices in (("scope",SCOPES),("intent",INTENTS),("risk",RISKS),("constraint",CONSTRAINTS),("materiality",MATERIALITY)):
+        if d[key] not in choices:raise ValueError("Invalid guided selection.")
+    for k in ("project","outcome","owner","evidence","alternatives"):
+        if not isinstance(d[k],str) or len(d[k])>(150 if k=="project" else 6000):raise ValueError("Invalid guided text.")
+    from work_value_progressive import _number
+    for k,v in DEFAULT.items():
+        if v is None and d[k] is not None and _number(d,k) is None:raise ValueError("Invalid guided assumption.")
+    return deepcopy(d)
 
 def _task(stage, title, action, owner):
     return {"id":str(uuid.uuid4()),"stage":stage,"title":title,"action":action,"owner":owner,"due":"","status":STATUSES[0],"evidence":""}
@@ -43,7 +55,12 @@ def new_plan(state, guided=None, *, include_estimates=True):
     else:
         context={"objective":fields["Customer and outcome"],"recommendation":"Review the saved assessment and unresolved evidence","basis":"Saved formal assessment; action plan is not a processed decision.","measure":fields["Target and guardrails"],"decision":"Use the formal Results view for any investment or release recommendation.","estimates":{},"depth":ENTERPRISE}
         tasks=[_task(stage,"Review "+stage,gate["next"] or "Review this instrument, collect missing evidence and confirm accountable ownership.",gate["decisionOwner"] or owner) for stage,gate in zip(STAGES,state["gates"])]
-    return validate_plan({"version":"1.0","context":context,"tasks":tasks,"evidence":[],"tests":[],"measures":[],"reviews":[],"priority":PRIORITIES[0]})
+    tests=[]
+    if guided is not None and depth!=QUICK:
+        tests.append(record(alternative="Redesign without AI",hypothesis="Test the simpler operating alternative against the current baseline. "+r["actions"][1][1],sample="Define a representative comparable sample and measurement window before testing.",threshold="Set a measurable acceptance threshold for: "+r["measure"],safeguard="Obtain required authorization; preserve existing human decisions and recovery. "+r["decision"],owner=owner,result=TEST_RESULTS[0],evidence=""))
+        if depth!=ENTERPRISE:
+            tests.append(record(alternative="AI-assisted redesign",hypothesis="Compare incremental AI contribution against redesign without AI, not just the current operation.",sample="Use comparable authorized offline cases; record case coverage.",threshold="Agree quality, review effort and exception criteria; "+r["measure"],safeguard="No production release or consequential decisions. Confirm applicable obligations and retain authorized human review.",owner=owner,result=TEST_RESULTS[0],evidence=""))
+    return validate_plan({"version":"1.0","context":context,"tasks":tasks,"evidence":[],"tests":tests,"measures":[],"reviews":[],"priority":PRIORITIES[0]})
 
 def validate_plan(p):
     if not isinstance(p,dict) or set(p)!={"version","context","tasks","evidence","tests","measures","reviews","priority"} or p["version"]!="1.0" or p["priority"] not in PRIORITIES:
@@ -59,7 +76,7 @@ def validate_plan(p):
       "tasks":("id stage title action owner due status evidence",{"stage":STAGES,"status":STATUSES},()),
       "evidence":("id stage source observation date owner",{"stage":STAGES},()),
       "tests":("id alternative hypothesis sample threshold safeguard owner result evidence",{"result":TEST_RESULTS},()),
-      "measures":("id name unit direction baseline target actual period source owner",{"direction":DIRECTIONS},("baseline","target","actual")),
+      "measures":("id name unit direction baseline target actual baseline_window baseline_source period source owner",{"direction":DIRECTIONS},("baseline","target","actual")),
       "reviews":("id date decision reason owner next_review",{"decision":DECISIONS},())}
     for key,(fields,enums,numbers) in specs.items():
         rows=p[key]

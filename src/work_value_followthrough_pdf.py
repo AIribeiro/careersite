@@ -41,7 +41,7 @@ def decision_pdf(kind,item,row,formal=None):
         if not p["tests"]:line("No tests recorded.")
     heading("Actual measures and review")
     for m in p["measures"]:
-        line(m["name"]+" ("+m["unit"]+") — "+measurement(m)[0]);line("Baseline / target / actual: "+" / ".join("Unknown" if m[k] is None else str(m[k]) for k in ("baseline","target","actual")));line("Window: "+m["period"]+" | Source: "+m["source"]+" | Owner: "+m["owner"])
+        line(m["name"]+" ("+m["unit"]+") — "+measurement(m)[0]);line("Baseline / target / actual: "+" / ".join("Unknown" if m[k] is None else str(m[k]) for k in ("baseline","target","actual")));line("Baseline window: "+m["baseline_window"]+" | Source: "+m["baseline_source"]);line("Actual window: "+m["period"]+" | Source: "+m["source"]+" | Owner: "+m["owner"])
     for r in p["reviews"]:line(r["date"]+" | "+r["decision"]+" | "+r["reason"]+" | Owner: "+r["owner"]+" | Next review: "+r["next_review"])
     if not p["measures"] and not p["reviews"]:line("Actual outcomes and next review not yet recorded.")
     def footer(canvas,doc):

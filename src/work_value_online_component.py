@@ -39,7 +39,12 @@ def render_online_workspace(session, user, workbench, example, view):
         from work_value_online import validate_assessment
         ctx={"view":view,"channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":validate_assessment(seed["state"])}
         st.session_state[ctx_key]=ctx
-    document = online_document(workbench, example, ctx["channel"], view, draft=ctx.get("draft"))
+    saved=st.session_state.pop("wvl_follow_formal_id",None)
+    if isinstance(saved,dict) and saved.get("user")==uid and view=="Assessment":
+        loaded=perform(token,{"action":"load","id":saved["id"]})
+        ctx={"view":view,"channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":loaded["state"],"saved_item":loaded["item"]}
+        st.session_state[ctx_key]=ctx
+    document = online_document(workbench, example, ctx["channel"], view, draft=ctx.get("draft"), saved_item=ctx.get("saved_item"))
     event = COMPONENT(document=document, channel=ctx["channel"], reply=ctx["reply"],
                       key="wvl_online_component_" + identity + "_" + ctx["channel"], default=None)
     if not isinstance(event, dict):

@@ -30,7 +30,7 @@ function displayList(items){
   const title=document.createElement("b");title.textContent=item.title;row.append(title);
   const info=document.createElement("p");info.className="small";info.textContent="Revision "+item.revision+" · "+new Date(item.updated_at).toLocaleString();row.append(info);
   const open=document.createElement("button");open.textContent="Reopen";open.onclick=()=>{if(confirm("Replace the current workspace with this saved assessment? Export unsaved changes first if needed."))request("load",{id:item.id})};row.append(open);
-  const del=document.createElement("button");del.textContent="Delete saved copy";del.onclick=()=>{if(confirm("Delete this saved online assessment? This does not delete exported files."))request("delete",{id:item.id,revision:item.revision,confirmed:true})};row.append(del);el.append(row);
+  const del=document.createElement("button");del.textContent="Delete saved copy";del.onclick=()=>{if(confirm("Delete this saved online assessment and its attached improvement plan and retained results? This does not delete exported files."))request("delete",{id:item.id,revision:item.revision,confirmed:true})};row.append(del);el.append(row);
  }
 }
 window.addEventListener("message",e=>{
@@ -101,7 +101,7 @@ $("file").onchange=async e=>{
 };
 window.wvlDecisionBridge={snapshot:stateSnapshot,request,current:()=>current,isExample:()=>exampleMode};
 // Prevent the original in-memory save handler from claiming a cloud save.
-if(onlineConfig.draft&&valid(onlineConfig.draft)&&onlineConfig.draft.example!==true){state=clone(onlineConfig.draft);$("status").textContent="Preliminary draft imported. Verify evidence and safeguards before formal review.";}
+if(onlineConfig.draft&&valid(onlineConfig.draft)&&onlineConfig.draft.example!==true){state=clone(onlineConfig.draft);current=onlineConfig.savedItem||null;$("status").textContent=current?"Saved assessment reopened.":"Preliminary draft imported. Verify evidence and safeguards before formal review.";}
 state.tab=onlineConfig.initial;render();updateCurrent();
 if(!onlineConfig.seed){$("exampleToggle").disabled=true;$("exampleToggle").title="Example temporarily unavailable";}
 if(onlineConfig.startExample)showExample();

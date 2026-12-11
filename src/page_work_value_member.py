@@ -197,7 +197,10 @@ def render_workspace(session: dict, user: dict):
             render_progressive(member=True,on_enterprise=handoff,on_plan=lambda d,detailed:save_guided_plan(token,d,detailed,_open))
         elif view == "My improvements":
             from page_work_value_followthrough import render_followthrough
-            render_followthrough(token,_open)
+            def open_saved(aid):
+                st.session_state["wvl_follow_formal_id"]={"user":str(user["id"]),"id":aid}
+                _open("Assessment")
+            render_followthrough(token,_open,open_saved)
         elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):

@@ -3,7 +3,7 @@ create table public.portfolio_work_value_plans (
  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
  source_revision bigint not null check(source_revision>0),
  revision bigint not null default 1 check(revision>0),
- plan jsonb not null check(jsonb_typeof(plan)='object' and plan->>'version'='1.0' and octet_length(plan::text)<=131072),
+ plan jsonb not null check(jsonb_typeof(plan)='object' and (plan->>'version') is not distinct from '1.0' and octet_length(plan::text)<=131072),
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 create index wvl_plans_owner on public.portfolio_work_value_plans(user_id);

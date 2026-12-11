@@ -24,7 +24,7 @@ def _area(label,value="",key=None):return st.text_area(label,value=value,max_cha
 def _select(label,options,value=None,key=None):return st.selectbox(label,options,index=options.index(value) if value in options else 0,key=key)
 def _date(label,value="",key=None):return st.text_input(label,value=value,placeholder="YYYY-MM-DD or agreed milestone",max_chars=100,key=key)
 
-def render_followthrough(token,open_view):
+def render_followthrough(token,open_view,open_saved):
     st.header("My improvement workspace")
     st.caption("Assess · Plan · Execute · Review · Decide. Your own records, not an automated approval workflow.")
     notice=st.session_state.pop(PREFIX+"notice",None)
@@ -56,24 +56,30 @@ def render_followthrough(token,open_view):
     data=_attempt(lambda:perform(token,{"action":"load","id":aid}))
     if data is None:return
     item,state=data["item"],data["state"]
-    row=_attempt(lambda:load_plan(token,aid))
+    try:row=load_plan(token,aid)
+    except (ValueError,RuntimeError,TimeoutError,OSError,KeyError,TypeError):
+        st.error("Could not confirm whether a plan exists. Reopen this record before retrying.");return
     # A missing read must not be interpreted as permission to overwrite.
     if row is None:
         if aid in by_id:
             st.warning("The existing plan could not be reopened.")
             return
         st.write("Create a plan from this saved assessment. Formal evidence and decisions remain unchanged.")
-        if st.button("Create improvement plan",type="primary",key=PREFIX+"create"):
+        consent=st.checkbox("I am authorized to save this improvement plan in my private Reader account.",key=PREFIX+"create_consent")
+        if st.button("Create improvement plan",type="primary",key=PREFIX+"create",disabled=not consent):
             _save(token,item,new_plan(state),None)
-        st.button("Open full Workbench",on_click=open_view,args=("Workbench",),key=PREFIX+"formal_empty")
+        st.button("Open this saved assessment in the Workbench",on_click=open_saved,args=(aid,),key=PREFIX+"formal_empty")
         return
     p=validate_plan(row["plan"]);c=p["context"]
     st.subheader(item["title"])
     st.write(c["objective"] or "Objective not established")
     st.caption(c["depth"]+" · Plan revision "+str(row["revision"])+" · Assessment revision "+str(row["source_revision"]))
     stale=row["source_revision"]!=item["revision"]
-    if stale:st.warning("The saved assessment has changed since this plan was created. Review and reconcile the plan before relying on its recommendations. The source revision remains recorded.")
+    if stale:
+        st.warning("The saved assessment has changed since this plan was created. Review and reconcile the plan before relying on its recommendations. The source revision remains recorded.")
+        st.caption("Export the old plan and review its evidence against the current formal assessment; record the next decision explicitly. No old result is treated as current.")
     st.write(c["recommendation"])
+    st.caption("Edits are stored only when you select a Save or Add action. Use authorized de-identified information. Deleting the parent assessment deletes its plan.")
     done=sum(t["status"]=="Completed" for t in p["tasks"])
     st.progress(done/max(len(p["tasks"]),1),text=f"{done}/{len(p['tasks'])} actions completed (self-reported)")
     pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
@@ -134,6 +140,7 @@ def render_followthrough(token,open_view):
             result,delta=measurement(m)
             with st.expander(m["name"]+" · "+result,expanded=True):
                 st.write("Baseline / target / actual: "+" / ".join("Unknown" if m[k] is None else str(m[k]) for k in ("baseline","target","actual"))+" "+m["unit"])
+                st.caption("Baseline: "+m["baseline_window"]+" · "+m["baseline_source"])
                 if delta is not None:st.write(("Signed improvement" if m["direction"]!=DIRECTIONS[2] else "Change")+": "+f"{delta:,.2f} "+m["unit"])
                 with st.form(key+m["id"]):
                     actual=st.number_input("Actual observation",value=float(m["actual"]) if m["actual"] is not None else None);period=_text("Comparable measurement window",m["period"]);source=_area("Source and comparability notes",m["source"])
@@ -144,7 +151,7 @@ def render_followthrough(token,open_view):
             name=_text("Measure name");unit=_text("Unit (for example minutes, cases, SEK)");direction=_select("Improvement direction",DIRECTIONS);baseline=st.number_input("Measured baseline",value=None);target=st.number_input("Proposed target",value=None);owner=_text("Measure owner");period=_text("Baseline window");source=_area("Source and limitations")
             if st.form_submit_button("Add success measure"):
                 if not name.strip() or not unit.strip() or (baseline is not None and (not period.strip() or not source.strip())):st.warning("Specify the measure and unit; a measured baseline requires a window and source.")
-                else:p["measures"].append(record(name=name,unit=unit,direction=direction,baseline=baseline,target=target,actual=None,period=period,source=source,owner=owner));_save(token,item,p,row)
+                else:p["measures"].append(record(name=name,unit=unit,direction=direction,baseline=baseline,target=target,actual=None,baseline_window=period,baseline_source=source,period="",source="",owner=owner));_save(token,item,p,row)
         st.subheader("Record the next decision")
         for r in p["reviews"]:st.write(r["date"]+" · "+r["decision"]+" — "+r["reason"]);st.caption("Owner: "+r["owner"]+" · Next review: "+r["next_review"])
         with st.form(key+"review"):
@@ -164,8 +171,8 @@ def render_followthrough(token,open_view):
         st.download_button("Export improvement record (JSON)",json.dumps({"assessment":state,"plan":row},ensure_ascii=False,indent=2),"studio-improvement.json","application/json",key=key+"json",on_click="ignore")
         st.markdown("[Explore Executive Advisory](?page=advisory). Share a downloaded decision document only if you choose and are authorized. Requests are separate and subject to availability.")
     st.divider()
-    st.button("Open full Workbench for formal review",on_click=open_view,args=("Workbench",),key=key+"formal")
-    st.caption("Use Save online in the Workbench to reopen this same assessment. Plan changes never change formal evidence or decision gates.")
+    st.button("Open this saved assessment for formal review",on_click=open_saved,args=(aid,),key=key+"formal")
+    st.caption("The Workbench opens this exact saved assessment. Plan changes never change formal evidence or decision gates.")
 
 def save_guided_plan(token,d,detailed,open_view):
     if not d.get("outcome","").strip():

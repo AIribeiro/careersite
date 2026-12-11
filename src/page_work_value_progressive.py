@@ -27,6 +27,15 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
         for col,label,example in zip(cols,("Try weekly reporting","Try invoice reconciliation","Start my own assessment"),("report","invoice",None)):
             with col:
                 st.button(label,key=KEY+"preset_"+str(example),on_click=reset_progress,args=(example,),width="stretch")
+        with st.expander("Resume a portable guided draft"):
+            incoming=st.file_uploader("Guided draft JSON (replaces this temporary draft)",type=["json"],key=KEY+"import_guided")
+            if incoming is not None and st.button("Import guided draft",key=KEY+"confirm_import"):
+                from work_value_followthrough import validate_guided
+                try:
+                    if incoming.size>120000:raise ValueError("File too large")
+                    loaded=validate_guided(json.loads(incoming.getvalue()))
+                    reset_progress();st.session_state[DRAFT]=loaded;st.rerun()
+                except (ValueError,TypeError,KeyError):st.warning("This is not a valid personal guided draft.")
         d=deepcopy(st.session_state.get(DRAFT,DEFAULT))
         if d["example"]:
             st.info("Fictional learning example. Select Start my own assessment to create a personal draft.")
@@ -126,6 +135,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 if not detailed: break
                 lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
             st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
+            st.download_button("Export guided draft (JSON)",json.dumps(d,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_Guided_Draft.json",mime="application/json",key=KEY+"guided_export",on_click="ignore")
             seed=to_enterprise(d)
             st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
             if member and on_plan and d["outcome"].strip():
@@ -142,7 +152,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
             else:
                 if not member and d["outcome"].strip():
                     st.markdown("### Turn your assessment into a working improvement plan")
-                    st.write("Create a free Reader workspace to save your assessment, track actions, collect evidence, compare actual results and download decision documents. Export your draft before signing in if you need to preserve it.")
+                    st.write("Create a free Reader workspace to save your assessment, track actions, collect evidence, compare actual results and download decision documents. Export the guided draft before signing in; import it in Guided assessment in your free workspace.")
                     st.link_button("Open my free workspace","?page=readers&methodology=work-value-loop",type="primary")
                 st.caption("To continue after registering or on another device, export the draft and import it in the full Workbench. If the same app session survives sign-in, your guided draft may still be available. All unverified evidence remains unresolved.")
         if not member:

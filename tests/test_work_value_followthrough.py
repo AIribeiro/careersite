@@ -14,6 +14,9 @@ class FollowthroughTests(unittest.TestCase):
         self.item={"id":"a1111111-1111-4111-8111-111111111111","title":self.s["project"],"revision":1}
     def test_plan_and_formal_separation(self):
         self.assertEqual(len(self.p["tasks"]),4)
+        self.assertEqual(len(self.p["tests"]),2)
+        self.assertTrue(all(t["result"]=="Not run" for t in self.p["tests"]))
+        self.assertEqual(validate_guided(self.d),self.d)
         self.assertTrue(all(t["status"]=="Not started" for t in self.p["tasks"]))
         self.assertTrue(all(not any(g["check"]) for g in self.s["gates"]))
         self.assertAlmostEqual(self.p["context"]["estimates"]["incremental_ai_monthly"],-1333.333333333333)

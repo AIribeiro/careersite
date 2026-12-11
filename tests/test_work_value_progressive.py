@@ -70,6 +70,12 @@ class ProgressiveTests(unittest.TestCase):
         a.button(key="wvl_progress_preset_report").click().run()
         self.assertFalse(a.exception,str(a.exception))
         self.assertIn("Compare simpler automation first",[x.value for x in a.subheader])
+        self.assertTrue(a.checkbox(key="wvl_progress_ui_compare").value)
+        for k in ("volume","original","redesign","ai","value","capture","red_run","run","red_inv","ai_inv","months"):
+            self.assertEqual(a.number_input(key="wvl_progress_field_"+k).value,EXAMPLES["report"][k])
+        m=estimate(EXAMPLES["report"])
+        self.assertEqual(m,{"redesign_hours":4,"incremental_ai_hours":2,"redesign_monthly":1000,"incremental_ai_monthly":300,"redesign_first_year":11000,"incremental_ai_first_year":1600})
+        self.assertEqual(recommended_depth(EXAMPLES["report"]),QUICK)
         a.button(key="wvl_progress_preset_invoice").click().run()
         self.assertFalse(a.exception,str(a.exception))
         self.assertEqual(a.number_input(key="wvl_progress_field_volume").value,1000)

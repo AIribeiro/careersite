@@ -12,13 +12,52 @@ def reset_progress(example=None):
     for k in list(st.session_state):
         if str(k).startswith(KEY+"field_") or str(k).startswith(KEY+"ui_"):
             del st.session_state[k]
+    if example=="report":
+        st.session_state[KEY+"ui_compare"]=True
 
 def open_progress(example=None):
     reset_progress(example)
     st.query_params.from_dict({"page":"work-value-demo","view":"assess"})
 
 def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
-    st.html("""<style>.st-key-wvl_progress_panel{max-width:980px;margin:auto;color:#173149}.st-key-wvl_progress_panel button{min-height:44px}.st-key-wvl_progress_panel [data-testid="stNumberInput"] input{font-size:16px!important}.wvl-progress-head{background:#132d43;color:#fff;padding:22px;border-bottom:3px solid #b17b58}.wvl-progress-head h2{color:#fff!important;font:500 32px/1.2 Georgia,serif}.wvl-progress-head p{color:#e1ebf2!important}</style>""")
+    st.html("""<style>
+/* The native portfolio shell intentionally removes global page padding.
+   Restore a responsive reading measure and gutters only in the Studio. */
+.st-key-wvl_progress_panel {
+  box-sizing:border-box!important;width:calc(100% - 48px)!important;
+  max-width:980px!important;margin:24px auto 36px!important;min-width:0!important;
+  color:#182c41;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result) {
+  box-sizing:border-box;min-width:0;padding:clamp(16px,2.4vw,28px)!important;
+}
+.st-key-wvl_progress_panel :is(h1,h2,h3,h4,h5,h6) {
+  font-family:Georgia,serif!important;font-weight:500!important;
+  color:#182c41!important;line-height:1.24!important;letter-spacing:-.015em;
+  overflow-wrap:break-word;
+}
+.st-key-wvl_progress_panel h2 {font-size:clamp(26px,3vw,34px)!important}
+.st-key-wvl_progress_panel h3 {font-size:clamp(22px,2.5vw,28px)!important}
+.st-key-wvl_progress_panel :is(p,label,button,input,textarea,[role="combobox"],[data-baseweb="select"],[data-baseweb="tag"]) {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+}
+.st-key-wvl_progress_panel :is(p,label) {line-height:1.55!important;overflow-wrap:anywhere}
+.st-key-wvl_progress_panel [data-testid="stMarkdownContainer"] {min-width:0;overflow-wrap:anywhere}
+.st-key-wvl_progress_panel [data-testid="stCaptionContainer"] p {color:#536779!important;font-size:13px!important}
+.st-key-wvl_progress_panel button {min-height:44px;white-space:normal}
+.st-key-wvl_progress_panel :is(input,textarea,[role="combobox"]) {font-size:16px!important;min-width:0}
+.st-key-wvl_progress_panel [data-testid="stVerticalBlock"] {min-width:0}
+.st-key-wvl_progress_panel .wvl-progress-head {background:#132d43;color:#fff;padding:clamp(20px,3vw,32px);border-bottom:3px solid #b17b58}
+.st-key-wvl_progress_panel .wvl-progress-head h2 {color:#fff!important;margin:0 0 10px}
+.st-key-wvl_progress_panel .wvl-progress-head p {color:#e1ebf2!important;margin:0}
+@media(max-width:768px) {
+  .st-key-wvl_progress_panel {width:calc(100% - 36px)!important;margin:18px auto 28px!important}
+}
+@media(max-width:480px) {
+  .st-key-wvl_progress_panel {width:calc(100% - 32px)!important}
+  .st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result) {padding:16px!important}
+}
+</style>""")
     with st.container(key="wvl_progress_panel"):
         st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
         st.caption("Use fictional or de-identified information. Preliminary guidance is calculated in this app session; nothing is saved online unless you explicitly save in the verified workspace.")
@@ -38,7 +77,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 except (ValueError,TypeError,KeyError):st.warning("This is not a valid personal guided draft.")
         d=deepcopy(st.session_state.get(DRAFT,DEFAULT))
         if d["example"]:
-            st.info("Fictional learning example. Select Start my own assessment to create a personal draft.")
+            st.info("Fictional learning example. All numeric values are illustrative assumptions, not measured performance. Select Start my own assessment to create a personal draft.")
         def field(k,label,choices=None,help=None):
             key=KEY+"field_"+k
             if choices:
@@ -68,7 +107,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 extra=st.text_area("Specify "+{"project":"your task or process","outcome":"your intended outcome","owner":"the accountable role","evidence":"other evidence or context","alternatives":"other alternatives"}[k],
                                    key=custom_key,max_chars=150 if k=="project" else 2000,height=80)
             d[k]=resolve_multiple(selected,extra) if multi else resolve_single(selected,extra)
-        with st.container(border=True):
+        with st.container(border=True,key="wvl_progress_decision"):
             st.subheader("1. Describe the decision")
             st.caption("Search the dropdowns by keyword. Choose Other — specify if your situation is not listed.")
             field("project","What task or process would you like to improve?")
@@ -85,7 +124,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
         if not detailed:
             detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare")
         if detailed:
-            with st.container(border=True):
+            with st.container(border=True,key="wvl_progress_comparison"):
                 st.subheader("2. Compare the alternatives")
                 st.caption("Choose relevant evidence and alternatives from the lists. Selections are self-reported, not verified evidence.")
                 field("owner","Who owns the process or decision?")
@@ -96,7 +135,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     key=KEY+"field_"+k
                     if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
                     d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
-                with st.expander("Add financial assumptions",expanded=False):
+                with st.expander("Add financial assumptions",expanded=d["example"] and d["project"]==EXAMPLES["report"]["project"]):
                     for k,label,maxval in [("value","Value per released hour (SEK)",1e9),("capture","Estimated economic capture (%)",100),("red_run","Redesign recurring cost per month (SEK)",1e12),("run","Incremental AI recurring cost per month (SEK)",1e12),("red_inv","Redesign one-time investment (SEK)",1e12),("ai_inv","Incremental AI one-time investment (SEK)",1e12),("months","Steady-state months in first year",12)]:
                         key=KEY+"field_"+k
                         if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None

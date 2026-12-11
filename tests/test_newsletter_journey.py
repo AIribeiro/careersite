@@ -1,0 +1,55 @@
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+class NewsletterJourneyTests(unittest.TestCase):
+    def test_native_route_and_diagnostics(self):
+        main = (ROOT / "main.py").read_text()
+        self.assertIn('elif PAGE == "newsletter":', main)
+        self.assertIn('"work-value-demo", "newsletter"}', main)
+        self.assertIn('render_newsletter()', main)
+
+    def test_thinking_cta_and_existing_callback(self):
+        thinking = (ROOT / "src/page_thinking.py").read_text()
+        reader = (ROOT / "src/page_reader_native.py").read_text()
+        self.assertIn('href="/?page=newsletter"', thinking)
+        self.assertIn('marker = "</nav></div></section>"', thinking)
+        self.assertIn('target = _callback_origin(destination) + "/?page=" + destination', reader)
+        self.assertIn('else "newsletter" if st.query_params.get("page") == "newsletter"', reader)
+
+    def test_new_and_existing_subscriber_consent(self):
+        import page_newsletter as n
+        session = {"access_token": "test-token"}
+        user = {"id": "test-user"}
+        cases = [
+            (False, None, True, True),
+            (True, "2026-11-reader-v1", True, True),
+            (True, n.NEWSLETTER_CONSENT_VERSION, True, False),
+            (True, n.NEWSLETTER_CONSENT_VERSION, False, True),
+            (False, None, False, False),
+        ]
+        for opted, version, desired, changed in cases:
+            with self.subTest(opted=opted, version=version, desired=desired):
+                with patch.object(n, "_register_profile", return_value={"newsletter_opt_in": opted, "consent_notice_version": version}), patch.object(n, "_request_json") as req, patch.object(n, "_log_consent") as log:
+                    n._change_subscription(session, user, desired)
+                    self.assertEqual(req.called, changed)
+                    self.assertEqual(log.called, changed)
+                    if changed:
+                        payload = req.call_args.kwargs["payload"]
+                        self.assertEqual(payload["newsletter_opt_in"], desired)
+                        self.assertEqual(payload["consent_notice_version"], n.NEWSLETTER_CONSENT_VERSION if desired else None)
+                        self.assertEqual(bool(payload["newsletter_consent_at"]), desired)
+                        self.assertEqual(log.call_args.kwargs["version"], n.NEWSLETTER_CONSENT_VERSION)
+
+    def test_back_office_uses_consent_scope(self):
+        from page_owner_reader_management import _reader_origin_tag
+        self.assertEqual(_reader_origin_tag({"acquisition_source": "newsletter"}), "origin:newsletter")
+        admin = (ROOT / "src/page_owner_reader_management.py").read_text()
+        self.assertIn('p.get("consent_notice_version") == NEWSLETTER_CONSENT_VERSION', admin)
+
+if __name__ == "__main__":
+    unittest.main()

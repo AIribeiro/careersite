@@ -104,12 +104,16 @@ def render_progressive(*, member=False, on_enterprise=None):
             st.write(r["basis"])
             st.write("**Measure success:** "+r["measure"])
             st.markdown("**Your next three actions**")
+            labels=("Establish the baseline","Compare operating alternatives","Decide the next commitment")
+            if not d["project"].strip() or not d["outcome"].strip(): labels=("Define the decision","Identify a measure","Confirm applicable controls")
             for i,(owner,action) in enumerate(r["actions"],1):
-                st.markdown(f"**{i}. {action}**")
+                st.markdown(f"**{i}. {labels[i-1]}**")
+                st.write(action)
                 st.caption("Suggested owner: "+owner)
             if detailed:
                 st.write(r["economics"])
-                st.caption("Estimates in SEK. For quality, service or risk outcomes, record the measures and evidence separately rather than force a financial value.")
+                if any(v is not None for v in r["estimate"].values()):
+                    st.caption("Estimates in SEK. For quality, service or risk outcomes, record the measures and evidence separately rather than force a financial value.")
                 for label,k in (("Monthly hours from redesign","redesign_hours"),("Additional monthly hours from AI","incremental_ai_hours"),("Monthly redesign net (SEK)","redesign_monthly"),("Monthly incremental AI net (SEK)","incremental_ai_monthly"),("First-year redesign net (SEK)","redesign_first_year"),("First-year incremental AI net (SEK)","incremental_ai_first_year")):
                     v=r["estimate"][k]
                     if v is not None: st.write(label+": "+f"{v:,.1f}")

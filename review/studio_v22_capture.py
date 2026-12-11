@@ -43,6 +43,15 @@ def sheet(key,title,caption,raw):
     (OUT/(key+"_compact.png")).write_bytes(raw)
     manifest["images"][key]={"file":p.name,"width":2480,"height":3508,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"title":title,"caption":caption,"context":"public guided assessment","source_commit":source_commit,"capture_pixels":[image.width,image.height]}
     print(key,image.size,p.stat().st_size,flush=True)
+def stable_capture(page, panel):
+    # Wait for the real Streamlit rerun and layout to settle before capturing.
+    page.evaluate("document.fonts.ready")
+    panel.scroll_into_view_if_needed()
+    page.wait_for_timeout(1300)
+    panel.scroll_into_view_if_needed()
+    page.wait_for_timeout(250)
+    return panel.screenshot(animations="disabled")
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,executable_path=shutil.which("google-chrome") or None)
     page=browser.new_page(viewport={"width":1440,"height":1500},device_scale_factor=2)
@@ -54,12 +63,12 @@ with sync_playwright() as pw:
     panel.get_by_role("heading",name="Compare simpler automation first",exact=True).wait_for(timeout=30000)
     assert "Weekly management reporting" in panel.inner_text() and "Measure success:" in panel.inner_text()
     page.evaluate("document.fonts.ready")
-    sheet("quick","Quick assessment — weekly reporting","The actual guided result identifies a report preparation measurement, a comparison and the next decision. No formal release approval is implied.",panel.screenshot(animations="disabled"))
+    sheet("quick","Quick assessment — weekly reporting","The actual guided result identifies a report preparation measurement, a comparison and the next decision. No formal release approval is implied.",stable_capture(page,panel))
     page.get_by_role("button",name="Try invoice reconciliation",exact=True).click()
     panel.get_by_role("heading",name="Prioritize the non-AI comparison",exact=True).wait_for(timeout=30000)
     assert "Monthly incremental AI net (SEK): -1,333.3" in panel.inner_text()
     assert "Supplier invoice reconciliation" in panel.inner_text()
-    sheet("business","Business assessment — invoices","The negative modeled incremental AI result shifts the next decision toward a separate redesign comparison. The original fictional financial inputs are unchanged.",panel.screenshot(animations="disabled"))
+    sheet("business","Business assessment — invoices","The negative modeled incremental AI result shifts the next decision toward a separate redesign comparison. The original fictional financial inputs are unchanged.",stable_capture(page,panel))
     page.close()
     page=browser.new_page(viewport={"width":1440,"height":1500},device_scale_factor=2)
     page.goto("http://127.0.0.1:8501/?page=work-value-demo&view=assess&review=ap",wait_until="domcontentloaded")
@@ -67,7 +76,7 @@ with sync_playwright() as pw:
     panel.get_by_role("heading",name="Test invoice and transaction flow improvements before adding AI",exact=True).wait_for(timeout=30000)
     body=panel.inner_text()
     assert "Accounts payable processing" in body and "queue age" in body and "Missing estimates: 6 of 6" in body
-    sheet("accounts_payable","Accounts payable — next decision","Illustrative customer selections with no financial assumptions. The result gives concrete measurements and alternatives without inventing data or approving changes to payment authority.",panel.screenshot(animations="disabled"))
+    sheet("accounts_payable","Accounts payable — next decision","Illustrative customer selections with no financial assumptions. The result gives concrete measurements and alternatives without inventing data or approving changes to payment authority.",stable_capture(page,panel))
     page.set_viewport_size({"width":390,"height":844})
     assert page.get_by_role("heading",name="Test invoice and transaction flow improvements before adding AI",exact=True).is_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+3")

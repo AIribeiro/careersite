@@ -105,9 +105,9 @@ def evidence_step(d, profile_data, measure):
         present=[]
     if present:
         return ("Review the selected "+", ".join(present).lower()+" against representative cases. "
-                "Check coverage and reliability; establish "+measure+". "+focus+" Record a baseline and a target.")
+                "Check coverage and reliability. "+focus+" Record a baseline and target for the success measure above.")
     return ("Sample representative cases across "+profile_data[1]+". Collect "+profile_data[2]+
-            "; establish "+measure+". "+focus+" Record the observed baseline and a target.")
+            ". "+focus+" Record a baseline and target for the success measure above.")
 
 def comparison(d, p):
     selections=lines(d.get("alternatives"))
@@ -116,8 +116,8 @@ def comparison(d, p):
     explicit_no="; ".join(without) if without else p[3]
     explicit_ai="; ".join(with_ai) if with_ai else p[4]
     # Keep the no-change alternative as a valid comparator. A selected option is not a recommendation.
-    return ("A: keep current work as the baseline. B: compare "+explicit_no+
-            ". C: compare "+explicit_ai+". Use comparable cases and acceptance criteria. "+p[5])
+    return ("A: Current workflow. B: "+explicit_no+
+            ". C: "+explicit_ai+". Use comparable cases and acceptance criteria. "+p[5])
 
 def build_guidance(d, depth, m):
     from work_value_progressive import CONSTRAINTS, RISKS, INTENTS, ENTERPRISE
@@ -179,6 +179,6 @@ def build_guidance(d, depth, m):
     step2=comparison(d,p)
     if depth==ENTERPRISE or d["risk"]!=RISKS[1]:
         step2="Plan the comparison; do not execute tests before required authorization. "+step2
-    step3=safeguards+decision+" Record the comparison, evidence gaps, accountable owner and review point."
+    step3=safeguards+decision+" Record the owner, evidence gaps and review point."
     return {"title":title,"basis":basis,"measure":measure,"decision":decision,
             "actions":[(owner,step1),(owner,step2),("Relevant control / process owner",step3)]}

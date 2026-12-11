@@ -27,6 +27,8 @@ PLACEMENTS = {
 STYLE = """<style>
 .wvl-handbook-figure{max-width:780px;margin:22px auto 28px;padding:12px;border:1px solid #ddd7cb;background:#fffdf9;min-width:0}
 .wvl-handbook-figure img{display:block;width:100%;height:auto;aspect-ratio:2480/3508;object-fit:contain}
+.wvl-handbook-figure--screen{padding:0;border:0;background:transparent;margin:18px auto 22px}
+.wvl-handbook-figure--screen img{aspect-ratio:auto;object-fit:contain;display:block;width:100%;height:auto;border:1px solid #ddd7cb;border-radius:4px}
 .wvl-handbook-figure figcaption{font-size:13px;line-height:1.55;color:#536779;margin:10px 0 0}
 .wvl-handbook-figure figcaption strong{color:#173149}
 @media print{.wvl-handbook-figure{break-before:page;break-after:page;break-inside:avoid;border:0;margin:0;padding:0;max-width:none}.wvl-handbook-figure img{width:100%;height:auto;max-height:250mm;object-fit:contain}.wvl-handbook-figure figcaption{display:none}}
@@ -73,16 +75,51 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-def screenshot_html(key):
-    result=screenshot(key)
+@lru_cache(maxsize=14)
+def screen_capture(key):
+    """Extract the original interface rectangle from the verified A4 sheet.
+
+    The capture generator placed the fitted browser pixels at y=395, centered
+    horizontally, with a maximum size of 2256 x 2510. Reuse its exact geometry.
+    Never crop by guessing from text or color, and never stretch the image.
+    """
+    result = screenshot(key)
+    if not result:
+        return None
+    item, data = result
+    try:
+        width, height = item["capture_pixels"]
+        if width <= 0 or height <= 0:
+            return None
+        factor = min(2256 / width, 2510 / height)
+        w, h = round(width * factor), round(height * factor)
+        x, y = (2480 - w) // 2, 395
+        if w <= 0 or h <= 0 or x < 0 or x + w > 2480 or y + h > 3508:
+            return None
+        with Image.open(BytesIO(data)) as image:
+            clipped = image.crop((x, y, x + w, y + h))
+            out = BytesIO()
+            clipped.save(out, "WEBP", lossless=True, method=4)
+        return item, out.getvalue(), w, h
+    except (OSError, ValueError, TypeError, KeyError, ZeroDivisionError):
+        return None
+
+
+def screenshot_html(key, *, screen=False):
+    result = screen_capture(key) if screen else screenshot(key)
     if not result:
         return ""
-    item,data=result
+    if screen:
+        item, data, width, height = result
+    else:
+        item, data = result
+        width, height = 2480, 3508
+    variant = " wvl-handbook-figure--screen" if screen else ""
     uri="data:image/webp;base64,"+base64.b64encode(data).decode("ascii")
     title=escape(item["title"])
     cap=escape(item["caption"])
-    return (f'<figure class="wvl-handbook-figure" data-studio-capture="{escape(key,quote=True)}">'
-            f'<img src="{uri}" width="2480" height="3508" loading="lazy" decoding="async" alt="{title}: actual public Case Lab screenshot, original fictional example. {cap}">'
+    return (f'<figure class="wvl-handbook-figure{variant}" data-studio-capture="{escape(key,quote=True)}">'
+            f'<img src="{uri}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{title}: actual public Case Lab screenshot, original fictional example. {cap}">'
             f'<figcaption><strong>{title} — public Case Lab.</strong> {cap} '
             'Actual browser capture of the original fictional example, not the registered member engine or a client result.</figcaption></figure>')
 

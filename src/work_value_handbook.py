@@ -89,7 +89,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
             if kind == "text":
                 st.markdown(value)
             else:
-                figure = screenshot_html(value)
+                figure = screenshot_html(value, screen=True)
                 if figure:
                     st.html(figure)
                     image = screenshot(value)

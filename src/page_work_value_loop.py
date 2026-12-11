@@ -232,7 +232,7 @@ def work_value_loop() -> str:
 <div class="wvl-barline"><span>Redesigned with AI</span><b>540 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:52.94%;background:#b17b58"></span></div>
 <div class="wvl-sample-note"><strong>What to examine next</strong><br>300 hours come from redesign and 180 from AI. The simulated AI option still fails overall and cohort quality, urgent escalation and incremental economic conditions. Explore how the decision changes. Capacity is not cash savings.</div>
 {HANDBOOK_IMAGE_STYLE}
-{screenshot_html("experiments")}
+{screenshot_html("experiments", screen=True)}
 </div></aside>
 </div></section>
 

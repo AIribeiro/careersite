@@ -81,7 +81,7 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("AI DECISION STUDIO",demo)
         self.assertIn("download_handbook_pdf",member)
         self.assertNotIn("Download the current user handbook (HTML)",member)
-        self.assertIn('screenshot_html("experiments")',public)
+        self.assertIn('screenshot_html("experiments", screen=True)',public)
         self.assertIn("render_handbook(member=True",member)
         self.assertIn("download_handbook_pdf",member)
         self.assertIn('render_handbook(key_prefix="wvl_public_handbook")',demo)
@@ -112,6 +112,28 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("Download the complete handbook (PDF)", (ROOT/"src/work_value_handbook.py").read_text())
         self.assertNotIn("Download the complete handbook (HTML)", (ROOT/"src/work_value_handbook.py").read_text())
 
+    def test_compact_web_captures_preserve_actual_interface(self):
+        from work_value_handbook_images import manifest, screenshot, screen_capture, screenshot_html
+        from io import BytesIO
+        from PIL import Image, ImageChops
+        for key in manifest()["images"]:
+            item, raw = screenshot(key)
+            _, compact, width, height = screen_capture(key)
+            ow, oh = item["capture_pixels"]
+            factor = min(2256 / ow, 2510 / oh)
+            self.assertEqual((width,height),(round(ow*factor),round(oh*factor)))
+            self.assertLess(height,3508)
+            x=(2480-width)//2
+            with Image.open(BytesIO(raw)) as original, Image.open(BytesIO(compact)) as cropped:
+                self.assertEqual(cropped.size,(width,height))
+                self.assertIsNone(ImageChops.difference(original.crop((x,395,x+width,395+height)).convert("RGB"),cropped.convert("RGB")).getbbox())
+            html=screenshot_html(key,screen=True)
+            self.assertIn("wvl-handbook-figure--screen",html)
+            self.assertIn(f'width="{width}" height="{height}"',html)
+            self.assertIn('width="2480" height="3508"',screenshot_html(key))
+        _,_,w,h=screen_capture("experiments")
+        self.assertLess(h/w,0.3)
+        self.assertIn("screenshot_html(value, screen=True)",(ROOT/"src/work_value_handbook.py").read_text())
 
 if __name__=="__main__":
     unittest.main()

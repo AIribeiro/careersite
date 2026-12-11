@@ -227,10 +227,10 @@ def native_header(page: str, *, navigation_locked: bool = False,
         compact = " native-hero--compact"
     elif page == "work-value-demo":
         active = "advisory"
-        title = "AI Decision Studio · User handbook" if service == "guide" else "AI Decision Studio · Interactive case lab"
+        title = "AI Decision Studio · User handbook" if service == "guide" else "AI Decision Studio · Start an assessment" if service == "assess" else "AI Decision Studio · Interactive case lab"
         kicker = "AI DECISION STUDIO / AI PROCESS DECISION TOOLKIT"
-        introduction = ("Understand the framework, follow the tools and interpret your results. No registration required." if service == "guide" else "Explore a complete synthetic assessment and challenge its operating, assurance and investment assumptions. No registration required.")
-        trail = (('?page=work-value-loop', 'AI Decision Studio'), ('', 'User handbook' if service == 'guide' else 'Interactive case'))
+        introduction = ("Understand the framework, follow the tools and interpret your results. No registration required." if service == "guide" else "Describe your decision and receive preliminary guidance without registration." if service == "assess" else "Explore a complete synthetic assessment and challenge its operating, assurance and investment assumptions. No registration required.")
+        trail = (('?page=work-value-loop', 'AI Decision Studio'), ('', 'User handbook' if service == 'guide' else 'Start assessment' if service == 'assess' else 'Interactive case'))
         included = ""
         compact = " native-hero--compact"
     elif page == "analytics":

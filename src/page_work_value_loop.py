@@ -134,9 +134,9 @@ def work_value_feature(origin: str = "home") -> str:
 <div class="wvl-feature-shell"><div>
 <span class="wvl-kicker">Featured decision toolkit · By Jair Ribeiro</span>
 <h2>AI Decision Studio</h2>
-<p class="wvl-feature-copy">Considering AI for a business process? Compare what a better workflow could achieve on its own with what AI could add. Explore a completed multi-brand rental vehicle turnaround case, challenge its assumptions and see the decision change. Then bring the complete toolkit to your own process.</p>
+<p class="wvl-feature-copy">Considering AI for a business process? Start with a few questions about the work and the decision you need to make. Compare what a better workflow could achieve on its own with what AI could add. Use the complete enterprise assessment only when the decision requires it.</p>
 <div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore the toolkit</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
-<p class="wvl-micro">Public example · Full toolkit included with free Reader membership</p>
+<p class="wvl-micro">Public guided assessment and examples · Full toolkit included with free Reader membership</p>
 </div><div class="wvl-feature-outcome">
 <span>Designed for process owners and AI leaders</span><strong>One process. Three alternatives. A clearer investment decision.</strong>
 <p>Compare the current operation, a redesigned workflow and an AI-enabled alternative. Optional personal advisory is separate and subject to availability.</p>
@@ -211,6 +211,7 @@ def work_value_loop() -> str:
 
 <section class="wvl-section" data-analytics-section="wvl-product-components"><div class="container"><h2>Product components</h2>
 <div class="wvl-components">
+<article class="wvl-component"><h3>Guided assessment</h3><p>Start with a business problem and receive practical next actions. Add comparative estimates when useful; move to the full Workbench when formal evidence is needed.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></article>
 <article class="wvl-component"><h3>User Handbook</h3><p>Understand the methodology, learn how to conduct an assessment and interpret the results. The handbook explains what information is needed, why it matters and how different people in the organization can contribute.</p><span class="wvl-mode-access">Public access · No account required</span></article>
 <article class="wvl-component"><h3>Interactive Case Lab</h3><p>Follow an assessment of a fictional automotive rental operation. Experiment with different assumptions about work, costs, quality and operational controls to understand why an investment recommendation may change.</p><span class="wvl-mode-access">Public access · No account required</span></article>
 <article class="wvl-component"><h3>Executive Workbench</h3><p>Conduct an assessment of your own business process. Record evidence, compare alternatives, examine costs and potential benefits, and prepare the material for discussion with your colleagues.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
@@ -239,14 +240,14 @@ def work_value_loop() -> str:
 </div></section>
 
 <section class="wvl-section" data-analytics-section="wvl-product-trust"><div class="container"><span class="wvl-kicker">Before you start</span><h2>Questions about access and use</h2><div class="wvl-faq">
-<details><summary>Is this a software subscription or a consulting engagement?</summary><p>AI Decision Studio is a self-guided decision toolkit built on the proposed Enterprise AI Work–Value Loop methodology. You can try the example publicly, use the complete toolkit with a free Reader account, and separately explore selective personal Advisory. It is not a hosted enterprise process-management platform.</p></details>
+<details><summary>Is this a software subscription or a consulting engagement?</summary><p>AI Decision Studio is a self-guided decision toolkit built on the proposed Enterprise AI Work–Value Loop methodology. You can start a guided assessment or try the examples publicly, use the complete toolkit with a free Reader account, and separately explore selective personal Advisory. It is not a hosted enterprise process-management platform.</p></details>
 <details><summary>Do I need to share company data?</summary><p>No. Use hypothetical figures in the public example. The example runs in the current app session. The member workbench can export JSON, save a local copy and, when you explicitly choose Save online, keep private named assessments under your verified Reader account so you can reopen them on another device. Online saving is optional. Do not enter confidential or personal information without authorization. See the portfolio privacy notice for storage and deletion details. Individual Advisory requests follow the existing privacy and approval rules.</p></details>
 <details><summary>Is the methodology validated?</summary><p>This is version 1.0 of a proposed methodology, not an empirically validated framework or a guarantee of savings. It draws on <a href="https://www.lean.org/explore-lean/what-is-lean/">Lean practice</a>, <a href="https://asq.org/quality-resources/dmaic">DMAIC</a> and <a href="https://airc.nist.gov/airmf-resources/airmf/">NIST AI risk-management guidance</a>. Development was prompted by a LinkedIn discussion by Sergei Krasulya about engineering process redesign. Developed with AI assistance for Jair Ribeiro.</p></details>
 </div></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-offer"><div class="container"><div class="wvl-registration">
 <h2>Apply the methodology to your own work</h2>
-<div class="wvl-prose"><p>Once you are familiar with the approach, you can use AI Decision Studio to examine a business process or an AI initiative within your organization.</p>
+<div class="wvl-prose"><p>You can start a guided assessment without an account. When you need the full instruments, formal decision review or online saving, continue in the Executive Workbench.</p>
 <p>A free Reader account provides access to the Executive Workbench, Decision Engine, workshop materials and downloadable resources. You can conduct an assessment independently or with your team, save your work if you choose, and revisit your conclusions as new information becomes available.</p>
 <p>There is no payment or separate subscription required.</p></div>
 <div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Access the Executive Workbench</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>

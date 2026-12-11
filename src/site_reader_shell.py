@@ -444,7 +444,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
             "Your private process decision workspace. Assess evidence, compare operating "
             "alternatives and record investment decisions."
             if is_member else
-            "Create a free Reader account or sign in to work on your own business process. The handbook and public case remain available without an account."
+            "Start with the public guided assessment if you are exploring. Create a free Reader account or sign in when you need the full Workbench, formal review or online saving."
         )
         return (
             support_masked_mobile_media(CSS + IMAGE_CSS + READER_SHELL_CSS + """

@@ -11,6 +11,7 @@ ASSET_DIR = ROOT / "assets" / "studio_handbook"
 CASE = json.loads((ROOT / "src" / "work_value_public_example.json").read_text(encoding="utf-8"))
 PLACEMENTS = {
     "start": [(None, "overview")],
+    "progressive": [("## Business assessment","quick"),("## Enterprise assessment","business")],
     "first-session": [("## Who should contribute?", "experiments")],
     "frame": [("## Why it matters", "frame")],
     "diagnose": [("## When to move on", "diagnose")],
@@ -31,7 +32,7 @@ STYLE = """<style>
 .wvl-handbook-figure--screen img{aspect-ratio:auto;object-fit:contain;display:block;width:100%;height:auto;border:1px solid #ddd7cb;border-radius:4px}
 .wvl-handbook-figure figcaption{font-size:13px;line-height:1.55;color:#536779;margin:10px 0 0}
 .wvl-handbook-figure figcaption strong{color:#173149}
-@media print{.wvl-handbook-figure{break-before:page;break-after:page;break-inside:avoid;border:0;margin:0;padding:0;max-width:none}.wvl-handbook-figure img{width:100%;height:auto;max-height:250mm;object-fit:contain}.wvl-handbook-figure figcaption{display:none}}
+@media print{.wvl-handbook-figure{break-inside:avoid;border:0;margin:5mm 0;padding:0;max-width:none}.wvl-handbook-figure img{width:auto;max-width:100%;height:auto;max-height:210mm;object-fit:contain;margin:auto}.wvl-handbook-figure figcaption{display:block;font-size:9pt;line-height:1.35}}
 </style>"""
 
 @lru_cache(maxsize=1)
@@ -44,7 +45,7 @@ def manifest():
     except (OSError, ValueError, TypeError):
         return {}
 
-@lru_cache(maxsize=14)
+@lru_cache(maxsize=16)
 def screenshot(key):
     item = manifest().get("images", {}).get(key)
     if not item or item.get("file") != key + ".webp":
@@ -75,7 +76,7 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-@lru_cache(maxsize=14)
+@lru_cache(maxsize=16)
 def screen_capture(key):
     """Extract the original interface rectangle from the verified A4 sheet.
 
@@ -117,18 +118,19 @@ def screenshot_html(key, *, screen=False):
     variant = " wvl-handbook-figure--screen" if screen else ""
     uri="data:image/webp;base64,"+base64.b64encode(data).decode("ascii")
     title=escape(item["title"])
+    context=escape(item.get("context","public Case Lab"))
     cap=escape(item["caption"])
     return (f'<figure class="wvl-handbook-figure{variant}" data-studio-capture="{escape(key,quote=True)}">'
-            f'<img src="{uri}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{title}: actual public Case Lab screenshot, original fictional example. {cap}">'
-            f'<figcaption><strong>{title} — public Case Lab.</strong> {cap} '
-            'Actual browser capture of the original fictional example, not the registered member engine or a client result.</figcaption></figure>')
+            f'<img src="{uri}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{title}: actual {context} screenshot, original fictional example. {cap}">'
+            f'<figcaption><strong>{title} — {context}.</strong> {cap} '
+            'Actual browser capture of a fictional learning example, not a client result or release authorization.</figcaption></figure>')
 
 @lru_cache(maxsize=1)
 def illustrated_pdf():
     try:
         spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
-        data=(ASSET_DIR/"handbook-v1.5.pdf").read_bytes()
-        if (spec.get("version")=="1.5" and spec.get("case_version")==CASE["case_version"]
+        data=(ASSET_DIR/"handbook-v2.0.pdf").read_bytes()
+        if (spec.get("version")=="2.0" and spec.get("case_version")==CASE["case_version"]
             and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
             and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
             and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):

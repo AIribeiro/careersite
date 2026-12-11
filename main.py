@@ -271,7 +271,7 @@ elif PAGE == "work-value-demo":
     from site_native_shell import native_header, native_footer
     from site_embedded_mobile import mount_native_masked_mobile_fix
     inject_metadata(PAGE, PAGE_TITLE)
-    st.html(native_header(PAGE, service="guide" if st.query_params.get("view") == "guide" else ""))
+    st.html(native_header(PAGE, service=str(st.query_params.get("view","")) if st.query_params.get("view") in ("guide","assess") else ""))
     render_work_value_demo()
     st.html(native_footer(PAGE))
     mount_native_masked_mobile_fix()

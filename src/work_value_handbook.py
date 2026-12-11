@@ -42,7 +42,7 @@ def chapter_html(body):
 
 
 def illustrated_chapter_html(chapter):
-    return "\n".join(chapter_html(value) if kind == "text" else screenshot_html(value) for kind, value in chapter_parts(chapter))
+    return "\n".join(chapter_html(value) if kind == "text" else screenshot_html(value, screen=True) for kind, value in chapter_parts(chapter))
 
 
 def handbook_html():
@@ -58,7 +58,7 @@ def download_handbook_pdf(key):
     data = illustrated_pdf()
     if data:
         st.download_button("Download the complete handbook (PDF)", data,
-                           file_name="AI_Decision_Studio_User_Handbook_v1.5.pdf", mime="application/pdf",
+                           file_name="AI_Decision_Studio_User_Handbook_v2.0.pdf", mime="application/pdf",
                            key=key, on_click="ignore", width="stretch")
         st.caption("Illustrated A4 edition · Same chapters and screenshots as the online handbook.")
     else:
@@ -73,7 +73,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     .wvl-handbook-intro small{color:#efc29c!important;letter-spacing:.08em;font-weight:700}
     .wvl-handbook-nav a{color:#18536c!important;text-decoration:underline}
     .st-key-wvl_guide_content{min-width:0;width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.st-key-wvl_guide_content [data-testid="stMarkdownContainer"]{overflow-wrap:anywhere;line-height:1.65}.st-key-wvl_guide_content button{min-height:44px}
-    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Understand the method. Make your own decision.</h2><p>Start with the questions that matter to your process. No technical background is required. Read in order or find the chapter you need.</p></section>""")
+    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Start simply. Add depth when needed.</h2><p>Read the progressive assessment chapter first. The five full instruments remain available for formal decisions. No technical background is required.</p></section>""")
     st.caption("Handbook "+HANDBOOK["version"]+" · "+HANDBOOK["updated"]+" · Framework "+HANDBOOK["framework_version"]+" · Decision engine "+HANDBOOK["engine_version"])
     query = st.text_input("Find a topic in the handbook", placeholder="For example: payback, exceptions, save online", key=key_prefix+"_search")
     matches = search_chapters(query)
@@ -104,4 +104,4 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     st.divider()
     download_handbook_pdf(key_prefix+"_download")
     if not member:
-        st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Executive Workbench</a> · <a href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a></p>')
+        st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a> · <a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Executive Workbench</a> · <a href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a></p>')

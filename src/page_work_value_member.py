@@ -156,6 +156,13 @@ def render_workspace(session: dict, user: dict):
     if not token or not user.get("id") or not user.get("email_confirmed_at"):
         st.info("Verify your Reader account to open the toolkit.")
         return
+    # Never carry a previous member’s guided draft into another account.
+    previous=st.session_state.get("wvl_progress_member_identity")
+    if previous and previous!=str(user["id"]):
+        for key in list(st.session_state):
+            if str(key).startswith("wvl_progress_"):
+                del st.session_state[key]
+    st.session_state["wvl_progress_member_identity"]=str(user["id"])
     # The canonical Reader shell already supplies the product header and footer.
     _header(show_hero=False)
     with st.container(key="wvl_member_controls"):
@@ -167,7 +174,7 @@ def render_workspace(session: dict, user: dict):
             st.markdown("### Start with your decision")
             st.button("Start guided assessment", key="wvl_open_guided", type="primary", width="stretch", on_click=_open, args=("Guided assessment",))
             st.caption("Start simply. Move to the complete Workbench for formal assessment or open existing saved work there.")
-            st.info("New to the toolkit? Explore the completed synthetic multi-brand rental vehicle turnaround case first. It demonstrates every tool, including why an AI release can be held.")
+            st.info("Start a guided assessment for your own problem, or explore a completed enterprise case. The fictional rental case demonstrates the full instruments and why an AI release can be held.")
             st.button("Explore the example assessment", type="primary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
             with left:
@@ -188,7 +195,7 @@ def render_workspace(session: dict, user: dict):
         elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):
-                st.write("Start with one process, record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
+                st.write("Use this full Workbench for formal investment or release review. If you are still exploring, start with Guided assessment. Record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
                 download_handbook_pdf("wvl_handbook_while_working")
             st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")

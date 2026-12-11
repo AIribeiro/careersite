@@ -47,6 +47,7 @@ def render_progressive(*, member=False, on_enterprise=None):
         depth=recommended_depth(d)
         st.subheader(depth)
         st.caption("Suggested depth reflects your intended commitment, scope and consequences. A simple task with material risk still requires accountable review.")
+        summary=st.container(key="wvl_progress_result",border=True)
         detailed=depth!=QUICK
         if not detailed:
             detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare")
@@ -61,14 +62,14 @@ def render_progressive(*, member=False, on_enterprise=None):
                     key=KEY+"field_"+k
                     if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
                     d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
-                with st.expander("Add financial assumptions",expanded=depth!=QUICK):
+                with st.expander("Add financial assumptions",expanded=False):
                     for k,label,maxval in [("value","Value per released hour (SEK)",1e9),("capture","Estimated economic capture (%)",100),("red_run","Redesign recurring cost per month (SEK)",1e12),("run","Incremental AI recurring cost per month (SEK)",1e12),("red_inv","Redesign one-time investment (SEK)",1e12),("ai_inv","Incremental AI one-time investment (SEK)",1e12),("months","Steady-state months in first year",12)]:
                         key=KEY+"field_"+k
                         if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
                         d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
         st.session_state[DRAFT]=deepcopy(d)
         r=preliminary(d)
-        with st.container(border=True):
+        with summary:
             st.caption("PRELIMINARY GUIDANCE · NOT AN APPROVAL")
             st.subheader(r["title"])
             for i,(owner,action) in enumerate(r["actions"],1):
@@ -76,13 +77,17 @@ def render_progressive(*, member=False, on_enterprise=None):
                 st.caption("Suggested owner: "+owner)
             if detailed:
                 st.write(r["economics"])
+                st.caption("Estimates in SEK. For quality, service or risk outcomes, record the measures and evidence separately rather than force a financial value.")
                 for label,k in (("Monthly hours from redesign","redesign_hours"),("Additional monthly hours from AI","incremental_ai_hours"),("Monthly redesign net (SEK)","redesign_monthly"),("Monthly incremental AI net (SEK)","incremental_ai_monthly"),("First-year redesign net (SEK)","redesign_first_year"),("First-year incremental AI net (SEK)","incremental_ai_first_year")):
                     v=r["estimate"][k]
                     st.write(label+": "+("Not established" if v is None else f"{v:,.1f}"))
             st.caption(r["scope"])
         if d["project"].strip() and not d["example"]:
             report={"assessment_depth":r["depth"],"problem":d["project"],"outcome":d["outcome"],"recommendation":r["title"],"next_actions":r["actions"],"economics":r["estimate"],"limitations":r["scope"]}
-            st.download_button("Download preliminary decision (JSON)",json.dumps(report,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_preliminary.json",mime="application/json",key=KEY+"report",on_click="ignore")
+            lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
+            for k,v in r["estimate"].items():
+                lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
+            st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
             seed=to_enterprise(d)
             st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"draft",on_click="ignore")
             if member and on_enterprise:
@@ -90,7 +95,7 @@ def render_progressive(*, member=False, on_enterprise=None):
                     on_enterprise(seed)
                     st.rerun()
             else:
-                st.caption("To continue after registering or on another device, export the draft and import it in the full Workbench. All unverified evidence remains unresolved.")
+                st.caption("To continue after registering or on another device, export the draft and import it in the full Workbench. If the same app session survives sign-in, your guided draft may still be available. All unverified evidence remains unresolved.")
         if not member:
             st.markdown("[Open the full Workbench](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
         elif depth==ENTERPRISE:

@@ -218,7 +218,7 @@ def _logout_member_session(session: dict) -> bool:
     # using this WebSocket. Do not touch owner/CMS sessions or public analytics.
     for key in list(st.session_state):
         if isinstance(key, str) and key.startswith(
-            ("reader_", "advisory_", "rollout_", "scorecard_", "wvl_online_", "wvl_member_")
+            ("reader_", "advisory_", "rollout_", "scorecard_", "wvl_online_", "wvl_member_", "wvl_progress_")
         ):
             st.session_state.pop(key, None)
     for key in ("view", "request", "pdf", "access", "signin"):
@@ -380,7 +380,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
     if studio:
         st.html("""<div class="reader-join-heading"><span class="reader-join-eyebrow">AI DECISION STUDIO · YOUR WORKSPACE</span>
         <h2>Register for free or sign in to your workspace.</h2>
-        <p>Use your verified Reader account to conduct an assessment of your own process, compare operating alternatives and save your work if you choose. No separate subscription is required.</p></div>""")
+        <p>Use your verified Reader account for formal assessment, decision processing and optional online saving. The guided assessment is public; no separate subscription is required.</p></div>""")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(

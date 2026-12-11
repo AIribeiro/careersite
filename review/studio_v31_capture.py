@@ -57,7 +57,12 @@ with sync_playwright() as pw:
         page.wait_for_timeout(850)
         sheet(key,title,caption,loc.screenshot(animations="disabled"))
     finance=page.get_by_text("Add financial assumptions",exact=True).locator("xpath=ancestor::div[@data-testid='stExpander'][1]")
-    assert finance.get_by_role("spinbutton").count()==7
+    fields=finance.locator('[data-testid="stNumberInput"] input')
+    assert fields.count()==7,finance.inner_text()
+    assert [float(v) for v in fields.evaluate_all("(els)=>els.map(e=>e.value)")] == [500,50,0,200,1000,2000,12]
+    if not fields.first.is_visible():
+        page.get_by_text("Add financial assumptions",exact=True).click()
+    fields.first.wait_for(state="visible")
     capture("report_assumptions","Weekly reporting — financial assumptions","All fictional financial assumptions are populated. They are editable estimates, not measured or approved benefits.",finance)
     capture("quick","Quick assessment — weekly reporting","The fully populated fictional reporting example separates redesign from incremental AI and provides concrete next steps. No investment approval is implied.",panel)
     # Check actual CSS and gutters at desktop, tablet and phone sizes.

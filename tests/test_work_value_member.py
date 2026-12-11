@@ -38,7 +38,7 @@ class WorkValueMemberTests(unittest.TestCase):
         def read(token, name):
             self.assertEqual(token, "member-token")
             return {"workbench": WORKBENCH, "example": WORKBENCH, "guide": GUIDE, "guide-pdf": PDF, "decision-map-pdf": PDF}[name]
-        with patch("page_work_value_member.load_resource", side_effect=read) as resource, patch("work_value_online_component.render_online_workspace") as online:
+        with patch("page_work_value_member.load_resource", side_effect=read) as resource, patch("work_value_online_component.render_online_workspace") as online, patch("page_work_value_member.illustrated_pdf", return_value=None):
             at = AppTest.from_string(SOURCE, default_timeout=20).run()
             self.assertFalse(at.exception, str(at.exception))
             resource.assert_not_called()

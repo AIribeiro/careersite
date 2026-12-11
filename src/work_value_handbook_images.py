@@ -1,0 +1,101 @@
+"""Actual A4 captures of the public, synthetic Case Lab, not the private member engine."""
+import base64, hashlib, json
+from functools import lru_cache
+from html import escape
+from pathlib import Path
+from io import BytesIO
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSET_DIR = ROOT / "assets" / "studio_handbook"
+CASE = json.loads((ROOT / "src" / "work_value_public_example.json").read_text(encoding="utf-8"))
+PLACEMENTS = {
+    "start": [(None, "overview")],
+    "first-session": [("## Who should contribute?", "experiments")],
+    "frame": [("## Why it matters", "frame")],
+    "diagnose": [("## When to move on", "diagnose")],
+    "reconstruct": [("## Use the Work allocation tab", "reconstruct"), ("## When to move on", "allocation")],
+    "prove": [("## Try it in the vehicle turnaround example", "prove"), ("## When to move on", "assurance")],
+    "realize": [("## Why this stage never really ends", "realize")],
+    "gates": [("## If information is missing", "gates")],
+    "finance": [("## Avoid common mistakes", "finance")],
+    "results": [("## Keep the result current", "results")],
+    "workshop": [("## Plan the work after the session", "workshop")],
+    "case-lab": [("## Public and member experiences", "experiments")],
+    "troubleshoot": [("## I have a positive monthly result but no first-year result", "findings")],
+}
+STYLE = """<style>
+.wvl-handbook-figure{max-width:780px;margin:22px auto 28px;padding:12px;border:1px solid #ddd7cb;background:#fffdf9;min-width:0}
+.wvl-handbook-figure img{display:block;width:100%;height:auto;aspect-ratio:2480/3508;object-fit:contain}
+.wvl-handbook-figure figcaption{font-size:13px;line-height:1.55;color:#536779;margin:10px 0 0}
+.wvl-handbook-figure figcaption strong{color:#173149}
+@media print{.wvl-handbook-figure{break-before:page;break-after:page;break-inside:avoid;border:0;margin:0;padding:0;max-width:none}.wvl-handbook-figure img{width:100%;height:auto;max-height:250mm;object-fit:contain}.wvl-handbook-figure figcaption{display:none}}
+</style>"""
+
+@lru_cache(maxsize=1)
+def manifest():
+    try:
+        value = json.loads((ASSET_DIR / "manifest.json").read_text(encoding="utf-8"))
+        if value.get("schema_version") != 1 or value.get("case_version") != CASE["case_version"]:
+            return {}
+        return value
+    except (OSError, ValueError, TypeError):
+        return {}
+
+@lru_cache(maxsize=14)
+def screenshot(key):
+    item = manifest().get("images", {}).get(key)
+    if not item or item.get("file") != key + ".webp":
+        return None
+    try:
+        data = (ASSET_DIR / item["file"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != item["sha256"]:
+            return None
+        with Image.open(BytesIO(data)) as im:
+            if im.size != (2480,3508) or im.format != "WEBP":
+                return None
+            im.verify()
+        return item, data
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+def chapter_parts(chapter):
+    body = chapter["body"]
+    cursor = 0
+    for anchor,key in PLACEMENTS.get(chapter["id"], ()):
+        end = len(body) if anchor is None else body.find("\n"+anchor,cursor)
+        if end < cursor:
+            raise ValueError("Handbook illustration anchor not found: "+chapter["id"])
+        if body[cursor:end]:
+            yield "text",body[cursor:end]
+        yield "image",key
+        cursor=end
+    if body[cursor:]:
+        yield "text",body[cursor:]
+
+def screenshot_html(key):
+    result=screenshot(key)
+    if not result:
+        return ""
+    item,data=result
+    uri="data:image/webp;base64,"+base64.b64encode(data).decode("ascii")
+    title=escape(item["title"])
+    cap=escape(item["caption"])
+    return (f'<figure class="wvl-handbook-figure" data-studio-capture="{escape(key,quote=True)}">'
+            f'<img src="{uri}" width="2480" height="3508" loading="lazy" decoding="async" alt="{title}: actual public Case Lab screenshot, original fictional example. {cap}">'
+            f'<figcaption><strong>{title} — public Case Lab.</strong> {cap} '
+            'Actual browser capture of the original fictional example, not the registered member engine or a client result.</figcaption></figure>')
+
+@lru_cache(maxsize=1)
+def illustrated_pdf():
+    try:
+        spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
+        data=(ASSET_DIR/"handbook-v1.5.pdf").read_bytes()
+        if (spec.get("version")=="1.5" and spec.get("case_version")==CASE["case_version"]
+            and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
+            and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
+            and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):
+            return data
+    except (OSError,ValueError,TypeError,KeyError):
+        pass
+    return None

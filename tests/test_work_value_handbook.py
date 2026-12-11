@@ -28,7 +28,7 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
-        self.assertEqual(HANDBOOK["version"],"1.4")
+        self.assertEqual(HANDBOOK["version"],"1.5")
         self.assertNotIn("warranty", handbook_html().casefold())
         self.assertIn("vehicle turnaround", handbook_html().casefold())
         self.assertEqual(len(CHAPTERS),15)
@@ -83,6 +83,30 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("render_handbook(member=True",member)
         self.assertIn("handbook_html()",member)
         self.assertIn('render_handbook(key_prefix="wvl_public_handbook")',demo)
+
+
+    def test_illustrations_are_verified_a4_and_contextual(self):
+        from work_value_handbook_images import PLACEMENTS, chapter_parts, manifest, screenshot, screenshot_html
+        from io import BytesIO
+        from PIL import Image
+        self.assertEqual(len(PLACEMENTS),13)
+        self.assertEqual(set(manifest()["images"]),{key for pairs in PLACEMENTS.values() for _, key in pairs})
+        self.assertEqual(len(manifest()["images"]),14)
+        doc=handbook_html()
+        for chapter in CHAPTERS:
+            parts=list(chapter_parts(chapter))
+            self.assertEqual("".join(v for k,v in parts if k=="text"),chapter["body"])
+            if chapter["id"] not in PLACEMENTS:
+                self.assertFalse(any(k=="image" for k,v in parts))
+            for kind,key in parts:
+                if kind=="image":
+                    item,data=screenshot(key)
+                    self.assertIn('data-studio-capture="'+key+'"',doc)
+                    self.assertIn("original fictional example",screenshot_html(key))
+                    with Image.open(BytesIO(data)) as im:
+                        self.assertEqual(im.size,(2480,3508))
+                        self.assertEqual(im.format,"WEBP")
+        self.assertIn("size:A4",doc)
 
 
 if __name__=="__main__":

@@ -5,6 +5,7 @@ import json
 from html import escape
 from pathlib import Path
 import streamlit as st
+from work_value_handbook_images import STYLE, chapter_parts, screenshot_html, screenshot
 
 HANDBOOK = json.loads(Path(__file__).with_name("work_value_handbook.json").read_text(encoding="utf-8"))
 CHAPTERS = HANDBOOK["chapters"]
@@ -40,17 +41,21 @@ def chapter_html(body):
     return "\n".join(output)
 
 
+def illustrated_chapter_html(chapter):
+    return "\n".join(chapter_html(value) if kind == "text" else screenshot_html(value) for kind, value in chapter_parts(chapter))
+
+
 def handbook_html():
     toc = "".join(f'<li><a href="#{escape(c["id"])}">{escape(c["title"])}</a></li>' for c in CHAPTERS)
-    chapters = "".join(f'<section id="{escape(c["id"])}"><h2>{escape(c["title"])}</h2>{chapter_html(c["body"])}<p class="back"><a href="#contents">Back to contents</a></p></section>' for c in CHAPTERS)
+    chapters = "".join(f'<section id="{escape(c["id"])}"><h2>{escape(c["title"])}</h2>{illustrated_chapter_html(c)}<p class="back"><a href="#contents">Back to contents</a></p></section>' for c in CHAPTERS)
     sources = "".join(f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>' for label,url in HANDBOOK["sources"])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(HANDBOOK['title'])}</title><style>
-    *{{box-sizing:border-box}}html{{scroll-behavior:auto}}body{{margin:0;background:#f6f3ed;color:#173149;font:17px/1.68 system-ui,sans-serif}}main{{max-width:860px;margin:auto;padding:clamp(16px,5vw,56px)}}header{{background:#132d43;color:#fff;padding:clamp(20px,5vw,44px);border-bottom:4px solid #b17b58}}header p{{color:#e1ebf2}}h1,h2{{font-family:Georgia,serif;font-weight:500;line-height:1.2}}h1{{font-size:clamp(32px,6vw,48px)}}h2{{font-size:clamp(26px,4vw,36px)}}h3{{font-size:1.15rem;line-height:1.4;margin-top:1.8rem}}section,nav{{background:#fffdf9;border:1px solid #ddd7cb;padding:clamp(18px,4vw,36px);margin:18px 0;overflow-wrap:anywhere}}a{{color:#18536c;text-decoration:underline;text-underline-offset:.18em}}a:focus-visible{{outline:3px solid #a36b48;outline-offset:4px}}li{{margin:.55em 0}}.back{{font-size:.875rem}}small{{font-size:.8rem}}@media print{{body{{background:#fff;color:#111;font-size:11pt}}main{{max-width:none;padding:0}}header{{background:#fff;color:#111;border-bottom:1px solid #555;padding:0}}header p{{color:#111}}section,nav{{background:#fff;border:0;padding:0}}section{{break-before:page}}h2,h3{{break-after:avoid}}.back{{display:none}}a{{color:#111}}@page{{margin:17mm}}}}
-    </style></head><body><main><header><small>JAIR RIBEIRO · WORK–VALUE LOOP METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>What it does, why it matters, when to use it and how to make a decision.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header><nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
+    *{{box-sizing:border-box}}html{{scroll-behavior:auto}}body{{margin:0;background:#f6f3ed;color:#173149;font:17px/1.68 system-ui,sans-serif}}main{{max-width:860px;margin:auto;padding:clamp(16px,5vw,56px)}}header{{background:#132d43;color:#fff;padding:clamp(20px,5vw,44px);border-bottom:4px solid #b17b58}}header p{{color:#e1ebf2}}h1,h2{{font-family:Georgia,serif;font-weight:500;line-height:1.2}}h1{{font-size:clamp(32px,6vw,48px)}}h2{{font-size:clamp(26px,4vw,36px)}}h3{{font-size:1.15rem;line-height:1.4;margin-top:1.8rem}}section,nav{{background:#fffdf9;border:1px solid #ddd7cb;padding:clamp(18px,4vw,36px);margin:18px 0;overflow-wrap:anywhere}}a{{color:#18536c;text-decoration:underline;text-underline-offset:.18em}}a:focus-visible{{outline:3px solid #a36b48;outline-offset:4px}}li{{margin:.55em 0}}.back{{font-size:.875rem}}small{{font-size:.8rem}}@media print{{body{{background:#fff;color:#111;font-size:11pt}}main{{max-width:none;padding:0}}header{{background:#fff;color:#111;border-bottom:1px solid #555;padding:0}}header p{{color:#111}}section,nav{{background:#fff;border:0;padding:0}}section{{break-before:page}}h2,h3{{break-after:avoid}}.back{{display:none}}a{{color:#111}}@page{{size:A4;margin:17mm}}}}
+    </style>{STYLE}</head><body><main><header><small>JAIR RIBEIRO · WORK–VALUE LOOP METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>What it does, why it matters, when to use it and how to make a decision.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header><nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
 
 
 def render_handbook(*, member=False, key_prefix="wvl_guide"):
-    st.html("""<style>
+    st.html(STYLE + """<style>
     .wvl-handbook-intro{background:#132d43;color:#fff;padding:clamp(18px,4vw,34px);border-bottom:3px solid #b17b58;margin:8px 0 16px}
     .wvl-handbook-intro h2{color:#fff!important;font:500 clamp(26px,4vw,38px)/1.2 Georgia,serif!important}
     .wvl-handbook-intro p{color:#e1ebf2!important;line-height:1.6}
@@ -69,8 +74,19 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
         chapter = next(c for c in matches if c["id"] == selected)
         st.caption(f"Chapter {CHAPTERS.index(chapter)+1} of {len(CHAPTERS)}")
         st.markdown("## " + chapter["title"])
-        # Chapter bodies contain only authored text; no unsafe HTML.
-        st.markdown(chapter["body"])
+        for kind, value in chapter_parts(chapter):
+            if kind == "text":
+                st.markdown(value)
+            else:
+                figure = screenshot_html(value)
+                if figure:
+                    st.html(figure)
+                    image = screenshot(value)
+                    if image:
+                        st.download_button("Download A4 screenshot", image[1], file_name="AI_Decision_Studio_" + value + "_A4.webp",
+                                           mime="image/webp", key=key_prefix+"_capture_"+value, on_click="ignore")
+        if chapter["id"] == "saving":
+            st.caption("Saving is a registered-workspace action; public simulation screenshots do not show those controls.")
         if chapter["id"] == "reference":
             for label,url in HANDBOOK["sources"]:
                 st.markdown(f"[{label}]({url})")

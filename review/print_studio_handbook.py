@@ -1,4 +1,5 @@
 from pathlib import Path
+import shutil
 import hashlib,json
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
@@ -11,7 +12,7 @@ html=out/"AI_Decision_Studio_Handbook_v1.5.html"
 html.write_text(handbook_html(),encoding="utf-8")
 pdf=folder/"handbook-v1.5.pdf"
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True)
+    browser=pw.chromium.launch(headless=True, executable_path=shutil.which("google-chrome") or None)
     page=browser.new_page(viewport={"width":1200,"height":1400})
     page.goto(html.as_uri())
     page.locator("img").evaluate_all("(images)=>images.forEach(i=>i.loading='eager')")

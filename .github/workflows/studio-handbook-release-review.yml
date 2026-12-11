@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -17,7 +17,7 @@ jobs:
           cache: pip
       - run: |
           pip install -r requirements.txt playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Verify native shared handbook and screenshots
         env:
           PYTHONPATH: src

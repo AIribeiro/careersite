@@ -151,7 +151,7 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertIn("it cannot independently verify your evidence", rendered)
         self.assertLess(rendered.index("Why this approach matters"), rendered.index("What you can do with AI Decision Studio"))
         self.assertLess(rendered.index("Explore how an AI investment decision is made"), rendered.index("Continue working on your business problem"))
-        self.assertLess(rendered.index("Questions about access and use"), rendered.index("Access the Executive Workbench"))
+        self.assertLess(rendered.index("Questions about access and use"), rendered.index("Create my free workspace"))
         hero = rendered.split('data-analytics-section="wvl-product-hero"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("page=readers", hero)
         self.assertNotIn("480 h", hero)

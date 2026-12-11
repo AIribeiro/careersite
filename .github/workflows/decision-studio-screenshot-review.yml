@@ -1,0 +1,36 @@
+name: Decision Studio screenshot review
+on:
+  push:
+    branches:
+      - review/decision-studio-screenshot-20261211
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install existing product dependencies and browser
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Capture actual public Case Lab
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m streamlit run review/studio_screenshot_app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > /tmp/studio.log 2>&1 &
+          for i in $(seq 1 50); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && break
+            sleep 1
+          done
+          python review/capture_studio_screenshot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Decision-Studio-Original-Case-Screenshot
+          path: screenshot-review/
+          retention-days: 7

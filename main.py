@@ -201,7 +201,12 @@ if not st.query_params.get("token_hash"):
 # The public Work–Value Loop journey also uses in-session links: the
 # branded forwarding frame must not reload the outer website for a demo.
 WVL_ARTICLE = PAGE == "thinking" and str(ARTICLE_QUERY) == "redesigning-work-before-investing-in-enterprise-ai"
-if isinstance(st.session_state.get("reader_native_session"), dict) or WVL_ARTICLE or PAGE in {"work-value-loop", "work-value-demo"} or (PAGE == "readers" and st.query_params.get("methodology") == "work-value-loop"):
+if not st.query_params.get("token_hash") and (
+    isinstance(st.session_state.get("reader_native_session"), dict)
+    or WVL_ARTICLE
+    or PAGE in {"work-value-loop", "work-value-demo"}
+    or (PAGE == "readers" and st.query_params.get("methodology") == "work-value-loop")
+):
     from site_reader_navigation import mount_reader_navigation
     mount_reader_navigation()
 

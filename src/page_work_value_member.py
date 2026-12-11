@@ -158,7 +158,7 @@ def render_workspace(session: dict, user: dict):
     # The canonical Reader shell already supplies the product header and footer.
     _header(show_hero=False)
     with st.container(key="wvl_member_controls"):
-        st.button("Workspace overview", key="wvl_back_library", on_click=_open, args=("Overview",))
+        st.button("Workspace overview", key="wvl_workspace_home", on_click=_open, args=("Overview",))
         if st.session_state.get(VIEW_KEY) not in VIEWS:
             st.session_state[VIEW_KEY] = "Overview"
         view = st.radio("Workspace sections", VIEWS, horizontal=True, key=VIEW_KEY)

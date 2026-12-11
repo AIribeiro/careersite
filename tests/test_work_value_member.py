@@ -59,9 +59,10 @@ class WorkValueMemberTests(unittest.TestCase):
             at.radio(key="wvl_member_view").set_value("Downloads").run()
             self.assertFalse(at.exception, str(at.exception))
             resource.assert_called_with("member-token", "decision-map-pdf")
-            at.button(key="wvl_back_library").click().run()
+            at.button(key="wvl_workspace_home").click().run()
             self.assertFalse(at.exception, str(at.exception))
-            self.assertIsNone(at.query_params.get("methodology"))
+            self.assertEqual(at.query_params.get("methodology"), ["work-value-loop"])
+            self.assertEqual(at.radio(key="wvl_member_view").value, "Overview")
 
     def test_example_entry_and_blank_assessment_are_separate(self):
         def read(token, name):

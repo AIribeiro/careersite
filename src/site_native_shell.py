@@ -11,6 +11,7 @@ import re
 
 from site_components import footer, nav
 from about_next_navigation import portfolio_next_navigation
+from work_value_navigation import studio_navigation
 from site_embedded_mobile import support_masked_mobile_media
 
 NATIVE_SHELL_CSS = r"""
@@ -229,7 +230,7 @@ def native_header(page: str, *, navigation_locked: bool = False,
         title = "AI Decision Studio · User handbook" if service == "guide" else "AI Decision Studio · Interactive case lab"
         kicker = "AI DECISION STUDIO / AI PROCESS DECISION TOOLKIT"
         introduction = ("Understand the framework, follow the tools and interpret your results. No registration required." if service == "guide" else "Explore a complete synthetic assessment and challenge its operating, assurance and investment assumptions. No registration required.")
-        trail = (('?page=advisory', 'Advisory'), ('?page=work-value-loop', 'AI Decision Studio'), ('', 'User handbook' if service == 'guide' else 'Case lab'))
+        trail = (('?page=work-value-loop', 'AI Decision Studio'), ('', 'User handbook' if service == 'guide' else 'Interactive case'))
         included = ""
         compact = " native-hero--compact"
     elif page == "analytics":
@@ -276,6 +277,7 @@ def native_header(page: str, *, navigation_locked: bool = False,
         + '<p class="lede">' + escape(introduction) + '</p>'
         + ('<p class="included">' + included + '</p>' if included else '')
         + '</div></header></div>'
+        + (studio_navigation('handbook' if service == 'guide' else 'case') if page == 'work-value-demo' else '')
     )
 
 
@@ -305,7 +307,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
             '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
         )
     elif page == "work-value-demo":
-        note = '<a href="?page=work-value-loop" target="_self">Methodology overview</a> · <a href="?page=privacy" target="_self">Privacy &amp; data</a>'
+        note = '<a href="https://jairribeiro.com/?page=work-value-loop" target="_self">AI Decision Studio overview</a> · <a href="?page=privacy" target="_self">Privacy &amp; data</a>'
     elif page == "analytics":
         note = (
             '<a href="?page=home" target="_self">Return to portfolio</a> · '
@@ -314,7 +316,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
     else:
         raise ValueError("Unknown native portfolio page")
     site_footer = footer()
-    next_navigation = portfolio_next_navigation(page)
+    next_navigation = '' if page == 'work-value-demo' else portfolio_next_navigation(page)
     if navigation_locked:
         note = _inert_links(note)
         next_navigation = _inert_links(next_navigation)

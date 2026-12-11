@@ -271,6 +271,10 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
     if destination not in {"readers", "advisory-access"}:
         raise ValueError("Unsupported account destination.")
     target = _callback_origin(destination) + "/?page=" + destination
+    studio = (destination == "readers" and st.query_params.get("page") == "readers"
+              and st.query_params.get("methodology") == "work-value-loop")
+    if studio:
+        target += "&methodology=work-value-loop"
     requested, purpose = _briefing_access_request() if destination == "readers" else ("", "")
     page = "briefing" if requested else ""
     if not requested and st.query_params.get("page") == "thinking" and st.query_params.get("access") == "1":
@@ -364,13 +368,20 @@ def _consume_query_verification() -> None:
             if auth_type == "recovery"
             else "Email verified. Set your password to activate your advisory account."
             if destination == "advisory-access"
+            else "Email verified. Welcome to AI Decision Studio."
+            if st.query_params.get("methodology") == "work-value-loop"
             else "Email verified. Welcome to your reader library.",
         )
     except (RuntimeError, ValueError, TimeoutError):
         st.session_state["reader_native_flash"] = ("error", "The verification link has expired or could not be confirmed. Request a new email.")
 
 def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> None:
-    if requested_title and resource_kind == "weekly_ai":
+    studio = (st.query_params.get("page") == "readers" and st.query_params.get("methodology") == "work-value-loop")
+    if studio:
+        st.html("""<div class="reader-join-heading"><span class="reader-join-eyebrow">AI DECISION STUDIO · YOUR WORKSPACE</span>
+        <h2>Register for free or sign in to your workspace.</h2>
+        <p>Use your verified Reader account to conduct an assessment of your own process, compare operating alternatives and save your work if you choose. No separate subscription is required.</p></div>""")
+    elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
             "You have read the public summary. A free reader account lets you "
@@ -407,7 +418,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
     returning = st.radio(
         "Reader status", ["Register for free", "I already have an account"],
         index=1 if str(st.query_params.get("signin", "")) == "1" else 0,
-        horizontal=True, label_visibility="collapsed", key="reader_native_mode",
+        horizontal=True, label_visibility="collapsed", key=("reader_native_studio_mode_" + ("signin" if st.query_params.get("signin") == "1" else "register")) if studio else "reader_native_mode",
     ) == "I already have an account"
 
     if returning:
@@ -425,7 +436,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
                     "Password", type="password", max_chars=128,
                     key="reader_password_secret",
                 )
-                sign_in = st.form_submit_button("Sign in to my library", type="primary")
+                sign_in = st.form_submit_button("Sign in to my workspace" if studio else "Sign in to my library", type="primary")
             if sign_in:
                 try:
                     _password_signin(str(email or "").strip(), str(password or ""))
@@ -448,7 +459,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             value=False, disabled=returning,
         )
         sent = st.form_submit_button(
-            "Send verification link · Continue reading" if not returning else "Email me a sign-in link",
+            ("Send verification link · Open my workspace" if studio else "Send verification link · Continue reading") if not returning else "Email me a sign-in link",
             type="primary",
         )
     st.caption("We will email a verification link. No newsletter subscription is required.")
@@ -491,6 +502,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
                     except (RuntimeError, ValueError, TimeoutError):
                         st.error("The code was invalid or expired. Request a new email.")
     st.caption(
+        "Your verified email lets you return to your private assessments. Editorial emails are optional." if studio else
         "Your verified email keeps your saved reading and infographic history with your "
         "free account. Editorial emails require a separate, optional choice."
     )

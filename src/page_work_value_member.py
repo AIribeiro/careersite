@@ -158,10 +158,10 @@ def render_workspace(session: dict, user: dict):
     # The canonical Reader shell already supplies the product header and footer.
     _header(show_hero=False)
     with st.container(key="wvl_member_controls"):
-        st.button("← Back to Reader Library", key="wvl_back_library", on_click=_leave)
+        st.button("Workspace overview", key="wvl_back_library", on_click=_open, args=("Overview",))
         if st.session_state.get(VIEW_KEY) not in VIEWS:
             st.session_state[VIEW_KEY] = "Overview"
-        view = st.radio("Choose your workspace", VIEWS, horizontal=True, key=VIEW_KEY)
+        view = st.radio("Workspace sections", VIEWS, horizontal=True, key=VIEW_KEY)
         if view == "Overview":
             st.markdown("### Choose a starting point")
             st.info("New to the toolkit? Explore the completed synthetic multi-brand rental vehicle turnaround case first. It demonstrates every tool, including why an AI release can be held.")
@@ -213,10 +213,5 @@ def render_workspace(session: dict, user: dict):
             _download(token, "guide-pdf", "Download current user handbook (PDF)")
             _download(token, "decision-map-pdf", "Download executive decision map (A4 PDF)")
         st.divider()
-        left, middle, right = st.columns(3)
-        with left:
-            st.button("Product overview", key="wvl_member_product", on_click=_leave, args=("work-value-loop",), width="stretch")
-        with middle:
-            st.button("Public example", key="wvl_member_example", on_click=_leave, args=("work-value-demo",), width="stretch")
-        with right:
-            st.button("Advisory options", key="wvl_member_advisory", on_click=_leave, args=("advisory",), width="stretch")
+        st.caption("Save online or export your assessment before leaving. You can reopen saved assessments in this workspace.")
+        st.button("Workspace overview", key="wvl_workspace_overview_end", on_click=_open, args=("Overview",), width="stretch")

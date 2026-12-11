@@ -1,5 +1,6 @@
 """Work–Value Loop product experience: public evaluation, Reader tools, optional Advisory."""
 from site_components import nav, footer
+from work_value_navigation import studio_navigation
 
 PRODUCT_CSS = """
 <style>
@@ -156,12 +157,12 @@ def work_value_loop() -> str:
     from advisory_service_visibility import service_enabled
     available = service_enabled("requests")
     advisory_cta = (
-        '<a class="wvl-link secondary" href="?page=advisory#advisory-membership" target="_self" data-hq-event="wvl_advisory">Request an Executive Advisory review</a>'
+        '<a class="wvl-link secondary" href="?page=advisory-access&amp;view=requests" target="_self" data-hq-event="wvl_advisory">Request an Executive Advisory review</a>'
         if available else
         '<a class="wvl-link secondary" href="?page=advisory" target="_self">View Advisory options</a>'
     )
     advisory_status = "Selective pro-bono review · Individual approval" if available else "New personal requests currently paused"
-    return nav("advisory") + PRODUCT_CSS + f"""
+    return nav("advisory") + PRODUCT_CSS + studio_navigation("overview") + f"""
 <main class="wvl-product">
 <section class="wvl-hero wvl-editorial-hero" data-analytics-section="wvl-product-hero"><div class="container wvl-hero-grid">
 <div><span class="wvl-kicker">AI process decision toolkit · By Jair Ribeiro</span>
@@ -241,7 +242,7 @@ def work_value_loop() -> str:
 <div class="wvl-prose"><p>Once you are familiar with the approach, you can use AI Decision Studio to examine a business process or an AI initiative within your organization.</p>
 <p>A free Reader account provides access to the Executive Workbench, Decision Engine, workshop materials and downloadable resources. You can conduct an assessment independently or with your team, save your work if you choose, and revisit your conclusions as new information becomes available.</p>
 <p>There is no payment or separate subscription required.</p></div>
-<div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Access the Executive Workbench</a><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
+<div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Access the Executive Workbench</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
 <p class="wvl-micro">Online saving is optional. Advisory is separate; membership does not guarantee a personal session.</p>
 </div></div></section>
-</main>""" + footer()
+</main>""" + studio_navigation("overview", closing=True) + footer()

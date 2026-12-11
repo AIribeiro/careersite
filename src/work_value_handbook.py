@@ -80,4 +80,4 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
                        key=key_prefix+"_download", on_click="ignore", width="stretch")
     st.caption("Open the downloaded handbook in your browser. It works offline and can be printed or saved as PDF using your browser's print menu.")
     if not member:
-        st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Open the Reader workbench</a> · <a href="?page=advisory&amp;section=work-value-loop" target="_self">Back to Advisory</a></p>')
+        st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Executive Workbench</a> · <a href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a></p>')

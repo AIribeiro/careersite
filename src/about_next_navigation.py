@@ -387,15 +387,17 @@ def _destinations_for(page: str) -> tuple[Destination, ...]:
 
 _CARDS.update({
     "work-value-loop": ("Decision-support product", "AI Decision Studio", "Explore the Work–Value Loop methodology and its decision instruments.", "Explore AI Decision Studio"),
-    "work-value-demo": ("Public case lab", "Challenge a complete assessment", "Explore the vehicle turnaround example and change its evidence, controls and economics.", "Explore the interactive case"),
+    "work-value-demo": ("Public case lab", "Interactive case", "Explore the vehicle turnaround example and change its evidence, controls and economics.", "Explore the interactive case"),
+    "work-value-demo&view=guide": ("Public handbook", "User handbook", "Understand the methodology, tools and interpretation of results.", "Read the user handbook"),
+    "readers&methodology=work-value-loop": ("Your assessment", "My workspace", "Use your verified Reader account to assess your own process.", "Open your workspace"),
 })
 _PAGE_ROUTES.update({
-    "work-value-loop": ("work-value-demo", "readers", "advisory"),
-    "work-value-demo": ("work-value-loop", "readers", "advisory"),
+    "work-value-loop": ("work-value-demo", "work-value-demo&view=guide", "readers&methodology=work-value-loop"),
+    "work-value-demo": ("work-value-loop", "work-value-demo&view=guide", "readers&methodology=work-value-loop"),
 })
 _PAGE_COPY.update({
-    "work-value-loop": ("Put the methodology into practice.", "Explore the demonstration, complete Reader resources or executive Advisory."),
-    "work-value-demo": ("Go beyond the illustrative comparison.", "Read the methodology, access the complete toolkit or explore Advisory."),
+    "work-value-loop": ("Put the methodology into practice.", "Explore the case, read the handbook or open your own assessment workspace."),
+    "work-value-demo": ("Go beyond the illustrative comparison.", "Return to the product overview, consult the handbook or open your own assessment workspace."),
 })
 
 

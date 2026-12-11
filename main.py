@@ -76,6 +76,13 @@ if not str(PAGE).strip():
     incoming_channel = str(st.query_params.get("source", "")).lower().strip()
     PAGE = "welcome" if incoming_channel == "outreach" else "home"
 PAGE = str(PAGE).lower().strip()
+# Old Advisory product bookmarks now enter the product itself.
+if PAGE == "advisory" and st.query_params.get("section") == "work-value-loop":
+    from work_value_navigation import legacy_studio_route
+    studio_route = legacy_studio_route(dict(st.query_params))
+    if studio_route:
+        st.query_params.from_dict(studio_route)
+        PAGE = "work-value-loop"
 # Both public entry URLs now resolve to the same Contact & CV document.
 # Retain the requested URL and all campaign query parameters for old bookmarks.
 if PAGE == "cv":
@@ -194,7 +201,7 @@ if not st.query_params.get("token_hash"):
 # The public Work–Value Loop journey also uses in-session links: the
 # branded forwarding frame must not reload the outer website for a demo.
 WVL_ARTICLE = PAGE == "thinking" and str(ARTICLE_QUERY) == "redesigning-work-before-investing-in-enterprise-ai"
-if isinstance(st.session_state.get("reader_native_session"), dict) or WVL_ARTICLE or PAGE in {"work-value-loop", "work-value-demo"}:
+if isinstance(st.session_state.get("reader_native_session"), dict) or WVL_ARTICLE or PAGE in {"work-value-loop", "work-value-demo"} or (PAGE == "readers" and st.query_params.get("methodology") == "work-value-loop"):
     from site_reader_navigation import mount_reader_navigation
     mount_reader_navigation()
 

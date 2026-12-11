@@ -10,6 +10,7 @@ from __future__ import annotations
 from site_assets import READERS_EMAIL
 from site_components import footer, nav
 from about_next_navigation import portfolio_next_navigation
+from work_value_navigation import studio_navigation
 from site_image_styles import IMAGE_CSS
 from site_styles import CSS
 from site_embedded_mobile import support_masked_mobile_media
@@ -437,14 +438,13 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
     is_member = isinstance(st.session_state.get("reader_native_session"), dict)
 
     if methodology:
-        library = _portfolio_link("readers", staging=staging)
         product = _portfolio_link("work-value-loop", staging=staging)
         title = "AI Decision Studio"
         intro = (
             "Your private process decision workspace. Assess evidence, compare operating "
             "alternatives and record investment decisions."
             if is_member else
-            "Try the complete AI process decision toolkit with your free verified Reader account."
+            "Create a free Reader account or sign in to work on your own business process. The handbook and public case remain available without an account."
         )
         return (
             support_masked_mobile_media(CSS + IMAGE_CSS + READER_SHELL_CSS + """
@@ -470,13 +470,13 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
             + '<div class="site reader-shell">' + top
             + '<section class="pagehero reader-hero wvl-portfolio-hero" aria-label="AI Decision Studio workspace" data-analytics-section="wvl-member-hero"><div class="container">'
             + '<nav class="reader-crumb" aria-label="Breadcrumb">'
-            + f'<a href="{library}" target="_self">Reader Library</a><span aria-hidden="true">/</span>'
             + f'<a href="{product}" target="_self">AI Decision Studio</a><span aria-hidden="true">/</span>'
             + '<span aria-current="page">Workspace</span></nav>'
             + '<span class="reader-hero-kicker">AI PROCESS DECISION TOOLKIT · BY JAIR RIBEIRO</span>'
             + '<h1>' + title + '</h1><p class="reader-intro">' + intro + '</p>'
             + ('<div class="reader-hero-actions"><a class="reader-hero-join" href="#reader-access">Open workspace ↓</a></div>' if not is_member else '')
             + '</div></section></div>'
+            + studio_navigation("workspace")
         )
 
     if is_member:
@@ -559,5 +559,5 @@ def reader_footer(*, methodology: bool = False) -> str:
         '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
         '</div>'
     )
-    return ('<div class="site reader-shell-footer">' + portfolio_next_navigation("work-value-loop" if methodology else "readers")
+    return ('<div class="site reader-shell-footer">' + (studio_navigation("workspace", closing=True) if methodology else portfolio_next_navigation("readers"))
             + support + footer() + '</div>')

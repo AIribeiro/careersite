@@ -172,7 +172,7 @@ class WorkValueDemoTests(unittest.TestCase):
         from page_public_services import advisory
         with patch("page_ai_data_governance.nav", return_value="<nav>Portfolio</nav>"), patch("page_ai_data_governance.footer", return_value=""):
             governance = ai_data_governance()
-        self.assertIn('href="?page=advisory&amp;section=work-value-loop#work-value-loop"', governance)
+        self.assertIn('href="?page=work-value-loop"', governance)
         self.assertIn("governance-work-value-advisory", governance)
         self.assertEqual(_parse_portfolio_route("?page=advisory&section=work-value-loop"), {"page":"advisory","section":"work-value-loop"})
         self.assertIsNone(_parse_portfolio_route("?page=home&section=work-value-loop"))
@@ -187,6 +187,42 @@ class WorkValueDemoTests(unittest.TestCase):
                 self.assertLess(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-title"'))
             else:
                 self.assertGreater(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-services"'))
+
+    def test_product_journey_routes_and_legacy_alias(self):
+        from html.parser import HTMLParser
+        from urllib.parse import urlsplit
+        from work_value_navigation import ROUTES, studio_navigation, legacy_studio_route
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.anchors = []
+            def handle_starttag(self, tag, attrs):
+                if tag == "a":
+                    self.anchors.append(dict(attrs))
+        for active in ROUTES:
+            parsed = Links()
+            parsed.feed(studio_navigation(active))
+            self.assertEqual(len(parsed.anchors), 4)
+            self.assertEqual(sum(a.get("aria-current") == "page" for a in parsed.anchors), 1)
+            for a in parsed.anchors:
+                u = urlsplit(a["href"])
+                self.assertEqual(u.netloc, "jairribeiro.com")
+                self.assertNotIn("advisory", u.query)
+                self.assertIsNotNone(_parse_portfolio_route("?" + u.query))
+        self.assertEqual(legacy_studio_route({"page":"advisory","section":"work-value-loop","source":"linkedin","token_hash":"secret"}), {"page":"work-value-loop","source":"linkedin"})
+        self.assertIsNone(legacy_studio_route({"page":"advisory"}))
+        for name in ("page_work_value_demo.py", "work_value_handbook.py"):
+            self.assertNotIn("Back to Advisory", (ROOT / "src" / name).read_text())
+
+    def test_studio_registration_retains_destination(self):
+        from urllib.parse import parse_qs, urlsplit
+        from page_reader_native import _request_email
+        with patch("page_reader_native.st.query_params", {"page":"readers","methodology":"work-value-loop"}), patch("page_reader_native.st.session_state", {}), patch("page_reader_native._request_json") as request, patch("page_reader_native._callback_origin", return_value="https://jairribeiro.com"):
+            _request_email("Test", "test@example.com", False, False)
+            url = request.call_args.args[1]
+            callback = parse_qs(urlsplit(url).query)["redirect_to"][0]
+            self.assertEqual(parse_qs(urlsplit(callback).query), {"page":["readers"],"methodology":["work-value-loop"]})
+            self.assertEqual(request.call_args.kwargs["payload"]["data"]["reader_editorial_opt_in"], False)
 
 
 if __name__ == "__main__":

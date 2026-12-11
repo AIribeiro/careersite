@@ -1,0 +1,190 @@
+"""Member-only improvement workflow backed by the existing Reader token."""
+from copy import deepcopy
+import json
+import streamlit as st
+from work_value_online import perform
+from work_value_followthrough import *
+from work_value_followthrough_pdf import decision_pdf
+
+PREFIX="wvl_follow_"
+def _attempt(fn):
+    try:return fn()
+    except (ValueError,RuntimeError,TimeoutError,OSError,KeyError,TypeError):
+        st.error("The action could not be confirmed. Reopen your saved record before retrying. No unconfirmed change is shown as saved.")
+        return None
+
+def _save(token,item,p,row):
+    saved=_attempt(lambda:save_plan(token,item,p,row))
+    if saved:
+        st.session_state[PREFIX+"notice"]="Improvement record saved."
+        st.rerun()
+
+def _text(label,value="",key=None):return st.text_input(label,value=value,max_chars=1000,key=key)
+def _area(label,value="",key=None):return st.text_area(label,value=value,max_chars=6000,key=key)
+def _select(label,options,value=None,key=None):return st.selectbox(label,options,index=options.index(value) if value in options else 0,key=key)
+def _date(label,value="",key=None):return st.text_input(label,value=value,placeholder="YYYY-MM-DD or agreed milestone",max_chars=100,key=key)
+
+def render_followthrough(token,open_view):
+    st.header("My improvement workspace")
+    st.caption("Assess · Plan · Execute · Review · Decide. Your own records, not an automated approval workflow.")
+    notice=st.session_state.pop(PREFIX+"notice",None)
+    if notice:st.success(notice)
+    result=_attempt(lambda:perform(token,{"action":"list"}))
+    if result is None:return
+    items=result["items"]
+    plans=_attempt(lambda:list_plans(token))
+    if plans is None:return
+    if not items:
+        st.info("Start a guided assessment, then save it and create your plan. Existing formal assessments also appear here.")
+        st.button("Assess my problem",type="primary",on_click=open_view,args=("Guided assessment",))
+        return
+    by_id={x["assessment_id"]:x for x in plans}
+    if st.toggle("Review my portfolio",key=PREFIX+"portfolio"):
+        st.caption("Up to 100 most recently updated assessments. Progress is self-reported; modeled financial benefits are not aggregated as cash.")
+        rows=[]
+        for x in items:
+            r=by_id.get(x["id"]);p=r["plan"] if r else None
+            tasks=p["tasks"] if p else []
+            reviews=p["reviews"] if p else []
+            rows.append({"Assessment":x["title"],"Priority":p["priority"] if p else "Not assigned","Actions":f'{sum(t["status"]=="Completed" for t in tasks)}/{len(tasks)}' if p else "No plan","Next review":reviews[-1]["next_review"] if reviews else "Not set","Plan basis":"Current" if r and r["source_revision"]==x["revision"] else "Older revision" if r else "No plan"})
+        st.dataframe(rows,hide_index=True,width="stretch")
+        st.download_button("Download portfolio (JSON)",json.dumps(rows,ensure_ascii=False,indent=2),"studio-portfolio.json","application/json",on_click="ignore")
+    labels={x["id"]:x["title"]+" · "+x["updated_at"][:10]+" · "+x["id"][:8] for x in items}
+    selected=st.session_state.pop(PREFIX+"open_id",None)
+    if selected in labels:st.session_state[PREFIX+"selection"]=selected
+    aid=st.selectbox("Choose a saved assessment",list(labels),format_func=labels.get,key=PREFIX+"selection")
+    data=_attempt(lambda:perform(token,{"action":"load","id":aid}))
+    if data is None:return
+    item,state=data["item"],data["state"]
+    row=_attempt(lambda:load_plan(token,aid))
+    # A missing read must not be interpreted as permission to overwrite.
+    if row is None:
+        if aid in by_id:
+            st.warning("The existing plan could not be reopened.")
+            return
+        st.write("Create a plan from this saved assessment. Formal evidence and decisions remain unchanged.")
+        if st.button("Create improvement plan",type="primary",key=PREFIX+"create"):
+            _save(token,item,new_plan(state),None)
+        st.button("Open full Workbench",on_click=open_view,args=("Workbench",),key=PREFIX+"formal_empty")
+        return
+    p=validate_plan(row["plan"]);c=p["context"]
+    st.subheader(item["title"])
+    st.write(c["objective"] or "Objective not established")
+    st.caption(c["depth"]+" · Plan revision "+str(row["revision"])+" · Assessment revision "+str(row["source_revision"]))
+    stale=row["source_revision"]!=item["revision"]
+    if stale:st.warning("The saved assessment has changed since this plan was created. Review and reconcile the plan before relying on its recommendations. The source revision remains recorded.")
+    st.write(c["recommendation"])
+    done=sum(t["status"]=="Completed" for t in p["tasks"])
+    st.progress(done/max(len(p["tasks"]),1),text=f"{done}/{len(p['tasks'])} actions completed (self-reported)")
+    pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
+    st.caption("Next action: "+(pending["title"] if pending else "Review recorded results and agree the next decision."))
+    section=st.radio("Continue your work",["Action plan","Evidence","Test plan","Review results","Decision documents"],horizontal=True,key=PREFIX+"section")
+    key=PREFIX+aid+"_"+str(row["revision"])+"_"
+    if section=="Action plan":
+        for task in p["tasks"]:
+            with st.expander(task["title"]+" · "+task["status"],expanded=task is pending):
+                st.caption(task["stage"]+" · Work–Value Loop")
+                st.write(task["action"])
+                with st.form(key+task["id"]):
+                    owner=_text("Accountable owner",task["owner"]);due=_date("Target date / milestone",task["due"])
+                    status=_select("Progress",STATUSES,task["status"]);evidence=_area("Completion evidence / blocker",task["evidence"])
+                    if st.form_submit_button("Save action"):
+                        if status=="Completed" and not evidence.strip():st.warning("Record completion evidence first.")
+                        else:
+                            task.update(owner=owner,due=due,status=status,evidence=evidence);_save(token,item,p,row)
+        with st.expander("Add a practical action"):
+            with st.form(key+"add_action"):
+                stage=_select("Methodological stage",STAGES);title=_text("Action title");action=_area("What will be done?");owner=_text("Accountable owner");due=_date("Target date / milestone")
+                if st.form_submit_button("Add action"):
+                    if not title.strip() or not action.strip():st.warning("Enter a title and activity.")
+                    else:
+                        p["tasks"].append(record(stage=stage,title=title,action=action,owner=owner,due=due,status=STATUSES[0],evidence=""));_save(token,item,p,row)
+        priority=_select("Portfolio priority",PRIORITIES,p["priority"],key+"priority")
+        if st.button("Save priority",key=key+"save_priority"):p["priority"]=priority;_save(token,item,p,row)
+    elif section=="Evidence":
+        st.caption("Record source references and observations, not confidential raw documents. A record is not verified evidence by itself.")
+        for e in p["evidence"]:
+            with st.container(border=True):
+                st.write(e["stage"]+" · "+e["source"]);st.write(e["observation"]);st.caption(e["date"]+" · "+e["owner"])
+        with st.form(key+"evidence"):
+            stage=_select("Methodological stage",STAGES);source=_text("Source / measurement reference");observation=_area("Observation, coverage and limitations");when=_date("Observation date",today());owner=_text("Evidence owner")
+            if st.form_submit_button("Record evidence"):
+                if not source.strip() or not observation.strip():st.warning("Record a source and observation.")
+                else:p["evidence"].append(record(stage=stage,source=source,observation=observation,date=when,owner=owner));_save(token,item,p,row)
+    elif section=="Test plan":
+        st.caption("Plan a bounded comparison. Never execute without required authorization. A reported test result cannot clear a formal safeguard.")
+        for t in p["tests"]:
+            with st.expander(t["alternative"]+" · "+t["result"]):
+                for label,k in (("Hypothesis","hypothesis"),("Comparable sample","sample"),("Acceptance criteria","threshold"),("Safeguards and recovery","safeguard")):st.write(label+": "+t[k])
+                with st.form(key+t["id"]):
+                    result=_select("Recorded test outcome",TEST_RESULTS,t["result"]);evidence=_area("Observed result and evidence",t["evidence"])
+                    if st.form_submit_button("Save test result"):
+                        if result!="Not run" and not evidence.strip():st.warning("Record evidence and limitations.")
+                        else:t.update(result=result,evidence=evidence);_save(token,item,p,row)
+        with st.form(key+"test"):
+            alt=_select("Alternative",("Current baseline","Redesign without AI","Conventional automation","AI-assisted redesign"))
+            hypothesis=_area("Proposed change / hypothesis");sample=_area("Representative sample and comparison method");threshold=_area("Acceptance criteria and quality thresholds");safeguard=_area("Required authorization, human controls, exceptions and recovery");owner=_text("Test owner")
+            if st.form_submit_button("Add test plan"):
+                if not all(v.strip() for v in (hypothesis,sample,threshold,safeguard,owner)):st.warning("Complete the test design and safeguards.")
+                else:p["tests"].append(record(alternative=alt,hypothesis=hypothesis,sample=sample,threshold=threshold,safeguard=safeguard,owner=owner,result=TEST_RESULTS[0],evidence=""));_save(token,item,p,row)
+    elif section=="Review results":
+        st.write("Suggested success measure: "+c["measure"])
+        st.caption("Compare actual observations using the same scope, unit and time basis. Capacity is not cash; record actual financial evidence separately.")
+        for m in p["measures"]:
+            result,delta=measurement(m)
+            with st.expander(m["name"]+" · "+result,expanded=True):
+                st.write("Baseline / target / actual: "+" / ".join("Unknown" if m[k] is None else str(m[k]) for k in ("baseline","target","actual"))+" "+m["unit"])
+                if delta is not None:st.write(("Signed improvement" if m["direction"]!=DIRECTIONS[2] else "Change")+": "+f"{delta:,.2f} "+m["unit"])
+                with st.form(key+m["id"]):
+                    actual=st.number_input("Actual observation",value=float(m["actual"]) if m["actual"] is not None else None);period=_text("Comparable measurement window",m["period"]);source=_area("Source and comparability notes",m["source"])
+                    if st.form_submit_button("Save actual"):
+                        if actual is not None and (not period.strip() or not source.strip()):st.warning("Record a comparable period and source.")
+                        else:m.update(actual=actual,period=period,source=source);_save(token,item,p,row)
+        with st.form(key+"measure"):
+            name=_text("Measure name");unit=_text("Unit (for example minutes, cases, SEK)");direction=_select("Improvement direction",DIRECTIONS);baseline=st.number_input("Measured baseline",value=None);target=st.number_input("Proposed target",value=None);owner=_text("Measure owner");period=_text("Baseline window");source=_area("Source and limitations")
+            if st.form_submit_button("Add success measure"):
+                if not name.strip() or not unit.strip() or (baseline is not None and (not period.strip() or not source.strip())):st.warning("Specify the measure and unit; a measured baseline requires a window and source.")
+                else:p["measures"].append(record(name=name,unit=unit,direction=direction,baseline=baseline,target=target,actual=None,period=period,source=source,owner=owner));_save(token,item,p,row)
+        st.subheader("Record the next decision")
+        for r in p["reviews"]:st.write(r["date"]+" · "+r["decision"]+" — "+r["reason"]);st.caption("Owner: "+r["owner"]+" · Next review: "+r["next_review"])
+        with st.form(key+"review"):
+            decision=_select("Next step",DECISIONS);reason=_area("Evidence, rationale and unresolved conditions");owner=_text("Accountable decision owner");due=_date("Next review")
+            if st.form_submit_button("Save review"):
+                if not all(v.strip() for v in (reason,owner,due)):st.warning("Record rationale, owner and review point.")
+                else:p["reviews"].append(record(date=today(),decision=decision,reason=reason,owner=owner,next_review=due));_save(token,item,p,row)
+    else:
+        history=_attempt(lambda:perform(token,{"action":"result_history","id":aid}))
+        formal=next((x for x in (history or {}).get("results",[]) if x["input_revision"]==item["revision"]),None)
+        st.caption("Documents use the saved plan. A formal result is included only if retained for the current assessment revision.")
+        for kind in ("Decision summary","Action and evidence plan","Test and review pack","Full improvement record"):
+            try:pdf=decision_pdf(kind,item,row,formal)
+            except Exception:
+                st.error("PDF could not be prepared. Export the structured record instead.");break
+            st.download_button("Download "+kind+" (PDF)",pdf,"studio-"+kind.lower().replace(" ","-")+".pdf","application/pdf",key=key+kind,on_click="ignore")
+        st.download_button("Export improvement record (JSON)",json.dumps({"assessment":state,"plan":row},ensure_ascii=False,indent=2),"studio-improvement.json","application/json",key=key+"json",on_click="ignore")
+        st.markdown("[Explore Executive Advisory](?page=advisory). Share a downloaded decision document only if you choose and are authorized. Requests are separate and subject to availability.")
+    st.divider()
+    st.button("Open full Workbench for formal review",on_click=open_view,args=("Workbench",),key=key+"formal")
+    st.caption("Use Save online in the Workbench to reopen this same assessment. Plan changes never change formal evidence or decision gates.")
+
+def save_guided_plan(token,d,detailed,open_view):
+    if not d.get("outcome","").strip():
+        st.warning("Choose your intended outcome first.");return
+    state=to_enterprise(d)
+    pending=st.session_state.get(PREFIX+"pending")
+    # Recover the exact saved assessment if creating its plan failed.
+    if pending and pending.get("state")==state:
+        item=pending["item"]
+    else:
+        saved=_attempt(lambda:perform(token,{"action":"save","state":state,"consent":True}))
+        if not saved:return
+        item=saved["item"]
+        st.session_state[PREFIX+"pending"]={"state":state,"item":item}
+    def finish():
+        return load_plan(token,item["id"]) or save_plan(token,item,new_plan(state,d,include_estimates=detailed))
+    row=_attempt(finish)
+    if row:
+        st.session_state.pop(PREFIX+"pending",None)
+        st.session_state[PREFIX+"open_id"]=item["id"]
+        st.session_state[PREFIX+"notice"]="Assessment and improvement plan saved."
+        open_view("My improvements");st.rerun()

@@ -218,7 +218,7 @@ def _logout_member_session(session: dict) -> bool:
     # using this WebSocket. Do not touch owner/CMS sessions or public analytics.
     for key in list(st.session_state):
         if isinstance(key, str) and key.startswith(
-            ("reader_", "advisory_", "rollout_", "scorecard_", "wvl_online_", "wvl_member_", "wvl_progress_")
+            ("reader_", "advisory_", "rollout_", "scorecard_", "wvl_online_", "wvl_member_", "wvl_progress_", "wvl_follow_")
         ):
             st.session_state.pop(key, None)
     for key in ("view", "request", "pdf", "access", "signin"):

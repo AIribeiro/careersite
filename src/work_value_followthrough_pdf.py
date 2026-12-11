@@ -1,0 +1,50 @@
+"""A4 decision documents built from saved records, not simulated approvals."""
+from io import BytesIO
+from html import escape
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
+from reportlab.lib.enums import TA_LEFT
+from work_value_followthrough import measurement,NOTICE
+
+def decision_pdf(kind,item,row,formal=None):
+    p=row["plan"];c=p["context"];b=BytesIO();styles=getSampleStyleSheet()
+    styles["Title"].textColor=colors.HexColor("#173149");styles["Heading2"].textColor=colors.HexColor("#173149")
+    styles.add(ParagraphStyle(name="Note",fontName="Helvetica",fontSize=9,leading=13,textColor=colors.HexColor("#536779"),spaceAfter=8))
+    def para(text,style="BodyText"):
+        return Paragraph(escape(str(text)).replace("\n","<br/>"),styles[style])
+    story=[para("AI DECISION STUDIO  /  WORK–VALUE LOOP","Note"),para(kind,"Title"),para(item["title"],"Heading2"),para("Assessment revision "+str(item["revision"])+" · Plan source revision "+str(row["source_revision"])+" · Plan revision "+str(row["revision"]),"Note"),para(NOTICE,"Note")]
+    if row["source_revision"]!=item["revision"]:story.append(para("CAUTION: plan based on an older assessment revision.","Heading2"))
+    def heading(t):story.append(para(t,"Heading2"))
+    def line(t):story.append(para(t));story.append(Spacer(1,5))
+    heading("Objective and recommendation")
+    for k in ("objective","recommendation","basis","measure","decision"):line(k.capitalize()+": "+(c[k] or "Not established"))
+    if c["estimates"]:
+        heading("Modeled estimates — not actual benefits")
+        for k,v in c["estimates"].items():line(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.2f}"))
+    if formal:
+        heading("Retained formal recommendation")
+        o=formal["outcome"];line(str(o.get("decision","Unknown"))+" · Engine "+str(formal["engine_version"])+" · Assessment revision "+str(formal["input_revision"]));line("Formal result is advisory, not authorization.")
+    if kind in ("Action and evidence plan","Full improvement record","Decision summary"):
+        heading("Action plan")
+        for t in p["tasks"]:line(t["stage"]+" | "+t["title"]+" | "+t["status"]);line(t["action"]);line("Owner: "+t["owner"]+" | Due: "+(t["due"] or "Not set")+" | Evidence: "+(t["evidence"] or "Not recorded"))
+    if kind in ("Action and evidence plan","Full improvement record"):
+        heading("Evidence register")
+        for e in p["evidence"]:line(e["stage"]+" | "+e["source"]+" | "+e["date"]+" | "+e["owner"]+" | "+e["observation"])
+        if not p["evidence"]:line("No observations recorded.")
+    if kind in ("Test and review pack","Full improvement record"):
+        heading("Comparative test plans")
+        for t in p["tests"]:
+            for k,v in t.items():
+                if k!="id":line(k.capitalize()+": "+v)
+        if not p["tests"]:line("No tests recorded.")
+    heading("Actual measures and review")
+    for m in p["measures"]:
+        line(m["name"]+" ("+m["unit"]+") — "+measurement(m)[0]);line("Baseline / target / actual: "+" / ".join("Unknown" if m[k] is None else str(m[k]) for k in ("baseline","target","actual")));line("Window: "+m["period"]+" | Source: "+m["source"]+" | Owner: "+m["owner"])
+    for r in p["reviews"]:line(r["date"]+" | "+r["decision"]+" | "+r["reason"]+" | Owner: "+r["owner"]+" | Next review: "+r["next_review"])
+    if not p["measures"] and not p["reviews"]:line("Actual outcomes and next review not yet recorded.")
+    def footer(canvas,doc):
+        canvas.setStrokeColor(colors.HexColor("#a36b48"));canvas.line(42,40,A4[0]-42,40);canvas.setFont("Helvetica",8);canvas.setFillColor(colors.HexColor("#536779"));canvas.drawString(42,27,"Jair Ribeiro | AI Decision Studio | Private working document");canvas.drawRightString(A4[0]-42,27,str(doc.page))
+    SimpleDocTemplate(b,pagesize=A4,leftMargin=42,rightMargin=42,topMargin=42,bottomMargin=54).build(story,onFirstPage=footer,onLaterPages=footer)
+    return b.getvalue()

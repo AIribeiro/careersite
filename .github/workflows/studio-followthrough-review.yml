@@ -1,0 +1,20 @@
+name: Decision Studio follow-through review
+on:
+  push:
+    branches:
+      - review/studio-continuous-improvement
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q src/page_work_value_followthrough.py src/work_value_followthrough.py src/work_value_followthrough_pdf.py
+      - run: PYTHONPATH=src python -m unittest -v tests.test_work_value_followthrough tests.test_work_value_progressive tests.test_work_value_member tests.test_work_value_demo tests.test_work_value_handbook

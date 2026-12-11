@@ -17,7 +17,7 @@ def open_progress(example=None):
     reset_progress(example)
     st.query_params.from_dict({"page":"work-value-demo","view":"assess"})
 
-def render_progressive(*, member=False, on_enterprise=None):
+def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
     st.html("""<style>.st-key-wvl_progress_panel{max-width:980px;margin:auto;color:#173149}.st-key-wvl_progress_panel button{min-height:44px}.st-key-wvl_progress_panel [data-testid="stNumberInput"] input{font-size:16px!important}.wvl-progress-head{background:#132d43;color:#fff;padding:22px;border-bottom:3px solid #b17b58}.wvl-progress-head h2{color:#fff!important;font:500 32px/1.2 Georgia,serif}.wvl-progress-head p{color:#e1ebf2!important}</style>""")
     with st.container(key="wvl_progress_panel"):
         st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
@@ -128,12 +128,22 @@ def render_progressive(*, member=False, on_enterprise=None):
             st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
             seed=to_enterprise(d)
             st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
+            if member and on_plan and d["outcome"].strip():
+                st.subheader("Turn your assessment into an improvement plan")
+                st.write("Save your assessment, organize actions, record evidence and test results, and review actual outcomes in your private workspace.")
+                consent=st.checkbox("I understand my assessment and plan will be stored in my Reader account and I am authorized to save this information.",key=KEY+"plan_consent")
+                if st.button("Save assessment and create improvement plan",type="primary",disabled=not consent,key=KEY+"create_plan"):
+                    on_plan(d,detailed)
             if member and on_enterprise:
                 st.caption("This starts a new unsaved full Workbench draft. Save or export any previous unsaved Workbench first.")
                 if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):
                     on_enterprise(seed)
                     st.rerun()
             else:
+                if not member and d["outcome"].strip():
+                    st.markdown("### Turn your assessment into a working improvement plan")
+                    st.write("Create a free Reader workspace to save your assessment, track actions, collect evidence, compare actual results and download decision documents. Export your draft before signing in if you need to preserve it.")
+                    st.link_button("Open my free workspace","?page=readers&methodology=work-value-loop",type="primary")
                 st.caption("To continue after registering or on another device, export the draft and import it in the full Workbench. If the same app session survives sign-in, your guided draft may still be available. All unverified evidence remains unresolved.")
         if not member:
             st.markdown("[Open the full Workbench](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")

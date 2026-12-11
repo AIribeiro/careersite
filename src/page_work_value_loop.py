@@ -248,7 +248,7 @@ def work_value_loop() -> str:
 <section class="wvl-section white" data-analytics-section="wvl-product-offer"><div class="container"><div class="wvl-registration">
 <h2>Apply the methodology to your own work</h2>
 <div class="wvl-prose"><p>You can start a guided assessment without an account. When you need the full instruments, formal decision review or online saving, continue in the Executive Workbench.</p>
-<p>A free Reader account provides access to the Executive Workbench, Decision Engine, workshop materials and downloadable resources. You can conduct an assessment independently or with your team, save your work if you choose, and revisit your conclusions as new information becomes available.</p>
+<p>A free Reader account gives you a private place to continue your assessment. Create an improvement plan, track actions and evidence, design comparative tests, record actual outcomes, review your assessment portfolio and download decision documents. Use the full Workbench when your decision requires formal evidence and review.</p>
 <p>There is no payment or separate subscription required.</p></div>
 <div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Access the Executive Workbench</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
 <p class="wvl-micro">Online saving is optional. Advisory is separate; membership does not guarantee a personal session.</p>

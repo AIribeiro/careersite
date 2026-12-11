@@ -13,7 +13,7 @@ from methodology_reader_access import ASSETS, load_resource
 from work_value_handbook import download_handbook_pdf
 
 VIEW_KEY = "wvl_member_view"
-VIEWS = ("Overview", "Guided assessment", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
+VIEWS = ("Overview", "Guided assessment", "My improvements", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
 METHOD = "work-value-loop"
 
 
@@ -160,7 +160,7 @@ def render_workspace(session: dict, user: dict):
     previous=st.session_state.get("wvl_progress_member_identity")
     if previous and previous!=str(user["id"]):
         for key in list(st.session_state):
-            if str(key).startswith("wvl_progress_"):
+            if str(key).startswith(("wvl_progress_","wvl_follow_")):
                 del st.session_state[key]
     st.session_state["wvl_progress_member_identity"]=str(user["id"])
     # The canonical Reader shell already supplies the product header and footer.
@@ -172,6 +172,8 @@ def render_workspace(session: dict, user: dict):
         view = st.radio("Workspace sections", VIEWS, horizontal=True, key=VIEW_KEY)
         if view == "Overview":
             st.markdown("### Start with your decision")
+            st.button("My assessments, plans and results",key="wvl_open_improvements",type="primary",width="stretch",on_click=_open,args=("My improvements",))
+            st.caption("Reopen saved work, track actions, record evidence, compare actual outcomes and download decision documents.")
             st.button("Start guided assessment", key="wvl_open_guided", type="primary", width="stretch", on_click=_open, args=("Guided assessment",))
             st.caption("Start simply. Move to the complete Workbench for formal assessment or open existing saved work there.")
             st.info("Start a guided assessment for your own problem, or explore a completed enterprise case. The fictional rental case demonstrates the full instruments and why an AI release can be held.")
@@ -191,7 +193,11 @@ def render_workspace(session: dict, user: dict):
                 # Explicit personal draft transfer, never an approved or saved revision.
                 st.session_state["wvl_progress_enterprise_seed"] = {"user":str(user["id"]),"state":seed}
                 _open("Assessment")
-            render_progressive(member=True,on_enterprise=handoff)
+            from page_work_value_followthrough import save_guided_plan
+            render_progressive(member=True,on_enterprise=handoff,on_plan=lambda d,detailed:save_guided_plan(token,d,detailed,_open))
+        elif view == "My improvements":
+            from page_work_value_followthrough import render_followthrough
+            render_followthrough(token,_open)
         elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):

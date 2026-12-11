@@ -172,12 +172,13 @@ def render_followthrough(token,open_view,open_saved):
         formal=next((x for x in (history or {}).get("results",[]) if x["input_revision"]==item["revision"]),None)
         st.caption("Documents use the saved plan. A formal result is included only if retained for the current assessment revision.")
         kinds=["Decision summary","Action and evidence plan"]+(["Business case","Test and review pack"] if advanced else [])+["Full improvement record","Advisory discussion brief"]
-        for kind in kinds:
-            try:pdf=decision_pdf(kind,item,row,formal)
-            except Exception:
-                st.error("PDF could not be prepared. Export the structured record instead.");break
-            st.download_button("Download "+kind+" (PDF)",pdf,"studio-"+kind.lower().replace(" ","-")+".pdf","application/pdf",key=key+kind,on_click="ignore")
-        st.download_button("Export improvement record (JSON)",json.dumps({"assessment":state,"plan":row},ensure_ascii=False,indent=2),"studio-improvement.json","application/json",key=key+"json",on_click="ignore")
+        with st.container(key="wvl_follow_documents",border=True):
+            for kind in kinds:
+                try:pdf=decision_pdf(kind,item,row,formal,state=state)
+                except Exception:
+                    st.error("PDF could not be prepared. Export the structured record instead.");break
+                st.download_button("Download "+kind+" (PDF)",pdf,"studio-"+kind.lower().replace(" ","-")+".pdf","application/pdf",key=key+kind,on_click="ignore")
+            st.download_button("Export improvement record (JSON)",json.dumps({"assessment":state,"plan":row},ensure_ascii=False,indent=2),"studio-improvement.json","application/json",key=key+"json",on_click="ignore")
         st.markdown("[Explore Executive Advisory](?page=advisory). Share a downloaded decision document only if you choose and are authorized. Requests are separate and subject to availability.")
     st.divider()
     st.button("Open this saved assessment for formal review",on_click=open_saved,args=(aid,),key=key+"formal")

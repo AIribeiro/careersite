@@ -77,13 +77,7 @@ with sync_playwright() as pw:
     page.get_by_text("Decision documents",exact=True).click()
     first=page.get_by_role("button",name="Download Decision summary (PDF)",exact=True)
     first.wait_for(timeout=30000)
-    last=page.get_by_role("button",name="Download Advisory discussion brief (PDF)",exact=True)
-    first.scroll_into_view_if_needed(); page.wait_for_timeout(500)
-    a=first.bounding_box(); b=last.bounding_box()
-    if not(a and b):raise ValueError("Missing document controls")
-    x=max(0,a["x"]-12);y=max(0,a["y"]-12);w=min(1440-x,max(a["width"],b["width"])+24);h=min(1500-y,b["y"]+b["height"]-y+12)
-    sheet("improvement_docs","Decision documents","Actual download controls for the saved fictional improvement record. PDFs use reported information and never authorize release.",page.screenshot(clip={"x":x,"y":y,"width":w,"height":h},animations="disabled"))
-    manifest["images"]["improvement_docs"]["context"]="member improvement workspace (isolated synthetic fixture)"
+    capture("improvement_docs","Decision documents","Actual download controls for the saved fictional improvement record. PDFs use reported information and never authorize release.",page.locator(".st-key-wvl_follow_documents"))
     with page.expect_download() as download:
         first.click()
     download.value.save_as(OUT/"Example_Decision_Summary.pdf")

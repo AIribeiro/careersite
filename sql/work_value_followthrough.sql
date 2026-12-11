@@ -9,8 +9,9 @@ create table public.portfolio_work_value_plans (
 create index wvl_plans_owner on public.portfolio_work_value_plans(user_id);
 alter table public.portfolio_work_value_plans enable row level security;
 revoke all on public.portfolio_work_value_plans from public,anon,authenticated;
-grant select,insert,delete on public.portfolio_work_value_plans to authenticated;
-grant update(plan,source_revision) on public.portfolio_work_value_plans to authenticated;
+grant select,delete on public.portfolio_work_value_plans to authenticated;
+grant insert(assessment_id,source_revision,plan) on public.portfolio_work_value_plans to authenticated;
+grant update(plan) on public.portfolio_work_value_plans to authenticated;
 create policy wvl_plan_own on public.portfolio_work_value_plans for all to authenticated
 using (user_id=(select auth.uid()) and (select portfolio_reader_private.can_read_methodology()) and exists(select 1 from public.portfolio_work_value_assessments a where a.id=assessment_id and a.user_id=(select auth.uid())))
 with check (user_id=(select auth.uid()) and (select portfolio_reader_private.can_read_methodology()) and exists(select 1 from public.portfolio_work_value_assessments a where a.id=assessment_id and a.user_id=(select auth.uid()) and a.revision>=source_revision));

@@ -8,7 +8,7 @@ from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
 from reportlab.lib.enums import TA_LEFT
 from work_value_followthrough import measurement,NOTICE
 
-def decision_pdf(kind,item,row,formal=None):
+def decision_pdf(kind,item,row,formal=None,*,state=None):
     p=row["plan"];c=p["context"];b=BytesIO();styles=getSampleStyleSheet()
     styles["Title"].textColor=colors.HexColor("#173149");styles["Heading2"].textColor=colors.HexColor("#173149")
     styles.add(ParagraphStyle(name="Note",fontName="Helvetica",fontSize=9,leading=13,textColor=colors.HexColor("#536779"),spaceAfter=8))
@@ -23,6 +23,13 @@ def decision_pdf(kind,item,row,formal=None):
     if c["estimates"]:
         heading("Modeled estimates — not actual benefits")
         for k,v in c["estimates"].items():line(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.2f}"))
+    if kind=="Business case" and state is not None:
+        heading("Recorded financial and operational assumptions")
+        for k,v in state["calc"].items():line(k.capitalize()+": "+("Not established" if v=="" else str(v)))
+        heading("Recorded operating alternatives and controls")
+        for k,v in state["gates"][2]["fields"].items():
+            if v:line(k+": "+v)
+        line("Assumptions are self-reported. Compare the same eligible workload; verify realized benefits with Finance.")
     if kind=="Advisory discussion brief":
         heading("Questions for independent review");line("What remains uncertain in the comparison? Which assumptions and safeguards require independent evidence? What is the next authorized commitment?")
     if formal:

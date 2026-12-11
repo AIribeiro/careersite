@@ -28,7 +28,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
   max-width:980px!important;margin:24px auto 36px!important;min-width:0!important;
   color:#182c41;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
-.st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result,.st-key-wvl_progress_join_card,.st-key-wvl_progress_example_join,.st-key-wvl_progress_member_next) {
+.st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result,.st-key-wvl_progress_join_card,.st-key-wvl_progress_example_join_card,.st-key-wvl_progress_member_next) {
   box-sizing:border-box;min-width:0;padding:clamp(16px,2.4vw,28px)!important;
 }
 .st-key-wvl_progress_panel :is(h1,h2,h3,h4,h5,h6) {
@@ -55,7 +55,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
 }
 @media(max-width:480px) {
   .st-key-wvl_progress_panel {width:calc(100% - 32px)!important}
-  .st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result,.st-key-wvl_progress_join_card,.st-key-wvl_progress_example_join,.st-key-wvl_progress_member_next) {padding:16px!important}
+  .st-key-wvl_progress_panel :is(.st-key-wvl_progress_decision,.st-key-wvl_progress_comparison,.st-key-wvl_progress_result,.st-key-wvl_progress_join_card,.st-key-wvl_progress_example_join_card,.st-key-wvl_progress_member_next) {padding:16px!important}
 }
 </style>""")
     from work_value_registration import ready,preview,begin_join,mark,PREFIX as JOIN_PREFIX
@@ -188,13 +188,15 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     st.write("**Your plan preview**")
                     for task in plan["tasks"]:
                         st.write("**"+task["title"]+"** — "+task["owner"])
+                    st.write("**Start here:** "+plan["tasks"][0]["action"])
+                    st.caption("Success measure: "+plan["context"]["measure"])
                     st.caption("Your plan carries forward your objective, proposed actions, measures and unresolved conditions. Set owners and milestones after saving.")
                 st.write("Save your work, track actions and evidence, compare actual outcomes and prepare decision documents. Use formal review only when needed.")
                 st.button("Create my free workspace and continue",type="primary",width="stretch",key=KEY+"join",on_click=begin_join,args=(d,detailed))
                 st.button("I already have an account — continue",width="stretch",key=KEY+"join_existing",on_click=begin_join,args=(d,detailed),kwargs={"returning":True})
                 st.caption("Free access · Email verification · No payment details. Temporary transfer is optional; permanent saving is separate.")
         elif not member and d["example"]:
-            with st.container(border=True,key="wvl_progress_example_join"):
+            with st.container(border=True,key="wvl_progress_example_join_card"):
                 st.subheader("Apply this approach to your own work")
                 st.write("The example is fictional. Start your own assessment, or open a free workspace to create an improvement plan, collect evidence and track outcomes.")
                 st.button("Start my own business assessment",key=KEY+"example_own",type="primary",on_click=reset_progress)
@@ -224,6 +226,6 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     on_enterprise(seed)
                     st.rerun()
         if not member:
-            st.markdown("[Open the full Workbench](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
+            st.markdown("[Create or open my free workspace](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
         elif depth==ENTERPRISE:
             st.caption("Formal review uses the existing five instruments, evidence gates and decision engine. This screen never clears them.")

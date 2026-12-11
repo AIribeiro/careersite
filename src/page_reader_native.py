@@ -388,6 +388,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
     studio = (st.query_params.get("page") == "readers" and st.query_params.get("methodology") == "work-value-loop")
     if studio:
         from work_value_registration import PREFIX as JOIN_PREFIX, stage_for_email, bind_local_email, mark
+        mark("join_viewed")
         st.html("""<div class="reader-join-heading"><span class="reader-join-eyebrow">AI DECISION STUDIO · YOUR WORKSPACE</span>
         <h2>Continue working on your business problem.</h2>
         <p>Create a free private workspace to save assessments and improvement plans, organize actions, record evidence and test results, review actual outcomes and download decision documents. Open the full Workbench when your decision requires formal review.</p></div>""")

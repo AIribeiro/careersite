@@ -93,7 +93,7 @@ def render_followthrough(token,open_view,open_saved):
     st.progress(done/max(len(p["tasks"]),1),text=f"{done}/{len(p['tasks'])} actions completed (self-reported)")
     pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
     if pending:
-        with st.container(border=True):
+        with st.container(border=True,key="wvl_follow_first_action"):
             st.caption("YOUR NEXT ACTION")
             st.subheader(pending["title"])
             st.write(pending["action"])

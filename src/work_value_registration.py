@@ -13,7 +13,7 @@ from work_value_progressive import QUICK, recommended_depth, to_enterprise
 PREFIX="wvl_progress_join_"
 JOURNEY="wvl_progress_journey"
 STAGES=("visit","assessment_started","assessment_completed","example_explored",
-        "join_clicked","registration_email_sent","signin_email_sent","access_verified",
+        "join_clicked","join_viewed","registration_email_sent","signin_email_sent","access_verified",
         "draft_resumed","plan_saved","first_action_saved","return_to_plan","progress_saved")
 LOG=logging.getLogger(__name__)
 
@@ -39,7 +39,9 @@ def mark(stage,ident=None):
     from streamlit.runtime.scriptrunner import get_script_run_ctx
     ctx=get_script_run_ctx(suppress_warning=True)
     if ctx is None or ctx.session_id=="test session id":return
-    if st.query_params.get("source")=="application" and st.query_params.get("role")=="test":return
+    if st.query_params.get("source")=="application" and st.query_params.get("role")=="test":
+        st.session_state[PREFIX+"test_traffic"]=True
+    if st.session_state.get(PREFIX+"test_traffic"):return
     ident=str(uuid.UUID(str(ident or journey())))
     seen=st.session_state.setdefault(PREFIX+"events",set())
     key=(ident,stage)
@@ -55,6 +57,7 @@ def mark(stage,ident=None):
 def begin_join(d=None,detailed=False,*,returning=False):
     st.session_state.pop(PREFIX+"resumed",None)
     st.session_state.pop(PREFIX+"pending",None)
+    st.session_state.pop(PREFIX+"lookup_failed",None)
     st.session_state.pop(PREFIX+"staged",None)
     if d is not None:
         try:p=validate_transfer(d,detailed)
@@ -115,6 +118,8 @@ def resume_panel(token,user):
     email=str(user.get("email") or "").strip().lower()
     if local and local.get("email") and local["email"]!=email:
         st.session_state.pop(PREFIX+"local",None)
+        from page_work_value_progressive import reset_progress
+        reset_progress()
         local=None
     if local and ready(local.get("draft")):
         st.info("Your assessment is ready to continue. Review it before saving your improvement plan.")
@@ -130,13 +135,16 @@ def resume_panel(token,user):
             st.session_state[PREFIX+"pending"]=rows if isinstance(rows,list) else []
         except (RuntimeError,ValueError,TimeoutError,OSError):
             st.session_state[PREFIX+"pending"]=[]
-            st.caption("Temporary draft lookup was unavailable. You can still use the workspace.")
-            if st.button("Retry draft lookup",key=PREFIX+"retry"):
-                st.session_state.pop(PREFIX+"pending",None);st.rerun()
+            st.session_state[PREFIX+"lookup_failed"]=True
+    if st.session_state.get(PREFIX+"lookup_failed"):
+        st.caption("Temporary draft lookup was unavailable. You can still use the workspace.")
+        if st.button("Retry draft lookup",key=PREFIX+"retry"):
+            st.session_state.pop(PREFIX+"lookup_failed",None)
+            st.session_state.pop(PREFIX+"pending",None);st.rerun()
     rows=st.session_state[PREFIX+"pending"]
     if rows:
         st.subheader("Continue the assessment you started")
-        st.caption("Temporary drafts are available only to your verified email account and expire after 24 hours. Review your selection; nothing is saved to your account until you confirm.")
+        st.caption("Temporary drafts are available only to your verified email account and expire after 24 hours. Resume only a draft you recognize; discard others. Nothing is saved to your account until you confirm.")
         for row in rows:
             ident=str(row.get("journey",""))
             with st.container(border=True):

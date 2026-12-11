@@ -35,6 +35,8 @@ begin
  perform pg_advisory_xact_lock(48622031);
  delete from studio_handoff_private.pending where expires_at<=now();
  if exists(select 1 from studio_handoff_private.pending where email_hash=h and journey=p_journey) then
+    update studio_handoff_private.pending set draft=p_draft,detailed=p_detailed,flow=p_flow
+    where email_hash=h and journey=p_journey;
     return true;
  end if;
  if (select count(*) from studio_handoff_private.pending)>=128

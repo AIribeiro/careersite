@@ -1438,6 +1438,12 @@ def _safe_share_footer(article: CmsArticle) -> str:
 
 
 def render_cms_article(article: CmsArticle) -> str:
+    """Apply the shared editorial footer to all CMS reading experiences."""
+    from editorial_newsletter_footer import append_newsletter_footer
+    return append_newsletter_footer(_render_cms_article(article))
+
+
+def _render_cms_article(article: CmsArticle) -> str:
     from thinking_weekly_brief import is_weekly_brief, render_weekly_brief_article
     if is_weekly_brief(article):
         from weekly_ai_reader_access import weekly_ai_is_premium

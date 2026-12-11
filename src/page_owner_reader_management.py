@@ -720,7 +720,8 @@ def _mailing_workspace(
     profiles: list[dict], controls: dict[str, dict],
 ) -> None:
     from reader_membership import NEWSLETTER_CONSENT_VERSION
-    st.subheader("Thinking newsletter & editorial mailing list")
+    st.subheader("Internal editorial mailing list")
+    st.markdown("**Thinking newsletter**")
     eligible = _effective_mailing(profiles, controls)
     newsletter = [p for p in eligible if p.get("consent_notice_version") == NEWSLETTER_CONSENT_VERSION]
     a, b = st.columns(2)

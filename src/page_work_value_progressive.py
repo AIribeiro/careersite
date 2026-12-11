@@ -21,6 +21,7 @@ def render_progressive(*, member=False, on_enterprise=None):
     with st.container(key="wvl_progress_panel"):
         st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
         st.caption("Use fictional or de-identified information. Preliminary guidance is calculated in this app session; nothing is saved online unless you explicitly save in the verified workspace.")
+        st.caption("Loading a learning example or starting over replaces this temporary guided draft. Export your work first if you need it.")
         cols=st.columns(3)
         for col,label,example in zip(cols,("Try weekly reporting","Try invoice reconciliation","Start my own assessment"),("report","invoice",None)):
             with col:
@@ -70,7 +71,9 @@ def render_progressive(*, member=False, on_enterprise=None):
         st.session_state[DRAFT]=deepcopy(d)
         r=preliminary(d)
         with summary:
-            st.caption("PRELIMINARY GUIDANCE · NOT AN APPROVAL")
+            st.caption(r["depth"].upper()+" · PRELIMINARY GUIDANCE · NOT AN APPROVAL")
+            if d["project"].strip():
+                st.write(d["project"])
             st.subheader(r["title"])
             for i,(owner,action) in enumerate(r["actions"],1):
                 st.markdown(f"**{i}. {action}**")
@@ -83,7 +86,6 @@ def render_progressive(*, member=False, on_enterprise=None):
                     st.write(label+": "+("Not established" if v is None else f"{v:,.1f}"))
             st.caption(r["scope"])
         if d["project"].strip() and not d["example"]:
-            report={"assessment_depth":r["depth"],"problem":d["project"],"outcome":d["outcome"],"recommendation":r["title"],"next_actions":r["actions"],"economics":r["estimate"],"limitations":r["scope"]}
             lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
             for k,v in r["estimate"].items():
                 lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
@@ -91,6 +93,7 @@ def render_progressive(*, member=False, on_enterprise=None):
             seed=to_enterprise(d)
             st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"draft",on_click="ignore")
             if member and on_enterprise:
+                st.caption("This starts a new unsaved full Workbench draft. Save or export any previous unsaved Workbench first.")
                 if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):
                     on_enterprise(seed)
                     st.rerun()

@@ -1,0 +1,50 @@
+name: Progressive Decision Studio release review
+on:
+  push:
+    branches:
+      - review/progressive-decision-studio-20261211
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install chromium
+      - name: Validate progressive calculations and conservative escalation
+        env:
+          PYTHONPATH: src
+        run: python -m unittest -v tests.test_work_value_progressive
+      - name: Capture actual guided views and generate the illustrated PDF
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m streamlit run review/progressive_capture_app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > /tmp/studio.log 2>&1 &
+          for i in $(seq 1 50); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && break
+            sleep 1
+          done
+          python review/capture_progressive.py
+      - name: Verify unchanged enterprise case and updated shared handbook
+        env:
+          PYTHONPATH: src
+        run: python -m unittest -v tests.test_work_value_handbook tests.test_work_value_member tests.test_work_value_demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Decision-Studio-v2-Illustrated-Handbook-and-captures
+          path: handbook-review/
+          retention-days: 7
+      - name: Store verified release assets on review branch
+        run: |
+          git config user.name "Decision Studio release review"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/studio_handbook/quick.webp assets/studio_handbook/business.webp assets/studio_handbook/handbook-v2.0.pdf assets/studio_handbook/manifest.json assets/studio_handbook/pdf_manifest.json
+          git commit -m "Verified guided screenshots and illustrated handbook 2.0 [skip ci]"
+          git push origin HEAD:review/progressive-decision-studio-20261211

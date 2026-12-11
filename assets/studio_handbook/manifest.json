@@ -1,205 +1,331 @@
 {
   "schema_version": 1,
   "case_version": "rental-turnaround-2026-12-10-v1",
-  "source_commit": "3a490f295e46b72b57387bd01a9853c0c342be3d",
-  "capture": "Actual local Streamlit browser captures; original rental case and fictional guided assessment examples; A4 source sheets",
+  "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+  "capture": "Actual local Streamlit and protected member renderer captures; original fictional examples; A4 source sheets",
   "images": {
     "overview": {
       "file": "overview.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "d79b774d7b40104d73a33154085d868162b921cf807e34718350fd626d95c165",
+      "sha256": "1c6b84b29ffc800dc2426cc5158544c0e1c9c70c4f9fa8a5c3ad8a916a3deeeb",
       "title": "Case overview",
       "caption": "The boundary, baseline and three alternatives are the starting point. The 34, 24 and 18 minutes measure coordination effort, not total elapsed vehicle turnaround time.",
       "capture_pixels": [
         2320,
-        1368
-      ]
+        1322
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "experiments": {
       "file": "experiments.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "6cb7c03fb46e635bae94352ab9f355e9352d71a1e0c84862c0fbe7693c2d0646",
+      "sha256": "4aa4f55534ae4cdf2385f4a7606290dcaca87188a087cef28c53035c07f487ff",
       "title": "Explore the four experiments",
       "caption": "Restore Original example after changing assumptions. The public preview is a bounded simulation; the original HOLD remains justified by assurance and economics.",
       "capture_pixels": [
         2320,
         630
-      ]
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "frame": {
       "file": "frame.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "6d732644b732fedbcf6fdefbfc6c07a0254985dd412908bd5b712a157a5ed4b8",
+      "sha256": "6e96e2678707c36fcc6d932d5caa55529da6065d701ad808e15cf48481914ba8",
       "title": "01 · Frame the outcome",
       "caption": "The Business Value Contract defines the process boundary, customer outcome, ownership, baseline and guardrails before the next commitment.",
       "capture_pixels": [
         2320,
-        1724
-      ]
+        1726
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "diagnose": {
       "file": "diagnose.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "0797c3f630650502e5042ddaa05b535411e83fd840a6be61782d7c1b6f0d8f1a",
+      "sha256": "25939359bcbb094483f2302dbec1c9ab5293aca96b4ecbfa26b19cfaa4834e08",
       "title": "02 · Diagnose the system",
       "caption": "The Process Evidence Map records the fictional workflow evidence, observed sources of rework and control obligations.",
       "capture_pixels": [
         2320,
-        1890
-      ]
+        1892
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "reconstruct": {
       "file": "reconstruct.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "bf9dd204bdcf31b4ae2633944147853e6dd7c2dd585032962f30f1b4ac3ee5ba",
+      "sha256": "45c553ca8565154184e63e6f179fe664e87e6069dea6fd5c2521c20f9fcdd243",
       "title": "03 · Reconstruct the work",
       "caption": "The Future-State Work Architecture records credible alternatives, authority and the proposed allocation of work.",
       "capture_pixels": [
         2320,
         1904
-      ]
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "prove": {
       "file": "prove.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "86c73be8ac12c4135557d0c2af2712d9c44518dd6c64eb5158e4d550f91cbec9",
+      "sha256": "7ced35d6e9c68728d2b565758cfce6a4b2207cbea2c8217777914bf420fc124c",
       "title": "04 · Prove the operation",
       "caption": "The recorded original assurance evidence is adverse: 95% against 98% overall, 90% against 95% for the relevant cohort, three unowned exceptions and one critical missed escalation.",
       "capture_pixels": [
         2320,
-        1734
-      ]
+        1736
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "realize": {
       "file": "realize.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "d1f342898baca8cfe8bcd89a8865b596bf862b31cb0230423962eed98a790f02",
+      "sha256": "d6ba69bf8d400af8f81ac012af1851d246a215aee03135436836e420b89b332e",
       "title": "05 · Realize the value",
       "caption": "The ledger distinguishes modeled capacity, economic capture, recurring costs and the unresolved Finance verification.",
       "capture_pixels": [
         2320,
         1850
-      ]
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "gates": {
       "file": "gates.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "ec01438ebe462591a552cc35ec5d837d197b30814a2d285554e21eaa84c09a55",
+      "sha256": "dea8fa7c66eec46fce1162c19308dffaac8d4d3a70beba2b82d483a56cf69c2c",
       "title": "Evidence gates",
       "caption": "The five recorded stage decisions are separate from the overall recommendation. Proceed on an earlier stage is not authorization to release AI.",
       "capture_pixels": [
         2320,
-        686
-      ]
+        684
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "allocation": {
       "file": "allocation.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "1e1636edf95b5483e630d40f993d404cebbb6dae3a72b92d1f37b8334284a724",
+      "sha256": "9ae6836d8c728dbb8929b3fb665ff68392fd135487e7c0f58d1911433cc8e2e7",
       "title": "Work allocation",
       "caption": "The original allocation retains qualified human approval and defect escalation, while using rules and AI assistance selectively. Execution modes are choices, not a maturity ladder.",
       "capture_pixels": [
         2320,
-        3730
-      ]
+        3728
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "finance": {
       "file": "finance.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "4f140d7ebf9d1433479013e03e3cf793de58cc5a6fc546467d7ef988868b2a98",
+      "sha256": "d9d3eba25a2f903ca3b3e0e985bdc92b25e77a039869f33aa76da62fbd6c83a5",
       "title": "Value model",
       "caption": "The original comparison releases 300 hours from redesign and 180 additional hours from AI. At 40% capture, incremental AI monthly net is −8,880 SEK. Capacity is not cash saved.",
       "capture_pixels": [
         2320,
-        1888
-      ]
+        1886
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "assurance": {
       "file": "assurance.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "27170038fc6656287334c591119d8b5956110403c4b23714d5083a948354b2e9",
+      "sha256": "7764cbba780020b95ded4ad4b55c641d9d35fd8617001de0496337b90f8d9267",
       "title": "Operational assurance",
       "caption": "The public inputs reproduce the original 95% / 98% and 90% / 95% quality comparisons, three unresolved exceptions and one critical missed event. These are hypothetical controls, not approvals.",
       "capture_pixels": [
         2320,
         1008
-      ]
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "workshop": {
       "file": "workshop.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "77f75af3d956b8d084b97c3e0d17688073c5d61a098650aaf54d592cdf54f20c",
+      "sha256": "e0f43bd8e4b0930c25bcf05ea45a46faac7c535443a7b8a8f3f15f2f297eb766",
       "title": "Executive workshop",
       "caption": "The fictional workshop records the accountable HOLD decision, named roles, next action and review date. A simulated Proceed cannot override an unresolved safeguard.",
       "capture_pixels": [
         2320,
         1138
-      ]
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "results": {
       "file": "results.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "76d24504232c4b5c4c09aca07a8e500421cdb212add12a58606304f06070307b",
+      "sha256": "7cc62e8a157f5920f5b58fcb4c52726eb98910bf4a2df37ebf7c2d5954178f03",
       "title": "Executive decision preview",
       "caption": "The local public calculation separates redesign from incremental AI and includes both recurring costs. The original recommendation remains HOLD; Finance must verify the assumptions.",
       "capture_pixels": [
         2320,
         794
-      ]
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
     },
     "findings": {
       "file": "findings.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "7158e2bf20794f4e8edeec5dfd00623fe45e1e84222fc980bad07318fb7ddcb4",
+      "sha256": "328a4f859f6ae8be7655270d09e5a6e328998b8ccc79772003ff4aca3669d9bd",
       "title": "Why the decision remains HOLD",
       "caption": "Read the actual findings rather than treating checked evidence items as approval. Resolve mandatory safeguards and test the incremental business case.",
       "capture_pixels": [
         2320,
         604
+      ],
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "context": "public Case Lab"
+    },
+    "guided_choices": {
+      "file": "guided_choices.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "c06f769ca62482c9de31578354033e872b10f201bdc1bf3122e6e0e71847dd46",
+      "title": "Choose a business process",
+      "caption": "Search the actual list or choose an appropriate process. The catalog includes Other — specify for an unlisted task; no default business facts are invented.",
+      "context": "public guided assessment",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        1936,
+        786
       ]
     },
     "quick": {
       "file": "quick.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "ce33795e454c11509d1a4e7e5d6d6974180279a6c2bc7427f8f6bac28d1f0799",
+      "sha256": "efd1c33612671055c53e60dab43b4704106802898d72e32eb75e4ef6190d89bd",
       "title": "Quick assessment — weekly reporting",
       "caption": "The fictional manager can compare simpler alternatives before considering AI. The three actions are preliminary and require no formal five-stage assessment.",
       "context": "public guided assessment",
-      "source_commit": "928e142b6985e3f7f1da4421b94df709e7925d2a",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
       "capture_pixels": [
         1960,
-        872
+        790
+      ]
+    },
+    "guided_multi": {
+      "file": "guided_multi.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "787fa180677c7531509e78848a04a9593742f30614b3e9f8951ff41e3d41c0c3",
+      "title": "Select evidence and alternatives",
+      "caption": "The actual invoice example demonstrates the multi-select controls. A selection is a self-reported category, not independently verified evidence.",
+      "context": "public guided assessment",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        1928,
+        360
       ]
     },
     "business": {
       "file": "business.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "4b56a17553fd38dc4269e32889ca0ecfe2aabe1f36d0e5b3c624c25a566ad753",
+      "sha256": "e7b7280d4717cf9d6a255615b05de8c0a70137418048c4b8d8a6d10afbcb34b7",
       "title": "Business assessment — invoices",
       "caption": "The fictional comparison separates redesign from incremental AI. Modeled additional AI benefit does not cover recurring costs. Payment approvals remain with authorized people.",
       "context": "public guided assessment",
-      "source_commit": "928e142b6985e3f7f1da4421b94df709e7925d2a",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
       "capture_pixels": [
         1960,
         1532
       ]
+    },
+    "member_overview": {
+      "file": "member_overview.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "2b8983493b97ace819d6605f55596f6b97732a6892dd06965bd91b9db3bff583",
+      "title": "My workspace — start with your decision",
+      "caption": "Actual registered-workspace renderer using an isolated synthetic identity. Guided assessment is the entry point; the full Workbench, example, workshop and guide remain available.",
+      "context": "member workspace (isolated test session)",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        2560,
+        1604
+      ]
+    },
+    "member_inputs": {
+      "file": "member_inputs.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "d3cfc04e4ad61a2e5ca5cf47be2d67c95f165d16c751f6767cdef7df3b0a7411",
+      "title": "Formal processing inputs",
+      "caption": "Use the full member Results view for structured assurance, separated costs and confirmations. The fictional example retains its original values. Processing requires explicit authorization.",
+      "context": "member Workbench (isolated test session)",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        2352,
+        1662
+      ]
+    },
+    "member_results": {
+      "file": "member_results.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "d5000bc666e78398521646ceff1ce59822ecee21329e7fc6665f71a28191abab",
+      "title": "Formal executive recommendation",
+      "caption": "Actual member renderer displaying the read-only engine 1.1.1 output for the original fictional rental case: HOLD, 14/20 checks, 3/5 proceed gates and −8,880 SEK incremental AI monthly net.",
+      "context": "member Workbench (isolated test session)",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        2352,
+        558
+      ]
+    },
+    "member_findings": {
+      "file": "member_findings.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "f8bcb9f07d090e76b37ed0f3c4d8f527bd1937f222ca1cdaf40f0cff8a42d03e",
+      "title": "Formal findings and safeguards",
+      "caption": "The actual member engine identifies failed and unresolved safeguards, subgroup shortfall and a critical missed event. These findings take priority over estimated benefits.",
+      "context": "member Workbench (isolated test session)",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        2352,
+        800
+      ]
+    },
+    "member_saving": {
+      "file": "member_saving.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "301d160c7b228bf617d5b9904c194852f4407ae490aea080674ae7b9cb71c66a",
+      "title": "Save online — private workspace",
+      "caption": "Actual member toolbar and storage notice in an isolated empty-account test. No assessment was saved, no personal account or customer data was used. Confirm authorization before saving.",
+      "context": "member Workbench (isolated test session)",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "capture_pixels": [
+        2352,
+        1066
+      ]
     }
   },
-  "progressive_source_commit": "928e142b6985e3f7f1da4421b94df709e7925d2a"
+  "progressive_source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296"
 }

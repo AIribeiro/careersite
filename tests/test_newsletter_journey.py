@@ -16,8 +16,15 @@ class NewsletterJourneyTests(unittest.TestCase):
     def test_thinking_cta_and_existing_callback(self):
         thinking = (ROOT / "src/page_thinking.py").read_text()
         reader = (ROOT / "src/page_reader_native.py").read_text()
-        self.assertIn('href="/?page=newsletter"', thinking)
-        self.assertIn('marker = "</nav></div></section>"', thinking)
+        from thinking_reader_invitation import reader_invitation
+        invitation = reader_invitation()
+        landing = (ROOT / "src/thinking_landing.py").read_text()
+        self.assertEqual(invitation.count('href="?page=newsletter"'), 1)
+        self.assertEqual(invitation.count('href="?page=readers"'), 1)
+        self.assertIn("One free account. Two ways to engage.", invitation)
+        self.assertIn('data-hq-event="thinking_format_newsletter">Newsletter</a>', landing)
+        self.assertEqual(landing.count("{reader_invitation()}"), 1)
+        self.assertNotIn('data-analytics-section="thinking-newsletter"', thinking)
         self.assertIn('target = _callback_origin(destination) + "/?page=" + destination', reader)
         self.assertIn('else "newsletter" if st.query_params.get("page") == "newsletter"', reader)
 

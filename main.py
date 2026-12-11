@@ -99,7 +99,7 @@ LEGACY_ADMIN_LINK = PAGE == "admin"
 if LEGACY_ADMIN_LINK:
     PAGE = "analytics"
 
-PUBLIC_VALID = {"work-value-loop", "work-value-demo", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers"}
+PUBLIC_VALID = {"work-value-loop", "work-value-demo", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers", "newsletter"}
 VALID = PUBLIC_VALID | {"analytics", "admin"}
 PAGE = PAGE if PAGE in VALID else "home"
 
@@ -141,6 +141,7 @@ TITLES = {
     "briefings": "Executive AI Briefings | Jair Ribeiro",
     "briefing": "Executive AI Briefing | Jair Ribeiro",
     "readers": "Premium Reader Library | Jair Ribeiro",
+    "newsletter": "Thinking Newsletter | Jair Ribeiro",
     "about": "About | Jair Ribeiro",
     "certifications": "AI, Data & Leadership Certifications | Jair Ribeiro",
     "presence": "Speaking & Publications | Jair Ribeiro",
@@ -266,6 +267,11 @@ if PAGE == "readers":
     # Do not mount page analytics before one-time token hashes are consumed.
     from page_reader_native import render_reader_native
     render_reader_native()
+elif PAGE == "newsletter":
+    from page_newsletter import render_newsletter
+    inject_metadata(PAGE, PAGE_TITLE)
+    render_newsletter()
+    inject_analytics(PAGE, source="streamlit")
 elif PAGE == "work-value-demo":
     from page_work_value_demo import render_work_value_demo
     from site_native_shell import native_header, native_footer

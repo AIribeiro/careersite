@@ -194,4 +194,5 @@ def thinking() -> str:
     renderer = ROUTES.get(article.key)
     if renderer is None:
         return _thinking_landing_with_catalog()
-    return _decorate_article(renderer(), article.key)
+    from editorial_newsletter_footer import append_newsletter_footer
+    return append_newsletter_footer(_decorate_article(renderer(), article.key))

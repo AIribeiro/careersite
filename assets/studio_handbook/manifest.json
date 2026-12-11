@@ -423,6 +423,62 @@
         1844,
         1290
       ]
+    },
+    "registration_preview": {
+      "file": "registration_preview.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "15f5371f210a92655e8925d2933db94c421cf08b5c6b2eda3c0eb80e0ee4b1a0",
+      "title": "Your improvement plan preview",
+      "caption": "Actual public guided output for a fictional accounts-payable problem. The registration invitation follows the result and precedes optional file exports.",
+      "context": "public guided assessment (isolated example)",
+      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "capture_pixels": [
+        1960,
+        1460
+      ]
+    },
+    "registration_form": {
+      "file": "registration_form.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "9a4eb0052a481169be41c489f85d6389c68a254ea972876c8d438a43199cda4b",
+      "title": "Create your free workspace",
+      "caption": "Actual registration form with an optional, unchecked temporary draft-transfer choice. The original guided inputs are not permanently saved at registration.",
+      "context": "Reader registration (isolated example)",
+      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "capture_pixels": [
+        1800,
+        1858
+      ]
+    },
+    "registration_resume": {
+      "file": "registration_resume.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "721d02dfce6fe68a13befa0e6a5443d0620289df06d28db2512fa55a8acb8338",
+      "title": "Resume your assessment",
+      "caption": "Actual member interface showing an eligible temporary draft in an isolated verified-member fixture. Review or discard it before permanent saving.",
+      "context": "member workspace (isolated synthetic fixture)",
+      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "capture_pixels": [
+        2880,
+        450
+      ]
+    },
+    "first_action": {
+      "file": "first_action.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "57835dd5d69e37f032c398fdfdcb689c41dc6a26345eb84297a13991ff0fbbf1",
+      "title": "Begin the first recommended action",
+      "caption": "Actual first-action onboarding for a fictional saved improvement plan. Confirm the owner and milestone, then record evidence; no task is automatically completed.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "capture_pixels": [
+        2880,
+        436
+      ]
     }
   },
   "progressive_source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296"

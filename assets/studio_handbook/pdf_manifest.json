@@ -1,9 +1,9 @@
 {
-  "version": "3.1",
+  "version": "3.2",
   "case_version": "rental-turnaround-2026-12-10-v1",
-  "capture_manifest_sha256": "4dbb4b64a429fc96929d8526a2ef74cfae4aefa7d6aa9f4e4626c0ffce9c2739",
-  "handbook_source_sha256": "9860c12c3f9d3ed0f43bd9b58e251441a120bd28c7db46d815fec9b62ed3ad1e",
-  "sha256": "e581895736e7cde758f4f47856d9a2ee8dfaecf737601b4ba7df4cfb752b8741",
-  "pages": 48,
-  "embedded_images": 30
+  "capture_manifest_sha256": "01ddd525523e1c980ec08d44b7cd330ac003a39202278dc78d39e42d8f70e690",
+  "handbook_source_sha256": "ecb0d9f4d27ea9282944240831908fa9d0e2166dde0dfb3006edcccfbe090ebb",
+  "sha256": "af50c0c35f5011fb9410d2bf12d0d0298a0aaf1a04a0ad37738a79690e4cbbfc",
+  "pages": 52,
+  "embedded_images": 34
 }

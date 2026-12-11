@@ -49,38 +49,17 @@ def estimate(d):
     return {"redesign_hours":rh,"incremental_ai_hours":ah,"redesign_monthly":rn,"incremental_ai_monthly":an,"redesign_first_year":first(rn,"red_inv"),"incremental_ai_first_year":first(an,"ai_inv")}
 
 def preliminary(d):
+    from work_value_guidance import build_guidance
     depth=recommended_depth(d)
     m=estimate(d)
-    owner=d.get("owner","").strip() or "Confirm a process owner"
-    if not d.get("project","").strip() or not d.get("outcome","").strip():
-        title="Define the problem and intended outcome"
-        first="Describe the current work and a measurable outcome before comparing solutions."
-    elif depth==ENTERPRISE:
-        title="Prepare an accountable review"
-        first="Identify affected people, mandatory safeguards and the decision authority before testing or committing resources."
-    elif d["constraint"]==CONSTRAINTS[0]:
-        title="Measure the problem first"
-        first="Observe representative cases and record effort, waiting, errors and current outcomes."
-    elif d["constraint"] in (CONSTRAINTS[2],CONSTRAINTS[3],CONSTRAINTS[4]):
-        title="Investigate process improvement first"
-        first="Check handoffs, rework and responsibilities; compare a simpler workflow before adding AI."
-    elif d["constraint"]==CONSTRAINTS[1]:
-        title="Compare simpler automation first"
-        first="Test standard templates, rules or existing systems on representative work."
-    else:
-        title="Explore bounded assistance"
-        first="Compare simpler ways to handle the information; establish quality criteria and retain human review."
+    advice=build_guidance(d,depth,m)
     if m["incremental_ai_monthly"] is not None and m["incremental_ai_monthly"]<=0:
         economic="The estimated recurring incremental AI benefit does not cover its cost. Challenge scope, costs and capture."
     elif m["incremental_ai_monthly"] is not None:
         economic="The estimate shows positive recurring incremental value. Verify actual capture, initial cost, quality and controls before any commitment."
     else:
         economic="The incremental economic case is not established. Do not equate time released with cash saved."
-    second=("Identify applicable privacy, safety, rights, financial and operational obligations; use no live or sensitive data until authorized."
-            if d["risk"]!=RISKS[1] else "Confirm the comparison and its acceptance criteria with the process owner; retain required human decisions.")
-    third=("Use the full Workbench for formal investment and release evidence; unresolved safeguards cannot be waived."
-           if depth==ENTERPRISE or d["intent"] in INTENTS[2:] else "Record the next small, reversible measurement or approved offline test and review the evidence before escalating.")
-    return {"depth":depth,"title":title,"actions":[(owner,first),("Relevant control / process owner",second),(owner,third)],"economics":economic,"estimate":m,"scope":"Preliminary guidance only — no investment, compliance or release authorization."}
+    return {**advice,"depth":depth,"economics":economic,"estimate":m,"scope":"Preliminary guidance only — no investment, compliance or release authorization."}
 
 def to_enterprise(d):
     """Populate only supplied facts/estimates; never tick checks or approve gates."""

@@ -58,7 +58,7 @@ def download_handbook_pdf(key):
     data = illustrated_pdf()
     if data:
         st.download_button("Download the complete handbook (PDF)", data,
-                           file_name="AI_Decision_Studio_User_Handbook_v2.1.pdf", mime="application/pdf",
+                           file_name="AI_Decision_Studio_User_Handbook_v2.2.pdf", mime="application/pdf",
                            key=key, on_click="ignore", width="stretch")
         st.caption("Illustrated A4 edition · Same chapters and screenshots as the online handbook.")
     else:

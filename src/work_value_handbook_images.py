@@ -11,7 +11,7 @@ ASSET_DIR = ROOT / "assets" / "studio_handbook"
 CASE = json.loads((ROOT / "src" / "work_value_public_example.json").read_text(encoding="utf-8"))
 PLACEMENTS = {
     "start": [(None, "overview")],
-    "progressive": [("## Business assessment","guided_choices"),("## Business assessment","quick"),("## Enterprise assessment","guided_multi"),("## Enterprise assessment","business")],
+    "progressive": [("## Business assessment","guided_choices"),("## Business assessment","quick"),("## Read your recommendation","guided_multi"),("## Read your recommendation","business"),("## Enterprise assessment","accounts_payable")],
     "first-session": [("## Who should contribute?", "member_overview")],
     "frame": [("## Why it matters", "frame")],
     "diagnose": [("## When to move on", "diagnose")],
@@ -24,6 +24,7 @@ PLACEMENTS = {
     "workshop": [("## Plan the work after the session", "workshop")],
     "case-lab": [("## Public and member experiences", "experiments"),(None,"results")],
     "saving": [("## Reopen or delete a saved copy","member_saving")],
+    "reference": [("## Intellectual foundations","reference")],
     "troubleshoot": [("## I have a positive monthly result but no first-year result", "member_findings"),("## I have a positive monthly result but no first-year result", "findings")],
 }
 STYLE = """<style>
@@ -46,7 +47,7 @@ def manifest():
     except (OSError, ValueError, TypeError):
         return {}
 
-@lru_cache(maxsize=23)
+@lru_cache(maxsize=25)
 def screenshot(key):
     item = manifest().get("images", {}).get(key)
     if not item or item.get("file") != key + ".webp":
@@ -77,7 +78,7 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-@lru_cache(maxsize=23)
+@lru_cache(maxsize=25)
 def screen_capture(key):
     """Extract the original interface rectangle from the verified A4 sheet.
 
@@ -130,8 +131,8 @@ def screenshot_html(key, *, screen=False):
 def illustrated_pdf():
     try:
         spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
-        data=(ASSET_DIR/"handbook-v2.1.pdf").read_bytes()
-        if (spec.get("version")=="2.1" and spec.get("case_version")==CASE["case_version"]
+        data=(ASSET_DIR/"handbook-v2.2.pdf").read_bytes()
+        if (spec.get("version")=="2.2" and spec.get("case_version")==CASE["case_version"]
             and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
             and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
             and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):

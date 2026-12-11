@@ -4,7 +4,7 @@ from pathlib import Path
 from copy import deepcopy
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
-from work_value_progressive import DEFAULT,EXAMPLES,QUICK,BUSINESS,ENTERPRISE,INTENTS,RISKS,SCOPES,MATERIALITY,recommended_depth,estimate,preliminary,to_enterprise
+from work_value_progressive import CONSTRAINTS,DEFAULT,EXAMPLES,QUICK,BUSINESS,ENTERPRISE,INTENTS,RISKS,SCOPES,MATERIALITY,recommended_depth,estimate,preliminary,to_enterprise
 from work_value_online import validate_assessment
 from site_reader_navigation import _parse_portfolio_route
 from streamlit.testing.v1 import AppTest
@@ -26,6 +26,29 @@ class ProgressiveTests(unittest.TestCase):
         self.assertAlmostEqual(m["redesign_first_year"],(1000*4/60*350*.4-2000)*8-15000)
         self.assertIn("does not cover",preliminary(EXAMPLES["invoice"])["economics"])
         self.assertIn("not established",preliminary(DEFAULT)["economics"])
+    def test_contextual_guidance_and_evidence(self):
+        d={**DEFAULT,"project":"Accounts payable processing","outcome":"Reduce waiting time and handoffs","scope":SCOPES[1],"constraint":CONSTRAINTS[2],"risk":RISKS[1]}
+        r=preliminary(d)
+        self.assertIn("invoice and transaction flow",r["title"])
+        self.assertIn("invoice receipt",r["actions"][0][1])
+        self.assertIn("queue age",r["measure"])
+        self.assertIn("authorized payment",r["actions"][1][1])
+        self.assertTrue(all(v is None for v in r["estimate"].values()))
+        e=preliminary({**d,"evidence":"Measured elapsed cycle time","alternatives":"Without AI — improve intake forms or templates\nWith AI — extract information from documents"})
+        self.assertIn("Review the selected",e["actions"][0][1])
+        self.assertIn("improve intake forms or templates",e["actions"][1][1])
+        self.assertIn("extract information from documents",e["actions"][1][1])
+        self.assertNotEqual(r["actions"],e["actions"])
+        c=preliminary({**d,"project":"Customer support case triage"})
+        self.assertNotEqual(c["actions"][0][1],r["actions"][0][1])
+        self.assertIn("case intake",c["actions"][0][1])
+        self.assertIn("Prioritize the non-AI comparison",preliminary(EXAMPLES["invoice"])["title"])
+        self.assertIn("positive",preliminary({**EXAMPLES["invoice"],"run":1000})["decision"])
+        self.assertIn("first-year",preliminary({**EXAMPLES["invoice"],"run":1000})["decision"])
+        self.assertEqual(preliminary({**d,"risk":RISKS[2]})["title"],"Prepare an accountable review")
+        self.assertIn("cannot be waived",preliminary({**d,"risk":RISKS[2]})["decision"])
+        self.assertIn("Define the problem",preliminary(DEFAULT)["title"])
+        self.assertIn("current workflow",preliminary({**d,"project":"Other unique operation"})["title"])
     def test_transfer_never_approves(self):
         d={**EXAMPLES["invoice"],"example":False}
         s=to_enterprise(d)

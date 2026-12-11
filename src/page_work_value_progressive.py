@@ -72,7 +72,6 @@ def render_progressive(*, member=False, on_enterprise=None):
         depth=recommended_depth(d)
         st.subheader(depth)
         st.caption("Suggested depth reflects your intended commitment, scope and consequences. A simple task with material risk still requires accountable review.")
-        summary=st.container(key="wvl_progress_result",border=True)
         detailed=depth!=QUICK
         if not detailed:
             detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare")
@@ -95,11 +94,16 @@ def render_progressive(*, member=False, on_enterprise=None):
                         d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
         st.session_state[DRAFT]=deepcopy(d)
         r=preliminary(d)
-        with summary:
+        with st.container(key="wvl_progress_result",border=True):
             st.caption(r["depth"].upper()+" · PRELIMINARY GUIDANCE · NOT AN APPROVAL")
+            st.caption("Updated as you change your answers.")
             if d["project"].strip():
                 st.write(d["project"])
             st.subheader(r["title"])
+            if d["outcome"].strip(): st.write("**Your objective:** "+d["outcome"])
+            st.write(r["basis"])
+            st.write("**Measure success:** "+r["measure"])
+            st.markdown("**Your next three actions**")
             for i,(owner,action) in enumerate(r["actions"],1):
                 st.markdown(f"**{i}. {action}**")
                 st.caption("Suggested owner: "+owner)
@@ -108,10 +112,12 @@ def render_progressive(*, member=False, on_enterprise=None):
                 st.caption("Estimates in SEK. For quality, service or risk outcomes, record the measures and evidence separately rather than force a financial value.")
                 for label,k in (("Monthly hours from redesign","redesign_hours"),("Additional monthly hours from AI","incremental_ai_hours"),("Monthly redesign net (SEK)","redesign_monthly"),("Monthly incremental AI net (SEK)","incremental_ai_monthly"),("First-year redesign net (SEK)","redesign_first_year"),("First-year incremental AI net (SEK)","incremental_ai_first_year")):
                     v=r["estimate"][k]
-                    st.write(label+": "+("Not established" if v is None else f"{v:,.1f}"))
+                    if v is not None: st.write(label+": "+f"{v:,.1f}")
+                missing=sum(v is None for v in r["estimate"].values())
+                if missing: st.caption("Missing estimates: "+str(missing)+" of 6 measures. Add the relevant time, cost and capture inputs above if you need an economic comparison; otherwise keep the decision focused on operational outcomes.")
             st.caption(r["scope"])
         if d["project"].strip() and not d["example"]:
-            lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
+            lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"Basis: "+r["basis"],"Measure success: "+r["measure"],"Next decision: "+r["decision"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
             for k,v in r["estimate"].items():
                 lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
             st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")

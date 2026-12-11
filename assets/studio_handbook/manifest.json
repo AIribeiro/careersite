@@ -120,15 +120,15 @@
       "file": "allocation.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "9ae6836d8c728dbb8929b3fb665ff68392fd135487e7c0f58d1911433cc8e2e7",
-      "title": "Work allocation",
-      "caption": "The original allocation retains qualified human approval and defect escalation, while using rules and AI assistance selectively. Execution modes are choices, not a maturity ladder.",
+      "sha256": "25fd2df2f42b0efdf7175f1fceb9551104a0c2c3f1f98b8362127a69d203e1ca",
+      "title": "Work allocation — selected activities",
+      "caption": "Excerpt of the real public allocation controls: AI-assisted handover notes, qualified human readiness approval and human-led defect escalation. These are three of seven activities, not a complete allocation.",
+      "context": "public Case Lab (selected activity excerpt)",
+      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
       "capture_pixels": [
         2320,
-        3728
-      ],
-      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
-      "context": "public Case Lab"
+        1492
+      ]
     },
     "finance": {
       "file": "finance.webp",
@@ -218,14 +218,14 @@
       "file": "quick.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "efd1c33612671055c53e60dab43b4704106802898d72e32eb75e4ef6190d89bd",
+      "sha256": "3fae51cdf34fe279ed57f7ade362337d8293b5349becb0fac42c3602703d967b",
       "title": "Quick assessment — weekly reporting",
       "caption": "The fictional manager can compare simpler alternatives before considering AI. The three actions are preliminary and require no formal five-stage assessment.",
       "context": "public guided assessment",
       "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
       "capture_pixels": [
         1960,
-        790
+        874
       ]
     },
     "guided_multi": {

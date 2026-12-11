@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "slug": "who-owns-the-return-on-ai-investment",
-  "article_fingerprint": "05ae65b6543ee128e3deef58a2395043ddb35497683d5278a0c4b0074048e916",
-  "revision": "v2-2026-12-08",
+  "article_fingerprint": "2845d89153b89031f61314d9d8eedd07a96c5019d0faa5bd1831601308a744aa",
+  "revision": "v3-2026-12-11",
   "heading": "Who Owns the Return on AI Investment?",
   "deck": "Five decisions that connect AI delivery to accountable business outcomes.",
   "desktop": {
@@ -25,5 +25,5 @@
     "pages": 1,
     "bytes": 65363
   },
-  "release_note": "Approved Week 50 artwork; administrative removal of REVIEW DRAFT footer only; image pixels outside the footer region unchanged."
+  "release_note": "Editorial revision approved by owner: subtitle and complementary AI Decision Studio resource section only. The five-decision framework, visual copy, composition and all three binary assets are unchanged; source lock renewed for the revised manuscript."
 }

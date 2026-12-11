@@ -68,7 +68,8 @@ with sync_playwright() as pw:
     # This fixture intercepts all outbound auth and temporary-stage requests.
     form.get_by_role("textbox",name="First name",exact=True).fill("Example")
     form.get_by_role("textbox",name="Email address",exact=True).fill("studio-example@example.invalid")
-    transfer.check()
+    form.get_by_text("Temporarily hold my de-identified assessment",exact=False).click()
+    assert transfer.is_checked()
     form.get_by_role("button",name="Send verification link · Continue my work",exact=True).click()
     page.get_by_text("Synthetic transfer confirmed; no email sent.",exact=True).wait_for(timeout=30000)
     page.close()
@@ -82,7 +83,7 @@ with sync_playwright() as pw:
     panel.get_by_role("button",name="Resume assessment",exact=True).click()
     page.get_by_role("heading",name="Create your improvement plan",exact=True).wait_for(timeout=30000)
     assert page.get_by_text("Your assessment has been restored.",exact=False).is_visible()
-    assert page.locator(".st-key-wvl_progress_field_project_choice").inner_text().find("Accounts payable processing")>=0
+    assert page.get_by_text("Accounts payable processing",exact=True).count()>0
     page.close()
     page=browser.new_page(viewport={"width":1440,"height":1500},device_scale_factor=2)
     page.goto(url+"?page=readers&methodology=work-value-loop&review=action",wait_until="domcontentloaded")

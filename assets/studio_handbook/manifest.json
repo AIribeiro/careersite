@@ -218,14 +218,14 @@
       "file": "quick.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "3fae51cdf34fe279ed57f7ade362337d8293b5349becb0fac42c3602703d967b",
+      "sha256": "25df458ea7d58b4d8e3f572578ec186c4096807d8b491a1c70723f1e5b6f1dcb",
       "title": "Quick assessment — weekly reporting",
-      "caption": "The fictional manager can compare simpler alternatives before considering AI. The three actions are preliminary and require no formal five-stage assessment.",
+      "caption": "The actual guided result identifies a report preparation measurement, a comparison and the next decision. No formal release approval is implied.",
       "context": "public guided assessment",
-      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
       "capture_pixels": [
         1960,
-        874
+        1540
       ]
     },
     "guided_multi": {
@@ -246,14 +246,14 @@
       "file": "business.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "e7b7280d4717cf9d6a255615b05de8c0a70137418048c4b8d8a6d10afbcb34b7",
+      "sha256": "8dd2d5383c44b18fe72ff93fb7068308bdd9c7e6ed934eb44ed25b89aa74ef8c",
       "title": "Business assessment — invoices",
-      "caption": "The fictional comparison separates redesign from incremental AI. Modeled additional AI benefit does not cover recurring costs. Payment approvals remain with authorized people.",
+      "caption": "The negative modeled incremental AI result shifts the next decision toward a separate redesign comparison. The original fictional financial inputs are unchanged.",
       "context": "public guided assessment",
-      "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
       "capture_pixels": [
         1960,
-        1532
+        2352
       ]
     },
     "member_overview": {
@@ -324,6 +324,34 @@
       "capture_pixels": [
         2352,
         1066
+      ]
+    },
+    "accounts_payable": {
+      "file": "accounts_payable.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "8c994559c69999d2eb59f1935ff9fb940896891418d5b2f8be6273bb80fff7ab",
+      "title": "Accounts payable — next decision",
+      "caption": "Illustrative customer selections with no financial assumptions. The result gives concrete measurements and alternatives without inventing data or approving changes to payment authority.",
+      "context": "public guided assessment",
+      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
+      "capture_pixels": [
+        1960,
+        1974
+      ]
+    },
+    "reference": {
+      "file": "reference.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "ca9763dd7eb23e381a511282335cc83159abd104aeb5f7e675307ec2268ac62e",
+      "title": "Understand the public simulation boundary",
+      "caption": "The actual Case Lab header identifies the fictional learning case and the public simulation boundary. The formal member engine and saved records are separate.",
+      "context": "public Case Lab",
+      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
+      "capture_pixels": [
+        2320,
+        468
       ]
     }
   },

@@ -24,6 +24,7 @@ COOKIE_OPTIONS = dict(max_age=60 * 86400, httponly=True,
                       secure=True, samesite="lax", path="/")
 ACCESS, REFRESH, EXPIRY = "portfolio_reader_at", "portfolio_reader_rt", "portfolio_reader_exp"
 CONSENT_VERSION = "2026-11-reader-v1"
+NEWSLETTER_CONSENT_VERSION = "2026-12-newsletter-v1"
 ROI_SLUG = "ai-roi-what-executives-must-prove-before-scaling"
 AUTHORITY_SLUG = "ai-was-approved-who-can-stop-it"
 
@@ -169,21 +170,22 @@ def _register_profile(session: dict, user: dict) -> dict:
     first_name = str(metadata.get("reader_first_name") or "").strip()[:80]
     opted_in = metadata.get("reader_editorial_opt_in") is True
     origin = str(metadata.get("reader_acquisition_source") or "").strip().casefold()
-    if origin not in {"articles", "briefings", "weekly_ai", "advisory"}:
+    if origin not in {"articles", "briefings", "weekly_ai", "advisory", "newsletter"}:
         origin = "briefings"
+    version = NEWSLETTER_CONSENT_VERSION if origin == "newsletter" else CONSENT_VERSION
     payload = {
         "user_id": user_id,
         "email": str(user["email"]).strip().lower(),
         "first_name": first_name,
         "newsletter_opt_in": opted_in,
         "newsletter_consent_at": _utc_now() if opted_in else None,
-        "consent_notice_version": CONSENT_VERSION if opted_in else None,
+        "consent_notice_version": version if opted_in else None,
         "acquisition_source": origin,
     }
     rows = _request_json("POST", _rest_url("portfolio_reader_profiles"),
                          token=token, payload=payload, prefer="return=representation")
     if opted_in:
-        _log_consent(token, user_id, True, "registration")
+        _log_consent(token, user_id, True, "newsletter_registration" if origin == "newsletter" else "registration", version=version)
     return rows[0] if isinstance(rows, list) and rows else payload
 
 
@@ -192,12 +194,12 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _log_consent(token: str, user_id: str, enabled: bool, source: str) -> None:
+def _log_consent(token: str, user_id: str, enabled: bool, source: str, *, version: str = CONSENT_VERSION) -> None:
     _request_json(
         "POST", _rest_url("portfolio_reader_consent_events"),
         token=token,
         payload={"user_id": user_id, "subscribed": bool(enabled),
-                 "notice_version": CONSENT_VERSION, "source": source})
+                 "notice_version": version, "source": source})
 
 
 def _layout(title: str, body: str, *, notice: str = "") -> HTMLResponse:

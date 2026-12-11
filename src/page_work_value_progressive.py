@@ -135,7 +135,10 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     key=KEY+"field_"+k
                     if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
                     d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
-                with st.expander("Add financial assumptions",expanded=d["example"] and d["project"]==EXAMPLES["report"]["project"]):
+                is_report=d["example"] and d["project"]==EXAMPLES["report"]["project"]
+                finance=st.container(key="wvl_progress_reporting_finance",border=True) if is_report else st.expander("Add financial assumptions",expanded=False)
+                with finance:
+                    if is_report: st.markdown("**Financial assumptions — fictional example**")
                     for k,label,maxval in [("value","Value per released hour (SEK)",1e9),("capture","Estimated economic capture (%)",100),("red_run","Redesign recurring cost per month (SEK)",1e12),("run","Incremental AI recurring cost per month (SEK)",1e12),("red_inv","Redesign one-time investment (SEK)",1e12),("ai_inv","Incremental AI one-time investment (SEK)",1e12),("months","Steady-state months in first year",12)]:
                         key=KEY+"field_"+k
                         if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None

@@ -1,4 +1,4 @@
-name: Full Decision Studio handbook 2.1 review
+name: Final handbook screenshot coherence review
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,7 @@ jobs:
       - run: |
           pip install -r requirements.txt playwright
           if ! command -v google-chrome >/dev/null; then python -m playwright install chromium; fi
-      - name: Recapture all public Case Lab and guided views
+      - name: Correct two screenshot captures and verify their exact content
         env:
           PYTHONPATH: src
           STUDIO_SOURCE_COMMIT: 3b6a431c022a8611a47843eb9d82de83033c2296
@@ -28,27 +28,24 @@ jobs:
             curl -fsS http://127.0.0.1:8501/_stcore/health && break
             sleep 1
           done
-          python review/studio_v21_public.py
-          python review/studio_v21_guided.py
-      - name: Verify all product paths, screenshot hashes and chapter placements
+          python review/studio_v21_fix.py
+      - name: Verify all product paths and screenshot placements
         env:
           PYTHONPATH: src
         run: python -m unittest -v tests.test_work_value_progressive tests.test_work_value_handbook tests.test_work_value_member tests.test_work_value_demo
-      - name: Produce matching PDF from the shared illustrated handbook
+      - name: Regenerate and validate matching PDF
         env:
           PYTHONPATH: src
         run: python review/studio_v21_print.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Decision-Studio-Handbook-v2.1
-          path: |
-            handbook-review/
-            screenshot-review/
+          name: Decision-Studio-Handbook-v2.1-final
+          path: handbook-review/
           retention-days: 7
-      - name: Store verified release assets
+      - name: Store final verified release assets
         run: |
           git config user.name "Decision Studio handbook review"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/studio_handbook
-          git commit -m "Verified handbook 2.1 screenshots and PDF [skip ci]"
+          git commit -m "Correct quick recommendation and focus work allocation screenshot [skip ci]"
           git push origin HEAD:review/studio-handbook-v21-20261211

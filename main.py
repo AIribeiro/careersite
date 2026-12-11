@@ -584,7 +584,7 @@ if PAGE in {"readers", "advisory-access"} and not st.query_params.get("token_has
 # exist, so never access those variables outside the public HTML branch.
 elapsed_ms = round((perf_counter() - RUN_STARTED) * 1000)
 if elapsed_ms >= 750:
-    if PAGE in {"readers", "analytics", "advisory-access", "work-value-demo"}:
+    if PAGE in {"readers", "analytics", "advisory-access", "work-value-demo", "newsletter"}:
         timings = (0, 0, 0)
         html_kib = 0
     else:

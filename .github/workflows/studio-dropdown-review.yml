@@ -1,0 +1,22 @@
+name: Guided dropdown review
+on:
+  push:
+    branches:
+      - review/studio-guided-dropdowns-20261211
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check dropdowns, examples, calculations and full engine regression
+        env:
+          PYTHONPATH: src
+        run: python -m unittest -v tests.test_work_value_progressive tests.test_work_value_demo tests.test_work_value_member tests.test_work_value_handbook

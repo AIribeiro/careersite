@@ -2,6 +2,7 @@
 import json
 from copy import deepcopy
 import streamlit as st
+from work_value_choices import CATALOG, OTHER, initial_single, initial_multiple, resolve_single, resolve_multiple
 from work_value_progressive import DEFAULT, EXAMPLES, SCOPES, INTENTS, RISKS, CONSTRAINTS, MATERIALITY, QUICK, BUSINESS, ENTERPRISE, preliminary, recommended_depth, to_enterprise
 
 DRAFT="wvl_progress_draft"
@@ -31,13 +32,36 @@ def render_progressive(*, member=False, on_enterprise=None):
             st.info("Fictional learning example. Select Start my own assessment to create a personal draft.")
         def field(k,label,choices=None,help=None):
             key=KEY+"field_"+k
-            if key not in st.session_state: st.session_state[key]=d[k]
             if choices:
+                if key not in st.session_state:
+                    st.session_state[key]=d[k]
                 d[k]=st.selectbox(label,choices,key=key,help=help)
+                return
+            # Catalog widgets have separate keys to safely migrate earlier
+            # free-text drafts, and preserve the original string data contract.
+            options=CATALOG[k]
+            choice_key=key+"_choice"
+            custom_key=key+"_custom"
+            multi=k in ("evidence","alternatives")
+            initial, custom=initial_multiple(d[k],options) if multi else initial_single(d[k],options)
+            if choice_key not in st.session_state:
+                st.session_state[choice_key]=initial
+            if multi:
+                selected=st.multiselect(label,options+[OTHER],key=choice_key,placeholder="Select one or more options",help=help)
+                use_custom=OTHER in selected
             else:
-                d[k]=st.text_area(label,key=key,max_chars=150 if k=="project" else 2000,help=help,height=80)
+                selected=st.selectbox(label,options+[OTHER],index=None,key=choice_key,placeholder="Search or choose an option",help=help)
+                use_custom=selected==OTHER
+            extra=""
+            if use_custom:
+                if custom_key not in st.session_state:
+                    st.session_state[custom_key]=custom
+                extra=st.text_area("Specify "+{"project":"your task or process","outcome":"your intended outcome","owner":"the accountable role","evidence":"other evidence or context","alternatives":"other alternatives"}[k],
+                                   key=custom_key,max_chars=150 if k=="project" else 2000,height=80)
+            d[k]=resolve_multiple(selected,extra) if multi else resolve_single(selected,extra)
         with st.container(border=True):
             st.subheader("1. Describe the decision")
+            st.caption("Search the dropdowns by keyword. Choose Other — specify if your situation is not listed.")
             field("project","What task or process would you like to improve?")
             field("outcome","What should improve?")
             field("constraint","What is the main difficulty?",CONSTRAINTS)
@@ -55,6 +79,7 @@ def render_progressive(*, member=False, on_enterprise=None):
         if detailed:
             with st.container(border=True):
                 st.subheader("2. Compare the alternatives")
+                st.caption("Choose relevant evidence and alternatives from the lists. Selections are self-reported, not verified evidence.")
                 field("owner","Who owns the process or decision?")
                 field("evidence","What evidence do you have? (optional)")
                 field("alternatives","What could change without AI, and what could AI add? (optional)")

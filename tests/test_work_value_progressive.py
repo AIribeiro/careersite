@@ -53,5 +53,51 @@ class ProgressiveTests(unittest.TestCase):
         self.assertEqual(a.number_input(key="wvl_progress_field_volume").value,1000)
         a.button(key="wvl_progress_preset_None").click().run()
         self.assertFalse(a.exception,str(a.exception))
-        self.assertEqual(a.text_area(key="wvl_progress_field_project").value,"")
+        self.assertEqual(a.selectbox(key="wvl_progress_field_project_choice").value,None)
+
+    def test_choice_catalog_and_legacy_drafts(self):
+        from work_value_choices import CATALOG,OTHER,initial_single,initial_multiple,resolve_single,resolve_multiple
+        for key,options in CATALOG.items():
+            self.assertGreaterEqual(len(options),25)
+            self.assertEqual(len(options),len(set(options)))
+            self.assertNotIn(OTHER,options)
+        for example in EXAMPLES.values():
+            for key,options in CATALOG.items():
+                self.assertIn(example[key],options)
+        self.assertEqual(initial_single("Existing custom process",CATALOG["project"]),(OTHER,"Existing custom process"))
+        self.assertEqual(resolve_single(OTHER,"Existing custom process"),"Existing custom process")
+        selected,custom=initial_multiple("Process walkthrough / observation\nExisting narrative",CATALOG["evidence"])
+        self.assertEqual(selected,["Process walkthrough / observation",OTHER])
+        self.assertEqual(resolve_multiple(selected,custom),"Process walkthrough / observation\nExisting narrative")
+        self.assertEqual(resolve_multiple([]),"")
+    def test_dropdowns_custom_and_multi_preserve_assumptions(self):
+        from work_value_choices import OTHER
+        a=AppTest.from_string("from page_work_value_progressive import render_progressive\nrender_progressive()",default_timeout=30).run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(len(a.text_area),0)
+        a.selectbox(key="wvl_progress_field_project_choice").select("Customer support case triage").run()
+        a.selectbox(key="wvl_progress_field_outcome_choice").select("Reduce waiting time and handoffs").run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(a.session_state["wvl_progress_draft"]["project"],"Customer support case triage")
+        a.selectbox(key="wvl_progress_field_scope").select(SCOPES[1]).run()
+        a.selectbox(key="wvl_progress_field_owner_choice").select("Operations manager").run()
+        a.multiselect(key="wvl_progress_field_evidence_choice").set_value(["Process walkthrough / observation","Measured active handling time"]).run()
+        a.multiselect(key="wvl_progress_field_alternatives_choice").set_value(["Without AI — standardize the process","With AI — classify or route incoming work",OTHER]).run()
+        a.text_area(key="wvl_progress_field_alternatives_custom").set_value("Compare only authorized offline samples").run()
+        self.assertFalse(a.exception,str(a.exception))
+        d=a.session_state["wvl_progress_draft"]
+        self.assertEqual(d["owner"],"Operations manager")
+        self.assertIn("Measured active handling time",d["evidence"])
+        self.assertIn("Compare only authorized offline samples",d["alternatives"])
+        self.assertIsNone(d["volume"])
+        a.number_input(key="wvl_progress_field_volume").set_value(1234.0).run()
+        a.selectbox(key="wvl_progress_field_project_choice").select(OTHER).run()
+        a.text_area(key="wvl_progress_field_project_custom").set_value("Unlisted business task").run()
+        self.assertFalse(a.exception,str(a.exception))
+        d=a.session_state["wvl_progress_draft"]
+        self.assertEqual(d["project"],"Unlisted business task")
+        self.assertEqual(d["volume"],1234.0)
+        self.assertEqual(to_enterprise(d)["gates"][0]["fields"]["Process and boundary"],"Unlisted business task")
+        self.assertTrue(all(not any(g["check"]) for g in to_enterprise(d)["gates"]))
+
 if __name__=="__main__":unittest.main()

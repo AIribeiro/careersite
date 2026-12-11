@@ -1,0 +1,58 @@
+{
+  "member_inputs": {
+    "file": "member_inputs.webp",
+    "width": 2480,
+    "height": 3508,
+    "sha256": "d3cfc04e4ad61a2e5ca5cf47be2d67c95f165d16c751f6767cdef7df3b0a7411",
+    "title": "Formal processing inputs",
+    "caption": "Use the full member Results view for structured assurance, separated costs and confirmations. The fictional example retains its original values. Processing requires explicit authorization.",
+    "context": "member Workbench (isolated test session)",
+    "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+    "capture_pixels": [
+      2352,
+      1662
+    ]
+  },
+  "member_results": {
+    "file": "member_results.webp",
+    "width": 2480,
+    "height": 3508,
+    "sha256": "d5000bc666e78398521646ceff1ce59822ecee21329e7fc6665f71a28191abab",
+    "title": "Formal executive recommendation",
+    "caption": "Actual member renderer displaying the read-only engine 1.1.1 output for the original fictional rental case: HOLD, 14/20 checks, 3/5 proceed gates and −8,880 SEK incremental AI monthly net.",
+    "context": "member Workbench (isolated test session)",
+    "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+    "capture_pixels": [
+      2352,
+      558
+    ]
+  },
+  "member_findings": {
+    "file": "member_findings.webp",
+    "width": 2480,
+    "height": 3508,
+    "sha256": "f8bcb9f07d090e76b37ed0f3c4d8f527bd1937f222ca1cdaf40f0cff8a42d03e",
+    "title": "Formal findings and safeguards",
+    "caption": "The actual member engine identifies failed and unresolved safeguards, subgroup shortfall and a critical missed event. These findings take priority over estimated benefits.",
+    "context": "member Workbench (isolated test session)",
+    "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+    "capture_pixels": [
+      2352,
+      800
+    ]
+  },
+  "member_saving": {
+    "file": "member_saving.webp",
+    "width": 2480,
+    "height": 3508,
+    "sha256": "301d160c7b228bf617d5b9904c194852f4407ae490aea080674ae7b9cb71c66a",
+    "title": "Save online — private workspace",
+    "caption": "Actual member toolbar and storage notice in an isolated empty-account test. No assessment was saved, no personal account or customer data was used. Confirm authorization before saving.",
+    "context": "member Workbench (isolated test session)",
+    "source_commit": "3b6a431c022a8611a47843eb9d82de83033c2296",
+    "capture_pixels": [
+      2352,
+      1066
+    ]
+  }
+}

@@ -58,7 +58,7 @@ def download_handbook_pdf(key):
     data = illustrated_pdf()
     if data:
         st.download_button("Download the complete handbook (PDF)", data,
-                           file_name="AI_Decision_Studio_User_Handbook_v2.0.pdf", mime="application/pdf",
+                           file_name="AI_Decision_Studio_User_Handbook_v2.1.pdf", mime="application/pdf",
                            key=key, on_click="ignore", width="stretch")
         st.caption("Illustrated A4 edition · Same chapters and screenshots as the online handbook.")
     else:
@@ -73,7 +73,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     .wvl-handbook-intro small{color:#efc29c!important;letter-spacing:.08em;font-weight:700}
     .wvl-handbook-nav a{color:#18536c!important;text-decoration:underline}
     .st-key-wvl_guide_content{min-width:0;width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.st-key-wvl_guide_content [data-testid="stMarkdownContainer"]{overflow-wrap:anywhere;line-height:1.65}.st-key-wvl_guide_content button{min-height:44px}
-    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Start simply. Add depth when needed.</h2><p>Read the progressive assessment chapter first. The five full instruments remain available for formal decisions. No technical background is required.</p></section>""")
+    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Start simply. Add depth when needed.</h2><p>Start with the searchable guided assessment. Follow the full five instruments only when your decision requires formal evidence. No technical background is required.</p></section>""")
     st.caption("Handbook "+HANDBOOK["version"]+" · "+HANDBOOK["updated"]+" · Framework "+HANDBOOK["framework_version"]+" · Decision engine "+HANDBOOK["engine_version"])
     query = st.text_input("Find a topic in the handbook", placeholder="For example: payback, exceptions, save online", key=key_prefix+"_search")
     matches = search_chapters(query)
@@ -97,7 +97,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
                         st.download_button("Download A4 screenshot", image[1], file_name="AI_Decision_Studio_" + value + "_A4.webp",
                                            mime="image/webp", key=key_prefix+"_capture_"+value, on_click="ignore")
         if chapter["id"] == "saving":
-            st.caption("Saving is a registered-workspace action; public simulation screenshots do not show those controls.")
+            st.caption("The saving-panel illustration is an isolated member-interface test with an empty fixture. It does not show any real account or saved record.")
         if chapter["id"] == "reference":
             for label,url in HANDBOOK["sources"]:
                 st.markdown(f"[{label}]({url})")

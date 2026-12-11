@@ -1,4 +1,4 @@
-"""Actual A4 captures of the public, synthetic Case Lab, not the private member engine."""
+"""Authentic A4 captures of the public examples and isolated synthetic member Workbench."""
 import base64, hashlib, json
 from functools import lru_cache
 from html import escape
@@ -11,8 +11,8 @@ ASSET_DIR = ROOT / "assets" / "studio_handbook"
 CASE = json.loads((ROOT / "src" / "work_value_public_example.json").read_text(encoding="utf-8"))
 PLACEMENTS = {
     "start": [(None, "overview")],
-    "progressive": [("## Business assessment","quick"),("## Enterprise assessment","business")],
-    "first-session": [("## Who should contribute?", "experiments")],
+    "progressive": [("## Business assessment","guided_choices"),("## Business assessment","quick"),("## Enterprise assessment","guided_multi"),("## Enterprise assessment","business")],
+    "first-session": [("## Who should contribute?", "member_overview")],
     "frame": [("## Why it matters", "frame")],
     "diagnose": [("## When to move on", "diagnose")],
     "reconstruct": [("## Use the Work allocation tab", "reconstruct"), ("## When to move on", "allocation")],
@@ -20,10 +20,11 @@ PLACEMENTS = {
     "realize": [("## Why this stage never really ends", "realize")],
     "gates": [("## If information is missing", "gates")],
     "finance": [("## Avoid common mistakes", "finance")],
-    "results": [("## Keep the result current", "results")],
+    "results": [("## What the engine produces", "member_inputs"),("## Keep the result current", "member_results")],
     "workshop": [("## Plan the work after the session", "workshop")],
-    "case-lab": [("## Public and member experiences", "experiments")],
-    "troubleshoot": [("## I have a positive monthly result but no first-year result", "findings")],
+    "case-lab": [("## Public and member experiences", "experiments"),(None,"results")],
+    "saving": [("## Reopen or delete a saved copy","member_saving")],
+    "troubleshoot": [("## I have a positive monthly result but no first-year result", "member_findings"),("## I have a positive monthly result but no first-year result", "findings")],
 }
 STYLE = """<style>
 .wvl-handbook-figure{max-width:780px;margin:22px auto 28px;padding:12px;border:1px solid #ddd7cb;background:#fffdf9;min-width:0}
@@ -45,7 +46,7 @@ def manifest():
     except (OSError, ValueError, TypeError):
         return {}
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=23)
 def screenshot(key):
     item = manifest().get("images", {}).get(key)
     if not item or item.get("file") != key + ".webp":
@@ -76,7 +77,7 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=23)
 def screen_capture(key):
     """Extract the original interface rectangle from the verified A4 sheet.
 
@@ -129,8 +130,8 @@ def screenshot_html(key, *, screen=False):
 def illustrated_pdf():
     try:
         spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
-        data=(ASSET_DIR/"handbook-v2.0.pdf").read_bytes()
-        if (spec.get("version")=="2.0" and spec.get("case_version")==CASE["case_version"]
+        data=(ASSET_DIR/"handbook-v2.1.pdf").read_bytes()
+        if (spec.get("version")=="2.1" and spec.get("case_version")==CASE["case_version"]
             and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
             and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
             and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):

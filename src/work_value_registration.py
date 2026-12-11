@@ -143,28 +143,29 @@ def resume_panel(token,user):
             st.session_state.pop(PREFIX+"pending",None);st.rerun()
     rows=st.session_state[PREFIX+"pending"]
     if rows:
-        st.subheader("Continue the assessment you started")
-        st.caption("Temporary drafts are available only to your verified email account and expire after 24 hours. Resume only a draft you recognize; discard others. Nothing is saved to your account until you confirm.")
-        for row in rows:
-            ident=str(row.get("journey",""))
-            with st.container(border=True):
-                st.text(str(row.get("project","Temporary assessment")))
-                st.caption("Prepared "+str(row.get("created_at",""))[:16].replace("T"," ")+" UTC")
-                a,b=st.columns(2)
-                with a:
-                    if st.button("Resume assessment",key=PREFIX+"resume_"+ident,type="primary"):
-                        try:
-                            payload=my_drafts(token,"load",ident)
-                            if not isinstance(payload,dict):raise ValueError("Expired")
-                            restore(payload,temporary=True)
-                        except (RuntimeError,ValueError,TimeoutError,KeyError,TypeError):
-                            st.warning("The temporary draft is unavailable or expired. You can import an exported draft or start again.")
-                        else:st.rerun()
-                with b:
-                    if st.button("Discard temporary draft",key=PREFIX+"discard_"+ident):
-                        try:my_drafts(token,"discard",ident)
-                        except (RuntimeError,ValueError,TimeoutError):st.warning("Discard could not be confirmed.")
-                        else:st.session_state.pop(PREFIX+"pending",None);st.rerun()
+        with st.container(border=True,key="wvl_progress_join_resume_panel"):
+            st.subheader("Continue the assessment you started")
+            st.caption("Temporary drafts are available only to your verified email account and expire after 24 hours. Resume only a draft you recognize; discard others. Nothing is saved to your account until you confirm.")
+            for row in rows:
+                ident=str(row.get("journey",""))
+                with st.container(border=True):
+                    st.text(str(row.get("project","Temporary assessment")))
+                    st.caption("Prepared "+str(row.get("created_at",""))[:16].replace("T"," ")+" UTC")
+                    a,b=st.columns(2)
+                    with a:
+                        if st.button("Resume assessment",key=PREFIX+"resume_"+ident,type="primary"):
+                            try:
+                                payload=my_drafts(token,"load",ident)
+                                if not isinstance(payload,dict):raise ValueError("Expired")
+                                restore(payload,temporary=True)
+                            except (RuntimeError,ValueError,TimeoutError,KeyError,TypeError):
+                                st.warning("The temporary draft is unavailable or expired. You can import an exported draft or start again.")
+                            else:st.rerun()
+                    with b:
+                        if st.button("Discard temporary draft",key=PREFIX+"discard_"+ident):
+                            try:my_drafts(token,"discard",ident)
+                            except (RuntimeError,ValueError,TimeoutError):st.warning("Discard could not be confirmed.")
+                            else:st.session_state.pop(PREFIX+"pending",None);st.rerun()
     elif st.session_state.pop(PREFIX+"start_new",False):
         st.session_state["wvl_member_view"]="Guided assessment"
     elif st.session_state.pop(PREFIX+"verified_now",False) and "wvl_member_view" not in st.session_state:

@@ -166,13 +166,6 @@ def _thinking_landing_with_catalog() -> str:
         # format blocks. Keep the same layout with honest empty states.
         from thinking_collection_catalogs import inject_thinking_collections
         document = inject_thinking_collections(document, ())
-    newsletter = """<section data-analytics-section="thinking-newsletter" aria-label="Thinking newsletter" style="margin:22px 0;padding:clamp(20px,4vw,36px);background:#102539;color:#fffdfa;border-left:4px solid #b17b58;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between"><div style="flex:1 1 270px;min-width:0"><span style="font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.14em;color:#e4b898;text-transform:uppercase">Thinking / Newsletter</span><h2 style="font:400 clamp(25px,3vw,34px)/1.18 Georgia,serif;color:#fffdfa;margin:8px 0">Keep the perspective. Not the noise.</h2><p style="color:#e0e5e9;margin:0;font:400 15px/1.6 system-ui,sans-serif">Receive the latest Thinking editions, plus additional editorial notes and practical decision resources reserved for subscribers.</p></div><a href="/?page=newsletter" target="_self" data-hq-event="thinking_newsletter_open" style="display:inline-block;background:#fffdfa;color:#102539;padding:13px 20px;text-decoration:none;font:700 13px/1.4 system-ui,sans-serif;border:1px solid #fffdfa">Explore the newsletter →</a></section>"""
-    # Keep the existing catalogue and insert the editorial invitation after its opening header where possible.
-    marker = "</nav></div></section>"
-    if marker in document:
-        document = document.replace(marker, marker + newsletter, 1)
-    else:
-        document = document.replace("</main>", newsletter + "</main>", 1)
     return _with_thinking_navigation(document)
 
 

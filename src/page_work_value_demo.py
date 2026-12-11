@@ -175,6 +175,8 @@ def _money(x):
 
 
 def render_work_value_demo():
+    from work_value_registration import mark
+    mark("visit")
     if str(st.query_params.get("view", "")) == "assess":
         from page_work_value_progressive import render_progressive
         render_progressive()
@@ -357,4 +359,4 @@ def render_work_value_demo():
                     st.write(f"**{f['priority']} ·** {f['title']}")
                 for a in ref["actions"]:
                     st.write(f"**{a['priority']} · {a['title']}** — {a['action']} · {a['owner']}")
-        st.html("""<section class="wvl-next"><small>CONTINUE WITH YOUR OWN PROCESS</small><h3>Apply the methodology to your own process</h3><p>Free Reader membership includes the complete assessment tools, private saved workspaces and the full Supabase decision engine. This public case lab does not store or process personal assessments.</p><a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Executive Workbench</a><p style="font-size:12px">Free Reader membership · No separate subscription</p><p><a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a> · <a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide" target="_self">Read the user handbook</a></p></section>""")
+        st.html("""<section class="wvl-next"><small>CONTINUE WITH YOUR OWN PROCESS</small><h3>Apply the methodology to your own process</h3><p>Start your own process assessment, then create a free workspace to plan actions, collect evidence, compare results and prepare formal investment decisions when needed. This fictional case does not become your personal record.</p><a href="?page=work-value-demo&amp;view=assess" target="_self">Assess my own process</a> <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Create my free workspace</a><p style="font-size:12px">Free Reader membership · No separate subscription</p><p><a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a> · <a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide" target="_self">Read the user handbook</a></p></section>""")

@@ -13,7 +13,7 @@ ROUTES = {
     "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Get practical next steps"),
     "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Learn the methodology"),
     "case": ("Interactive case", "?page=work-value-demo", "Explore a fictional process"),
-    "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Apply it to your own work"),
+    "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Save, plan and review your work"),
 }
 CSS = """<style>
 .wvl-journey{background:#fffdf9;border-bottom:1px solid #ddd7cb;color:#173149;font:14px/1.45 system-ui,sans-serif}
@@ -47,7 +47,7 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
     note = ("Save or export your assessment before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else
-            "Start with a public assessment, handbook or case. A verified Reader account is required for the full Workbench and online saving.")
+            "Start with a public assessment, handbook or case. A free verified Reader account lets you save your assessment, manage an improvement plan and use the full Workbench when needed.")
     return (CSS + '<nav class="wvl-journey' + (' wvl-journey-end' if closing else '') +
             '" aria-label="AI Decision Studio navigation"><div class="wvl-journey-inner">'
             '<span class="wvl-journey-title">' + heading + '</span><div class="wvl-journey-links">'

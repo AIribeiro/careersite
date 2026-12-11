@@ -1,4 +1,3 @@
-import json
 """Native Streamlit reader membership.
 
 Community Cloud can serve the Starlette GET pages but currently returns 500 on
@@ -17,6 +16,7 @@ Optionally include {{ .Token }} in each email for manual code verification.
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re

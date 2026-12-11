@@ -101,7 +101,14 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
         if chapter["id"] == "reference":
             for label,url in HANDBOOK["sources"]:
                 st.markdown(f"[{label}]({url})")
+    if not member:
+        from work_value_registration import begin_join
+        with st.container(border=True):
+            st.subheader("Put this chapter into practice")
+            st.write("Use a guided assessment to apply the method to your own process, or open your free private workspace to develop and track your improvement plan.")
+            st.link_button("Assess my own process","?page=work-value-demo&view=assess",type="primary")
+            st.button("Create my free workspace",key=key_prefix+"_join",on_click=begin_join)
     st.divider()
     download_handbook_pdf(key_prefix+"_download")
     if not member:
-        st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a> · <a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Executive Workbench</a> · <a href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a></p>')
+        st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a> · <a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Create or open my free workspace</a> · <a href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a></p>')

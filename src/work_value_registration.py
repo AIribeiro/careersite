@@ -36,7 +36,9 @@ def mark(stage,ident=None):
     """Fixed labels only. No account identifiers, assessment fields, or credentials."""
     if stage not in STAGES:raise ValueError("Unknown funnel stage")
     if os.getenv("CAREERSITE_STUDIO_FUNNEL_DISABLED")=="1":return
-    if not st.runtime.exists():return
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+    ctx=get_script_run_ctx(suppress_warning=True)
+    if ctx is None or ctx.session_id=="test session id":return
     if st.query_params.get("source")=="application" and st.query_params.get("role")=="test":return
     ident=str(uuid.UUID(str(ident or journey())))
     seen=st.session_state.setdefault(PREFIX+"events",set())
@@ -55,7 +57,10 @@ def begin_join(d=None,detailed=False,*,returning=False):
     st.session_state.pop(PREFIX+"pending",None)
     st.session_state.pop(PREFIX+"staged",None)
     if d is not None:
-        p=validate_transfer(d,detailed);p["journey"]=journey()
+        try:p=validate_transfer(d,detailed)
+        except (ValueError,TypeError,KeyError):
+            st.warning("This assessment is not ready to transfer. Review the inputs or export a local copy.");return
+        p["journey"]=journey()
         st.session_state[PREFIX+"local"]=p
         st.session_state.pop(PREFIX+"start_new",None)
     else:
@@ -97,6 +102,7 @@ def restore(payload,*,temporary=False):
     st.session_state[KEY+"ui_compare"]=p["detailed"]
     st.session_state[JOURNEY]=ident
     st.session_state.pop(PREFIX+"local",None)
+    st.session_state.pop(PREFIX+"verified_now",None)
     st.session_state[PREFIX+"resumed"]=True
     if temporary:st.session_state[PREFIX+"staged_id"]=ident
     mark("draft_resumed",ident)
@@ -153,6 +159,8 @@ def resume_panel(token,user):
                         else:st.session_state.pop(PREFIX+"pending",None);st.rerun()
     elif st.session_state.pop(PREFIX+"start_new",False):
         st.session_state["wvl_member_view"]="Guided assessment"
+    elif st.session_state.pop(PREFIX+"verified_now",False) and "wvl_member_view" not in st.session_state:
+        st.session_state["wvl_member_view"]="My improvements"
 
 def finish_transfer(token):
     ident=st.session_state.pop(PREFIX+"staged_id",None)

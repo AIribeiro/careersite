@@ -144,6 +144,8 @@ def work_value_feature(origin: str = "home") -> str:
 
 
 def work_value_loop() -> str:
+    from work_value_registration import mark
+    mark("visit")
     stages = [
         ("01", "Frame the outcome", "Define what must improve, who owns it and the baseline.", "Business Value Contract"),
         ("02", "Diagnose the system", "Find what delays or weakens the work, using actual cases.", "Process Evidence Map"),
@@ -246,11 +248,11 @@ def work_value_loop() -> str:
 </div></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-offer"><div class="container"><div class="wvl-registration">
-<h2>Apply the methodology to your own work</h2>
-<div class="wvl-prose"><p>You can start a guided assessment without an account. When you need the full instruments, formal decision review or online saving, continue in the Executive Workbench.</p>
+<h2>Continue working on your business problem</h2>
+<div class="wvl-prose"><p>Start without an account. Once you understand your next decision, create a free workspace to turn that assessment into a practical plan and return to it as your evidence develops.</p>
 <p>A free Reader account gives you a private place to continue your assessment. Create an improvement plan, track actions and evidence, design comparative tests, record actual outcomes, review your assessment portfolio and download decision documents. Use the full Workbench when your decision requires formal evidence and review.</p>
 <p>There is no payment or separate subscription required.</p></div>
-<div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Access the Executive Workbench</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
+<div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
 <p class="wvl-micro">Online saving is optional. Advisory is separate; membership does not guarantee a personal session.</p>
 </div></div></section>
 </main>""" + studio_navigation("overview", closing=True) + footer()

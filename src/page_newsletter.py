@@ -3,17 +3,16 @@ from __future__ import annotations
 
 import streamlit as st
 from reader_membership import EMAIL, NEWSLETTER_CONSENT_VERSION, _register_profile, _log_consent, _utc_now
-from page_reader_native import _session, _request_email, _verify, _password_signin
+from page_reader_native import _session, _request_email, _verify
 from site_cms import _request_json, _rest_url
 from site_native_shell import native_header, native_footer
 from site_embedded_mobile import mount_native_masked_mobile_fix
 from site_assets import READERS_EMAIL
 
-NEWSLETTER_URL = "/?page=newsletter"
-
 HERO = """<style>
 .newsletter-hero{background:#102539;color:#fffdfa;padding:clamp(28px,5vw,64px);border-top:4px solid #b17b58;margin:12px 0 24px}
-.newsletter-hero .nl-kicker,.nl-kicker{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#b17b58}
+.newsletter-hero .nl-kicker,.newsletter-section .nl-kicker{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#b17b58}
+.newsletter-hero .nl-kicker{color:#e4b898}
 .newsletter-hero h1{color:#fffdfa!important;font:400 clamp(36px,5vw,62px)/1.07 Georgia,serif!important;letter-spacing:-.035em;margin:12px 0 18px;max-width:820px}
 .newsletter-hero p{color:#e0e5e9;font:400 clamp(15px,2vw,19px)/1.65 system-ui,sans-serif;max-width:760px;margin:0 0 14px}
 .newsletter-hero .nl-byline{color:#e9c7af;font-size:12px;margin:20px 0 0}
@@ -68,7 +67,7 @@ def render_newsletter() -> None:
                 st.subheader("Your newsletter subscription")
                 st.caption("Signed in as " + str(user.get("email") or ""))
                 if enabled:
-                    st.success("Your editorial email subscription is active.")
+                    st.success("Your newsletter preference is on.")
                     action = st.button("Unsubscribe from editorial emails", key="nl_unsubscribe")
                 else:
                     st.write("Subscribe to receive Thinking editions and additional subscriber-only editorial material by email.")

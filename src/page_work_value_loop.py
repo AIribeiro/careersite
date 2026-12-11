@@ -2,6 +2,7 @@
 from site_components import nav, footer
 from work_value_navigation import studio_navigation
 from work_value_photography import studio_photo
+from work_value_handbook_images import STYLE as HANDBOOK_IMAGE_STYLE, screenshot_html
 
 PRODUCT_CSS = """
 <style>
@@ -230,6 +231,8 @@ def work_value_loop() -> str:
 <div class="wvl-barline"><span>Redesigned without AI</span><b>720 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:70.59%;background:#2d6d73"></span></div>
 <div class="wvl-barline"><span>Redesigned with AI</span><b>540 h</b></div><div class="wvl-track"><span class="wvl-fill" style="width:52.94%;background:#b17b58"></span></div>
 <div class="wvl-sample-note"><strong>What to examine next</strong><br>300 hours come from redesign and 180 from AI. The simulated AI option still fails overall and cohort quality, urgent escalation and incremental economic conditions. Explore how the decision changes. Capacity is not cash savings.</div>
+{HANDBOOK_IMAGE_STYLE}
+{screenshot_html("experiments")}
 </div></aside>
 </div></section>
 

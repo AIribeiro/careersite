@@ -10,7 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from methodology_reader_access import ASSETS, load_resource
-from work_value_handbook import handbook_html
+from work_value_handbook import download_handbook_pdf
 from work_value_handbook_images import illustrated_pdf
 
 VIEW_KEY = "wvl_member_view"
@@ -185,7 +185,7 @@ def render_workspace(session: dict, user: dict):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):
                 st.write("Start with one process, record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
-                st.download_button("Download the user handbook for reference while you work (HTML)", handbook_html().encode("utf-8"), file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html", key="wvl_handbook_while_working", on_click="ignore", width="stretch")
+                download_handbook_pdf("wvl_handbook_while_working")
             st.caption("Use Example in the workbench toolbar to explore the synthetic case and return to your own work without replacing it. Save online explicitly to resume on another device; Save locally keeps a browser copy where supported or downloads JSON. Save before switching workspace views or leaving the page.")
             data = _resource(token, "workbench")
             example = _resource(token, "example")
@@ -207,16 +207,10 @@ def render_workspace(session: dict, user: dict):
         elif view == "Guide":
             from work_value_handbook import render_handbook
             render_handbook(member=True, key_prefix="wvl_member_handbook")
-            with st.expander("Printable user handbook"):
-                st.caption("The illustrated handbook includes actual A4 captures of the fictional public example. Saving and processing remain separate member actions.")
-                _download(token, "guide-pdf", "Download current user handbook (PDF)")
+
         elif view == "Downloads":
             st.markdown("### Your printable resources")
-            st.download_button("Download the current user handbook (HTML)", handbook_html().encode("utf-8"),
-                               file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html", key="wvl_handbook_offline",
-                               width="stretch", on_click="ignore")
-            st.caption("The handbook opens offline in a browser and can be printed or saved as PDF.")
-            _download(token, "guide-pdf", "Download current user handbook (PDF)")
+            download_handbook_pdf("wvl_handbook_offline")
             _download(token, "decision-map-pdf", "Download executive decision map (A4 PDF)")
         st.divider()
         st.caption("Save online or export your assessment before leaving. You can reopen saved assessments in this workspace.")

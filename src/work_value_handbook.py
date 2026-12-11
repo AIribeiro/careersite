@@ -5,7 +5,7 @@ import json
 from html import escape
 from pathlib import Path
 import streamlit as st
-from work_value_handbook_images import STYLE, chapter_parts, screenshot_html, screenshot
+from work_value_handbook_images import STYLE, chapter_parts, screenshot_html, screenshot, illustrated_pdf
 
 HANDBOOK = json.loads(Path(__file__).with_name("work_value_handbook.json").read_text(encoding="utf-8"))
 CHAPTERS = HANDBOOK["chapters"]
@@ -54,6 +54,17 @@ def handbook_html():
     </style>{STYLE}</head><body><main><header><small>JAIR RIBEIRO · WORK–VALUE LOOP METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>What it does, why it matters, when to use it and how to make a decision.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header><nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
 
 
+def download_handbook_pdf(key):
+    data = illustrated_pdf()
+    if data:
+        st.download_button("Download the complete handbook (PDF)", data,
+                           file_name="AI_Decision_Studio_User_Handbook_v1.5.pdf", mime="application/pdf",
+                           key=key, on_click="ignore", width="stretch")
+        st.caption("Illustrated A4 edition · Same chapters and screenshots as the online handbook.")
+    else:
+        st.info("The illustrated PDF is temporarily unavailable.")
+
+
 def render_handbook(*, member=False, key_prefix="wvl_guide"):
     st.html(STYLE + """<style>
     .wvl-handbook-intro{background:#132d43;color:#fff;padding:clamp(18px,4vw,34px);border-bottom:3px solid #b17b58;margin:8px 0 16px}
@@ -91,9 +102,6 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
             for label,url in HANDBOOK["sources"]:
                 st.markdown(f"[{label}]({url})")
     st.divider()
-    st.download_button("Download the complete handbook (HTML)", handbook_html().encode("utf-8"),
-                       file_name="AI_Decision_Studio_User_Handbook.html", mime="text/html",
-                       key=key_prefix+"_download", on_click="ignore", width="stretch")
-    st.caption("Open the downloaded handbook in your browser. It works offline and can be printed or saved as PDF using your browser's print menu.")
+    download_handbook_pdf(key_prefix+"_download")
     if not member:
         st.html('<p class="wvl-handbook-nav"><a href="?page=work-value-demo" target="_self">Explore the interactive case</a> · <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Access the Executive Workbench</a> · <a href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a></p>')

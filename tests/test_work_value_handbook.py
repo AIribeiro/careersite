@@ -79,9 +79,11 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("?page=work-value-demo&amp;view=guide",public)
         self.assertIn("AI Decision Studio",public)
         self.assertIn("AI DECISION STUDIO",demo)
-        self.assertIn("AI_Decision_Studio_User_Handbook.html",member)
+        self.assertIn("download_handbook_pdf",member)
+        self.assertNotIn("Download the current user handbook (HTML)",member)
+        self.assertIn('screenshot_html("experiments")',public)
         self.assertIn("render_handbook(member=True",member)
-        self.assertIn("handbook_html()",member)
+        self.assertIn("download_handbook_pdf",member)
         self.assertIn('render_handbook(key_prefix="wvl_public_handbook")',demo)
 
 

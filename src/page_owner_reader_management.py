@@ -374,6 +374,8 @@ def _reader_origin_tag(profile: dict) -> str:
         return "origin:weekly_ai"
     if source == "advisory":
         return "origin:advisory"
+    if source == "newsletter":
+        return "origin:newsletter"
     return "origin:briefings"
 
 
@@ -717,14 +719,24 @@ def _reader_management(
 def _mailing_workspace(
     profiles: list[dict], controls: dict[str, dict],
 ) -> None:
+    from reader_membership import NEWSLETTER_CONSENT_VERSION
     st.subheader("Internal editorial mailing list")
+    st.markdown("**Thinking newsletter**")
     eligible = _effective_mailing(profiles, controls)
+    newsletter = [p for p in eligible if p.get("consent_notice_version") == NEWSLETTER_CONSENT_VERSION]
+    a, b = st.columns(2)
+    a.metric("Confirmed Thinking newsletter", len(newsletter))
+    b.metric("Newsletter-origin registrations", sum(p.get("acquisition_source") == "newsletter" for p in profiles))
+    audience = st.radio("Audience scope", ["Thinking newsletter (current notice)", "All eligible editorial readers"], horizontal=True, key="admin_newsletter_scope")
+    if audience == "Thinking newsletter (current notice)":
+        eligible = newsletter
+    st.caption("Use the current-notice audience for subscriber-only newsletter editions. Older editorial preferences are preserved and are not silently expanded.")
     st.caption(
         "Only verified readers who affirmatively opted in, have a recorded "
         "consent timestamp, are not internally suppressed and have active access "
         "are eligible. This workspace never sends emails automatically."
     )
-    st.metric("Eligible editorial subscribers", len(eligible))
+    st.metric("Eligible recipients in selected scope", len(eligible))
     registered = len(profiles)
     st.caption(
         f"{registered:,} registered readers · "
@@ -764,6 +776,8 @@ def _mailing_workspace(
         "Name": p.get("first_name"),
         "Email": p.get("email"),
         "Consent date": str(p.get("newsletter_consent_at") or "")[:10],
+        "Notice version": p.get("consent_notice_version"),
+        "Acquisition source": p.get("acquisition_source"),
         "Tags": ", ".join(
             list(controls.get(str(p.get("user_id")), {}).get("tags") or [])
             + [_reader_origin_tag(p)]

@@ -28,6 +28,7 @@ DESCRIPTIONS = {
     "work-value-demo": "Explore a complete synthetic multi-brand rental vehicle turnaround assessment, change work allocation, quality and investment assumptions, and see the decision respond. Public AI Decision Studio case lab.",
     "home": HOME_DESCRIPTION,
     "impact": "Enterprise AI leadership in practice: GenAI prototypes, portfolio assessment, distributed governance, 100+ AI learning sessions and shared analytics capacity.",
+    "newsletter": "Subscribe to Thinking by Jair Ribeiro: articles, Executive AI Briefings, Weekly AI and subscriber-only editorial perspectives for enterprise leaders.",
     "thinking": "Articles by Jair Ribeiro on enterprise AI and data leadership, governance, adoption, portfolio decisions, operating models and business value.",
     "briefings": "Executive AI Briefings by Jair Ribeiro: plain-language explanations of AI capabilities, enterprise operating choices, ownership and business value.",
     "about": "Jair Ribeiro's career from enterprise IT and IBM Watson in 2016 to business-facing AI, Data and Analytics leadership across international teams.",

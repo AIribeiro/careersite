@@ -2,7 +2,7 @@
   "schema_version": 1,
   "case_version": "rental-turnaround-2026-12-10-v1",
   "source_commit": "3a490f295e46b72b57387bd01a9853c0c342be3d",
-  "capture": "Actual local Streamlit public renderer; Chromium; original fixture; portrait A4 2480x3508; public preview only",
+  "capture": "Actual local Streamlit browser captures; original rental case and fictional guided assessment examples; A4 source sheets",
   "images": {
     "overview": {
       "file": "overview.webp",
@@ -171,6 +171,35 @@
         2320,
         604
       ]
+    },
+    "quick": {
+      "file": "quick.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "ce33795e454c11509d1a4e7e5d6d6974180279a6c2bc7427f8f6bac28d1f0799",
+      "title": "Quick assessment — weekly reporting",
+      "caption": "The fictional manager can compare simpler alternatives before considering AI. The three actions are preliminary and require no formal five-stage assessment.",
+      "context": "public guided assessment",
+      "source_commit": "928e142b6985e3f7f1da4421b94df709e7925d2a",
+      "capture_pixels": [
+        1960,
+        872
+      ]
+    },
+    "business": {
+      "file": "business.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "4b56a17553fd38dc4269e32889ca0ecfe2aabe1f36d0e5b3c624c25a566ad753",
+      "title": "Business assessment — invoices",
+      "caption": "The fictional comparison separates redesign from incremental AI. Modeled additional AI benefit does not cover recurring costs. Payment approvals remain with authorized people.",
+      "context": "public guided assessment",
+      "source_commit": "928e142b6985e3f7f1da4421b94df709e7925d2a",
+      "capture_pixels": [
+        1960,
+        1532
+      ]
     }
-  }
+  },
+  "progressive_source_commit": "928e142b6985e3f7f1da4421b94df709e7925d2a"
 }

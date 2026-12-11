@@ -65,16 +65,16 @@ with sync_playwright() as pw:
     # Capture the complete action card, not the entire long page.
     action=page.get_by_text("Establish the baseline · Not started",exact=True).locator("xpath=ancestor::div[@data-testid='stExpander'][1]")
     capture("improvement_plan","Action plan — work and responsibility","Actual generated action for the fictional invoice case, with owner, milestone, progress and completion evidence. No action has been approved or performed.",action)
-    page.get_by_role("radio",name="Test plan",exact=True).check()
+    page.get_by_text("Test plan",exact=True).click()
     page.get_by_text("Redesign without AI · Not run",exact=True).wait_for(timeout=30000)
     test=page.get_by_text("Redesign without AI · Not run",exact=True)
     test.click()
     capture("improvement_test","Comparative test design","The actual proposed non-AI comparison template remains Not run. Edit the sample, thresholds, safeguards and owner before an authorized test.",test.locator("xpath=ancestor::div[@data-testid='stExpander'][1]"))
-    page.get_by_role("radio",name="Review results",exact=True).check()
+    page.get_by_text("Review results",exact=True).click()
     result=page.get_by_text("Invoice active handling time · Recorded target not met",exact=True)
     result.wait_for(timeout=30000)
     capture("improvement_review","Record and review actual outcomes","Fictional 12-minute baseline, 8-minute target and 9-minute observation illustrate a reported improvement without meeting the target. No real client result is implied.",result.locator("xpath=ancestor::div[@data-testid='stExpander'][1]"))
-    page.get_by_role("radio",name="Decision documents",exact=True).check()
+    page.get_by_text("Decision documents",exact=True).click()
     first=page.get_by_role("button",name="Download Decision summary (PDF)",exact=True)
     first.wait_for(timeout=30000)
     last=page.get_by_role("button",name="Download Advisory discussion brief (PDF)",exact=True)
@@ -89,7 +89,13 @@ with sync_playwright() as pw:
     download.value.save_as(OUT/"Example_Decision_Summary.pdf")
     from pypdf import PdfReader
     text=" ".join(p.extract_text() or "" for p in PdfReader(OUT/"Example_Decision_Summary.pdf").pages)
-    assert "Supplier invoice reconciliation" in text and "not authorization" not in text.lower() or "No automatic authorization" in text
+    assert "Supplier invoice reconciliation" in text and "No automatic authorization" in text
+    page.get_by_text("Action plan",exact=True).click()
+    action=page.get_by_text("Establish the baseline · Not started",exact=True).locator("xpath=ancestor::div[@data-testid='stExpander'][1]")
+    action.get_by_role("textbox",name="Accountable owner",exact=True).fill("Synthetic process owner")
+    action.get_by_role("button",name="Save action",exact=True).click()
+    page.get_by_text("Improvement record saved.",exact=True).wait_for(timeout=30000)
+    assert action.get_by_role("textbox",name="Accountable owner",exact=True).input_value()=="Synthetic process owner"
     page.set_viewport_size({"width":390,"height":844})
     assert page.get_by_role("heading",name="My improvement workspace").is_visible()
     browser.close()

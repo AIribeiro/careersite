@@ -218,14 +218,14 @@
       "file": "quick.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "25df458ea7d58b4d8e3f572578ec186c4096807d8b491a1c70723f1e5b6f1dcb",
+      "sha256": "01789513976650116cb7711c52557b824b00ed3c10f856967b9ff9ffc19126e2",
       "title": "Quick assessment — weekly reporting",
       "caption": "The actual guided result identifies a report preparation measurement, a comparison and the next decision. No formal release approval is implied.",
       "context": "public guided assessment",
-      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
+      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
       "capture_pixels": [
         1960,
-        1540
+        1788
       ]
     },
     "guided_multi": {
@@ -246,14 +246,14 @@
       "file": "business.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "8dd2d5383c44b18fe72ff93fb7068308bdd9c7e6ed934eb44ed25b89aa74ef8c",
+      "sha256": "86221e53ceab042851be6aec4f679f6e9be64e8eb69955ae3489d4de07a15b3e",
       "title": "Business assessment — invoices",
       "caption": "The negative modeled incremental AI result shifts the next decision toward a separate redesign comparison. The original fictional financial inputs are unchanged.",
       "context": "public guided assessment",
-      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
+      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
       "capture_pixels": [
         1960,
-        2352
+        2550
       ]
     },
     "member_overview": {
@@ -330,14 +330,14 @@
       "file": "accounts_payable.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "8c994559c69999d2eb59f1935ff9fb940896891418d5b2f8be6273bb80fff7ab",
+      "sha256": "cb6580493e21ecf195f5e104f233665389144c3d867a9b5a170a84f429709cd9",
       "title": "Accounts payable — next decision",
       "caption": "Illustrative customer selections with no financial assumptions. The result gives concrete measurements and alternatives without inventing data or approving changes to payment authority.",
       "context": "public guided assessment",
-      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
+      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
       "capture_pixels": [
         1960,
-        1974
+        2044
       ]
     },
     "reference": {
@@ -348,7 +348,7 @@
       "title": "Understand the public simulation boundary",
       "caption": "The actual Case Lab header identifies the fictional learning case and the public simulation boundary. The formal member engine and saved records are separate.",
       "context": "public Case Lab",
-      "source_commit": "2fed3db59630126b3023fa483c7553b6ca7b15a8",
+      "source_commit": "100a86371e07f7d6c02fe40e0c0e59bf855b403c",
       "capture_pixels": [
         2320,
         468

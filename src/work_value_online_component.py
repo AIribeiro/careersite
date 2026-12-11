@@ -41,7 +41,9 @@ def render_online_workspace(session, user, workbench, example, view):
         st.session_state[ctx_key]=ctx
     saved=st.session_state.pop("wvl_follow_formal_id",None)
     if isinstance(saved,dict) and saved.get("user")==uid and view=="Assessment":
-        loaded=perform(token,{"action":"load","id":saved["id"]})
+        try:loaded=perform(token,{"action":"load","id":saved["id"]})
+        except (ValueError,RuntimeError,TimeoutError,OSError,KeyError,TypeError):
+            st.error("Could not reopen the saved assessment. Return to My improvements and retry.");return
         ctx={"view":view,"channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":loaded["state"],"saved_item":loaded["item"]}
         st.session_state[ctx_key]=ctx
     document = online_document(workbench, example, ctx["channel"], view, draft=ctx.get("draft"), saved_item=ctx.get("saved_item"))

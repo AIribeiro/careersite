@@ -13,6 +13,7 @@ PLACEMENTS = {
     "start": [(None, "overview")],
     "progressive": [("## Business assessment","guided_choices"),("## Business assessment","quick"),("## Read your recommendation","guided_multi"),("## Read your recommendation","business"),("## Enterprise assessment","accounts_payable")],
     "first-session": [("## Who should contribute?", "member_overview")],
+    "followthrough": [("## Action plan and evidence","improvement_plan"),("## Record actual outcomes","improvement_test"),("## Documents and portfolio","improvement_review"),("## Formal review and advisory","improvement_docs")],
     "frame": [("## Why it matters", "frame")],
     "diagnose": [("## When to move on", "diagnose")],
     "reconstruct": [("## Use the Work allocation tab", "reconstruct"), ("## When to move on", "allocation")],
@@ -47,7 +48,7 @@ def manifest():
     except (OSError, ValueError, TypeError):
         return {}
 
-@lru_cache(maxsize=25)
+@lru_cache(maxsize=29)
 def screenshot(key):
     item = manifest().get("images", {}).get(key)
     if not item or item.get("file") != key + ".webp":
@@ -78,7 +79,7 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-@lru_cache(maxsize=25)
+@lru_cache(maxsize=29)
 def screen_capture(key):
     """Extract the original interface rectangle from the verified A4 sheet.
 
@@ -131,8 +132,8 @@ def screenshot_html(key, *, screen=False):
 def illustrated_pdf():
     try:
         spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
-        data=(ASSET_DIR/"handbook-v2.2.pdf").read_bytes()
-        if (spec.get("version")=="2.2" and spec.get("case_version")==CASE["case_version"]
+        data=(ASSET_DIR/"handbook-v3.0.pdf").read_bytes()
+        if (spec.get("version")=="3.0" and spec.get("case_version")==CASE["case_version"]
             and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
             and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
             and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):

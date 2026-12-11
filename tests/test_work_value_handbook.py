@@ -28,11 +28,11 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
-        self.assertEqual(HANDBOOK["version"],"2.2")
+        self.assertEqual(HANDBOOK["version"],"3.0")
         self.assertNotIn("warranty", handbook_html().casefold())
         self.assertIn("vehicle turnaround", handbook_html().casefold())
-        self.assertEqual(len(CHAPTERS),16)
-        self.assertEqual(len({c["id"] for c in CHAPTERS}),16)
+        self.assertEqual(len(CHAPTERS),17)
+        self.assertEqual(len({c["id"] for c in CHAPTERS}),17)
         doc = handbook_html()
         p = DocumentParser()
         p.feed(doc)
@@ -47,7 +47,7 @@ class HandbookTests(unittest.TestCase):
             self.assertIn(term,doc)
 
     def test_search_and_navigation(self):
-        self.assertEqual(len(search_chapters("")),16)
+        self.assertEqual(len(search_chapters("")),17)
         self.assertIn("finance",[c["id"] for c in search_chapters("PAYBACK")])
         self.assertIn("saving",[c["id"] for c in search_chapters("save online")])
         self.assertEqual(search_chapters("nonexistentstring"),[])
@@ -93,7 +93,7 @@ class HandbookTests(unittest.TestCase):
         from PIL import Image
         self.assertEqual(set(PLACEMENTS),{c['id'] for c in CHAPTERS})
         self.assertEqual(set(manifest()["images"]),{key for pairs in PLACEMENTS.values() for _, key in pairs})
-        self.assertEqual(len(manifest()["images"]),25)
+        self.assertEqual(len(manifest()["images"]),29)
         doc=handbook_html()
         for chapter in CHAPTERS:
             parts=list(chapter_parts(chapter))

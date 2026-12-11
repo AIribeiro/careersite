@@ -84,7 +84,10 @@ def render_followthrough(token,open_view,open_saved):
     st.progress(done/max(len(p["tasks"]),1),text=f"{done}/{len(p['tasks'])} actions completed (self-reported)")
     pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
     st.caption("Next action: "+(pending["title"] if pending else "Review recorded results and agree the next decision."))
-    section=st.radio("Continue your work",["Action plan","Evidence","Test plan","Review results","Decision documents"],horizontal=True,key=PREFIX+"section")
+    advanced=c["depth"]!="Quick assessment" or st.toggle("Show comparative test tools",key=PREFIX+"advanced")
+    sections=["Action plan","Evidence"]+(["Test plan"] if advanced else [])+["Review results","Decision documents"]
+    if st.session_state.get(PREFIX+"section") not in sections:st.session_state[PREFIX+"section"]="Action plan"
+    section=st.radio("Continue your work",sections,horizontal=True,key=PREFIX+"section")
     key=PREFIX+aid+"_"+str(row["revision"])+"_"
     if section=="Action plan":
         for task in p["tasks"]:
@@ -121,12 +124,12 @@ def render_followthrough(token,open_view,open_saved):
         st.caption("Plan a bounded comparison. Never execute without required authorization. A reported test result cannot clear a formal safeguard.")
         for t in p["tests"]:
             with st.expander(t["alternative"]+" · "+t["result"]):
-                for label,k in (("Hypothesis","hypothesis"),("Comparable sample","sample"),("Acceptance criteria","threshold"),("Safeguards and recovery","safeguard")):st.write(label+": "+t[k])
                 with st.form(key+t["id"]):
+                    hypothesis=_area("Hypothesis / proposed change",t["hypothesis"]);sample=_area("Comparable sample and method",t["sample"]);threshold=_area("Acceptance criteria",t["threshold"]);safeguard=_area("Authorization, safeguards and recovery",t["safeguard"]);owner=_text("Test owner",t["owner"])
                     result=_select("Recorded test outcome",TEST_RESULTS,t["result"]);evidence=_area("Observed result and evidence",t["evidence"])
-                    if st.form_submit_button("Save test result"):
-                        if result!="Not run" and not evidence.strip():st.warning("Record evidence and limitations.")
-                        else:t.update(result=result,evidence=evidence);_save(token,item,p,row)
+                    if st.form_submit_button("Save test design and result"):
+                        if not all(v.strip() for v in (hypothesis,sample,threshold,safeguard,owner)) or (result!="Not run" and not evidence.strip()):st.warning("Complete the design; record evidence and limitations for a reported result.")
+                        else:t.update(hypothesis=hypothesis,sample=sample,threshold=threshold,safeguard=safeguard,owner=owner,result=result,evidence=evidence);_save(token,item,p,row)
         with st.form(key+"test"):
             alt=_select("Alternative",("Current baseline","Redesign without AI","Conventional automation","AI-assisted redesign"))
             hypothesis=_area("Proposed change / hypothesis");sample=_area("Representative sample and comparison method");threshold=_area("Acceptance criteria and quality thresholds");safeguard=_area("Required authorization, human controls, exceptions and recovery");owner=_text("Test owner")
@@ -143,10 +146,15 @@ def render_followthrough(token,open_view,open_saved):
                 st.caption("Baseline: "+m["baseline_window"]+" · "+m["baseline_source"])
                 if delta is not None:st.write(("Signed improvement" if m["direction"]!=DIRECTIONS[2] else "Change")+": "+f"{delta:,.2f} "+m["unit"])
                 with st.form(key+m["id"]):
-                    actual=st.number_input("Actual observation",value=float(m["actual"]) if m["actual"] is not None else None);period=_text("Comparable measurement window",m["period"]);source=_area("Source and comparability notes",m["source"])
-                    if st.form_submit_button("Save actual"):
-                        if actual is not None and (not period.strip() or not source.strip()):st.warning("Record a comparable period and source.")
-                        else:m.update(actual=actual,period=period,source=source);_save(token,item,p,row)
+                    baseline=st.number_input("Measured baseline",value=float(m["baseline"]) if m["baseline"] is not None else None);target=st.number_input("Target",value=float(m["target"]) if m["target"] is not None else None);bw=_text("Baseline window",m["baseline_window"]);bs=_area("Baseline source",m["baseline_source"]);actual=st.number_input("Actual observation",value=float(m["actual"]) if m["actual"] is not None else None);period=_text("Comparable measurement window",m["period"]);source=_area("Source and comparability notes",m["source"])
+                    if st.form_submit_button("Save measurements"):
+                        if (actual is not None and (not period.strip() or not source.strip())) or (baseline is not None and (not bw.strip() or not bs.strip())):st.warning("Record the applicable measurement windows and sources.")
+                        else:
+                            before={k:m[k] for k in ("baseline","target","actual","baseline_window","baseline_source","period","source")}
+                            updated=dict(baseline=baseline,target=target,actual=actual,baseline_window=bw,baseline_source=bs,period=period,source=source)
+                            if before!=updated and any(before[k] is not None for k in ("baseline","target","actual")):
+                                p["evidence"].append(record(stage="Realize",source="Previous measurement — "+m["name"],observation=json.dumps(before,ensure_ascii=False),date=today(),owner=m["owner"]))
+                            m.update(updated);_save(token,item,p,row)
         with st.form(key+"measure"):
             name=_text("Measure name");unit=_text("Unit (for example minutes, cases, SEK)");direction=_select("Improvement direction",DIRECTIONS);baseline=st.number_input("Measured baseline",value=None);target=st.number_input("Proposed target",value=None);owner=_text("Measure owner");period=_text("Baseline window");source=_area("Source and limitations")
             if st.form_submit_button("Add success measure"):
@@ -163,7 +171,8 @@ def render_followthrough(token,open_view,open_saved):
         history=_attempt(lambda:perform(token,{"action":"result_history","id":aid}))
         formal=next((x for x in (history or {}).get("results",[]) if x["input_revision"]==item["revision"]),None)
         st.caption("Documents use the saved plan. A formal result is included only if retained for the current assessment revision.")
-        for kind in ("Decision summary","Action and evidence plan","Test and review pack","Full improvement record"):
+        kinds=["Decision summary","Action and evidence plan"]+(["Business case","Test and review pack"] if advanced else [])+["Full improvement record","Advisory discussion brief"]
+        for kind in kinds:
             try:pdf=decision_pdf(kind,item,row,formal)
             except Exception:
                 st.error("PDF could not be prepared. Export the structured record instead.");break

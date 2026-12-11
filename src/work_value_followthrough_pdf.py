@@ -23,17 +23,19 @@ def decision_pdf(kind,item,row,formal=None):
     if c["estimates"]:
         heading("Modeled estimates — not actual benefits")
         for k,v in c["estimates"].items():line(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.2f}"))
+    if kind=="Advisory discussion brief":
+        heading("Questions for independent review");line("What remains uncertain in the comparison? Which assumptions and safeguards require independent evidence? What is the next authorized commitment?")
     if formal:
         heading("Retained formal recommendation")
         o=formal["outcome"];line(str(o.get("decision","Unknown"))+" · Engine "+str(formal["engine_version"])+" · Assessment revision "+str(formal["input_revision"]));line("Formal result is advisory, not authorization.")
-    if kind in ("Action and evidence plan","Full improvement record","Decision summary"):
+    if kind in ("Action and evidence plan","Full improvement record","Decision summary","Advisory discussion brief"):
         heading("Action plan")
         for t in p["tasks"]:line(t["stage"]+" | "+t["title"]+" | "+t["status"]);line(t["action"]);line("Owner: "+t["owner"]+" | Due: "+(t["due"] or "Not set")+" | Evidence: "+(t["evidence"] or "Not recorded"))
     if kind in ("Action and evidence plan","Full improvement record"):
         heading("Evidence register")
         for e in p["evidence"]:line(e["stage"]+" | "+e["source"]+" | "+e["date"]+" | "+e["owner"]+" | "+e["observation"])
         if not p["evidence"]:line("No observations recorded.")
-    if kind in ("Test and review pack","Full improvement record"):
+    if kind in ("Test and review pack","Full improvement record","Advisory discussion brief"):
         heading("Comparative test plans")
         for t in p["tests"]:
             for k,v in t.items():

@@ -277,7 +277,7 @@ def native_header(page: str, *, navigation_locked: bool = False,
         + '<p class="lede">' + escape(introduction) + '</p>'
         + ('<p class="included">' + included + '</p>' if included else '')
         + '</div></header></div>'
-        + (studio_navigation('handbook' if service == 'guide' else 'case') if page == 'work-value-demo' else '')
+        + (studio_navigation('handbook' if service == 'guide' else 'assess' if service == 'assess' else 'case') if page == 'work-value-demo' else '')
     )
 
 

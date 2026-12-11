@@ -177,12 +177,14 @@ def work_value_loop() -> str:
 </div>
 <aside class="wvl-hero-guide" aria-label="Public resources">
 {studio_photo("methodology")}
-<h2>Explore the interactive case</h2>
-<p>Public access · No account required</p>
+<h2>Start with your business problem</h2>
+<p>Get initial guidance without an account. Continue to deeper assessment only when the decision requires it.</p>
+<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Start an assessment</a></div>
 <div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
 </aside>
 </div></section>
 
+<section class="wvl-section white" data-analytics-section="wvl-product-depth"><div class="container"><h2>As much assessment as your decision needs</h2><p class="wvl-intro">Start with a few questions. The next commitment, scope and consequences determine the appropriate depth. More detail does not mean greater certainty, and a simple task with material risk still requires review.</p><div class="wvl-alternatives"><article class="wvl-alternative"><small>01</small><h3>Quick assessment</h3><p>Describe a problem and get three practical next actions. No account needed.</p></article><article class="wvl-alternative"><small>02</small><h3>Business assessment</h3><p>Compare alternatives, estimated effort and costs. Leave unknowns unresolved.</p></article><article class="wvl-alternative"><small>03</small><h3>Enterprise assessment</h3><p>Use the full Work–Value Loop instruments, assurance and decision engine for accountable investment or release review.</p></article></div><div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></div></div></section>
 <section class="wvl-section white" data-analytics-section="wvl-product-fit"><div class="container">
 <h2>Why this approach matters</h2>
 <div class="wvl-prose"><p>A team may successfully introduce AI into a workflow and reduce the time needed to complete certain activities. Yet the overall process may remain constrained by waiting times, approval requirements or limited demand. The business may also incur additional costs for technology, human review and ongoing support.</p>
@@ -203,7 +205,7 @@ def work_value_loop() -> str:
 <p>The Decision Engine uses the information you provide to recommend a possible next step and identify actions that deserve attention. Its recommendation supports your assessment; it cannot independently verify your evidence or replace the judgment of the people accountable for the business decision.</p></div>
 </div></section>
 
-<section class="wvl-section white" data-analytics-section="wvl-product-method"><div class="container"><span class="wvl-kicker">The Work–Value Loop methodology</span><h2>Five stages, five working instruments.</h2><p class="wvl-intro">A business owner should be able to explain why an intervention is needed, how the process will operate and what evidence justifies the next commitment.</p><div class="wvl-stages">{cards}</div>
+<section class="wvl-section white" data-analytics-section="wvl-product-method"><div class="container"><span class="wvl-kicker">The Work–Value Loop methodology</span><h2>Five stages, five working instruments.</h2><p class="wvl-intro">The complete framework is available when the decision needs it. You do not need to fill every instrument to investigate an everyday problem.</p><p class="wvl-intro">A business owner should be able to explain why an intervention is needed, how the process will operate and what evidence justifies the next commitment.</p><div class="wvl-stages">{cards}</div>
 <p class="wvl-note"><strong>At every decision gate:</strong> proceed, redesign, hold or stop. Governance, data stewardship and workforce participation apply throughout. New evidence may reopen an earlier stage.</p>
 <div class="wvl-actions"><a class="wvl-link secondary" href="?page=thinking&amp;article=redesigning-work-before-investing-in-enterprise-ai" target="_self">Read the thinking behind the method</a><a class="wvl-link secondary" href="/methodology/work-value-loop/decision-map" target="_self">View the executive decision map</a></div></div></section>
 

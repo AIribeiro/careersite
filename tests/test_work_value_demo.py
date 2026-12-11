@@ -202,7 +202,7 @@ class WorkValueDemoTests(unittest.TestCase):
         for active in ROUTES:
             parsed = Links()
             parsed.feed(studio_navigation(active))
-            self.assertEqual(len(parsed.anchors), 4)
+            self.assertEqual(len(parsed.anchors), len(ROUTES))
             self.assertEqual(sum(a.get("aria-current") == "page" for a in parsed.anchors), 1)
             for a in parsed.anchors:
                 u = urlsplit(a["href"])

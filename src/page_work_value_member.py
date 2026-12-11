@@ -13,7 +13,7 @@ from methodology_reader_access import ASSETS, load_resource
 from work_value_handbook import download_handbook_pdf
 
 VIEW_KEY = "wvl_member_view"
-VIEWS = ("Overview", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
+VIEWS = ("Overview", "Guided assessment", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
 METHOD = "work-value-loop"
 
 
@@ -50,7 +50,8 @@ def render_entry():
     """Methods collection entry; actions use Streamlit, never private HTTP links."""
     _header()
     with st.container(key="wvl_member_controls"):
-        st.button("Explore the example assessment", key="wvl_entry_example", type="primary", width="stretch", on_click=_open, args=("Example assessment",))
+        st.button("Start guided assessment", key="wvl_entry_guided", type="primary", width="stretch", on_click=_open, args=("Guided assessment",))
+        st.button("Explore the example assessment", key="wvl_entry_example", type="secondary", width="stretch", on_click=_open, args=("Example assessment",))
         st.caption("See a completed fictional multi-brand rental vehicle turnaround assessment before starting your own.")
         st.button("Open the workbench", key="wvl_entry_workbench", type="primary", width="stretch", on_click=_open, args=("Workbench",))
         left, right = st.columns(2)
@@ -163,7 +164,9 @@ def render_workspace(session: dict, user: dict):
             st.session_state[VIEW_KEY] = "Overview"
         view = st.radio("Workspace sections", VIEWS, horizontal=True, key=VIEW_KEY)
         if view == "Overview":
-            st.markdown("### Choose a starting point")
+            st.markdown("### Start with your decision")
+            st.button("Start guided assessment", key="wvl_open_guided", type="primary", width="stretch", on_click=_open, args=("Guided assessment",))
+            st.caption("Start simply. Move to the complete Workbench for formal assessment or open existing saved work there.")
             st.info("New to the toolkit? Explore the completed synthetic multi-brand rental vehicle turnaround case first. It demonstrates every tool, including why an AI release can be held.")
             st.button("Explore the example assessment", type="primary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
@@ -175,6 +178,13 @@ def render_workspace(session: dict, user: dict):
                 st.button("Open workshop tools", width="stretch", key="wvl_open_workshop", on_click=_open, args=("Workshop",))
             st.button("Open PDF downloads", width="stretch", key="wvl_open_downloads", on_click=_open, args=("Downloads",))
             st.caption("The toolkit opens within this Reader session. No additional sign-in or separate subscription is needed.")
+        elif view == "Guided assessment":
+            from page_work_value_progressive import render_progressive
+            def handoff(seed):
+                # Explicit personal draft transfer, never an approved or saved revision.
+                st.session_state["wvl_progress_enterprise_seed"] = {"user":str(user["id"]),"state":seed}
+                _open("Assessment")
+            render_progressive(member=True,on_enterprise=handoff)
         elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):

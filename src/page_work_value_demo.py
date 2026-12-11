@@ -175,6 +175,10 @@ def _money(x):
 
 
 def render_work_value_demo():
+    if str(st.query_params.get("view", "")) == "assess":
+        from page_work_value_progressive import render_progressive
+        render_progressive()
+        return
     if str(st.query_params.get("view", "")) == "guide":
         from work_value_handbook import render_handbook
         with st.container(key="wvl_guide_content"):
@@ -215,6 +219,7 @@ def render_work_value_demo():
             st.html(photo)
         st.caption("The original evidence is the same synthetic case used in the Reader workbench. What-if changes are hypothetical and stay in this app session. This public preview uses bounded rules, not the full member decision engine.")
         st.markdown("[Read the user handbook](?page=work-value-demo&view=guide) · What the tools do, how to use them and how to interpret the results.")
+        st.markdown("[Start with a simpler business problem](?page=work-value-demo&view=assess) · Try the reporting or invoice example before this full enterprise case.")
         controls = st.columns(4)
         for col, label, name in zip(controls, ("Original example","Lower AI costs","Improve assurance","Test investment review"), ("original","cheaper","quality","review")):
             with col:

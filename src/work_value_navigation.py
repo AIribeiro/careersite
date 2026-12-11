@@ -10,6 +10,7 @@ from html import escape
 ORIGIN = "https://jairribeiro.com"
 ROUTES = {
     "overview": ("Overview", "?page=work-value-loop", "Understand the approach"),
+    "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Get practical next steps"),
     "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Learn the methodology"),
     "case": ("Interactive case", "?page=work-value-demo", "Explore a fictional process"),
     "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Apply it to your own work"),
@@ -18,7 +19,7 @@ CSS = """<style>
 .wvl-journey{background:#fffdf9;border-bottom:1px solid #ddd7cb;color:#173149;font:14px/1.45 system-ui,sans-serif}
 .wvl-journey-inner{width:min(1200px,calc(100% - 32px));margin:auto;padding:16px 0}
 .wvl-journey-title{display:block;color:#a36b48;font-size:11px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;margin-bottom:10px}
-.wvl-journey-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wvl-journey-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .wvl-journey-link{display:block;min-width:0;min-height:60px;padding:12px 14px;border:1px solid #ddd7cb;background:#fffdf9;text-decoration:none!important;color:#173149!important;overflow-wrap:anywhere}
 .wvl-journey-link strong{display:block;font-size:14px;color:inherit}
 .wvl-journey-link small{display:block;color:#536779;font-size:12px;margin-top:3px}
@@ -46,7 +47,7 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
     note = ("Save or export your assessment before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else
-            "The overview, handbook and case are public. A verified Reader account is needed for your own assessment.")
+            "Start with a public assessment, handbook or case. A verified Reader account is required for the full Workbench and online saving.")
     return (CSS + '<nav class="wvl-journey' + (' wvl-journey-end' if closing else '') +
             '" aria-label="AI Decision Studio navigation"><div class="wvl-journey-inner">'
             '<span class="wvl-journey-title">' + heading + '</span><div class="wvl-journey-links">'

@@ -1,0 +1,97 @@
+"""Shared public and member guided entry, with optional detailed economics."""
+import json
+from copy import deepcopy
+import streamlit as st
+from work_value_progressive import DEFAULT, EXAMPLES, SCOPES, INTENTS, RISKS, CONSTRAINTS, MATERIALITY, QUICK, BUSINESS, ENTERPRISE, preliminary, recommended_depth, to_enterprise
+
+DRAFT="wvl_progress_draft"
+KEY="wvl_progress_"
+def reset_progress(example=None):
+    st.session_state[DRAFT]=deepcopy(EXAMPLES[example] if example else DEFAULT)
+    for k in list(st.session_state):
+        if str(k).startswith(KEY+"field_") or str(k).startswith(KEY+"ui_"):
+            del st.session_state[k]
+
+def open_progress(example=None):
+    reset_progress(example)
+    st.query_params.from_dict({"page":"work-value-demo","view":"assess"})
+
+def render_progressive(*, member=False, on_enterprise=None):
+    st.html("""<style>.st-key-wvl_progress_panel{max-width:980px;margin:auto;color:#173149}.st-key-wvl_progress_panel button{min-height:44px}.st-key-wvl_progress_panel [data-testid="stNumberInput"] input{font-size:16px!important}.wvl-progress-head{background:#132d43;color:#fff;padding:22px;border-bottom:3px solid #b17b58}.wvl-progress-head h2{color:#fff!important;font:500 32px/1.2 Georgia,serif}.wvl-progress-head p{color:#e1ebf2!important}</style>""")
+    with st.container(key="wvl_progress_panel"):
+        st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
+        st.caption("Use fictional or de-identified information. Preliminary guidance is calculated in this app session; nothing is saved online unless you explicitly save in the verified workspace.")
+        cols=st.columns(3)
+        for col,label,example in zip(cols,("Try weekly reporting","Try invoice reconciliation","Start my own assessment"),("report","invoice",None)):
+            with col:
+                st.button(label,key=KEY+"preset_"+str(example),on_click=reset_progress,args=(example,),width="stretch")
+        d=deepcopy(st.session_state.get(DRAFT,DEFAULT))
+        if d["example"]:
+            st.info("Fictional learning example. Select Start my own assessment to create a personal draft.")
+        def field(k,label,choices=None,help=None):
+            key=KEY+"field_"+k
+            if key not in st.session_state: st.session_state[key]=d[k]
+            if choices:
+                d[k]=st.selectbox(label,choices,key=key,help=help)
+            else:
+                d[k]=st.text_area(label,key=key,max_chars=150 if k=="project" else 2000,help=help,height=80)
+        with st.container(border=True):
+            st.subheader("1. Describe the decision")
+            field("project","What task or process would you like to improve?")
+            field("outcome","What should improve?")
+            field("constraint","What is the main difficulty?",CONSTRAINTS)
+            field("scope","How much of the operation is affected?",SCOPES)
+            field("intent","What decision comes next?",INTENTS)
+            field("risk","Could the change materially affect safety, rights, privacy, financial decisions or critical operations?",RISKS,help="If you are unsure, choose Not established. This is not a compliance classification.")
+            if d["intent"] in INTENTS[2:]: field("materiality","What investment or commitment is involved?",MATERIALITY)
+        depth=recommended_depth(d)
+        st.subheader(depth)
+        st.caption("Suggested depth reflects your intended commitment, scope and consequences. A simple task with material risk still requires accountable review.")
+        detailed=depth!=QUICK
+        if not detailed:
+            detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare")
+        if detailed:
+            with st.container(border=True):
+                st.subheader("2. Compare the alternatives")
+                field("owner","Who owns the process or decision?")
+                field("evidence","What evidence do you have? (optional)")
+                field("alternatives","What could change without AI, and what could AI add? (optional)")
+                st.caption("Enter estimates only where meaningful. Leave unknown values blank; zero means an actual zero. Time is active handling, not elapsed waiting. Use SEK consistently.")
+                for k,label,maxval in [("volume","Cases per month",1e9),("original","Current minutes per case",1e6),("redesign","Redesigned without AI: minutes per case",1e6),("ai","Redesigned with AI: minutes per case",1e6)]:
+                    key=KEY+"field_"+k
+                    if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
+                    d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
+                with st.expander("Add financial assumptions",expanded=depth!=QUICK):
+                    for k,label,maxval in [("value","Value per released hour (SEK)",1e9),("capture","Estimated economic capture (%)",100),("red_run","Redesign recurring cost per month (SEK)",1e12),("run","Incremental AI recurring cost per month (SEK)",1e12),("red_inv","Redesign one-time investment (SEK)",1e12),("ai_inv","Incremental AI one-time investment (SEK)",1e12),("months","Steady-state months in first year",12)]:
+                        key=KEY+"field_"+k
+                        if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
+                        d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
+        st.session_state[DRAFT]=deepcopy(d)
+        r=preliminary(d)
+        with st.container(border=True):
+            st.caption("PRELIMINARY GUIDANCE · NOT AN APPROVAL")
+            st.subheader(r["title"])
+            for i,(owner,action) in enumerate(r["actions"],1):
+                st.markdown(f"**{i}. {action}**")
+                st.caption("Suggested owner: "+owner)
+            if detailed:
+                st.write(r["economics"])
+                for label,k in (("Monthly hours from redesign","redesign_hours"),("Additional monthly hours from AI","incremental_ai_hours"),("Monthly redesign net (SEK)","redesign_monthly"),("Monthly incremental AI net (SEK)","incremental_ai_monthly"),("First-year redesign net (SEK)","redesign_first_year"),("First-year incremental AI net (SEK)","incremental_ai_first_year")):
+                    v=r["estimate"][k]
+                    st.write(label+": "+("Not established" if v is None else f"{v:,.1f}"))
+            st.caption(r["scope"])
+        if d["project"].strip() and not d["example"]:
+            report={"assessment_depth":r["depth"],"problem":d["project"],"outcome":d["outcome"],"recommendation":r["title"],"next_actions":r["actions"],"economics":r["estimate"],"limitations":r["scope"]}
+            st.download_button("Download preliminary decision (JSON)",json.dumps(report,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_preliminary.json",mime="application/json",key=KEY+"report",on_click="ignore")
+            seed=to_enterprise(d)
+            st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"draft",on_click="ignore")
+            if member and on_enterprise:
+                if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):
+                    on_enterprise(seed)
+                    st.rerun()
+            else:
+                st.caption("To continue after registering or on another device, export the draft and import it in the full Workbench. All unverified evidence remains unresolved.")
+        if not member:
+            st.markdown("[Open the full Workbench](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
+        elif depth==ENTERPRISE:
+            st.caption("Formal review uses the existing five instruments, evidence gates and decision engine. This screen never clears them.")

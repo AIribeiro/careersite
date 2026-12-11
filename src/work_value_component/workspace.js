@@ -101,6 +101,7 @@ $("file").onchange=async e=>{
 };
 window.wvlDecisionBridge={snapshot:stateSnapshot,request,current:()=>current,isExample:()=>exampleMode};
 // Prevent the original in-memory save handler from claiming a cloud save.
+if(onlineConfig.draft&&valid(onlineConfig.draft)&&onlineConfig.draft.example!==true){state=clone(onlineConfig.draft);$("status").textContent="Preliminary draft imported. Verify evidence and safeguards before formal review.";}
 state.tab=onlineConfig.initial;render();updateCurrent();
 if(!onlineConfig.seed){$("exampleToggle").disabled=true;$("exampleToggle").title="Example temporarily unavailable";}
 if(onlineConfig.startExample)showExample();

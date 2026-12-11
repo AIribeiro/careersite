@@ -11,7 +11,7 @@ CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline
        "img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
 
 
-def online_document(workbench: bytes, example: bytes | None, channel: str, view: str) -> str:
+def online_document(workbench: bytes, example: bytes | None, channel: str, view: str, *, draft=None) -> str:
     html = workbench.decode("utf-8")
     html = html.replace("<title>Work–Value Loop |", "<title>AI Decision Studio |", 1)
     seed = None
@@ -75,5 +75,5 @@ main{max-width:none;padding:0 2px 8px}
         raise ValueError("Missing workbench initialization.")
     def js(value):
         return json.dumps(value, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
-    config = {"channel": channel, "initial": initial, "startExample": view == "Example assessment" and seed is not None, "seed": seed}
+    config = {"channel": channel, "initial": initial, "startExample": view == "Example assessment" and seed is not None, "seed": seed, "draft": validate_assessment(draft) if draft is not None else None}
     return before + "render();\nconst onlineConfig=" + js(config) + ";\n" + SCRIPT.read_text(encoding="utf-8") + "\n" + SCRIPT.with_name("decision_results.js").read_text(encoding="utf-8") + "\n</script>" + after

@@ -293,7 +293,7 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
     data = {} if returning else {
         "reader_first_name": first_name,
         "reader_editorial_opt_in": bool(subscribe),
-        "reader_notice_version": NEWSLETTER_CONSENT_VERSION if st.query_params.get("page") == "newsletter" else CONSENT_VERSION,
+        "reader_notice_version": NEWSLETTER_CONSENT_VERSION if subscribe and (st.query_params.get("page") == "newsletter" or destination == "readers") else CONSENT_VERSION,
         "reader_acquisition_source": (
             "advisory" if destination == "advisory-access"
             else "newsletter" if st.query_params.get("page") == "newsletter"

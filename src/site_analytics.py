@@ -570,9 +570,21 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
         win.sessionStorage.setItem(attributionKey, JSON.stringify(attribution));
       }}
     }}
-    // Record even explicitly tagged QA/browser-automation visits. The reporting
-    // layer may separate them from audience metrics without deleting raw evidence.
+    // Preserve all normal visitor events, including unknown automation. Routine
+    // owner-configured smoke runners can explicitly opt into compact telemetry.
+    // These client-side hints only control this browser's optional telemetry;
+    // they are not an authentication or authorization mechanism.
     updateEngagement();
+    const compactQa = params.get('qa_telemetry') === 'compact'
+      && Boolean(win.navigator && win.navigator.webdriver === true)
+      && incomingSource === 'internal_qa'
+      && ['smoke', 'renewal_smoke'].includes(String(incomingRole || '').toLowerCase());
+    const verboseQaEvents = ['engagement_ping', 'performance_metric',
+      'section_attention', 'behavior_summary', 'element_attention',
+      'element_impression', 'scroll_abandonment'];
+    if (compactQa && verboseQaEvents.includes(eventName)) {{
+      return Promise.resolve(false);
+    }}
     const context = win.__jairAnalyticsContext || {{ page: 'home', source: 'streamlit' }};
     const elapsedMs = Math.min(86400000, Math.max(0, Date.now() - startedAt));
     const payload = {{

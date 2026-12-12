@@ -1,0 +1,11 @@
+Welcome to Weekly A I, the Friday perspective from my A I and Data Portfolio. This week, the question is how to turn delegated work into better business results, rather than simply more activity.
+
+Gartner reported that thirty-five percent of organizations in its technology leadership survey were still limiting A I to narrow production areas. It points to the way work is organized as part of the challenge.
+
+Meanwhile, Google is bringing Gemini agents into Workspace and previewing specialized team agents with their own identities and defined access. Delegating work is becoming something teams can design into everyday processes.
+
+And H P E's commissioned survey found that sixty percent of respondents reported measurable business value from A I, but only twenty percent had full visibility into how costs, usage and value relate.
+
+My takeaway is to begin with the workflow, not the agent. I would agree on who owns the result and how quality, cost and time are measured before expanding delegation. That gives leaders a practical basis for deciding what to scale.
+
+The written edition links to each original source if you want to explore the evidence.

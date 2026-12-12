@@ -1,7 +1,7 @@
 import unittest
 from work_value_progressive import EXAMPLES,to_enterprise,RISKS
 from work_value_followthrough import new_plan,validate_plan
-from work_value_assistance import suggested_measures,current_assistance,worksheet
+from work_value_assistance import suggested_measures,current_assistance,worksheet,match_patterns
 class AssistanceTests(unittest.TestCase):
     def setUp(self):
         self.d={**EXAMPLES["report"],"example":False}
@@ -41,4 +41,14 @@ class AssistanceTests(unittest.TestCase):
         self.p["measures"][0]["source"]="Source"
         self.p["measures"][0]["actual"]=21 if self.p["measures"][0]["direction"]=="Lower is better" else 19
         self.assertEqual(current_assistance(self.p,self.s)["title"],"Investigate the gap to target")
+    def test_evidence_and_recorded_stop(self):
+        from work_value_followthrough import record
+        self.p["evidence"].append(record(stage="Diagnose",source="Fictional time study",observation="No measured value yet",date="2026-12-12",owner="Owner"))
+        self.assertEqual(current_assistance(self.p,self.s)["title"],"Turn your observations into measures")
+        self.p["reviews"].append(record(date="2026-12-12",decision="Stop the proposed change",reason="Fictional stop",owner="Owner",next_review="2027-01-15"))
+        self.assertEqual(current_assistance(self.p,self.s)["title"],"Review the recorded stop decision")
+    def test_curated_patterns_are_bounded(self):
+        rows=[{"code":"K03","terms":["queue","handoff"],"stage":"Diagnose"},{"code":"K06","terms":["payment authority"],"stage":"Prove"},{"code":"K12","terms":["supplier invoice"],"stage":"Reconstruct"}]
+        self.assertEqual([x["code"] for x in match_patterns(rows,["Supplier invoice queue and handoff"],("Diagnose","Reconstruct"))],["K03","K12"])
+        self.assertEqual(match_patterns(rows,["queueing"],("Diagnose",)),[])
 if __name__=="__main__":unittest.main()

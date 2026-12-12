@@ -5,7 +5,7 @@ import streamlit as st
 from work_value_online import perform
 from work_value_followthrough import *
 from work_value_followthrough_pdf import decision_pdf
-from work_value_assistance import current_assistance, suggested_measures, worksheet, portfolio_attention
+from work_value_assistance import current_assistance, suggested_measures, worksheet, portfolio_attention, knowledge_patterns
 
 PREFIX="wvl_follow_"
 def _attempt(fn):
@@ -31,6 +31,17 @@ def _text(label,value="",key=None):return st.text_input(label,value=value,max_ch
 def _area(label,value="",key=None):return st.text_area(label,value=value,max_chars=6000,key=key)
 def _select(label,options,value=None,key=None):return st.selectbox(label,options,index=options.index(value) if value in options else 0,key=key)
 def _date(label,value="",key=None):return st.text_input(label,value=value,placeholder="YYYY-MM-DD or agreed milestone",max_chars=100,key=key)
+
+def _pattern_help(token,state,objective,stages):
+    try:patterns=knowledge_patterns(token,state,objective,stages)
+    except (ValueError,RuntimeError,TimeoutError,OSError,KeyError,TypeError):return
+    if patterns:
+        with st.expander("Relevant improvement patterns",expanded=False):
+            for pattern in patterns:
+                st.write("**"+pattern["title"]+"**")
+                st.write(pattern["recommendation"])
+                st.caption("Evidence to collect: "+pattern["evidence_needed"]+" · Suggested owner: "+pattern["suggested_owner"])
+                st.caption("Method library "+pattern["code"]+" · v"+pattern["version"]+" · Candidate guidance, not a confirmed finding")
 
 def render_followthrough(token,open_view,open_saved):
     st.header("My improvement workspace")
@@ -153,6 +164,7 @@ def render_followthrough(token,open_view,open_saved):
             st.write("**Keep this safeguard:** "+ws["control"])
             st.caption("Suggested investigation, not a finding about your operation.")
             st.button("Open my success measures",key=key+"measure_focus",on_click=lambda:st.session_state.update({PREFIX+"section":"Review results"}))
+        _pattern_help(token,state,c["objective"],("Diagnose","Reconstruct"))
         for e in p["evidence"]:
             with st.container(border=True):
                 st.write(e["stage"]+" · "+e["source"]);st.write(e["observation"]);st.caption(e["date"]+" · "+e["owner"])
@@ -171,6 +183,7 @@ def render_followthrough(token,open_view,open_saved):
             st.write("**C · Candidate additional AI assistance:** "+ws["with_ai"]+".")
             st.write(ws["control"])
             st.caption("These are starting hypotheses. Adapt them to your measured constraint, actual process and authorization. A vs B isolates redesign; B vs C isolates added AI.")
+        _pattern_help(token,state,c["objective"],("Reconstruct","Prove"))
         if not p["tests"]:
             st.caption("Start with the non-AI comparison and add AI only when there is a specific incremental hypothesis.")
         for t in p["tests"]:
@@ -195,6 +208,7 @@ def render_followthrough(token,open_view,open_saved):
             if st.button("Add suggested measures",key=key+"seed_measures"):
                 p["measures"].extend(new_measures);_save(token,item,p,row)
         st.caption("Compare actual observations using the same scope, unit and time basis. Capacity is not cash; record actual financial evidence separately.")
+        _pattern_help(token,state,c["objective"],("Realize",))
         for m in p["measures"]:
             result,delta=measurement(m)
             with st.expander(m["name"]+" · "+result,expanded=True):

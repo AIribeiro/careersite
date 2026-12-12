@@ -21,6 +21,16 @@ jobs:
       - run: pip install -r requirements.txt playwright
       - run: if ! command -v google-chrome >/dev/null; then python -m playwright install chromium; fi
       - run: python -m compileall -q src
+      - name: Refresh changed registration and workspace captures
+        env:
+          STUDIO_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python -m streamlit run review/studio_v34_app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > /tmp/studio.log 2>&1 &
+          for i in $(seq 1 50); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && break
+            sleep 1
+          done
+          python review/studio_v34_capture.py
       - run: python review/studio_v34_print.py
       - run: python -m unittest -v tests.test_work_value_demo tests.test_work_value_member tests.test_work_value_progressive tests.test_work_value_followthrough tests.test_studio_registration tests.test_work_value_handbook
       - uses: actions/upload-artifact@v4
@@ -32,6 +42,6 @@ jobs:
         run: |
           git config user.name "Decision Studio release review"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/studio_handbook/handbook-v3.4.pdf assets/studio_handbook/pdf_manifest.json
+          git add assets/studio_handbook/handbook-v3.4.pdf assets/studio_handbook/pdf_manifest.json assets/studio_handbook/manifest.json assets/studio_handbook/member_overview.webp assets/studio_handbook/registration_form.webp
           git commit -m "Verified handbook 3.4 consistency review [skip ci]"
           git push origin HEAD:review/studio-consistency-v34

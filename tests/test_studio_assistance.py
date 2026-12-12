@@ -51,4 +51,47 @@ class AssistanceTests(unittest.TestCase):
         rows=[{"code":"K03","terms":["queue","handoff"],"stage":"Diagnose"},{"code":"K06","terms":["payment authority"],"stage":"Prove"},{"code":"K12","terms":["supplier invoice"],"stage":"Reconstruct"}]
         self.assertEqual([x["code"] for x in match_patterns(rows,["Supplier invoice queue and handoff"],("Diagnose","Reconstruct"))],["K03","K12"])
         self.assertEqual(match_patterns(rows,["queueing"],("Diagnose",)),[])
+    def test_workspace_guidance_navigation_and_evidence_save(self):
+        from streamlit.testing.v1 import AppTest
+        from unittest.mock import patch
+        fixture="""import streamlit as st
+from copy import deepcopy
+from unittest.mock import patch
+from work_value_progressive import EXAMPLES,to_enterprise
+from work_value_followthrough import new_plan
+from page_work_value_followthrough import render_followthrough
+d={**EXAMPLES["report"],"example":False}
+state=to_enterprise(d)
+aid="a1111111-1111-4111-8111-111111111111"
+item={"id":aid,"title":d["project"],"revision":1,"updated_at":"2026-12-12T12:00:00Z"}
+if "fixture_row" not in st.session_state:
+    st.session_state.fixture_row={"assessment_id":aid,"source_revision":1,"revision":1,"plan":new_plan(state,d)}
+def perform(token,event):
+    if event["action"]=="list":return {"items":[item]}
+    if event["action"]=="load":return {"item":item,"state":state}
+    raise ValueError("Unexpected action")
+def save_plan(token,item,plan,previous):
+    row={**previous,"revision":previous["revision"]+1,"plan":deepcopy(plan)}
+    st.session_state.fixture_row=row
+    return row
+with patch("page_work_value_followthrough.perform",perform), patch("page_work_value_followthrough.list_plans",lambda t:[deepcopy(st.session_state.fixture_row)]), patch("page_work_value_followthrough.load_plan",lambda t,a:deepcopy(st.session_state.fixture_row)), patch("page_work_value_followthrough.save_plan",save_plan), patch("page_work_value_followthrough.knowledge_patterns",return_value=[]), patch("work_value_registration.mark"):
+    render_followthrough("fixture-token",lambda v:None,lambda a:None)
+"""
+        a=AppTest.from_string(fixture,default_timeout=30).run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertIn("Establish the baseline",[h.value for h in a.subheader])
+        a.button(key="wvl_follow_continue_guidance").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(a.radio(key="wvl_follow_section").value,"Evidence")
+        self.assertIn("Investigate the current work",[h.value for h in a.subheader])
+        next(x for x in a.text_input if x.label=="Source / measurement reference").set_value("Synthetic time study")
+        next(x for x in a.text_area if x.label=="Observation, coverage and limitations").set_value("Sample collected; baseline not yet calculated.")
+        next(x for x in a.button if x.label=="Record evidence").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertIn("Turn your observations into measures",[h.value for h in a.subheader])
+        a.button(key="wvl_follow_continue_guidance").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(a.radio(key="wvl_follow_section").value,"Review results")
+        self.assertEqual(len(a.session_state.fixture_row["plan"]["measures"]),2)
+        self.assertTrue(all(m["actual"] is None for m in a.session_state.fixture_row["plan"]["measures"]))
 if __name__=="__main__":unittest.main()

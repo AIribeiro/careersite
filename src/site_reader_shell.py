@@ -444,7 +444,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
             "Your private business improvement workspace. Save assessments, plan actions, record "
             "evidence, review actual outcomes and prepare decisions when needed."
             if is_member else
-            "Start with a public assessment and use the question-mark tips when a field is unfamiliar. Create a free Reader account or sign in to continue your improvement plan, compare actual outcomes and use the full Workbench when needed."
+            "Start with a public assessment and use the question-mark tips when a field is unfamiliar. Create a free Reader account or sign in to continue your work. Optional temporary draft transfer expires after 24 hours; review and explicitly save your plan after verification. Use My improvements for ongoing work and the full Workbench for formal review."
         )
         return (
             support_masked_mobile_media(CSS + IMAGE_CSS + READER_SHELL_CSS + """

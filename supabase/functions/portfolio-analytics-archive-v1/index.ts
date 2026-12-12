@@ -107,11 +107,11 @@ Deno.serve(async(req)=>{
       const lines=decoder.decode(restored).trimEnd().split("\n");
       if(lines.length!==rows.length)throw Error("line-count");
       const array="["+lines.join(",")+"]";
-      const checks=await tx.unsafe("with restored as (select * from jsonb_populate_recordset(null::public.careersite_analytics_events,$1::jsonb)) select count(*)::integer n,count(distinct restored.id)::integer ids,count(*) filter(where live.id is null or to_jsonb(live) is distinct from to_jsonb(restored))::integer mismatches from restored left join public.careersite_analytics_events live on live.id=restored.id",[array]);
-      if(checks[0].n!==rows.length||checks[0].ids!==rows.length||checks[0].mismatches!==0)throw Error("typed-restore-mismatch");
+      const checks=await tx.unsafe("with restored as (select * from jsonb_populate_recordset(null::public.careersite_analytics_events,$1::text::jsonb)) select count(*)::integer n,count(distinct restored.id)::integer ids,count(*) filter(where live.id is null or to_jsonb(live) is distinct from to_jsonb(restored))::integer mismatches from restored left join public.careersite_analytics_events live on live.id=restored.id",[array]);
+      if(Number(checks[0].n)!==rows.length||Number(checks[0].ids)!==rows.length||Number(checks[0].mismatches)!==0)throw Error("typed-restore-mismatch");
       stage="record";
       await tx.unsafe("insert into careersite_internal.analytics_archive_chunk_v1(run_id,first_id,last_id,event_count,object_path,plaintext_sha256,ciphertext_sha256,encrypted_bytes) values($1::uuid,$2::bigint,$3::bigint,$4,$5,$6,$7,$8)",[run.run_id,first,last,rows.length,path,ph,await digest(stored),stored.length]);
       return json({state:"pending",batch:rows.length,archived:Number(progress[0].done)+rows.length,expected:Number(run.expected_count),encrypted_bytes:stored.length,last_id:last,typed_restore_mismatches:0});
     });
-  }catch(err){const m=err instanceof Error?err.message:"";return json({error:"archive_failed",stage,detail:/^bucket-(list|create|read)-[0-9]{3}$|^bucket-(not-private|list-format)$/.test(m)?m:undefined},500);}
+  }catch(err){const m=err instanceof Error?err.message:"";return json({error:"archive_failed",stage,detail:/^bucket-(list|create|read)-[0-9]{3}$|^bucket-(not-private|list-format)$|^typed-restore-mismatch$|^line-count$/.test(m)?m:undefined,sqlstate:typeof (err as any)?.code==="string"&&/^[0-9A-Z]{5}$/.test((err as any).code)?(err as any).code:undefined},500);}
 });

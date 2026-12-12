@@ -143,7 +143,8 @@ def _download(token, name, label):
 
 def _branded_offline(data: bytes) -> bytes:
     # Only display branding; keep verified database bytes and example seed unchanged.
-    html = data.decode("utf-8")
+    from work_value_online_document import offline_currency_document
+    html = offline_currency_document(data.decode("utf-8"))
     html = html.replace("<title>Work–Value Loop |", "<title>AI Decision Studio |", 1)
     html = html.replace("<h1>The Work–Value Loop</h1>", "<h1>AI Decision Studio</h1>", 1)
     html = html.replace("Jair Ribeiro / Enterprise AI methodology / v1.0", "Jair Ribeiro / Work–Value Loop methodology / v1.0", 1)

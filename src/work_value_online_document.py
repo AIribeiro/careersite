@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 from work_value_online import validate_assessment
+from work_value_currency import CURRENCIES, NAMES
 
 SCRIPT = Path(__file__).with_name("work_value_component") / "workspace.js"
 CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
@@ -59,6 +60,7 @@ main{max-width:none;padding:0 2px 8px}
 <p id="onlineStatus" role="status" aria-live="polite" class="small"></p><div id="onlineList"></div>
 </section>
 <nav class="tabs"''', 1)
+    html = currency_document(html)
     # Only the online member version gains server processing. Offline copies stay independent.
     html = html.replace("['Overview','Assessment','Work allocation','Value model','Workshop']", "['Overview','Assessment','Work allocation','Value model','Workshop','Results']")
     html = html.replace("if(state.tab==='Value model')calcRender()}", "if(state.tab==='Value model')calcRender();if(state.tab==='Results'&&typeof window.wvlRenderResults==='function')window.wvlRenderResults()}", 1)
@@ -75,5 +77,38 @@ main{max-width:none;padding:0 2px 8px}
         raise ValueError("Missing workbench initialization.")
     def js(value):
         return json.dumps(value, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
-    config = {"channel": channel, "initial": initial, "startExample": view == "Example assessment" and seed is not None, "seed": seed, "draft": validate_assessment(draft) if draft is not None else None, "savedItem": saved_item if draft is not None else None}
+    config = {"currencies": list(zip(CURRENCIES,NAMES)), "channel": channel, "initial": initial, "startExample": view == "Example assessment" and seed is not None, "seed": seed, "draft": validate_assessment(draft) if draft is not None else None, "savedItem": saved_item if draft is not None else None}
     return before + "render();\nconst onlineConfig=" + js(config) + ";\n" + SCRIPT.read_text(encoding="utf-8") + "\n" + SCRIPT.with_name("decision_results.js").read_text(encoding="utf-8") + "\n</script>" + after
+
+def currency_document(html: str) -> str:
+    """Adapt only the workbench money labels; examples keep their original SEK basis."""
+    html = html.replace("const money=v=>fmt(v)+' SEK';","const money=v=>fmt(v)+' '+(state.currency||'SEK');")
+    html = html.replace("'SEK per captured hour'","(state.currency||'SEK')+' per captured hour'")
+    html = html.replace("(SEK)'","('+(state.currency||'SEK')+')'")
+    html = html.replace("<h3>Value assumptions</h3>","<h3>Value assumptions (${esc(state.currency||'SEK')})</h3>")
+    html = html.replace("function valid(x){return x&&","function valid(x){return x&&(!Object.hasOwn(x,'currency')||"+json.dumps(CURRENCIES)+".includes(x.currency))&&",1)
+    return html
+
+def offline_currency_document(html: str) -> str:
+    html = currency_document(html)
+    before, marker, after = html.rpartition("</script>")
+    if not marker:
+        return html
+    options=json.dumps(list(zip(CURRENCIES,NAMES)),ensure_ascii=True)
+    js="""
+;(()=>{
+const el=document.createElement('div');el.className='field';
+const label=document.createElement('label');label.textContent='Assessment currency';label.htmlFor='offlineCurrency';
+const select=document.createElement('select');select.id='offlineCurrency';
+for(const [code,name] of OPTIONS){const o=document.createElement('option');o.value=code;o.textContent=code+' — '+name;select.append(o);}
+const note=document.createElement('p');note.className='small';el.append(label,select,note);$('tabs').before(el);
+const sync=()=>{select.value=state.currency||'SEK';select.disabled=state.example===true;note.textContent=select.disabled?'Fictional example uses SEK.':'One currency per assessment; changing currency clears monetary amounts. No conversion.';};
+const oldRender=render;render=function(){oldRender();sync();};
+select.onchange=()=>{const next=select.value;if(state.example===true||next===(state.currency||'SEK')){sync();return;}
+if(!confirm('Change currency to '+next+' and clear monetary assumptions?')){sync();return;}
+state.currency=next;for(const k of ['value','other','run','investment'])state.calc[k]='';
+if(state.decision_inputs){for(const k of ['redesign_run','redesign_investment','ai_investment'])state.decision_inputs[k]=null;for(const k of ['model_confirmed','finance_verified','ai_run_attributed'])state.decision_inputs[k]=false;}
+save();render();};sync();
+})();
+""".replace("OPTIONS",options)
+    return before+js+"</script>"+after

@@ -5,7 +5,32 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 let personal=null,exampleMode=false,current=null,pending=null,seq=0;
 const panel=$("onlinePanel"),notice=$("onlineStatus"),banner=$("exampleBanner");
 const stateSnapshot=()=>({version:"1.0",...clone(state),tab:state.tab==="Results"?"Overview":state.tab,example:exampleMode});
+const code=()=>state.currency||"SEK";
+const currencyControl=document.createElement("div");
+currencyControl.className="field";
+const currencyTitle=document.createElement("label");currencyTitle.textContent="Assessment currency";currencyTitle.htmlFor="wvlCurrency";
+const currencySelect=document.createElement("select");currencySelect.id="wvlCurrency";
+for(const [id,name] of onlineConfig.currencies){const option=document.createElement("option");option.value=id;option.textContent=id+" — "+name;currencySelect.append(option);}
+const currencyHelp=document.createElement("p");currencyHelp.className="small";
+currencyControl.append(currencyTitle,currencySelect,currencyHelp);$("tabs").before(currencyControl);
+function syncCurrency(){
+ currencySelect.value=code();
+ currencySelect.disabled=exampleMode||!!current||!!pending;
+ currencyHelp.textContent=exampleMode?"Fictional example uses SEK.":current?"Saved assessment currency is fixed. Start a new assessment to use a different currency.":"Choose one currency for this assessment. Changing it clears monetary assumptions; no exchange-rate conversion.";
+}
+const originalRender=render;render=function(){originalRender();syncCurrency();};
+currencySelect.onchange=()=>{
+ const next=currencySelect.value;
+ if(exampleMode||current||pending||next===code()){syncCurrency();return;}
+ if(!confirm("Change assessment currency to "+next+"? Existing monetary assumptions will be cleared. Time, volume and percentage inputs will be retained.")){syncCurrency();return;}
+ state.currency=next;
+ for(const k of ["value","other","run","investment"])state.calc[k]="";
+ if(state.decision_inputs){for(const k of ["redesign_run","redesign_investment","ai_investment"])state.decision_inputs[k]=null;for(const k of ["model_confirmed","finance_verified","ai_run_attributed"])state.decision_inputs[k]=false;}
+ if(typeof window.wvlDecisionReset==="function")window.wvlDecisionReset();
+ save();render();
+};
 function updateCurrent(){
+ syncCurrency();
  $("onlineCurrent").textContent=current?"Current saved version: "+current.title+" (revision "+current.revision+")":"This is a new, unsaved online assessment.";
  $("onlineSave").disabled=!!pending||exampleMode;
  $("onlineNew").disabled=!!pending||exampleMode;

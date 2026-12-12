@@ -6,7 +6,7 @@ const bridge=()=>window.wvlDecisionBridge;
 const snapshot=()=>bridge().snapshot();
 const fingerprint=()=>{const x=snapshot();delete x.tab;delete x.stage;return JSON.stringify(x);};
 const fmt=v=>v===null||v===undefined?"Not established":Number(v).toLocaleString("en-SE",{maximumFractionDigits:2});
-const currency=v=>v===null||v===undefined?"Not established":fmt(v)+" SEK";
+const currentCode=()=>state.currency||"SEK";
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function add(parent,tag,text,cls){const n=node(tag,text,cls);parent.append(n);return n;}
 function button(parent,label,handler,primary=false,disabled=false){const b=add(parent,"button",label,primary?"primary":"");b.type="button";b.disabled=disabled;b.onclick=handler;return b;}
@@ -33,11 +33,13 @@ function flag(parent,key,label){
 }
 function kv(parent,label,value){const d=add(parent,"div",undefined,"kpi");add(d,"span",label);add(d,"strong",value);}
 function report(parent,o,historical=false){
+ const resultCode=o.currency||"SEK";
+ const currency=v=>v===null||v===undefined?"Not established":fmt(v)+" "+resultCode;
  const stale=historical||latestKey!==fingerprint();
  add(parent,"p",historical?"Historical result — not current inputs":stale?"STALE — inputs changed":"Result for current inputs","small").id="decisionFreshness";
  const hero=section(parent,"Executive recommendation");
  add(hero,"div",o.decision,o.decision==="PROCEED TO REVIEW"?"ok":"warn").style.cssText="font-size:30px;font-weight:800";
- add(hero,"p",o.reason);add(hero,"p",o.scope+" · Engine "+o.engine_version+(o.example?" · Synthetic example":"")+" · Advisory recommendation only","small");
+ add(hero,"p",o.reason);add(hero,"p",o.scope+" · "+resultCode+" · Engine "+o.engine_version+(o.example?" · Synthetic example":"")+" · Advisory recommendation only","small");
  const g=add(hero,"div",undefined,"grid3");kv(g,"Evidence checks",o.checks+"/20");kv(g,"Recorded proceed gates",o.proceed_gates+"/5");
  kv(g,"Incremental AI monthly net",currency(o.finance?.ai_monthly_net));
  const alt=section(parent,"Operating alternatives");for(const [name,value] of [["A · Existing operation",o.alternative_a],["B · Redesigned without AI",o.alternative_b],["C · Redesigned with AI",o.alternative_c]]){add(alt,"h4",name);add(alt,"p",value);}
@@ -72,9 +74,9 @@ window.wvlRenderResults=()=>{
  inputNumber(grid,"subgroup_observed","Observed quality for worst relevant cohort (%)",0,100,0.1);
  inputNumber(grid,"critical_misses","Unresolved critical missed events",0,1000000000,1);
  add(panel,"p","Where subgroup performance is relevant, enter the required and observed result for the worst-performing comparable cohort. Record all cohort details and evidence in the Prove instrument. Unknown values remain blank; zero critical events means explicitly none. These inputs supplement, not replace, accountable assurance.","small");
- inputNumber(grid,"redesign_run","Redesign recurring cost (SEK/month)",0,1e15,1);
- inputNumber(grid,"redesign_investment","Redesign one-time investment (SEK)",0,1e15,1);
- inputNumber(grid,"ai_investment","Incremental AI one-time investment (SEK)",0,1e15,1);
+ inputNumber(grid,"redesign_run","Redesign recurring cost ("+currentCode()+"/month)",0,1e15,1);
+ inputNumber(grid,"redesign_investment","Redesign one-time investment ("+currentCode()+")",0,1e15,1);
+ inputNumber(grid,"ai_investment","Incremental AI one-time investment ("+currentCode()+")",0,1e15,1);
  flag(panel,"assurance_confirmed","Recorded quality, control and recovery evidence has been verified by the accountable owner.");
  flag(panel,"model_confirmed","The existing Value model inputs are intentional estimates for this assessment, not unchanged illustrative defaults.");
  flag(panel,"ai_run_attributed","The Value model recurring cost refers to incremental AI only.");

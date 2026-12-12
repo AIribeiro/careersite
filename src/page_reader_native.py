@@ -399,6 +399,8 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.caption("YOUR CURRENT ASSESSMENT")
             st.text(local["draft"]["project"])
             st.text(local["draft"]["outcome"])
+            from work_value_currency import currency_of
+            st.caption("Assessment currency: "+currency_of(local["draft"]))
             st.caption("After verification, resume these inputs in the same session or choose optional temporary transfer below to recover them in a new tab. No permanent assessment is saved during registration.")
             st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "weekly_ai":

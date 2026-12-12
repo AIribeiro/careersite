@@ -33,7 +33,7 @@ def _strings(mapping, expected):
 def validate_assessment(data, *, processing=False):
     if not isinstance(data, dict) or (data.get("example") is True and not processing) or data.get("version") != "1.0":
         raise ValueError("Only personal assessments can be saved online.")
-    if set(data) - {"version", "example", "project", "stage", "tab", "gates", "work", "calc", workshop", "decision_inputs", "currency"}:
+    if set(data) - {"version", "example", "project", "stage", "tab", "gates", "work", "calc", "workshop", "decision_inputs", "currency"}:
         raise ValueError("Unexpected assessment fields.")
     currency_of(data)
     project = data.get("project")

@@ -49,6 +49,16 @@ def render_test_preparation(plan,state,item,key,save,*,stale=False):
             if st.button("Add suggested test drafts",key=key+"test_seed",disabled=stale):
                 plan["tests"].extend(candidates);save()
         else:st.caption("The selected alternatives already have test records. Edit them below; earlier outcomes are not overwritten.")
+        # Explicit refresh only for unexecuted drafts. Never rewrite a reported result.
+        refreshed={t["alternative"]:t for t in test_candidates(plan,item["title"],owner,include_ai=ai,include_existing=True)}
+        eligible=[t for t in plan["tests"] if t["result"]=="Not run" and not t["evidence"].strip() and t["alternative"] in refreshed]
+        if eligible and plan.get("design"):
+            st.caption("Refresh unrun hypotheses and acceptance criteria from the current workflow and targets. Your test owner, sample and safeguards are preserved.")
+            if st.button("Refresh unrun test drafts",key=key+"test_refresh",disabled=stale):
+                for t in eligible:
+                    d=refreshed[t["alternative"]]
+                    t.update(hypothesis=d["hypothesis"],threshold=d["threshold"])
+                save()
 
 def render_value(plan,item,key,save,*,stale=False):
     st.subheader("Estimated versus observed value")
@@ -59,7 +69,8 @@ def render_value(plan,item,key,save,*,stale=False):
     for v in reversed(plan.get("value_records",[])):
         with st.expander(v["period"]+" · "+v["scope"],expanded=v is plan["value_records"][-1]):
             actual=value_comparison(v);est=plan["context"]["estimates"]
-            st.dataframe([{"Measure":label,"Original estimate":fmt(est.get(k)),"Recorded observation":fmt(actual[k]),"Difference":fmt(actual[k]-est[k]) if actual[k] is not None and est.get(k) is not None and not stale else "Not comparable / unknown"} for k,label in labels.items()],hide_index=True,width="stretch")
+            st.dataframe([{"Measure":label,"Original estimate":fmt(est.get(k)),"Recorded observation":fmt(actual[k])} for k,label in labels.items()],hide_index=True,width="stretch")
+            st.caption("Before interpreting differences, confirm the original estimate uses the same workload, scope, cost boundaries and benefit-capture definition. Side-by-side figures alone do not prove a variance.")
             st.caption("Source and comparability: "+v["source"]+" · Owner: "+v["owner"])
             st.caption("Recorded net = captured benefit minus actual additional recurring cost. One-time investment is excluded from monthly net; do not treat it as payback.")
             st.caption("Raw observations: "+", ".join(k+"="+fmt(v[k]) for k in VALUE_FIELDS))

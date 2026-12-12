@@ -22,7 +22,7 @@ def design_candidates(project,owner):
     candidates=DESIGN_PATTERNS.get(p[0],[("Intake","Standardize","Agree required information and source","Bounded assistance if justified"),("Work and handoffs","Simplify","Remove evidenced duplicate work and clarify ownership","Compare AI only against simpler redesign"),("Checks and completion","Retain","Keep required checks and recovery","Human review remains accountable")])
     return [record(activity=a,current="",strategy=s,without_ai=b,with_ai=c,owner=owner,control=p[5],evidence="") for a,s,b,c in candidates]
 
-def test_candidates(plan,project,owner,*,include_ai=False):
+def test_candidates(plan,project,owner,*,include_ai=False,include_existing=False):
     from work_value_followthrough import record
     p=profile(project)
     design=plan.get("design",[])
@@ -40,7 +40,7 @@ def test_candidates(plan,project,owner,*,include_ai=False):
     options=[("Redesign without AI","Compare B against A: "+b)]
     if include_ai:options.append(("AI-assisted redesign","Compare C against B: "+c))
     existing={x["alternative"] for x in plan["tests"]}
-    return [record(alternative=a,hypothesis=h[:6000],sample=sample,threshold=threshold[:6000],safeguard=safeguard,owner=owner,result="Not run",evidence="") for a,h in options if a not in existing]
+    return [record(alternative=a,hypothesis=h[:6000],sample=sample,threshold=threshold[:6000],safeguard=safeguard,owner=owner,result="Not run",evidence="") for a,h in options if include_existing or a not in existing]
 
 def value_comparison(row):
     """Same eligible workload, actual active time, separate incremental monetary capture.
@@ -65,12 +65,13 @@ def agenda(plan,now=None):
     for t in plan["tasks"]:
         if t["status"]=="Completed":continue
         d=parsed(t["due"])
-        if t["status"]=="Blocked" or (d and d<=today):
-            out.append({"title":t["title"],"owner":t["owner"],"due":t["due"],"reason":"Blocked" if t["status"]=="Blocked" else "Due / overdue"})
+        if t["status"]=="Blocked" or d:
+            out.append({"title":t["title"],"owner":t["owner"],"due":t["due"],"reason":"Blocked" if t["status"]=="Blocked" else "Due / overdue" if d<=today else "Upcoming action"})
     if plan["reviews"]:
         r=plan["reviews"][-1];d=parsed(r["next_review"])
         if d:out.append({"title":"Review recorded decision","owner":r["owner"],"due":d.isoformat(),"reason":"Review due" if d<=today else "Upcoming review"})
-    return out[:100]
+    order={"Blocked":0,"Due / overdue":1,"Review due":1,"Upcoming action":2,"Upcoming review":2}
+    return sorted(out,key=lambda r:(order[r["reason"]],r["due"]))[:100]
 
 def review_calendar(plan):
     """User-initiated calendar file. No outbound notification or personal content."""

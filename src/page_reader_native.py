@@ -393,7 +393,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         mark("join_viewed")
         st.html("""<div class="reader-join-heading"><span class="reader-join-eyebrow">AI DECISION STUDIO · YOUR WORKSPACE</span>
         <h2>Continue working on your business problem.</h2>
-        <p>Create a free private workspace to save assessments and improvement plans, organize actions, record evidence and test results, review actual outcomes and download decision documents. Open the full Workbench when your decision requires formal review.</p></div>""")
+        <p>Create a free private workspace to keep working on your assessment. Get a suggested next activity based on your saved records, collect evidence, prepare an editable workflow and comparison tests, and review observed outcomes and costs in your assessment currency. Export decision documents or calendar review dates when useful. Open the full Workbench only when formal review is needed.</p></div>""")
         local=st.session_state.get(JOIN_PREFIX+"local")
         if local:
             st.caption("YOUR CURRENT ASSESSMENT")

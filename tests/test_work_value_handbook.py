@@ -28,7 +28,7 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
-        self.assertEqual(HANDBOOK["version"],"3.6")
+        self.assertEqual(HANDBOOK["version"],"3.7")
         self.assertNotIn("warranty", handbook_html().casefold())
         self.assertIn("vehicle turnaround", handbook_html().casefold())
         self.assertEqual(len(CHAPTERS),17)
@@ -39,7 +39,7 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("recurring discussions with AI peers and business leaders", INTRODUCTION["body"])
         self.assertNotIn("Krasulya", doc)
         self.assertIn("NIST AI Risk Management Framework", INTRODUCTION["body"])
-        for term in ("Prepare my editable workflow","Add suggested test drafts","Save observed value","Add review reminders to my calendar","question mark (?)","20 supported assessment currencies"):
+        for term in ("Prepare my editable workflow","Add suggested test drafts","Save observed value","Add review reminders to my calendar","question mark (?)","20 supported assessment currencies","Find the right instructions for your task"):
             self.assertIn(term,doc)
         p = DocumentParser()
         p.feed(doc)
@@ -76,6 +76,12 @@ class HandbookTests(unittest.TestCase):
         at.button(key="wvl_public_handbook_intro_next").click().run()
         self.assertFalse(at.exception,str(at.exception))
         self.assertEqual(at.selectbox(key="wvl_public_handbook_chapter").value,"start")
+        at.button(key="wvl_public_handbook_shortcut_finance").click().run()
+        self.assertFalse(at.exception,str(at.exception))
+        self.assertEqual(at.selectbox(key="wvl_public_handbook_chapter").value,"finance")
+        at.button(key="wvl_public_handbook_previous").click().run()
+        self.assertFalse(at.exception,str(at.exception))
+        self.assertNotEqual(at.selectbox(key="wvl_public_handbook_chapter").value,"finance")
         at.selectbox(key="wvl_public_handbook_chapter").select("results").run()
         self.assertFalse(at.exception,str(at.exception))
         at.text_input(key="wvl_public_handbook_search").set_value("payback").run()
@@ -103,7 +109,7 @@ class HandbookTests(unittest.TestCase):
         from PIL import Image
         self.assertEqual(set(PLACEMENTS),{c['id'] for c in CHAPTERS})
         self.assertEqual(set(manifest()["images"]),{key for pairs in PLACEMENTS.values() for _, key in pairs})
-        self.assertEqual(len(manifest()["images"]),36)
+        self.assertEqual(len(manifest()["images"]),38)
         doc=handbook_html()
         for chapter in CHAPTERS:
             parts=list(chapter_parts(chapter))

@@ -11,7 +11,7 @@ ORIGIN = "https://jairribeiro.com"
 ROUTES = {
     "overview": ("Overview", "?page=work-value-loop", "Understand the approach"),
     "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Assess a problem and get next steps"),
-    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Understand the method and how to use it"),
+    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Find field instructions and worked examples"),
     "case": ("Interactive case", "?page=work-value-demo", "Explore a fictional process"),
     "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Save, plan and review your work"),
 }

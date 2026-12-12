@@ -215,7 +215,7 @@ def render_work_value_demo():
     }</style>""")
     with st.container(key="wvl_demo_content"):
         from work_value_photography import studio_photo
-        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI to prepare rental vehicles faster?</h2><p>Explore a complete fictional rental vehicle turnaround assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
+        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI to prepare rental vehicles faster?</h2><p>Explore a complete fictional rental vehicle turnaround assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved assessment records</p></section>""")
         photo = studio_photo("alternatives", variant="case")
         if photo:
             st.html(photo)

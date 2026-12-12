@@ -13,7 +13,7 @@ PLACEMENTS = {
     "start": [(None, "overview")],
     "progressive": [("## Business assessment","guided_choices"),("## Business assessment","report_assumptions"),("## Business assessment","quick"),("## Read your recommendation","guided_multi"),("## Read your recommendation","business"),("## Enterprise assessment","accounts_payable")],
     "first-session": [("## When the full Workbench is needed","registration_preview"),("## When the full Workbench is needed","registration_form"),("## Who should contribute?", "member_overview")],
-    "followthrough": [("## Action plan and evidence","registration_resume"),("## Action plan and evidence","first_action"),("## Action plan and evidence","improvement_plan"),("## Compare and test","workflow_design"),("## Record actual outcomes","improvement_test"),("## Business value — compare estimated and observed outcomes","improvement_review"),("## Review agenda and continued improvement","observed_value"),("## Formal review and advisory","improvement_docs")],
+    "followthrough": [("## Your next step and success measures","registration_resume"),("## Action plan and evidence","first_action"),("## Improve workflow","improvement_plan"),("## Improve workflow","investigation_guide"),("## Compare and test","workflow_design"),("## Record actual outcomes","improvement_test"),("## Business value — compare estimated and observed outcomes","improvement_review"),("## Review agenda and continued improvement","observed_value"),("## Documents and portfolio","review_agenda"),("## Formal review and advisory","improvement_docs")],
     "frame": [("## Why it matters", "frame")],
     "diagnose": [("## When to move on", "diagnose")],
     "reconstruct": [("## Use the Work allocation tab", "reconstruct"), ("## When to move on", "allocation")],
@@ -48,7 +48,7 @@ def manifest():
     except (OSError, ValueError, TypeError):
         return {}
 
-@lru_cache(maxsize=36)
+@lru_cache(maxsize=38)
 def screenshot(key):
     item = manifest().get("images", {}).get(key)
     if not item or item.get("file") != key + ".webp":
@@ -79,7 +79,7 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-@lru_cache(maxsize=36)
+@lru_cache(maxsize=38)
 def screen_capture(key):
     """Extract the original interface rectangle from the verified A4 sheet.
 
@@ -127,15 +127,16 @@ def screenshot_html(key, *, screen=False):
             f'<img src="{uri}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{title}: actual {context} screenshot, original fictional example. {cap}">'
             f'<figcaption><strong>{title} — {context}.</strong> {cap} '
             'Actual browser capture of a fictional learning example, not a client result or release authorization. '
-            + ('' if item.get("documentation_version") == "3.6" else 'Earlier interface capture; current labels, help controls or workspace features may differ. ')
+            + ('' if item.get("documentation_version") in ("3.6","3.7") else 'Earlier interface capture; current labels, help controls or workspace features may differ. ')
             + '</figcaption></figure>')
 
 @lru_cache(maxsize=1)
 def illustrated_pdf():
     try:
         spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
-        data=(ASSET_DIR/"handbook-v3.6.pdf").read_bytes()
-        if (spec.get("version")=="3.6" and spec.get("case_version")==CASE["case_version"]
+        version=json.loads((ROOT/"src"/"work_value_handbook.json").read_text(encoding="utf-8"))["version"]
+        data=(ASSET_DIR/f"handbook-v{version}.pdf").read_bytes()
+        if (spec.get("version")==version and spec.get("case_version")==CASE["case_version"]
             and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
             and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
             and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):

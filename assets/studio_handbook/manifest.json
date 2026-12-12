@@ -260,14 +260,14 @@
       "file": "member_overview.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "78d9ee96fc61a0139c8c80c5f939271ad49c60214deaab799da9888da9694527",
+      "sha256": "5b04f696803d4a22e5d30b964db033fe58f8eefd1f976b2828aebde8518edddc",
       "title": "My workspace — start with your decision",
       "caption": "Actual member renderer with an isolated fictional identity. My assessments, plans and results opens the follow-through workspace.",
       "context": "member workspace (isolated test session)",
-      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "source_commit": "1efc6fe78281f1f825de2dd570d31769e97156ce",
       "capture_pixels": [
-        2560,
-        1802
+        2880,
+        1370
       ]
     },
     "member_inputs": {
@@ -442,14 +442,14 @@
       "file": "registration_form.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "9a4eb0052a481169be41c489f85d6389c68a254ea972876c8d438a43199cda4b",
+      "sha256": "382845ec9daceb1ea6fa33cbb5a4236a753398ca5f30cab2d914a2f4a9a99a2e",
       "title": "Create your free workspace",
       "caption": "Actual registration form with an optional, unchecked temporary draft-transfer choice. The original guided inputs are not permanently saved at registration.",
       "context": "Reader registration (isolated example)",
-      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "source_commit": "1efc6fe78281f1f825de2dd570d31769e97156ce",
       "capture_pixels": [
         1800,
-        1858
+        1898
       ]
     },
     "registration_resume": {

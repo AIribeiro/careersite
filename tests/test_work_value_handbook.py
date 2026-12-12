@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
-from work_value_handbook import HANDBOOK, CHAPTERS, search_chapters, handbook_html
+from work_value_handbook import HANDBOOK, CHAPTERS, INTRODUCTION, search_chapters, handbook_html
 from site_reader_navigation import _parse_portfolio_route
 
 
@@ -28,12 +28,15 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
-        self.assertEqual(HANDBOOK["version"],"3.2")
+        self.assertEqual(HANDBOOK["version"],"3.3")
         self.assertNotIn("warranty", handbook_html().casefold())
         self.assertIn("vehicle turnaround", handbook_html().casefold())
         self.assertEqual(len(CHAPTERS),17)
         self.assertEqual(len({c["id"] for c in CHAPTERS}),17)
         doc = handbook_html()
+        self.assertLess(doc.index('id="introduction"'), doc.index('id="contents"'))
+        self.assertIn("The thinking behind the method", INTRODUCTION["body"])
+        self.assertIn("NIST AI Risk Management Framework", INTRODUCTION["body"])
         p = DocumentParser()
         p.feed(doc)
         self.assertEqual(len(p.ids),len(set(p.ids)))
@@ -64,6 +67,9 @@ class HandbookTests(unittest.TestCase):
         at = AppTest.from_string(code, default_timeout=20)
         at.query_params["view"]="guide"
         at.run()
+        self.assertFalse(at.exception,str(at.exception))
+        self.assertEqual(at.selectbox(key="wvl_public_handbook_chapter").value,"introduction")
+        at.button(key="wvl_public_handbook_intro_next").click().run()
         self.assertFalse(at.exception,str(at.exception))
         self.assertEqual(at.selectbox(key="wvl_public_handbook_chapter").value,"start")
         at.selectbox(key="wvl_public_handbook_chapter").select("results").run()

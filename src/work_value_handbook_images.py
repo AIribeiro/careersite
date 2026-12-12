@@ -132,8 +132,8 @@ def screenshot_html(key, *, screen=False):
 def illustrated_pdf():
     try:
         spec=json.loads((ASSET_DIR/"pdf_manifest.json").read_text(encoding="utf-8"))
-        data=(ASSET_DIR/"handbook-v3.2.pdf").read_bytes()
-        if (spec.get("version")=="3.2" and spec.get("case_version")==CASE["case_version"]
+        data=(ASSET_DIR/"handbook-v3.3.pdf").read_bytes()
+        if (spec.get("version")=="3.3" and spec.get("case_version")==CASE["case_version"]
             and spec.get("capture_manifest_sha256")==hashlib.sha256((ASSET_DIR/"manifest.json").read_bytes()).hexdigest()
             and spec.get("handbook_source_sha256")==hashlib.sha256((ROOT/"src"/"work_value_handbook.json").read_bytes()).hexdigest()
             and data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest()==spec.get("sha256")):

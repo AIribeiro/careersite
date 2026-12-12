@@ -9,6 +9,8 @@ from work_value_handbook_images import STYLE, chapter_parts, screenshot_html, sc
 
 HANDBOOK = json.loads(Path(__file__).with_name("work_value_handbook.json").read_text(encoding="utf-8"))
 CHAPTERS = HANDBOOK["chapters"]
+INTRODUCTION = HANDBOOK["introduction"]
+READING_ORDER = [INTRODUCTION, *CHAPTERS]
 GUIDE_URL = "?page=work-value-demo&view=guide"
 
 
@@ -46,19 +48,20 @@ def illustrated_chapter_html(chapter):
 
 
 def handbook_html():
-    toc = "".join(f'<li><a href="#{escape(c["id"])}">{escape(c["title"])}</a></li>' for c in CHAPTERS)
+    toc = "".join(f'<li><a href="#{escape(c["id"])}">{escape(c["title"])}</a></li>' for c in READING_ORDER)
+    introduction = f'<section class="handbook-preface" id="introduction"><h2>{escape(INTRODUCTION["title"])}</h2>{chapter_html(INTRODUCTION["body"])}</section>'
     chapters = "".join(f'<section id="{escape(c["id"])}"><h2>{escape(c["title"])}</h2>{illustrated_chapter_html(c)}<p class="back"><a href="#contents">Back to contents</a></p></section>' for c in CHAPTERS)
     sources = "".join(f'<li><a href="{escape(url, quote=True)}">{escape(label)}</a></li>' for label,url in HANDBOOK["sources"])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(HANDBOOK['title'])}</title><style>
-    *{{box-sizing:border-box}}html{{scroll-behavior:auto}}body{{margin:0;background:#f6f3ed;color:#173149;font:17px/1.68 system-ui,sans-serif}}main{{max-width:860px;margin:auto;padding:clamp(16px,5vw,56px)}}header{{background:#132d43;color:#fff;padding:clamp(20px,5vw,44px);border-bottom:4px solid #b17b58}}header p{{color:#e1ebf2}}h1,h2{{font-family:Georgia,serif;font-weight:500;line-height:1.2}}h1{{font-size:clamp(32px,6vw,48px)}}h2{{font-size:clamp(26px,4vw,36px)}}h3{{font-size:1.15rem;line-height:1.4;margin-top:1.8rem}}section,nav{{background:#fffdf9;border:1px solid #ddd7cb;padding:clamp(18px,4vw,36px);margin:18px 0;overflow-wrap:anywhere}}a{{color:#18536c;text-decoration:underline;text-underline-offset:.18em}}a:focus-visible{{outline:3px solid #a36b48;outline-offset:4px}}li{{margin:.55em 0}}.back{{font-size:.875rem}}small{{font-size:.8rem}}@media print{{body{{background:#fff;color:#111;font-size:11pt}}main{{max-width:none;padding:0}}header{{background:#fff;color:#111;border-bottom:1px solid #555;padding:0}}header p{{color:#111}}section,nav{{background:#fff;border:0;padding:0}}section{{break-before:auto;margin:8mm 0 0}}nav{{break-after:page}}p,li{{orphans:3;widows:3}}section h2{{border-top:1px solid #ddd7cb;padding-top:4mm}}h2,h3{{break-after:avoid}}.back{{display:none}}a{{color:#111}}@page{{size:A4;margin:17mm}}}}
-    </style>{STYLE}</head><body><main><header><small>JAIR RIBEIRO · WORK–VALUE LOOP METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>What it does, why it matters, when to use it and how to make a decision.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header><nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=assess">Start assessment</a> · <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
+    *{{box-sizing:border-box}}html{{scroll-behavior:auto}}body{{margin:0;background:#f6f3ed;color:#173149;font:17px/1.68 system-ui,sans-serif}}main{{max-width:860px;margin:auto;padding:clamp(16px,5vw,56px)}}header{{background:#132d43;color:#fff;padding:clamp(20px,5vw,44px);border-bottom:4px solid #b17b58}}header p{{color:#e1ebf2}}h1,h2{{font-family:Georgia,serif;font-weight:500;line-height:1.2}}h1{{font-size:clamp(32px,6vw,48px)}}h2{{font-size:clamp(26px,4vw,36px)}}h3{{font-size:1.15rem;line-height:1.4;margin-top:1.8rem}}section,nav{{background:#fffdf9;border:1px solid #ddd7cb;padding:clamp(18px,4vw,36px);margin:18px 0;overflow-wrap:anywhere}}a{{color:#18536c;text-decoration:underline;text-underline-offset:.18em}}a:focus-visible{{outline:3px solid #a36b48;outline-offset:4px}}li{{margin:.55em 0}}.back{{font-size:.875rem}}small{{font-size:.8rem}}@media print{{body{{background:#fff;color:#111;font-size:11pt}}main{{max-width:none;padding:0}}header{{background:#fff;color:#111;border-bottom:1px solid #555;padding:0}}header p{{color:#111}}section,nav{{background:#fff;border:0;padding:0}}section{{break-before:auto;margin:8mm 0 0}}nav{{break-after:page}}p,li{{orphans:3;widows:3}}section h2{{border-top:1px solid #ddd7cb;padding-top:4mm}}.handbook-preface{{break-after:page;margin:4mm 0 0;font-size:10pt;line-height:1.35}}.handbook-preface h2{{font-size:19pt;margin:0 0 3mm}}.handbook-preface h3{{font-size:12pt;margin:3mm 0 1.5mm}}.handbook-preface p{{margin:1.5mm 0}}.handbook-preface ul{{margin:1.5mm 0;padding-left:5mm}}.handbook-preface li{{margin:1mm 0}}header h1{{font-size:23pt;margin:2mm 0}}header p{{font-size:10pt;margin:1.5mm 0}}h2,h3{{break-after:avoid}}.back{{display:none}}a{{color:#111}}@page{{size:A4;margin:17mm}}}}
+    </style>{STYLE}</head><body><main><header><small>JAIR RIBEIRO · WORK–VALUE LOOP METHODOLOGY</small><h1>{escape(HANDBOOK['title'])}</h1><p>Methodology, practical assessment and continuous business improvement.</p><p>Handbook {HANDBOOK['version']} · {HANDBOOK['updated']} · Framework {HANDBOOK['framework_version']} · Engine {HANDBOOK['engine_version']}</p></header>{introduction}<nav id="contents" aria-label="Handbook contents"><h2>Contents</h2><ol>{toc}</ol></nav>{chapters}<section aria-labelledby="sources"><h2 id="sources">Foundations and further reading</h2><ul>{sources}</ul><p>Online product: <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=assess">Start assessment</a> · <a href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide">User handbook</a> · <a href="https://jairribeiro.com/?page=work-value-demo">Interactive case lab</a></p></section></main></body></html>"""
 
 
 def download_handbook_pdf(key):
     data = illustrated_pdf()
     if data:
         st.download_button("Download the complete handbook (PDF)", data,
-                           file_name="AI_Decision_Studio_User_Handbook_v3.2.pdf", mime="application/pdf",
+                           file_name="AI_Decision_Studio_User_Handbook_v3.3.pdf", mime="application/pdf",
                            key=key, on_click="ignore", width="stretch")
         st.caption("Illustrated A4 edition · Same chapters and screenshots as the online handbook.")
     else:
@@ -73,17 +76,23 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     .wvl-handbook-intro small{color:#efc29c!important;letter-spacing:.08em;font-weight:700}
     .wvl-handbook-nav a{color:#18536c!important;text-decoration:underline}
     .st-key-wvl_guide_content{min-width:0;width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.st-key-wvl_guide_content [data-testid="stMarkdownContainer"]{overflow-wrap:anywhere;line-height:1.65}.st-key-wvl_guide_content button{min-height:44px}
-    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Start simply. Add depth when needed.</h2><p>Start with the searchable guided assessment. Follow the full five instruments only when your decision requires formal evidence. No technical background is required.</p></section>""")
+    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Understand the method. Put it to work.</h2><p>Begin with the background and reasoning behind the Enterprise AI Work–Value Loop. Then explore the practical chapters at the depth your business decision requires.</p></section>""")
     st.caption("Handbook "+HANDBOOK["version"]+" · "+HANDBOOK["updated"]+" · Framework "+HANDBOOK["framework_version"]+" · Decision engine "+HANDBOOK["engine_version"])
     query = st.text_input("Find a topic in the handbook", placeholder="For example: payback, exceptions, save online", key=key_prefix+"_search")
     matches = search_chapters(query)
+    words = query.casefold().split()
+    if all(w in (INTRODUCTION["title"] + " " + INTRODUCTION["body"]).casefold() for w in words):
+        matches.insert(0, INTRODUCTION)
     if not matches:
         st.info("No chapter matches. Try a shorter search or clear the search field.")
     else:
         ids = [c["id"] for c in matches]
-        selected = st.selectbox("Choose a chapter", ids, format_func=lambda i: next(c["title"] for c in CHAPTERS if c["id"] == i), key=key_prefix+"_chapter")
+        selected = st.selectbox("Choose a section or chapter", ids, format_func=lambda i: next(c["title"] for c in READING_ORDER if c["id"] == i), key=key_prefix+"_chapter")
         chapter = next(c for c in matches if c["id"] == selected)
-        st.caption(f"Chapter {CHAPTERS.index(chapter)+1} of {len(CHAPTERS)}")
+        if selected == INTRODUCTION["id"]:
+            st.caption("Methodology introduction · Read before the practical chapters")
+        else:
+            st.caption(f"Chapter {CHAPTERS.index(chapter)+1} of {len(CHAPTERS)}")
         st.markdown("## " + chapter["title"])
         for kind, value in chapter_parts(chapter):
             if kind == "text":
@@ -96,6 +105,11 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
                     if image:
                         st.download_button("Download A4 screenshot", image[1], file_name="AI_Decision_Studio_" + value + "_A4.webp",
                                            mime="image/webp", key=key_prefix+"_capture_"+value, on_click="ignore")
+        if selected == INTRODUCTION["id"]:
+            def next_chapter():
+                st.session_state[key_prefix+"_search"] = ""
+                st.session_state[key_prefix+"_chapter"] = CHAPTERS[0]["id"]
+            st.button("Continue to Chapter 1 — Start here", type="primary", key=key_prefix+"_intro_next", on_click=next_chapter)
         if chapter["id"] == "saving":
             st.caption("The saving-panel illustration is an isolated member-interface test with an empty fixture. It does not show any real account or saved record.")
         if chapter["id"] == "reference":

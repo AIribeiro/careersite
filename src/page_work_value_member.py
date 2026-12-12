@@ -190,7 +190,7 @@ def render_workspace(session: dict, user: dict):
                 st.button("Open formal assessment", width="stretch", key="wvl_open_assess", on_click=_open, args=("Assessment",))
                 st.button("Open workshop tools", width="stretch", key="wvl_open_workshop", on_click=_open, args=("Workshop",))
             st.button("Open PDF downloads", width="stretch", key="wvl_open_downloads", on_click=_open, args=("Downloads",))
-            st.caption("The toolkit opens within this Reader session. No additional sign-in or separate subscription is needed.")
+            st.caption("The toolkit opens within this verified Reader session. No additional sign-in, Advisory approval or subscription is needed. A resumed draft is temporary until you explicitly save it; export unsaved work before leaving.")
         elif view == "Guided assessment":
             from page_work_value_progressive import render_progressive
             def handoff(seed):

@@ -64,7 +64,7 @@ Deno.serve(async(req)=>{
       if(!lock[0].ok)return json({error:"busy"},409);
       const key=await crypto.subtle.importKey("raw",unhex(run.key_hex),{name:"AES-GCM"},false,["encrypt","decrypt"]);
       stage="schema";
-      const shape=await tx.unsafe("select (jsonb_agg(jsonb_build_object('name',attname,'type',format_type(atttypid,atttypmod),'position',attnum) order by attnum) = $1::jsonb) as ok from pg_attribute where attrelid='public.careersite_analytics_events'::regclass and attnum>0 and not attisdropped",[JSON.stringify(run.source_schema)]);
+      const shape=await tx.unsafe("select (jsonb_agg(jsonb_build_object('name',attname,'type',format_type(atttypid,atttypmod),'position',attnum) order by attnum) = (select source_schema from careersite_internal.analytics_archive_run_v1 where run_id=$1::uuid)) as ok from pg_attribute where attrelid='public.careersite_analytics_events'::regclass and attnum>0 and not attisdropped",[run.run_id]);
       if(!shape[0].ok)throw Error("schema-changed");
       stage="bucket";await ensureBucket();
       const progress=await tx.unsafe("select coalesce(max(last_id),0)::text as cursor,coalesce(sum(event_count),0)::text as done from careersite_internal.analytics_archive_chunk_v1 where run_id=$1::uuid",[run.run_id]);

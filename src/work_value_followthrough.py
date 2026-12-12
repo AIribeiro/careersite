@@ -65,7 +65,7 @@ def new_plan(state, guided=None, *, include_estimates=True):
     return validate_plan({"version":"1.0","context":context,"tasks":tasks,"evidence":[],"tests":tests,"measures":measures,"reviews":[],"priority":PRIORITIES[0]})
 
 def validate_plan(p):
-    if not isinstance(p,dict) or set(p)!={"version","context","tasks","evidence","tests","measures","reviews","priority"} or p["version"]!="1.0" or p["priority"] not in PRIORITIES:
+    if not isinstance(p,dict) or not {"version","context","tasks","evidence","tests","measures","reviews","priority"} <= set(p) or set(p)-{"version","context","tasks","evidence","tests","measures","reviews","priority","design","value_records"} or p["version"]!="1.0" or p["priority"] not in PRIORITIES:
         raise ValueError("Invalid improvement plan.")
     c=p["context"]
     if not isinstance(c,dict) or set(c)!={"objective","recommendation","basis","measure","decision","estimates","depth"} or c["depth"] not in (QUICK,"Business assessment",ENTERPRISE):
@@ -80,6 +80,9 @@ def validate_plan(p):
       "tests":("id alternative hypothesis sample threshold safeguard owner result evidence",{"result":TEST_RESULTS},()),
       "measures":("id name unit direction baseline target actual baseline_window baseline_source period source owner",{"direction":DIRECTIONS},("baseline","target","actual")),
       "reviews":("id date decision reason owner next_review",{"decision":DECISIONS},())}
+    from work_value_improvement import STRATEGIES, VALUE_FIELDS
+    if "design" in p:specs["design"]=("id activity current strategy without_ai with_ai owner control evidence",{"strategy":STRATEGIES},())
+    if "value_records" in p:specs["value_records"]=("id period scope source owner "+ " ".join(VALUE_FIELDS),{},VALUE_FIELDS)
     for key,(fields,enums,numbers) in specs.items():
         rows=p[key]
         if not isinstance(rows,list) or len(rows)>100: raise ValueError("Maximum 100 entries per register.")
@@ -90,6 +93,12 @@ def validate_plan(p):
             if ident in seen: raise ValueError("Duplicate record.")
             seen.add(ident)
             if any(row[k] not in choices for k,choices in enums.items()): raise ValueError("Invalid selection.")
+    if len(p.get("design",[]))>20 or len(p.get("value_records",[]))>24:raise ValueError("Working record limit reached; export a copy.")
+    for v in p.get("value_records",[]):
+        if not all(v[k].strip() for k in ("period","scope","source","owner")):raise ValueError("Record scope, period, owner and evidence source.")
+        if any(v[k] is not None and (v[k]<0 or v[k]>1e12) for k in VALUE_FIELDS):raise ValueError("Use nonnegative observed values.")
+        if not any(v[k] is not None for k in VALUE_FIELDS):raise ValueError("Enter at least one observation.")
+        if v["volume"] is not None and v["volume"]<=0:raise ValueError("Use a positive comparable workload.")
     if len(json.dumps(p,ensure_ascii=False,allow_nan=False).encode())>120000: raise ValueError("Plan storage limit reached; export a copy.")
     return deepcopy(p)
 

@@ -48,6 +48,20 @@ def decision_pdf(kind,item,row,formal=None,*,state=None):
             for k,v in t.items():
                 if k!="id":line(k.capitalize()+": "+v)
         if not p["tests"]:line("No tests recorded.")
+    if p.get("design"):
+        heading("Candidate workflow redesign — not approved")
+        for d in p["design"]:
+            line(d["activity"]+" | "+d["strategy"]+" | A: "+(d["current"] or "Not established")+" | B: "+d["without_ai"]+" | C: "+d["with_ai"])
+            line("Owner: "+d["owner"]+" | Controls: "+d["control"]+" | Evidence: "+d["evidence"])
+    if p.get("value_records"):
+        from work_value_improvement import value_comparison
+        heading("Recorded monthly value comparison — self-reported")
+        for v in p["value_records"]:
+            line(v["period"]+" | "+v["scope"]+" | Evidence: "+v["source"]+" | Owner: "+v["owner"])
+            for k,x in value_comparison(v).items():
+                estimate=c["estimates"].get(k)
+                line(k.replace("_"," ")+": estimate "+("Unknown" if estimate is None else f"{estimate:,.2f}")+" / recorded "+("Unknown" if x is None else f"{x:,.2f}"))
+        line("Capacity is not cash. Monthly net excludes one-time investment. Records do not validate benefits or authorize release.")
     heading("Actual measures and review")
     for m in p["measures"]:
         line(m["name"]+" ("+m["unit"]+") — "+measurement(m)[0]);line("Baseline / target / actual: "+" / ".join("Unknown" if m[k] is None else str(m[k]) for k in ("baseline","target","actual")));line("Baseline window: "+m["baseline_window"]+" | Source: "+m["baseline_source"]);line("Actual window: "+m["period"]+" | Source: "+m["source"]+" | Owner: "+m["owner"])

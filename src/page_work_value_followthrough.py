@@ -5,6 +5,7 @@ import streamlit as st
 from work_value_online import perform
 from work_value_followthrough import *
 from work_value_followthrough_pdf import decision_pdf
+from page_work_value_improvement import render_design,render_test_preparation,render_value,render_agenda
 from work_value_assistance import current_assistance, suggested_measures, worksheet, portfolio_attention, knowledge_patterns
 
 PREFIX="wvl_follow_"
@@ -114,7 +115,7 @@ def render_followthrough(token,open_view,open_saved):
     pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
     guidance=current_assistance(p,state,stale=stale)
     def focus_guidance():
-        if guidance["section"]=="Test plan":
+        if guidance["section"] in ("Test plan","Improve workflow","Business value"):
             st.session_state[PREFIX+"advanced"]=True
         st.session_state[PREFIX+"section"]=guidance["section"]
     with st.container(border=True,key="wvl_follow_first_action"):
@@ -127,8 +128,11 @@ def render_followthrough(token,open_view,open_saved):
             if guidance["section"]!="Action plan":
                 st.button("Open my action plan",key=PREFIX+"focus_action",on_click=lambda:st.session_state.update({PREFIX+"section":"Action plan"}))
         st.caption("Working guidance updates when you save new records. It does not change the original assessment or authorize a decision.")
-    advanced=c["depth"]!="Quick assessment" or st.toggle("Show comparative test tools",key=PREFIX+"advanced")
-    sections=["Action plan","Evidence"]+(["Test plan"] if advanced else [])+["Review results","Decision documents"]
+        if c["depth"]!="Quick assessment":
+            st.button("Improve my workflow",key=PREFIX+"design_focus",on_click=lambda:st.session_state.update({PREFIX+"section":"Improve workflow",PREFIX+"advanced":True}))
+    advanced=c["depth"]!="Quick assessment" or st.toggle("Show workflow, comparison and value tools",key=PREFIX+"advanced")
+    render_agenda(p,PREFIX+aid+"_"+str(row["revision"])+"_")
+    sections=["Action plan","Evidence"]+(["Improve workflow","Test plan","Business value"] if advanced else [])+["Review results","Decision documents"]
     if st.session_state.get(PREFIX+"section") not in sections:st.session_state[PREFIX+"section"]="Action plan"
     section=st.radio("Continue your work",sections,horizontal=True,key=PREFIX+"section")
     key=PREFIX+aid+"_"+str(row["revision"])+"_"
@@ -173,7 +177,13 @@ def render_followthrough(token,open_view,open_saved):
             if st.form_submit_button("Record evidence"):
                 if not source.strip() or not observation.strip():st.warning("Record a source and observation.")
                 else:p["evidence"].append(record(stage=stage,source=source,observation=observation,date=when,owner=owner));_save(token,item,p,row)
+    elif section=="Improve workflow":
+        render_design(p,state,item,key,lambda:_save(token,item,p,row),stale=stale)
+        _pattern_help(token,state,c["objective"],("Reconstruct","Prove"))
+    elif section=="Business value":
+        render_value(p,item,key,lambda:_save(token,item,p,row),stale=stale)
     elif section=="Test plan":
+        render_test_preparation(p,state,item,key,lambda:_save(token,item,p,row),stale=stale)
         st.caption("Plan a bounded comparison. Never execute without required authorization. A reported test result cannot clear a formal safeguard.")
         ws=worksheet(item["title"],c["objective"])
         with st.container(border=True):
@@ -240,6 +250,7 @@ def render_followthrough(token,open_view,open_saved):
             if st.form_submit_button("Add success measure"):
                 if not name.strip() or not unit.strip() or (baseline is not None and (not period.strip() or not source.strip())):st.warning("Specify the measure and unit; a measured baseline requires a window and source.")
                 else:p["measures"].append(record(name=name,unit=unit,direction=direction,baseline=baseline,target=target,actual=None,baseline_window=period,baseline_source=source,period="",source="",owner=owner));_save(token,item,p,row)
+        st.button("Compare estimated and observed value",key=key+"value_focus",on_click=lambda:st.session_state.update({PREFIX+"section":"Business value",PREFIX+"advanced":True}))
         st.subheader("Record the next decision")
         for r in p["reviews"]:st.write(r["date"]+" · "+r["decision"]+" — "+r["reason"]);st.caption("Owner: "+r["owner"]+" · Next review: "+r["next_review"])
         with st.form(key+"review"):

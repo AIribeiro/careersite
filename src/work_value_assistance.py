@@ -82,6 +82,8 @@ def current_assistance(plan,state,*,stale=False):
     if any(m["actual"] is None or not m["source"].strip() or not m["period"].strip() for m in measures):
         text="Compare the simplest redesign with the current operation on comparable cases. Establish how the test will measure the agreed outcomes and preserve controls."
         if risk_unknown:text+=" Risk is not established; confirm applicable obligations and obtain authorization before testing."
+        if c["depth"]!="Quick assessment" and not plan.get("design"):
+            return result("Design the next operating alternative",text+" Prepare an editable workflow before committing to a test.","Improve workflow")
         return result("Prepare the next comparison",text,"Test plan")
     from work_value_followthrough import measurement
     if any(measurement(m)[0]=="Recorded target not met" for m in measures):
@@ -95,6 +97,8 @@ def current_assistance(plan,state,*,stale=False):
         except (ValueError,TypeError):due=None
         if due is not None and due>date.today():
             return result("Monitor until the agreed review","The last recorded decision was to maintain and monitor, with a review on "+due.isoformat()+". Keep collecting comparable observations; raise new risks or blockers when they appear.","Review results")
+    if c["depth"]!="Quick assessment" and c["estimates"] and any(v is not None for v in c["estimates"].values()) and not plan.get("value_records"):
+        return result("Compare observed and estimated value","Record comparable workload, actual active effort and separately evidenced economic capture. Do not treat time released as cash.","Business value")
     return result("Review the observed results","The reported measures have recorded targets and observations. Check comparable scope, quality, actual costs and economic capture with accountable owners; record the next decision. No automatic approval or benefit validation.","Review results")
 
 def portfolio_attention(token):

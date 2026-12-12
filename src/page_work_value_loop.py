@@ -117,6 +117,31 @@ PRODUCT_CSS = """
 .site .wvl-alternatives{grid-template-columns:1fr}
 }
 @media(max-width:600px),(max-device-width:600px){.site .wvl-components{grid-template-columns:1fr}.site .wvl-component:last-child{grid-column:auto}.site .wvl-hero-guide .wvl-actions{flex-direction:column;align-items:stretch}}
+/* Overview only: one full-width reading surface, independent of feature cards
+   on Home and Advisory. Keep safe gutters even inside a masked mobile frame. */
+.site .wvl-product > section > .container{width:calc(100% - clamp(28px,5vw,88px));max-width:none;min-width:0;margin-inline:auto}
+.site .wvl-product .wvl-hero-grid,.site .wvl-product .wvl-case-grid,.site .wvl-product .wvl-alternatives,.site .wvl-product .wvl-components,.site .wvl-product .wvl-stages,.site .wvl-product .wvl-modes,.site .wvl-product .wvl-two{grid-template-columns:minmax(0,1fr);gap:14px}
+.site .wvl-product .wvl-hero h1,.site .wvl-product .wvl-subtitle,.site .wvl-product .wvl-lede,.site .wvl-product .wvl-intro,.site .wvl-product .wvl-prose,.site .wvl-product .wvl-registration h2,.site .wvl-product .wvl-faq details p{width:100%;max-width:none}
+.site .wvl-product .wvl-hero{padding:clamp(28px,4vw,56px) 0}
+.site .wvl-product .wvl-section{padding:clamp(28px,3.8vw,48px) 0}
+.site .wvl-product .wvl-hero-guide{width:100%;min-width:0;border-left:0;border-top:1px solid #536779;padding:20px 0 0;margin-top:8px}
+.site .wvl-product .wvl-hero-guide .wvl-actions{flex-direction:row;align-items:center;margin:14px 0}
+.site .wvl-product .wvl-hero .wvl-lede{font-size:clamp(16px,1.3vw,19px);line-height:1.55}
+.site .wvl-product :is(.wvl-alternative,.wvl-component,.wvl-stage,.wvl-note,.wvl-registration,.wvl-sample,.wvl-mode){width:100%;max-width:none;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.site .wvl-product .wvl-alternative,.site .wvl-product .wvl-component,.site .wvl-product .wvl-stage{padding:clamp(16px,2vw,24px)}
+.site .wvl-product .wvl-alternative h3,.site .wvl-product .wvl-component h3,.site .wvl-product .wvl-stage h3{margin:4px 0 8px}
+.site .wvl-product .wvl-alternative p,.site .wvl-product .wvl-component p,.site .wvl-product .wvl-stage p{font-size:16px;margin:0 0 8px;max-width:none}
+.site .wvl-product .wvl-editorial-photo--advisory{float:none;max-width:none;margin:16px 0 0}
+.site .wvl-product .wvl-editorial-photo img{width:100%;height:auto;max-height:clamp(200px,32vw,420px);object-fit:cover;object-position:center}
+.site .wvl-product .wvl-sample-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .wvl-product .wvl-sample-context,.site .wvl-product .wvl-sample-note{font-size:15px;max-width:none}
+.site .wvl-product .wvl-handbook-figure--screen{width:100%;max-width:none;margin:18px 0}
+.site .wvl-product .wvl-handbook-figure--screen img{width:100%;height:auto}
+@media(max-width:600px),(max-device-width:600px){
+.site .wvl-product > section > .container{width:calc(100% - 28px)}
+.site .wvl-product .wvl-hero-guide .wvl-actions{flex-direction:column;align-items:stretch}
+.site .wvl-product .wvl-actions .wvl-link{width:100%}
+}
 </style>
 """
 
@@ -169,64 +194,61 @@ def work_value_loop() -> str:
     return nav("advisory") + PRODUCT_CSS + studio_navigation("overview") + f"""
 <main class="wvl-product">
 <section class="wvl-hero wvl-editorial-hero" data-analytics-section="wvl-product-hero"><div class="container wvl-hero-grid">
-<div><span class="wvl-kicker">AI process decision toolkit · By Jair Ribeiro</span>
+<div><span class="wvl-kicker">Business improvement &amp; AI decisions · By Jair Ribeiro</span>
 <h1>AI Decision Studio</h1>
-<p class="wvl-subtitle">A practical toolkit for evaluating AI opportunities and investment decisions</p>
-<p class="wvl-lede">When considering AI for a business process, it can be difficult to determine which improvements require AI, which could be achieved by changing the way people work, and whether the expected benefits justify the investment.</p>
-<p class="wvl-lede">AI Decision Studio was developed to help business leaders and their teams examine these questions. It brings together a methodology, an interactive business case and a set of working tools for evaluating processes, comparing alternatives and preparing investment decisions.</p>
-<p class="wvl-lede">The product is based on the Enterprise AI Work–Value Loop, a proposed methodology that considers how work is performed, how it could be improved, what AI could contribute and how the resulting benefits and risks should be assessed.</p>
-<p class="wvl-lede">You do not need a technical background in AI to use it. You can begin with a business process you know, an outcome you want to improve and the information available to you.</p>
+<p class="wvl-subtitle">Improve how your business works. Know where AI is worth the investment.</p>
+<p class="wvl-lede">Have a process that takes too long, costs too much or produces inconsistent results? AI Decision Studio helps you understand what needs to change, compare your options and decide whether AI adds enough value to justify the effort, cost and risk.</p>
+<p class="wvl-lede">Start with a few questions and get practical next steps. When you are ready, turn your assessment into an improvement plan, track the work and measure what actually changes. For larger investments, use the full decision tools to prepare a case your colleagues can examine and challenge.</p>
+<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
+<p class="wvl-micro">Start free · No account or technical background required · Save your plan in a free private workspace when you are ready.</p>
 </div>
-<aside class="wvl-hero-guide" aria-label="Public resources">
+<aside class="wvl-hero-guide" aria-label="Who the Studio is for">
+<h2>From a business problem to a decision you can act on</h2>
+<p>For business owners, operational teams and AI leaders who need to improve a process, assess an existing initiative or decide what deserves investment. Start with the information you have; the Studio helps you identify what you still need to learn.</p>
 {studio_photo("methodology")}
-<h2>Start with your business problem</h2>
-<p>Get initial guidance without an account. Continue to deeper assessment only when the decision requires it.</p>
-<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Start an assessment</a></div>
-<div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
 </aside>
 </div></section>
 
-<section class="wvl-section white" data-analytics-section="wvl-product-depth"><div class="container"><h2>As much assessment as your decision needs</h2><p class="wvl-intro">Start with a few questions. The next commitment, scope and consequences determine the appropriate depth. More detail does not mean greater certainty, and a simple task with material risk still requires review.</p><div class="wvl-alternatives"><article class="wvl-alternative"><small>01</small><h3>Quick assessment</h3><p>Describe a problem and get three practical next actions. No account needed.</p></article><article class="wvl-alternative"><small>02</small><h3>Business assessment</h3><p>Compare alternatives, estimated effort and costs. Leave unknowns unresolved.</p></article><article class="wvl-alternative"><small>03</small><h3>Enterprise assessment</h3><p>Use the full Work–Value Loop instruments, assurance and decision engine for accountable investment or release review.</p></article></div>{HANDBOOK_IMAGE_STYLE}{screenshot_html("quick", screen=True)}<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></div></div></section>
+<section class="wvl-section white" data-analytics-section="wvl-product-depth"><div class="container"><h2>Start simply. Go deeper only when needed.</h2><p class="wvl-intro">Choose the business problem and outcome you want to improve. The Studio recommends a level of assessment based on the scope, risk and decision ahead, so you do not have to work through unnecessary detail.</p><div class="wvl-alternatives"><article class="wvl-alternative"><small>01</small><h3>Quick assessment</h3><p>Understand what is holding your work back and get three practical next actions. Ideal for an everyday problem or an early idea.</p></article><article class="wvl-alternative"><small>02</small><h3>Business assessment</h3><p>Compare process improvements with and without AI. Estimate time, costs and potential benefits, and identify what you need to test before committing resources.</p></article><article class="wvl-alternative"><small>03</small><h3>Enterprise assessment</h3><p>Prepare a defensible investment or release decision with structured evidence, financial estimates, operational controls and the full Decision Engine. Use this depth when the consequences warrant it.</p></article></div>{HANDBOOK_IMAGE_STYLE}{screenshot_html("quick", screen=True)}<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></div></div></section>
 <section class="wvl-section white" data-analytics-section="wvl-product-fit"><div class="container">
 <h2>Why this approach matters</h2>
-<div class="wvl-prose"><p>A team may successfully introduce AI into a workflow and reduce the time needed to complete certain activities. Yet the overall process may remain constrained by waiting times, approval requirements or limited demand. The business may also incur additional costs for technology, human review and ongoing support.</p>
-<p>Understanding these consequences before committing resources can help leaders determine whether an AI initiative deserves further investment, whether the process needs to be redesigned first or whether a simpler solution would be more appropriate.</p>
-<p>AI Decision Studio provides tools for working through these questions with the people who understand the process and are responsible for its results.</p></div>
+<div class="wvl-prose"><p>Saving time on a task does not always improve the business. Waiting, rework and approval bottlenecks may remain, while AI introduces new costs and responsibilities.</p>
+<p>The Studio helps you avoid investing in the wrong solution. Find out what can be improved with the resources you already have, what AI could contribute beyond that, and how you would measure the benefit in practice.</p>
+<p>Use the findings to have a clearer conversation with process owners, finance, technology and governance teams before you commit time or money.</p></div>
 </div></section>
 
 <section class="wvl-section" data-analytics-section="wvl-product-alternatives"><div class="container">
 <h2>What you can do with AI Decision Studio</h2>
-<p class="wvl-intro">Start with a business process that you would like to improve or an existing AI initiative that needs further evaluation.</p>
-<p class="wvl-intro">The toolkit helps you examine three alternatives:</p>
+<p class="wvl-intro">Compare three ways of doing the same work, rather than assuming AI is the answer. You can apply the comparison to a new idea or an initiative already under way.</p>
 <div class="wvl-alternatives">
-<article class="wvl-alternative"><small>A</small><h3>The current operation.</h3><p>Understand how the work is performed today, what it costs, where difficulties occur and which activities and controls are necessary.</p></article>
-<article class="wvl-alternative"><small>B</small><h3>A redesigned process without AI.</h3><p>Explore what could be improved by changing the workflow, simplifying activities, clarifying responsibilities or making better use of existing resources.</p></article>
-<article class="wvl-alternative"><small>C</small><h3>A redesigned process with AI.</h3><p>Examine what AI could contribute beyond those changes, including the additional costs, technical requirements, operational responsibilities and risks.</p></article>
+<article class="wvl-alternative"><small>A</small><h3>Understand how work happens today</h3><p>Identify the delays, costs, quality issues and necessary controls. Establish a baseline so you know what an improvement would mean.</p></article>
+<article class="wvl-alternative"><small>B</small><h3>Improve the process without AI</h3><p>Remove unnecessary steps, simplify handovers and clarify responsibilities. See what you can achieve with existing people, processes and technology.</p></article>
+<article class="wvl-alternative"><small>C</small><h3>Assess what AI adds</h3><p>Compare the additional benefits against the cost of AI, human oversight, technical requirements and operational risks. Decide whether the extra investment is justified.</p></article>
 </div>
-<div class="wvl-prose"><p>As you work through the assessment, you can document your findings, compare estimates, identify missing evidence and record the decisions that require further discussion or approval.</p>
-<p>The Decision Engine uses the information you provide to recommend a possible next step and identify actions that deserve attention. Its recommendation supports your assessment; it cannot independently verify your evidence or replace the judgment of the people accountable for the business decision.</p></div>
+<div class="wvl-prose"><p>Leave with a clearer recommendation, practical actions and a record of the assumptions and evidence behind them. Create a private improvement plan to track responsibilities, tests and actual results.</p>
+<p>The Decision Engine helps you identify your next decision and unresolved conditions. It cannot independently verify your evidence or replace the judgment of those accountable for the business decision.</p></div>
 </div></section>
 
-<section class="wvl-section white" data-analytics-section="wvl-product-method"><div class="container"><span class="wvl-kicker">The Work–Value Loop methodology</span><h2>Five stages, five working instruments.</h2><p class="wvl-intro">The complete framework is available when the decision needs it. You do not need to fill every instrument to investigate an everyday problem.</p><p class="wvl-intro">A business owner should be able to explain why an intervention is needed, how the process will operate and what evidence justifies the next commitment.</p><div class="wvl-stages">{cards}</div>
+<section class="wvl-section white" data-analytics-section="wvl-product-method"><div class="container"><span class="wvl-kicker">The Work–Value Loop methodology</span><h2>A practical method behind every decision</h2><p class="wvl-intro">The Studio is based on the Enterprise AI Work–Value Loop. Its five stages help you move from understanding the problem to testing an improvement and measuring the results. Use the complete instruments when the decision requires them, not for every everyday task.</p><div class="wvl-stages">{cards}</div>
 <p class="wvl-note"><strong>At every decision gate:</strong> proceed, redesign, hold or stop. Governance, data stewardship and workforce participation apply throughout. New evidence may reopen an earlier stage.</p>
 <div class="wvl-actions"><a class="wvl-link secondary" href="?page=thinking&amp;article=redesigning-work-before-investing-in-enterprise-ai" target="_self">Read the thinking behind the method</a><a class="wvl-link secondary" href="/methodology/work-value-loop/decision-map" target="_self">View the executive decision map</a></div></div></section>
 
-<section class="wvl-section" data-analytics-section="wvl-product-components"><div class="container"><h2>Product components</h2>
+<section class="wvl-section" data-analytics-section="wvl-product-components"><div class="container"><h2>Tools to help you get the work done</h2><p class="wvl-intro">Choose the tool that matches where you are today. Start publicly, then use your free workspace to keep the work together as it develops.</p>
 <div class="wvl-components">
-<article class="wvl-component"><h3>Guided assessment</h3><p>Start with a business problem and receive practical next actions. Add comparative estimates when useful; move to the full Workbench when formal evidence is needed.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></article>
-<article class="wvl-component"><h3>User Handbook</h3><p>Understand the methodology, learn how to conduct an assessment and interpret the results. The handbook explains what information is needed, why it matters and how different people in the organization can contribute.</p><span class="wvl-mode-access">Public access · No account required</span></article>
-<article class="wvl-component"><h3>Interactive Case Lab</h3><p>Follow an assessment of a fictional automotive rental operation. Experiment with different assumptions about work, costs, quality and operational controls to understand why an investment recommendation may change.</p><span class="wvl-mode-access">Public access · No account required</span></article>
-<article class="wvl-component"><h3>Executive Workbench</h3><p>Conduct an assessment of your own business process. Record evidence, compare alternatives, examine costs and potential benefits, and prepare the material for discussion with your colleagues.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
-<article class="wvl-component"><h3>Decision Engine</h3><p>Review the information entered during your assessment and receive a recommendation based on the documented conditions, unresolved questions and proposed alternatives.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
-<article class="wvl-component">{studio_photo("accountability", variant="advisory")}<h3>Executive Advisory</h3><p>Request an independent review when you would benefit from discussing a particular business process, investment decision or unresolved question from your assessment.</p><span class="wvl-mode-access">Separate service · Subject to availability and individual approval</span><span class="wvl-mode-access">{advisory_status}</span>{advisory_cta}</article>
+<article class="wvl-component"><h3>Get practical next steps — Guided assessment</h3><p>Describe the process and the outcome you want. Get a recommendation, suggested actions and, when useful, a comparison of estimated costs and benefits.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></article>
+<article class="wvl-component"><h3>Learn at your own pace — User Handbook</h3><p>Follow practical guidance for each step, understand what evidence to collect and learn how to interpret the recommendations. Use the illustrated handbook as a reference while you work.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the handbook</a></article>
+<article class="wvl-component"><h3>Learn by experimenting — Interactive Case Lab</h3><p>Try a fictional business case before using your own information. Change assumptions about time, costs, quality and controls and see how the decision changes.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="{DEMO}" target="_self">Try the case</a></article>
+<article class="wvl-component"><h3>Keep your improvement work together — My workspace</h3><p>Save your own assessment, create a plan, assign actions, record evidence, compare actual outcomes and download decision documents. Return to the same work as your understanding develops.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
+<article class="wvl-component"><h3>Prepare for bigger decisions — Executive Workbench</h3><p>Build a more detailed case with financial assumptions, comparative tests, evidence and operational safeguards. Prepare material for a discussion with the people responsible for investment and release decisions.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
+<article class="wvl-component"><h3>Understand what is ready and what is missing — Decision Engine</h3><p>Review your inputs against the method’s decision rules. Find unresolved questions, conditions that need attention and a recommended next step before you proceed.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
+<article class="wvl-component"><h3>Get another perspective — Executive Advisory</h3><p>If you would benefit from an independent review of a business problem or an investment decision, explore the separate personal Advisory service.</p><span class="wvl-mode-access">Separate service · Subject to availability and individual approval</span><span class="wvl-mode-access">{advisory_status}</span>{advisory_cta}{studio_photo("accountability", variant="advisory")}</article>
 </div></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-case"><div class="container wvl-case-grid">
 <div class="wvl-case-copy"><h2>Explore how an AI investment decision is made</h2>
-<p>Consider a car rental company that wants to prepare returned vehicles for their next customer more quickly. Employees need to coordinate inspections, vehicle preparation, information updates and final release decisions.</p>
-<p>Some delays may be addressed by improving the existing workflow. Other activities might benefit from AI assistance. Certain responsibilities, particularly those related to vehicle safety and readiness, must remain with qualified people.</p>
-<p>The interactive case allows you to examine these alternatives, change the assumptions and understand how operational requirements and financial considerations affect the investment decision.</p>
-<p>The example is fictional and has been prepared for learning purposes. You can explore it without creating an account or providing information about your organization.</p>
+<p>Imagine a car rental operation that needs to prepare returned vehicles more quickly without compromising safety or service quality. Where should the business invest: better coordination, AI assistance or both?</p>
+<p>Try changing the assumptions yourself. See how much improvement comes from redesign alone, what AI could add and why a promising financial estimate may still be insufficient to approve a release.</p>
+<p>This is a fictional learning case. No registration or company information is needed.</p>
 <div class="wvl-actions"><a class="wvl-link" href="{DEMO}" target="_self" data-hq-event="wvl_offer_explore">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div></div>
 <aside class="wvl-sample" aria-label="Illustrative output of the interactive assessment case"><div class="wvl-sample-head"><span>AI DECISION STUDIO / EXAMPLE OUTPUT</span><span>Illustrative scenario</span></div><div class="wvl-sample-body">
 <h2>Multi-brand rental vehicle turnaround</h2><p class="wvl-micro">1,800 eligible vehicle returns per month</p>
@@ -242,16 +264,16 @@ def work_value_loop() -> str:
 </div></section>
 
 <section class="wvl-section" data-analytics-section="wvl-product-trust"><div class="container"><span class="wvl-kicker">Before you start</span><h2>Questions about access and use</h2><div class="wvl-faq">
-<details><summary>Is this a software subscription or a consulting engagement?</summary><p>AI Decision Studio is a self-guided decision toolkit built on the proposed Enterprise AI Work–Value Loop methodology. You can start a guided assessment or try the examples publicly, use the complete toolkit with a free Reader account, and separately explore selective personal Advisory. It is not a hosted enterprise process-management platform.</p></details>
-<details><summary>Do I need to share company data?</summary><p>No. Use hypothetical figures in the public example. The example runs in the current app session. The member workbench can export JSON, save a local copy and, when you explicitly choose Save online, keep private named assessments under your verified Reader account so you can reopen them on another device. Online saving is optional. Do not enter confidential or personal information without authorization. See the portfolio privacy notice for storage and deletion details. Individual Advisory requests follow the existing privacy and approval rules.</p></details>
+<details><summary>What does it cost?</summary><p>The public assessments, examples and handbook are free. A free verified Reader account gives you access to your private workspace and full decision tools, without payment details or a separate subscription. Personal Advisory is separate and subject to availability. The Studio is not an enterprise process-management platform.</p></details>
+<details><summary>Do I need to share company data?</summary><p>No. Start with hypothetical or authorized de-identified information. You can work without a permanent save, export a copy or explicitly save an assessment to your verified account. Optional temporary transfer during registration expires after 24 hours. Do not enter confidential or personal information without authorization. See the <a href="?page=privacy" target="_self">privacy notice</a> for storage and deletion details.</p></details>
 <details><summary>Is the methodology validated?</summary><p>This is version 1.0 of a proposed methodology, not an empirically validated framework or a guarantee of savings. It draws on <a href="https://www.lean.org/explore-lean/what-is-lean/">Lean practice</a>, <a href="https://asq.org/quality-resources/dmaic">DMAIC</a> and <a href="https://airc.nist.gov/airmf-resources/airmf/">NIST AI risk-management guidance</a>. Development was prompted by a LinkedIn discussion by Sergei Krasulya about engineering process redesign. Developed with AI assistance for Jair Ribeiro.</p></details>
 </div></div></section>
 
 <section class="wvl-section white" data-analytics-section="wvl-product-offer"><div class="container"><div class="wvl-registration">
 <h2>Continue working on your business problem</h2>
-<div class="wvl-prose"><p>Start without an account. Once you understand your next decision, create a free workspace to turn that assessment into a practical plan and return to it as your evidence develops.</p>
-<p>A free Reader account gives you a private place to continue your assessment. Create an improvement plan, track actions and evidence, design comparative tests, record actual outcomes, review your assessment portfolio and download decision documents. Use the full Workbench when your decision requires formal evidence and review.</p>
-<p>There is no payment or separate subscription required.</p></div>
+<div class="wvl-prose"><p>Turn your next decision into practical work. Create a free private workspace to save your assessment, organize actions, assign owners and milestones, record evidence and measure the results.</p>
+<p>Come back when your findings change. Compare outcomes, review your decisions and prepare documents for discussions with colleagues. Use the full Workbench when you need a more formal review.</p>
+<p><strong>Free access. No payment details. No separate subscription.</strong></p></div>
 <div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
 <p class="wvl-micro">Online saving is optional. Advisory is separate; membership does not guarantee a personal session.</p>
 </div></div></section>

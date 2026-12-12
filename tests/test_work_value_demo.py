@@ -12,6 +12,20 @@ from site_reader_navigation import _parse_portfolio_route
 
 
 class WorkValueDemoTests(unittest.TestCase):
+    def test_overview_full_width_and_customer_journey(self):
+        from page_work_value_loop import PRODUCT_CSS, work_value_loop
+        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("work_value_registration.mark"), patch("advisory_service_visibility.service_enabled", return_value=False):
+            rendered = work_value_loop()
+        hero = rendered.split('data-analytics-section="wvl-product-hero"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("Assess my business problem", hero)
+        self.assertLess(hero.index("Assess my business problem"), hero.index('aria-label="Who the Studio is for"'))
+        self.assertIn("No account or technical background required", hero)
+        self.assertIn("Keep your improvement work together", rendered)
+        self.assertIn(".site .wvl-product > section > .container", PRODUCT_CSS)
+        self.assertIn("max-width:none", PRODUCT_CSS)
+        self.assertIn("grid-template-columns:minmax(0,1fr)", PRODUCT_CSS)
+        self.assertIn("width:calc(100% - 28px)", PRODUCT_CSS)
+
     def test_default_and_additivity(self):
         r = capacity_result(1000, 30, 20, 12)
         self.assertAlmostEqual(r["total_gain"], 300)
@@ -147,8 +161,8 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertIn("Multi-brand rental vehicle turnaround",rendered)
         self.assertNotIn("warranty",rendered.casefold())
         self.assertIn("not an empirically validated framework", rendered)
-        self.assertIn("A practical toolkit for evaluating AI opportunities and investment decisions", rendered)
-        self.assertIn("it cannot independently verify your evidence", rendered)
+        self.assertIn("Improve how your business works. Know where AI is worth the investment.", rendered)
+        self.assertIn("It cannot independently verify your evidence", rendered)
         self.assertLess(rendered.index("Why this approach matters"), rendered.index("What you can do with AI Decision Studio"))
         self.assertLess(rendered.index("Explore how an AI investment decision is made"), rendered.index("Continue working on your business problem"))
         self.assertLess(rendered.index("Questions about access and use"), rendered.index("Create my free workspace"))

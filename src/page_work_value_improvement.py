@@ -1,5 +1,6 @@
 """Progressive customer tools, sharing the existing save and revision workflow."""
 import streamlit as st
+from work_value_currency import currency_of
 from work_value_improvement import design_candidates,test_candidates,value_comparison,agenda,review_calendar,STRATEGIES,VALUE_FIELDS
 from work_value_followthrough import record
 
@@ -61,10 +62,12 @@ def render_test_preparation(plan,state,item,key,save,*,stale=False):
                 save()
 
 def render_value(plan,item,key,save,*,stale=False):
+    code=currency_of(plan["context"])
+    st.caption("Reporting currency: "+code+" · All amounts use this currency; no conversion.")
     st.subheader("Estimated versus observed value")
     st.caption("Use comparable monthly eligible workload and active handling time, not elapsed waiting. Record actual captured benefit separately from hours. All values are self-reported, not Finance-verified.")
     if stale:st.warning("The estimate is based on an older assessment revision. Do not rely on its comparison until reconciled.")
-    labels={"redesign_hours":"Capacity from redesign (h/month)","incremental_ai_hours":"Additional AI capacity (h/month)","redesign_monthly":"Redesign net (SEK/month)","incremental_ai_monthly":"Incremental AI net (SEK/month)"}
+    labels={"redesign_hours":"Capacity from redesign (h/month)","incremental_ai_hours":"Additional AI capacity (h/month)","redesign_monthly":f"Redesign net ({code}/month)","incremental_ai_monthly":f"Incremental AI net ({code}/month)"}
     def fmt(x):return "Not established" if x is None else f"{x:,.2f}"
     for v in reversed(plan.get("value_records",[])):
         with st.expander(v["period"]+" · "+v["scope"],expanded=v is plan["value_records"][-1]):
@@ -86,10 +89,10 @@ def render_value(plan,item,key,save,*,stale=False):
             a=st.number_input("A · Current active minutes per case",min_value=0.0,value=None)
             b=st.number_input("B · Redesign active minutes per case",min_value=0.0,value=None)
             c=st.number_input("C · AI-assisted active minutes per case",min_value=0.0,value=None)
-            bc=st.number_input("B · Captured monthly benefit (SEK)",min_value=0.0,value=None)
-            br=st.number_input("B · Additional monthly recurring cost (SEK)",min_value=0.0,value=None)
-            cc=st.number_input("C · Additional captured monthly benefit versus B (SEK)",min_value=0.0,value=None)
-            cr=st.number_input("C · Additional monthly recurring cost versus B (SEK)",min_value=0.0,value=None)
+            bc=st.number_input(f"B · Captured monthly benefit ({code})",min_value=0.0,value=None)
+            br=st.number_input(f"B · Additional monthly recurring cost ({code})",min_value=0.0,value=None)
+            cc=st.number_input(f"C · Additional captured monthly benefit versus B ({code})",min_value=0.0,value=None)
+            cr=st.number_input(f"C · Additional monthly recurring cost versus B ({code})",min_value=0.0,value=None)
             confirmed=st.checkbox("I have checked the comparison uses the same workload and measurement basis; any monetary capture is separately evidenced, not assumed from released hours.")
             if st.form_submit_button("Save observed value"):
                 vals=dict(zip(VALUE_FIELDS,(volume,a,b,c,bc,br,cc,cr)))

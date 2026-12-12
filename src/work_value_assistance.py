@@ -23,24 +23,24 @@ METRIC_PATTERNS=(
     (("effort","manual","administrative","time","preparation","waste"),("Active handling time","minutes/case",LOW)),
 )
 
-def measure_specs(project,objective):
+def measure_specs(project,objective,currency="SEK"):
     o=objective.casefold()
     primary=next((m for words,m in METRIC_PATTERNS if any(w in o for w in words)),
                  ("Intended business outcome","choose unit and direction",THRESHOLD))
     guard=("First-time-right rate","%",HIGH) if primary[0]!="First-time-right rate" else ("Elapsed time from intake to completion","minutes/case",LOW)
-    return [primary,guard]
+    return [(name,unit.replace("SEK/",currency+"/"),direction) for name,unit,direction in (primary,guard)]
 
-def suggested_measures(project,objective,owner,existing=()):
+def suggested_measures(project,objective,owner,existing=(),*,currency="SEK"):
     from work_value_followthrough import record
     names={m["name"].casefold().strip() for m in existing}
     return [record(name=name,unit=unit,direction=direction,baseline=None,target=None,actual=None,
                    baseline_window="",baseline_source="",period="",source="",owner=owner)
-            for name,unit,direction in measure_specs(project,objective) if name.casefold() not in names]
+            for name,unit,direction in measure_specs(project,objective,currency) if name.casefold() not in names]
 
-def worksheet(project,objective):
+def worksheet(project,objective,currency="SEK"):
     p=profile(project)
     return {"scope":p[1],"sources":p[2],
-            "measures":measure_specs(project,objective),
+            "measures":measure_specs(project,objective,currency),
             "without_ai":p[3],"with_ai":p[4],"control":p[5]}
 
 def current_assistance(plan,state,*,stale=False):

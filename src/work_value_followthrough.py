@@ -5,6 +5,7 @@ from datetime import date
 import json
 import math
 import uuid
+from work_value_currency import currency_of, DEFAULT_CURRENCY
 from work_value_online import perform, _rows, _id, _revision, validate_assessment
 from work_value_progressive import preliminary, to_enterprise, ENTERPRISE, QUICK, DEFAULT, SCOPES, INTENTS, RISKS, CONSTRAINTS, MATERIALITY
 
@@ -19,8 +20,10 @@ PRIORITIES=("Not assigned","High","Medium","Low")
 NOTICE="Private, self-reported improvement record. No automatic authorization, validated benefits, or formal gate clearance."
 
 def validate_guided(d):
+    if isinstance(d,dict) and "currency" not in d:d={**d,"currency":DEFAULT_CURRENCY}
     if not isinstance(d,dict) or set(d)!=set(DEFAULT) or d.get("example") is not False:
         raise ValueError("Use a personal guided draft.")
+    currency_of(d)
     for key,choices in (("scope",SCOPES),("intent",INTENTS),("risk",RISKS),("constraint",CONSTRAINTS),("materiality",MATERIALITY)):
         if d[key] not in choices:raise ValueError("Invalid guided selection.")
     for k in ("project","outcome","owner","evidence","alternatives"):
@@ -60,16 +63,18 @@ def new_plan(state, guided=None, *, include_estimates=True):
         tests.append(record(alternative="Redesign without AI",hypothesis="Test the simpler operating alternative against the current baseline. "+r["actions"][1][1],sample="Define a representative comparable sample and measurement window before testing.",threshold="Set a measurable acceptance threshold for: "+r["measure"],safeguard="Obtain required authorization; preserve existing human decisions and recovery. "+r["decision"],owner=owner,result=TEST_RESULTS[0],evidence=""))
         if depth!=ENTERPRISE:
             tests.append(record(alternative="AI-assisted redesign",hypothesis="Compare incremental AI contribution against redesign without AI, not just the current operation.",sample="Use comparable authorized offline cases; record case coverage.",threshold="Agree quality, review effort and exception criteria; "+r["measure"],safeguard="No production release or consequential decisions. Confirm applicable obligations and retain authorized human review.",owner=owner,result=TEST_RESULTS[0],evidence=""))
+    context["currency"]=currency_of(state)
     from work_value_assistance import suggested_measures
-    measures=suggested_measures(state["project"],context["objective"],owner) if guided is not None else []
+    measures=suggested_measures(state["project"],context["objective"],owner,currency=context["currency"]) if guided is not None else []
     return validate_plan({"version":"1.0","context":context,"tasks":tasks,"evidence":[],"tests":tests,"measures":measures,"reviews":[],"priority":PRIORITIES[0]})
 
 def validate_plan(p):
     if not isinstance(p,dict) or not {"version","context","tasks","evidence","tests","measures","reviews","priority"} <= set(p) or set(p)-{"version","context","tasks","evidence","tests","measures","reviews","priority","design","value_records"} or p["version"]!="1.0" or p["priority"] not in PRIORITIES:
         raise ValueError("Invalid improvement plan.")
     c=p["context"]
-    if not isinstance(c,dict) or set(c)!={"objective","recommendation","basis","measure","decision","estimates","depth"} or c["depth"] not in (QUICK,"Business assessment",ENTERPRISE):
+    if not isinstance(c,dict) or set(c)-{"currency"}!={"objective","recommendation","basis","measure","decision","estimates","depth"} or c["depth"] not in (QUICK,"Business assessment",ENTERPRISE):
         raise ValueError("Invalid plan context.")
+    currency_of(c)
     def string(v): return isinstance(v,str) and len(v)<=12000
     def number(v): return v is None or (type(v) in (float,int) and math.isfinite(v) and abs(v)<=1e15)
     if not all(string(c[k]) for k in ("objective","recommendation","basis","measure","decision")) or not isinstance(c["estimates"],dict) or not all(string(k) and number(v) for k,v in c["estimates"].items()):

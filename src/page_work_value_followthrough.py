@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 import streamlit as st
 from work_value_online import perform
+from work_value_currency import currency_of
 from work_value_followthrough import *
 from work_value_followthrough_pdf import decision_pdf
 from page_work_value_improvement import render_design,render_test_preparation,render_value,render_agenda
@@ -104,7 +105,9 @@ def render_followthrough(token,open_view,open_saved):
     st.subheader(item["title"])
     st.write(c["objective"] or "Objective not established")
     st.caption(c["depth"]+" · Plan revision "+str(row["revision"])+" · Assessment revision "+str(row["source_revision"]))
-    stale=row["source_revision"]!=item["revision"]
+    code=currency_of(p["context"])
+    stale=row["source_revision"]!=item["revision"] or code!=currency_of(state)
+    st.caption("Reporting currency: "+code)
     if stale:
         st.warning("The saved assessment has changed since this plan was created. Review and reconcile the plan before relying on its recommendations. The source revision remains recorded.")
         st.caption("Export the old plan and review its evidence against the current formal assessment; record the next decision explicitly. No old result is treated as current.")
@@ -159,7 +162,7 @@ def render_followthrough(token,open_view,open_saved):
         if st.button("Save priority",key=key+"save_priority"):p["priority"]=priority;_save(token,item,p,row)
     elif section=="Evidence":
         st.caption("Record source references and observations, not confidential raw documents. A record is not verified evidence by itself.")
-        ws=worksheet(item["title"],c["objective"])
+        ws=worksheet(item["title"],c["objective"],code)
         with st.container(border=True):
             st.subheader("Investigate the current work")
             st.write("**Start by walking through:** "+ws["scope"]+".")
@@ -185,7 +188,7 @@ def render_followthrough(token,open_view,open_saved):
     elif section=="Test plan":
         render_test_preparation(p,state,item,key,lambda:_save(token,item,p,row),stale=stale)
         st.caption("Plan a bounded comparison. Never execute without required authorization. A reported test result cannot clear a formal safeguard.")
-        ws=worksheet(item["title"],c["objective"])
+        ws=worksheet(item["title"],c["objective"],code)
         with st.container(border=True):
             st.subheader("Design the comparison")
             st.write("**A · Current operation:** "+ws["scope"]+".")
@@ -213,7 +216,7 @@ def render_followthrough(token,open_view,open_saved):
     elif section=="Review results":
         st.write("Suggested success measure: "+c["measure"])
         if not p["measures"]:
-            new_measures=suggested_measures(item["title"],c["objective"],state["gates"][0]["fields"]["Sponsor / owner"] or "Confirm a process owner")
+            new_measures=suggested_measures(item["title"],c["objective"],state["gates"][0]["fields"]["Sponsor / owner"] or "Confirm a process owner",currency=code)
             st.caption("Suggested editable measures are starting points, not observed performance.")
             if st.button("Add suggested measures",key=key+"seed_measures"):
                 p["measures"].extend(new_measures);_save(token,item,p,row)
@@ -246,7 +249,7 @@ def render_followthrough(token,open_view,open_saved):
                     if st.button("Remove unused measure",key=key+"remove_"+m["id"]):
                         p["measures"]=[x for x in p["measures"] if x["id"]!=m["id"]];_save(token,item,p,row)
         with st.form(key+"measure"):
-            name=_text("Measure name");unit=_text("Unit (for example minutes, cases, SEK)");direction=_select("Improvement direction",DIRECTIONS);baseline=st.number_input("Measured baseline",value=None);target=st.number_input("Proposed target",value=None);owner=_text("Measure owner");period=_text("Baseline window");source=_area("Source and limitations")
+            name=_text("Measure name");unit=_text(f"Unit (for example minutes, cases, {code})");direction=_select("Improvement direction",DIRECTIONS);baseline=st.number_input("Measured baseline",value=None);target=st.number_input("Proposed target",value=None);owner=_text("Measure owner");period=_text("Baseline window");source=_area("Source and limitations")
             if st.form_submit_button("Add success measure"):
                 if not name.strip() or not unit.strip() or (baseline is not None and (not period.strip() or not source.strip())):st.warning("Specify the measure and unit; a measured baseline requires a window and source.")
                 else:p["measures"].append(record(name=name,unit=unit,direction=direction,baseline=baseline,target=target,actual=None,baseline_window=period,baseline_source=source,period="",source="",owner=owner));_save(token,item,p,row)

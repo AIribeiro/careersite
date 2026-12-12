@@ -5,6 +5,7 @@ for formal review. Unknowns stay unknown; preliminary estimates are not evidence
 """
 from __future__ import annotations
 import math
+from work_value_currency import DEFAULT_CURRENCY, currency_of
 from copy import deepcopy
 
 SCOPES = ("One task", "One business process", "Multiple teams or systems")
@@ -15,7 +16,7 @@ MATERIALITY = ("Not established", "Within routine delegated budget", "Material o
 QUICK = "Quick assessment"
 BUSINESS = "Business assessment"
 ENTERPRISE = "Enterprise assessment"
-DEFAULT = {"project":"","outcome":"","scope":SCOPES[0],"intent":INTENTS[0],"risk":RISKS[0],"constraint":CONSTRAINTS[0],"materiality":MATERIALITY[0],"owner":"","evidence":"","alternatives":"","volume":None,"original":None,"redesign":None,"ai":None,"value":None,"capture":None,"red_run":None,"run":None,"red_inv":None,"ai_inv":None,"months":None,"example":False}
+DEFAULT = {"currency":DEFAULT_CURRENCY,"project":"","outcome":"","scope":SCOPES[0],"intent":INTENTS[0],"risk":RISKS[0],"constraint":CONSTRAINTS[0],"materiality":MATERIALITY[0],"owner":"","evidence":"","alternatives":"","volume":None,"original":None,"redesign":None,"ai":None,"value":None,"capture":None,"red_run":None,"run":None,"red_inv":None,"ai_inv":None,"months":None,"example":False}
 EXAMPLES = {
     "report": {**DEFAULT,"project":"Weekly management reporting","outcome":"Reduce manual preparation while keeping the report accurate and useful.","scope":SCOPES[0],"risk":RISKS[1],"constraint":CONSTRAINTS[1],"owner":"Report owner","evidence":"Fictional example: preparation effort has not yet been measured.","alternatives":"Compare a reusable template and existing BI tools with AI-assisted drafting.","volume":4,"original":180,"redesign":120,"ai":90,"value":500,"capture":50,"red_run":0,"run":200,"red_inv":1000,"ai_inv":2000,"months":12,"example":True},
     "invoice": {**DEFAULT,"project":"Supplier invoice reconciliation","outcome":"Reduce handling effort and exception queues without weakening payment approvals.","scope":SCOPES[1],"intent":INTENTS[1],"risk":RISKS[0],"constraint":CONSTRAINTS[2],"owner":"Accounts payable process owner","evidence":"Fictional estimates only; payment approval stays with authorized people. Use only approved de-identified sample data.","alternatives":"Standardized intake, matching rules, and AI-assisted extraction with human review.","volume":1000,"original":12,"redesign":8,"ai":6,"value":350,"capture":40,"red_run":2000,"run":6000,"red_inv":15000,"ai_inv":30000,"months":8,"example":True}
@@ -75,4 +76,4 @@ def to_enterprise(d):
     ri,ai=_number(d,"red_inv"),_number(d,"ai_inv")
     calc.update({"other":"","investment":ri+ai if ri is not None and ai is not None else ""})
     inputs={"model_confirmed":False,"finance_verified":False,"ai_run_attributed":False,"assurance_confirmed":False,"redesign_run":_number(d,"red_run"),"redesign_investment":ri,"ai_investment":ai}
-    return validate_assessment({"version":"1.0","example":False,"project":d["project"][:150],"stage":0,"tab":"Assessment","gates":gates,"work":[],"calc":calc,"workshop":dict.fromkeys(("participants","decision","action","owner","due"),""),"decision_inputs":inputs})
+    return validate_assessment({"version":"1.0","currency":currency_of(d),"example":False,"project":d["project"][:150],"stage":0,"tab":"Assessment","gates":gates,"work":[],"calc":calc,"workshop":dict.fromkeys(("participants","decision","action","owner","due"),""),"decision_inputs":inputs})

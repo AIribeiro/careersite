@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import uuid
+from work_value_currency import currency_of
 from site_cms import _request_json, _rest_url
 
 TABLE = "portfolio_work_value_assessments"
@@ -32,8 +33,9 @@ def _strings(mapping, expected):
 def validate_assessment(data, *, processing=False):
     if not isinstance(data, dict) or (data.get("example") is True and not processing) or data.get("version") != "1.0":
         raise ValueError("Only personal assessments can be saved online.")
-    if set(data) - {"version", "example", "project", "stage", "tab", "gates", "work", "calc", "workshop", "decision_inputs"}:
+    if set(data) - {"version", "example", "project", "stage", "tab", "gates", "work", "calc", "workshop", "decision_inputs", "currency"}:
         raise ValueError("Unexpected assessment fields.")
+    currency_of(data)
     project = data.get("project")
     if not isinstance(project, str) or not (0 if processing else 1) <= len(project.strip()) <= 150:
         raise ValueError("Enter a process or project name (1–150 characters).")

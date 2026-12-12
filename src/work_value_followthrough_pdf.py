@@ -8,6 +8,8 @@ from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
 from reportlab.lib.enums import TA_LEFT
 from work_value_followthrough import measurement,NOTICE
 
+from work_value_currency import currency_of, amount_unit
+
 def decision_pdf(kind,item,row,formal=None,*,state=None):
     p=row["plan"];c=p["context"];b=BytesIO();styles=getSampleStyleSheet()
     styles["Title"].textColor=colors.HexColor("#173149");styles["Heading2"].textColor=colors.HexColor("#173149")
@@ -20,9 +22,11 @@ def decision_pdf(kind,item,row,formal=None,*,state=None):
     def line(t):story.append(para(t));story.append(Spacer(1,5))
     heading("Objective and recommendation")
     for k in ("objective","recommendation","basis","measure","decision"):line(k.capitalize()+": "+(c[k] or "Not established"))
+    code=currency_of(c)
+    line("Reporting currency: "+code+" · No currency conversion.")
     if c["estimates"]:
         heading("Modeled estimates — not actual benefits")
-        for k,v in c["estimates"].items():line(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.2f}"))
+        for k,v in c["estimates"].items():line(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.2f} {amount_unit(k,code)}"))
     if kind=="Business case" and state is not None:
         heading("Recorded financial and operational assumptions")
         for k,v in state["calc"].items():line(k.capitalize()+": "+("Not established" if v=="" else str(v)))
@@ -34,6 +38,7 @@ def decision_pdf(kind,item,row,formal=None,*,state=None):
         heading("Questions for independent review");line("What remains uncertain in the comparison? Which assumptions and safeguards require independent evidence? What is the next authorized commitment?")
     if formal:
         heading("Retained formal recommendation")
+        line("Formal result currency: "+currency_of(formal["outcome"]))
         o=formal["outcome"];line(str(o.get("decision","Unknown"))+" · Engine "+str(formal["engine_version"])+" · Assessment revision "+str(formal["input_revision"]));line("Formal result is advisory, not authorization.")
     if kind in ("Action and evidence plan","Full improvement record","Decision summary","Advisory discussion brief"):
         heading("Action plan")
@@ -60,7 +65,7 @@ def decision_pdf(kind,item,row,formal=None,*,state=None):
             line(v["period"]+" | "+v["scope"]+" | Evidence: "+v["source"]+" | Owner: "+v["owner"])
             for k,x in value_comparison(v).items():
                 estimate=c["estimates"].get(k)
-                line(k.replace("_"," ")+": estimate "+("Unknown" if estimate is None else f"{estimate:,.2f}")+" / recorded "+("Unknown" if x is None else f"{x:,.2f}"))
+                line(k.replace("_"," ")+": estimate "+("Unknown" if estimate is None else f"{estimate:,.2f}")+" / recorded "+("Unknown" if x is None else f"{x:,.2f}")+" "+amount_unit(k,code))
         line("Capacity is not cash. Monthly net excludes one-time investment. Records do not validate benefits or authorize release.")
     heading("Actual measures and review")
     for m in p["measures"]:

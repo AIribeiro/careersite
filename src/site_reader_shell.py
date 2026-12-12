@@ -441,10 +441,10 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
         product = _portfolio_link("work-value-loop", staging=staging)
         title = "AI Decision Studio"
         intro = (
-            "Your private process decision workspace. Assess evidence, compare operating "
-            "alternatives and record investment decisions."
+            "Your private business improvement workspace. Save assessments, plan actions, record "
+            "evidence, review actual outcomes and prepare decisions when needed."
             if is_member else
-            "Start with the public guided assessment if you are exploring. Create a free Reader account or sign in when you need the full Workbench, formal review or online saving."
+            "Start with a public assessment. Create a free Reader account or sign in to save your work, follow an improvement plan and use the full Workbench when needed."
         )
         return (
             support_masked_mobile_media(CSS + IMAGE_CSS + READER_SHELL_CSS + """

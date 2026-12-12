@@ -165,7 +165,7 @@ class WorkValueDemoTests(unittest.TestCase):
         self.assertIn("It cannot independently verify your evidence", rendered)
         self.assertLess(rendered.index("Why this approach matters"), rendered.index("What you can do with AI Decision Studio"))
         self.assertLess(rendered.index("Explore how an AI investment decision is made"), rendered.index("Continue working on your business problem"))
-        self.assertLess(rendered.index("Questions about access and use"), rendered.index("Create my free workspace"))
+        self.assertLess(rendered.index("Questions about access and use"), rendered.index("Create my free workspace</a>"))
         hero = rendered.split('data-analytics-section="wvl-product-hero"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("page=readers", hero)
         self.assertNotIn("480 h", hero)
@@ -179,6 +179,9 @@ class WorkValueDemoTests(unittest.TestCase):
             self.assertIn('href="?page=work-value-loop"', featured)
             self.assertIn('href="?page=work-value-demo"', featured)
             self.assertIn("Free Reader membership".lower(), featured.lower())
+            self.assertIn("Assess my business problem", featured)
+            self.assertIn("No Advisory approval is needed", featured)
+        self.assertNotIn("Krasulya",rendered)
         self.assertNotIn("work_value_feature", (ROOT / "src/page_home.py").read_text())
 
     def test_advisory_toolkit_is_single_and_governance_links_to_it(self):

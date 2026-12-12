@@ -226,6 +226,8 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     on_enterprise(seed)
                     st.rerun()
         if not member:
-            st.markdown("[Create or open my free workspace](?page=readers&methodology=work-value-loop) · [Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
+            if not ready(d) and not d["example"]:
+                st.button("Create or open my free workspace",key=KEY+"footer_join",on_click=begin_join)
+            st.markdown("[Explore the enterprise rental case](?page=work-value-demo) · [Read the handbook](?page=work-value-demo&view=guide)")
         elif depth==ENTERPRISE:
             st.caption("Formal review uses the existing five instruments, evidence gates and decision engine. This screen never clears them.")

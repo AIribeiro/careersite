@@ -309,10 +309,10 @@ def advisory() -> str:
     ready_count = sum(service_enabled(key, admin=is_admin) for key in ("decision", "rollout", "scorecard", "workshop", "renewal", "market-signals"))
     ready_lede = (
         f"{ready_count} executive decision tools currently accepting new starts. "
-        "Compare their outputs and access conditions before you begin."
+        "Compare their outputs and access conditions before you begin. AI Decision Studio is a separate self-guided product: start publicly, then use a free Reader workspace without requesting Advisory approval."
         if ready_count else
         "The decision tools are temporarily unavailable for new starts. "
-        "Their scope and methods remain visible for reference."
+        "Their scope and methods remain visible for reference. AI Decision Studio remains a separate self-guided product with public assessment and free Reader access."
     )
     hero_discussion_cta = (
         '<a class="advisory-button advisory-button--outline" href="#advisory-contact" '

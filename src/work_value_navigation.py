@@ -10,8 +10,8 @@ from html import escape
 ORIGIN = "https://jairribeiro.com"
 ROUTES = {
     "overview": ("Overview", "?page=work-value-loop", "Understand the approach"),
-    "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Get practical next steps"),
-    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Learn the methodology"),
+    "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Assess a problem and get next steps"),
+    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Understand the method and how to use it"),
     "case": ("Interactive case", "?page=work-value-demo", "Explore a fictional process"),
     "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Save, plan and review your work"),
 }
@@ -45,7 +45,7 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
             f'<strong>{escape(label)}</strong><small>{escape(detail)}</small></a>'
         )
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
-    note = ("Save or export your assessment before leaving the workspace. "
+    note = ("Save or export unsaved work before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else
             "Start with a public assessment, handbook or case. A free verified Reader account lets you save your assessment, manage an improvement plan and use the full Workbench when needed.")
     return (CSS + '<nav class="wvl-journey' + (' wvl-journey-end' if closing else '') +

@@ -399,7 +399,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.caption("YOUR CURRENT ASSESSMENT")
             st.text(local["draft"]["project"])
             st.text(local["draft"]["outcome"])
-            st.caption("After verification, resume these inputs and confirm your improvement plan. No permanent assessment is saved during registration.")
+            st.caption("After verification, resume these inputs in the same session or choose optional temporary transfer below to recover them in a new tab. No permanent assessment is saved during registration.")
             st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
@@ -482,7 +482,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         keep_draft = False
         if studio and local:
             keep_draft = st.checkbox("Temporarily hold my de-identified assessment for this email address so I can resume after verification (expires after 24 hours). I am authorized to transfer these inputs.",value=False,key="wvl_progress_join_consent")
-            st.caption("If you decline, you can still register. Keep this tab open or export a backup before leaving; opening the verification link in a new tab may lose the draft.")
+            st.caption("If you decline, you can still register or sign in. Keep this tab open or export a backup before leaving; opening the verification link in a new tab may lose the draft.")
         sent = st.form_submit_button(
             ("Send verification link · Continue my work" if studio else "Send verification link · Continue reading") if not returning else "Email me a sign-in link",
             type="primary",

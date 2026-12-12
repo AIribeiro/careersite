@@ -3,8 +3,10 @@ do $migration$
 declare d text; original text;
 begin
  original:=pg_get_functiondef('portfolio_reader_private.wvl_compute(jsonb)'::regprocedure);
- d:=replace(original,'declare','declare
- assessment_currency text:=coalesce(p_state->>''currency'',''SEK'');');
+ d:=replace(original,'declare
+','declare
+ assessment_currency text:=coalesce(p_state->>''currency'',''SEK'');
+');
  if d=original then raise exception 'Unexpected engine declaration';end if;
  d:=replace(d,'begin
  if jsonb_typeof(p_state)', 'begin

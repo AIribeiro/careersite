@@ -453,29 +453,30 @@
       "file": "registration_form.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "b411254976b68e381ee10db2cf3a07788ee090501d6f758b93871cd5297215ef",
+      "sha256": "3ca4e612a609b7eee1399f2beb5d1c31327c83466b9229f161129e7fd46ba171",
       "title": "Create your free workspace",
-      "caption": "The registration screen displays the assessment currency and optional transfer; permanent saving is separate.",
-      "context": "Reader registration (isolated example)",
-      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
-      "documentation_version": "3.6",
+      "caption": "The registration screen displays the assessment currency and explains the private improvement workspace; optional transfer and permanent saving are separate.",
+      "context": "Reader registration (isolated synthetic fixture)",
+      "source_commit": "5ff75feb2ed4f838183cf694468f551d9426bce4",
+      "documentation_version": "3.7",
       "capture_pixels": [
         1350,
-        1512
+        1590
       ]
     },
     "registration_resume": {
       "file": "registration_resume.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "721d02dfce6fe68a13befa0e6a5443d0620289df06d28db2512fa55a8acb8338",
+      "sha256": "e45e459b5288d31cc8b6b3198ed1123e69d31087a2b98067e1b262cb0f1e9048",
       "title": "Resume your assessment",
-      "caption": "Actual member interface showing an eligible temporary draft in an isolated verified-member fixture. Review or discard it before permanent saving.",
-      "context": "member workspace (isolated synthetic fixture)",
-      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "caption": "Recover the draft you recognize in a verified-account fixture. Review the inputs and currency before separately confirming permanent saving.",
+      "context": "Reader workspace (isolated verified-member fixture)",
+      "source_commit": "5ff75feb2ed4f838183cf694468f551d9426bce4",
+      "documentation_version": "3.7",
       "capture_pixels": [
-        2880,
-        450
+        2160,
+        338
       ]
     },
     "first_action": {
@@ -521,6 +522,36 @@
       "capture_pixels": [
         2160,
         522
+      ]
+    },
+    "review_agenda": {
+      "file": "review_agenda.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "3933d98b46fd4fdc206da3024575fa1d0c4af01076bddeb2f1aeee94e599c01d",
+      "title": "My review agenda",
+      "caption": "Saved dated actions and review points guide the next visit. Download a calendar file if useful; no automatic email reminders are sent.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "5ff75feb2ed4f838183cf694468f551d9426bce4",
+      "documentation_version": "3.7",
+      "capture_pixels": [
+        2160,
+        330
+      ]
+    },
+    "investigation_guide": {
+      "file": "investigation_guide.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "20228cbc7ce84fa634f771ba8f56e8551035c9ab276e3dab2784b7c9694b758c",
+      "title": "Investigate the current work",
+      "caption": "Suggested sources and observation instructions for a fictional invoice process. These are hypotheses and measurement guidance, not verified findings.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "5ff75feb2ed4f838183cf694468f551d9426bce4",
+      "documentation_version": "3.7",
+      "capture_pixels": [
+        2160,
+        371
       ]
     }
   },

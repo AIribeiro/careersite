@@ -85,7 +85,9 @@ with sync_playwright() as pw:
     section("Improve workflow")
     capture("workflow_design",page.get_by_test_id("stExpander").filter(has_text="1. Invoice intake").first,"Editable candidate activities compare A, B and optional C, with an owner, evidence and controls.","Improve workflow — candidate design","member improvement workspace (isolated synthetic fixture)")
     section("Test plan")
-    capture("improvement_test",page.get_by_test_id("stExpander").filter(has_text="Prepare tests from my workflow").first,"Prepare or refresh authorized comparative test drafts using workflow hypotheses and measure targets.")
+    test_panel=page.get_by_test_id("stExpander").filter(has_text="Prepare tests from my workflow").first
+    test_panel.locator("summary").click()
+    capture("improvement_test",test_panel,"Prepare or refresh authorized comparative test drafts using workflow hypotheses and measure targets.")
     section("Business value")
     capture("observed_value",page.get_by_test_id("stExpander").filter(has_text="Fictional month").first,"Compare modeled and self-reported observed value in the saved currency; capacity is not cash.","Estimated versus observed value","member improvement workspace (isolated synthetic fixture)")
     section("Review results")

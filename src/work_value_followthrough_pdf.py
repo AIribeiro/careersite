@@ -7,9 +7,10 @@ from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer
 from reportlab.lib.enums import TA_LEFT
 from work_value_followthrough import measurement,NOTICE
+from work_value_currency import currency_of,estimate_label
 
 def decision_pdf(kind,item,row,formal=None,*,state=None):
-    p=row["plan"];c=p["context"];b=BytesIO();styles=getSampleStyleSheet()
+    p=row["plan"];c=p["context"];code=currency_of(p);b=BytesIO();styles=getSampleStyleSheet()
     styles["Title"].textColor=colors.HexColor("#173149");styles["Heading2"].textColor=colors.HexColor("#173149")
     styles.add(ParagraphStyle(name="Note",fontName="Helvetica",fontSize=9,leading=13,textColor=colors.HexColor("#536779"),spaceAfter=8))
     def para(text,style="BodyText"):
@@ -18,13 +19,14 @@ def decision_pdf(kind,item,row,formal=None,*,state=None):
     if row["source_revision"]!=item["revision"]:story.append(para("CAUTION: plan based on an older assessment revision.","Heading2"))
     def heading(t):story.append(para(t,"Heading2"))
     def line(t):story.append(para(t));story.append(Spacer(1,5))
+    line("Assessment currency: "+code+" — all modeled and observed monetary amounts use this currency.")
     heading("Objective and recommendation")
     for k in ("objective","recommendation","basis","measure","decision"):line(k.capitalize()+": "+(c[k] or "Not established"))
     if c["estimates"]:
         heading("Modeled estimates — not actual benefits")
-        for k,v in c["estimates"].items():line(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.2f}"))
+        for k,v in c["estimates"].items():line(estimate_label(k,code)+": "+("Not established" if v is None else f"{v:,.2f}"))
     if kind=="Business case" and state is not None:
-        heading("Recorded financial and operational assumptions")
+        heading("Recorded financial and operational assumptions ("+currency_of(state)+")")
         for k,v in state["calc"].items():line(k.capitalize()+": "+("Not established" if v=="" else str(v)))
         heading("Recorded operating alternatives and controls")
         for k,v in state["gates"][2]["fields"].items():
@@ -60,7 +62,7 @@ def decision_pdf(kind,item,row,formal=None,*,state=None):
             line(v["period"]+" | "+v["scope"]+" | Evidence: "+v["source"]+" | Owner: "+v["owner"])
             for k,x in value_comparison(v).items():
                 estimate=c["estimates"].get(k)
-                line(k.replace("_"," ")+": estimate "+("Unknown" if estimate is None else f"{estimate:,.2f}")+" / recorded "+("Unknown" if x is None else f"{x:,.2f}"))
+                line(estimate_label(k,code)+": estimate "+("Unknown" if estimate is None else f"{estimate:,.2f}")+" / recorded "+("Unknown" if x is None else f"{x:,.2f}"))
         line("Capacity is not cash. Monthly net excludes one-time investment. Records do not validate benefits or authorize release.")
     heading("Actual measures and review")
     for m in p["measures"]:

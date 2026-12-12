@@ -1,6 +1,7 @@
 """Shared public and member guided entry, with optional detailed economics."""
 import json
 from copy import deepcopy
+from work_value_currency import CURRENCIES,GUIDED_MONEY,currency_of,currency_label,estimate_label
 import streamlit as st
 from work_value_choices import CATALOG, OTHER, initial_single, initial_multiple, resolve_single, resolve_multiple
 from work_value_progressive import DEFAULT, EXAMPLES, SCOPES, INTENTS, RISKS, CONSTRAINTS, MATERIALITY, QUICK, BUSINESS, ENTERPRISE, preliminary, recommended_depth, to_enterprise
@@ -78,6 +79,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     reset_progress();st.session_state[DRAFT]=loaded;st.rerun()
                 except (ValueError,TypeError,KeyError):st.warning("This is not a valid personal guided draft.")
         d=deepcopy(st.session_state.get(DRAFT,DEFAULT))
+        d["currency"]=currency_of(d)
         if d["example"]:
             st.info("Fictional learning example. All numeric values are illustrative assumptions, not measured performance. Select Start my own assessment to create a personal draft.")
         def field(k,label,choices=None,help=None):
@@ -132,7 +134,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 field("owner","Who owns the process or decision?")
                 field("evidence","What evidence do you have? (optional)")
                 field("alternatives","What could change without AI, and what could AI add? (optional)")
-                st.caption("Enter estimates only where meaningful. Leave unknown values blank; zero means an actual zero. Time is active handling, not elapsed waiting. Use SEK consistently.")
+                st.caption("Enter estimates only where meaningful. Leave unknown values blank; zero means an actual zero. Time is active handling, not elapsed waiting. Use one currency for all monetary inputs.")
                 for k,label,maxval in [("volume","Cases per month",1e9),("original","Current minutes per case",1e6),("redesign","Redesigned without AI: minutes per case",1e6),("ai","Redesigned with AI: minutes per case",1e6)]:
                     key=KEY+"field_"+k
                     if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
@@ -141,10 +143,23 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 finance=st.container(key="wvl_progress_reporting_finance",border=True) if is_report else st.expander("Add financial assumptions",expanded=False)
                 with finance:
                     if is_report: st.markdown("**Financial assumptions — fictional example**")
+                    locked=d["example"] or any(d.get(k) is not None for k in GUIDED_MONEY)
+                    if KEY+"field_currency" not in st.session_state:st.session_state[KEY+"field_currency"]=d["currency"]
+                    d["currency"]=st.selectbox("Assessment currency",CURRENCIES,key=KEY+"field_currency",format_func=currency_label,disabled=locked)
+                    if d["example"]:
+                        st.caption("Fictional example uses SEK. Start your own assessment to choose another currency.")
+                    elif locked:
+                        def clear_money():
+                            for k in GUIDED_MONEY:
+                                st.session_state[DRAFT][k]=None
+                                st.session_state.pop(KEY+"field_"+k,None)
+                        st.caption("Currency is locked while amounts exist. Changing currency requires re-entering amounts; no exchange-rate conversion is performed.")
+                        st.button("Clear monetary amounts to change currency",key=KEY+"clear_money",on_click=clear_money)
+                    else:st.caption("All monetary amounts and results use this currency. It is saved with your assessment.")
                     for k,label,maxval in [("value","Value per released hour (SEK)",1e9),("capture","Estimated economic capture (%)",100),("red_run","Redesign recurring cost per month (SEK)",1e12),("run","Incremental AI recurring cost per month (SEK)",1e12),("red_inv","Redesign one-time investment (SEK)",1e12),("ai_inv","Incremental AI one-time investment (SEK)",1e12),("months","Steady-state months in first year",12)]:
                         key=KEY+"field_"+k
                         if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
-                        d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
+                        d[k]=st.number_input(label.replace("SEK",d["currency"]),min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
         st.session_state[DRAFT]=deepcopy(d)
         r=preliminary(d,include_estimates=detailed)
         if not member and not d["example"] and d["project"].strip():mark("assessment_started")
@@ -169,10 +184,10 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
             if detailed:
                 st.write(r["economics"])
                 if any(v is not None for v in r["estimate"].values()):
-                    st.caption("Estimates in SEK. For quality, service or risk outcomes, record the measures and evidence separately rather than force a financial value.")
+                    st.caption("Estimates in "+d["currency"]+". For quality, service or risk outcomes, record the measures and evidence separately rather than force a financial value.")
                 for label,k in (("Monthly hours from redesign","redesign_hours"),("Additional monthly hours from AI","incremental_ai_hours"),("Monthly redesign net (SEK)","redesign_monthly"),("Monthly incremental AI net (SEK)","incremental_ai_monthly"),("First-year redesign net (SEK)","redesign_first_year"),("First-year incremental AI net (SEK)","incremental_ai_first_year")):
                     v=r["estimate"][k]
-                    if v is not None: st.write(label+": "+f"{v:,.1f}")
+                    if v is not None: st.write(label.replace("SEK",d["currency"])+": "+f"{v:,.1f}")
                 missing=sum(v is None for v in r["estimate"].values())
                 if missing: st.caption("Missing estimates: "+str(missing)+" of 6 measures. Add the relevant time, cost and capture inputs above if you need an economic comparison; otherwise keep the decision focused on operational outcomes.")
             st.caption(r["scope"])
@@ -212,10 +227,10 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     on_plan(d,detailed)
         if d["project"].strip() and not d["example"]:
             with st.expander("Download or export your assessment"):
-                lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"Basis: "+r["basis"],"Measure success: "+r["measure"],"Next decision: "+r["decision"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
+                lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment currency: "+d["currency"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"Basis: "+r["basis"],"Measure success: "+r["measure"],"Next decision: "+r["decision"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
                 for k,v in r["estimate"].items():
                     if not detailed: break
-                    lines.append(k.replace("_"," ").capitalize()+": "+("Not established" if v is None else f"{v:,.1f}"))
+                    lines.append(estimate_label(k,d["currency"])+": "+("Not established" if v is None else f"{v:,.1f}"))
                 st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
                 st.download_button("Export guided draft (JSON)",json.dumps(d,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_Guided_Draft.json",mime="application/json",key=KEY+"guided_export",on_click="ignore")
                 seed=to_enterprise(d)

@@ -143,7 +143,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 finance=st.container(key="wvl_progress_reporting_finance",border=True) if is_report else st.expander("Add financial assumptions",expanded=False)
                 with finance:
                     if is_report: st.markdown("**Financial assumptions — fictional example**")
-                    locked=d["example"] or any(d.get(k) is not None for k in GUIDED_MONEY)
+                    locked=d["example"] or any(st.session_state.get(KEY+"field_"+k,d.get(k)) is not None for k in GUIDED_MONEY)
                     if KEY+"field_currency" not in st.session_state:st.session_state[KEY+"field_currency"]=d["currency"]
                     d["currency"]=st.selectbox("Assessment currency",CURRENCIES,key=KEY+"field_currency",format_func=currency_label,disabled=locked)
                     if d["example"]:
@@ -152,7 +152,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                         def clear_money():
                             for k in GUIDED_MONEY:
                                 st.session_state[DRAFT][k]=None
-                                st.session_state.pop(KEY+"field_"+k,None)
+                                st.session_state[KEY+"field_"+k]=None
                         st.caption("Currency is locked while amounts exist. Changing currency requires re-entering amounts; no exchange-rate conversion is performed.")
                         st.button("Clear monetary amounts to change currency",key=KEY+"clear_money",on_click=clear_money)
                     else:st.caption("All monetary amounts and results use this currency. It is saved with your assessment.")

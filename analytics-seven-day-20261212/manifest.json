@@ -1,0 +1,594 @@
+{
+  "archive_version": 2,
+  "project_ref": "rnqweoxtynelfirffmlr",
+  "table": "public.careersite_analytics_events",
+  "policy": "7-days-all",
+  "cutoff_utc": "2026-12-05 21:00:00+00",
+  "previous_archive_commit": "ac49485f1827c1ddde11e3b81e4badc59e14cc80",
+  "total_rows": 248384,
+  "distinct_ids": 248384,
+  "first_event": "2026-11-12 20:03:53.029054+00",
+  "last_event": "2026-12-05 14:41:10.636811+00",
+  "minimum_id": 78288,
+  "maximum_id": 326862,
+  "columns": [
+    {
+      "type": "bigint",
+      "column": "id",
+      "position": 1
+    },
+    {
+      "type": "timestamp with time zone",
+      "column": "occurred_at",
+      "position": 2
+    },
+    {
+      "type": "text",
+      "column": "event_name",
+      "position": 3
+    },
+    {
+      "type": "text",
+      "column": "page",
+      "position": 4
+    },
+    {
+      "type": "text",
+      "column": "lens",
+      "position": 5
+    },
+    {
+      "type": "text",
+      "column": "target",
+      "position": 6
+    },
+    {
+      "type": "text",
+      "column": "source",
+      "position": 7
+    },
+    {
+      "type": "uuid",
+      "column": "session_id",
+      "position": 8
+    },
+    {
+      "type": "text",
+      "column": "referrer_host",
+      "position": 9
+    },
+    {
+      "type": "text",
+      "column": "utm_source",
+      "position": 10
+    },
+    {
+      "type": "text",
+      "column": "utm_campaign",
+      "position": 11
+    },
+    {
+      "type": "text",
+      "column": "attribution_source",
+      "position": 12
+    },
+    {
+      "type": "text",
+      "column": "attribution_role",
+      "position": 13
+    },
+    {
+      "type": "text",
+      "column": "device_type",
+      "position": 14
+    },
+    {
+      "type": "text",
+      "column": "browser_family",
+      "position": 15
+    },
+    {
+      "type": "text",
+      "column": "os_family",
+      "position": 16
+    },
+    {
+      "type": "text",
+      "column": "language",
+      "position": 17
+    },
+    {
+      "type": "text",
+      "column": "timezone",
+      "position": 18
+    },
+    {
+      "type": "integer",
+      "column": "viewport_width",
+      "position": 19
+    },
+    {
+      "type": "integer",
+      "column": "viewport_height",
+      "position": 20
+    },
+    {
+      "type": "integer",
+      "column": "screen_width",
+      "position": 21
+    },
+    {
+      "type": "integer",
+      "column": "screen_height",
+      "position": 22
+    },
+    {
+      "type": "text",
+      "column": "connection_type",
+      "position": 23
+    },
+    {
+      "type": "integer",
+      "column": "session_elapsed_ms",
+      "position": 24
+    },
+    {
+      "type": "integer",
+      "column": "engaged_ms",
+      "position": 25
+    },
+    {
+      "type": "text",
+      "column": "country_code",
+      "position": 26
+    },
+    {
+      "type": "text",
+      "column": "article_slug",
+      "position": 27
+    },
+    {
+      "type": "text",
+      "column": "article_action",
+      "position": 28
+    },
+    {
+      "type": "integer",
+      "column": "article_engaged_ms",
+      "position": 29
+    },
+    {
+      "type": "text",
+      "column": "content_kind",
+      "position": 30
+    },
+    {
+      "type": "integer",
+      "column": "tracking_version",
+      "position": 31
+    },
+    {
+      "type": "integer",
+      "column": "page_engaged_ms",
+      "position": 32
+    },
+    {
+      "type": "integer",
+      "column": "scroll_depth",
+      "position": 33
+    },
+    {
+      "type": "text",
+      "column": "element_kind",
+      "position": 34
+    },
+    {
+      "type": "text",
+      "column": "element_key",
+      "position": 35
+    },
+    {
+      "type": "text",
+      "column": "element_label",
+      "position": 36
+    },
+    {
+      "type": "text",
+      "column": "element_placement",
+      "position": 37
+    },
+    {
+      "type": "text",
+      "column": "section_key",
+      "position": 38
+    },
+    {
+      "type": "text",
+      "column": "section_label",
+      "position": 39
+    },
+    {
+      "type": "text",
+      "column": "metric_name",
+      "position": 40
+    },
+    {
+      "type": "numeric",
+      "column": "metric_value",
+      "position": 41
+    },
+    {
+      "type": "integer",
+      "column": "attention_ms",
+      "position": 42
+    },
+    {
+      "type": "integer",
+      "column": "hover_ms",
+      "position": 43
+    },
+    {
+      "type": "integer",
+      "column": "hesitation_ms",
+      "position": 44
+    },
+    {
+      "type": "integer",
+      "column": "latency_ms",
+      "position": 45
+    },
+    {
+      "type": "integer",
+      "column": "exposure_count",
+      "position": 46
+    },
+    {
+      "type": "text",
+      "column": "interaction_type",
+      "position": 47
+    },
+    {
+      "type": "integer",
+      "column": "focus_loss_count",
+      "position": 48
+    },
+    {
+      "type": "integer",
+      "column": "resize_count",
+      "position": 49
+    },
+    {
+      "type": "integer",
+      "column": "orientation_change_count",
+      "position": 50
+    },
+    {
+      "type": "numeric",
+      "column": "max_scroll_velocity",
+      "position": 51
+    },
+    {
+      "type": "numeric",
+      "column": "max_reverse_scroll_velocity",
+      "position": 52
+    },
+    {
+      "type": "text",
+      "column": "error_type",
+      "position": 53
+    },
+    {
+      "type": "integer",
+      "column": "hardware_concurrency",
+      "position": 54
+    },
+    {
+      "type": "numeric",
+      "column": "device_memory_gb",
+      "position": 55
+    },
+    {
+      "type": "boolean",
+      "column": "save_data",
+      "position": 56
+    },
+    {
+      "type": "text",
+      "column": "orientation",
+      "position": 57
+    },
+    {
+      "type": "text",
+      "column": "utm_content",
+      "position": 58
+    },
+    {
+      "type": "text",
+      "column": "utm_medium",
+      "position": 59
+    },
+    {
+      "type": "text",
+      "column": "entry_domain",
+      "position": 60
+    },
+    {
+      "type": "text",
+      "column": "entry_domain_evidence",
+      "position": 61
+    },
+    {
+      "type": "boolean",
+      "column": "browser_automation",
+      "position": 62
+    }
+  ],
+  "encoding": "UTF-8 JSON Lines, PostgreSQL to_jsonb(row), sorted ascending by ID, final LF; OpenPGP AES256 with compression",
+  "recipient_fingerprint": "E8FBB0DFA12DFA3E6E7F2623C330B7685C836632",
+  "total_armored_bytes": 16614099,
+  "total_plain_bytes": 393692136,
+  "chunks": [
+    {
+      "n": 14992,
+      "unique_ids": 14992,
+      "first_id": 78288,
+      "last_id": 93287,
+      "plain_bytes": 23648134,
+      "plain_sha256": "2b76d7d7248861bd230cf5a96ebaadd3f5d96db63382a1897721f1bdeae17a87",
+      "armored_bytes": 1006832,
+      "armored_sha256": "d0f3a3c7d5a269d5acb57ea3d0b77916bb79c29922d479bbd15bba9afad5e089",
+      "range_start": 78288,
+      "range_end": 93287,
+      "filename": "events-078288-093287.jsonl.asc",
+      "git_blob_sha": "99208601dea6ce292025e4c14fa88deb8efd3593",
+      "rows": 14992
+    },
+    {
+      "range_start": 93288,
+      "range_end": 108287,
+      "filename": "events-093288-108287.jsonl.asc",
+      "n": 15000,
+      "unique_ids": 15000,
+      "first_id": 93288,
+      "last_id": 108287,
+      "plain_bytes": 23793099,
+      "plain_sha256": "babcd3295099ddafd38440ddbd0e5b3cb96363de3295f8164b0ac8af6dbc3a2d",
+      "armored_bytes": 1008932,
+      "armored_sha256": "108d1d99681aa9b2522d8efb77319f7de622b2ad581adf8d4095c24c3b0e1429",
+      "git_blob_sha": "f1a1ba5cb6925ddb41c87b1bc4d25d8ae43f379f",
+      "rows": 15000
+    },
+    {
+      "range_start": 108288,
+      "range_end": 123287,
+      "filename": "events-108288-123287.jsonl.asc",
+      "n": 14999,
+      "unique_ids": 14999,
+      "first_id": 108288,
+      "last_id": 123287,
+      "plain_bytes": 23722959,
+      "plain_sha256": "5f00f5c8d6c98ac5acc8fd93b25ca15e69e914f3d2fe6a4baa07185ce62a8fff",
+      "armored_bytes": 1005532,
+      "armored_sha256": "8663fc4f74e82e24c176e7d071542825679055b35dd852a51713ba5c3ce73045",
+      "git_blob_sha": "bba62a62b20c9b17c62af910743660e7225e93fe",
+      "rows": 14999
+    },
+    {
+      "range_start": 123288,
+      "range_end": 138287,
+      "filename": "events-123288-138287.jsonl.asc",
+      "n": 14989,
+      "unique_ids": 14989,
+      "first_id": 123288,
+      "last_id": 138287,
+      "plain_bytes": 23742311,
+      "plain_sha256": "80fdd97dfb8ce31a8b6f59fdf485e5bd09b7961b257dae792b834d1657907444",
+      "armored_bytes": 1011238,
+      "armored_sha256": "495d41ef50f1542e4013397e7b29c2dacafb8811053807b87e190d26d106d100",
+      "git_blob_sha": "09852c04e682652eed1025b754fc0968208844c2",
+      "rows": 14989
+    },
+    {
+      "range_start": 138288,
+      "range_end": 153287,
+      "filename": "events-138288-153287.jsonl.asc",
+      "n": 15000,
+      "unique_ids": 15000,
+      "first_id": 138288,
+      "last_id": 153287,
+      "plain_bytes": 23730578,
+      "plain_sha256": "6dcb520047757f881dbc28e47cfb14025995ff0eff944365b9e6904ae3911671",
+      "armored_bytes": 1019238,
+      "armored_sha256": "c7071bac6ffd821d9c188342eb70db666b9cd40e39e706f00ee51059f9519a25",
+      "git_blob_sha": "0c7e8c581e97581a252785da75ec77a0b9eec84b",
+      "rows": 15000
+    },
+    {
+      "range_start": 153288,
+      "range_end": 168287,
+      "filename": "events-153288-168287.jsonl.asc",
+      "n": 15000,
+      "unique_ids": 15000,
+      "first_id": 153288,
+      "last_id": 168287,
+      "plain_bytes": 23728041,
+      "plain_sha256": "1b86a2a76120dbc3c26deb37590cd38a638b84fe182821e3329d871dbde32fbe",
+      "armored_bytes": 1060959,
+      "armored_sha256": "ecf51f30e9ca6d8a04f073d97c54faee0f867da75c40098cce2d50f0a550a482",
+      "git_blob_sha": "96618efb52872a30c294d7f23829c8843fa733c9",
+      "rows": 15000
+    },
+    {
+      "range_start": 168288,
+      "range_end": 183287,
+      "filename": "events-168288-183287.jsonl.asc",
+      "n": 14993,
+      "unique_ids": 14993,
+      "first_id": 168288,
+      "last_id": 183287,
+      "plain_bytes": 23751651,
+      "plain_sha256": "7415bb869f6dfcf269a74a1575c3d34f677cd93832b6a91f0095e98fc0337126",
+      "armored_bytes": 1026990,
+      "armored_sha256": "9e460475de9e452ba99df888ee43608ef55d5e131e90065aaf070fbc579c4703",
+      "git_blob_sha": "b49fe81cb4c1d2afc8ffdabbb93ebca9aa0bb975",
+      "rows": 14993
+    },
+    {
+      "range_start": 183288,
+      "range_end": 198287,
+      "filename": "events-183288-198287.jsonl.asc",
+      "n": 14988,
+      "unique_ids": 14988,
+      "first_id": 183288,
+      "last_id": 198287,
+      "plain_bytes": 23718402,
+      "plain_sha256": "d0639cd85b2d1e39f4c609fe28904a587552afcdbdd2222ebeea71f1407bb729",
+      "armored_bytes": 1032862,
+      "armored_sha256": "5bf27e74644382e338badeb8ff4fe4a10ea78cdac5a13d80a2744274d32329fd",
+      "git_blob_sha": "ddbc966ae54972fa1fe161fa5e54f2ec5d70fe76",
+      "rows": 14988
+    },
+    {
+      "range_start": 198288,
+      "range_end": 213287,
+      "filename": "events-198288-213287.jsonl.asc",
+      "n": 14993,
+      "unique_ids": 14993,
+      "first_id": 198288,
+      "last_id": 213287,
+      "plain_bytes": 23752000,
+      "plain_sha256": "381eb4ace30626f42bc25026b7bcc63af0d5f85056c0605ea78e809c0bb94560",
+      "armored_bytes": 954002,
+      "armored_sha256": "3e1a65e736698a53bf29d1e5470193cec8bafcc4aa26e7229cc29936d2b28b20",
+      "git_blob_sha": "4829dccbde6a285b3ae9413788c129ec6ad4e7fe",
+      "rows": 14993
+    },
+    {
+      "range_start": 213288,
+      "range_end": 228287,
+      "filename": "events-213288-228287.jsonl.asc",
+      "n": 14996,
+      "unique_ids": 14996,
+      "first_id": 213288,
+      "last_id": 228287,
+      "plain_bytes": 23730037,
+      "plain_sha256": "c3879eb06b8a4155d8d782c8de4434cdc4e47d86db15e5ab56046ff4f27bc555",
+      "armored_bytes": 909513,
+      "armored_sha256": "02b272975bf01cd8c772f718c0f101d70d94fa7dcd697c62885e91c3aa84d614",
+      "git_blob_sha": "846fee5c6d03d94193899846e0a59f1b9efb2b6d",
+      "rows": 14996
+    },
+    {
+      "range_start": 228288,
+      "range_end": 243287,
+      "filename": "events-228288-243287.jsonl.asc",
+      "n": 14984,
+      "unique_ids": 14984,
+      "first_id": 228288,
+      "last_id": 243287,
+      "plain_bytes": 23817942,
+      "plain_sha256": "6edaae8f3b2649be06d62d23a83f88e5bb7f373ad00bd068c3f851b1e4948c7b",
+      "armored_bytes": 964219,
+      "armored_sha256": "6ffc719c76522768271aa83528b04019ad5eec15383679ed889d83f5cd3df38e",
+      "git_blob_sha": "6aaa2aaef51db2f2565335335cc3d458c37b42ce",
+      "rows": 14984
+    },
+    {
+      "range_start": 243288,
+      "range_end": 258287,
+      "filename": "events-243288-258287.jsonl.asc",
+      "n": 14986,
+      "unique_ids": 14986,
+      "first_id": 243288,
+      "last_id": 258287,
+      "plain_bytes": 23788122,
+      "plain_sha256": "e70508dc7fc3631fb9a92327b403f52278b5a517113d1dee0eb1c61326bee23d",
+      "armored_bytes": 950391,
+      "armored_sha256": "a213e672737a15547146189617eb59783b5bf4b981da8af0f63f77d742e0a86a",
+      "git_blob_sha": "a5e7908ce6957f348846151efad1e1e83713c2db",
+      "rows": 14986
+    },
+    {
+      "range_start": 258288,
+      "range_end": 273287,
+      "filename": "events-258288-273287.jsonl.asc",
+      "n": 14983,
+      "unique_ids": 14983,
+      "first_id": 258288,
+      "last_id": 273287,
+      "plain_bytes": 23756488,
+      "plain_sha256": "de774ca2a07ce5116995915893ebc8abef57084c4d2b3cab1221edeb0004acb6",
+      "armored_bytes": 1032567,
+      "armored_sha256": "3dda0bf6d29648c615fe1f9cf642ab010acf9a2cbe8444b414586a9b35ab6ca0",
+      "git_blob_sha": "a956ed0f8bd946e4eff52681a62fd190fd5549bf",
+      "rows": 14983
+    },
+    {
+      "range_start": 273288,
+      "range_end": 288287,
+      "filename": "events-273288-288287.jsonl.asc",
+      "n": 14983,
+      "unique_ids": 14983,
+      "first_id": 273288,
+      "last_id": 288287,
+      "plain_bytes": 23814526,
+      "plain_sha256": "682721317083a06ae77dd71a5cd6dad3f5ab860d9f07e3f8f059ba15e099a849",
+      "armored_bytes": 1034078,
+      "armored_sha256": "e5f0c3e634045ec4e58fe94880ac8483bb5f1242ab1ae986ce2d640a8a3a4267",
+      "git_blob_sha": "0886f726c09342ceb2c4c46efada389c3e10e6fd",
+      "rows": 14983
+    },
+    {
+      "range_start": 288288,
+      "range_end": 303287,
+      "filename": "events-288288-303287.jsonl.asc",
+      "n": 14979,
+      "unique_ids": 14979,
+      "first_id": 288288,
+      "last_id": 303287,
+      "plain_bytes": 23732744,
+      "plain_sha256": "e2dea58f76479a02872ffe3db7eb43d766557bf90867b4f20f887088bda047e1",
+      "armored_bytes": 979319,
+      "armored_sha256": "c65c9de513c31e46fc919db93a72019ca9419a0e9345f075264ae46fc070416a",
+      "git_blob_sha": "9783b9009c11bb1d48b486da4b44522e4caaaea4",
+      "rows": 14979
+    },
+    {
+      "range_start": 303288,
+      "range_end": 318287,
+      "filename": "events-303288-318287.jsonl.asc",
+      "n": 14961,
+      "unique_ids": 14961,
+      "first_id": 303288,
+      "last_id": 318287,
+      "plain_bytes": 23844082,
+      "plain_sha256": "a6a78be6d950d193ae57a522f4cb7ca72e9383ee09f8c023dba050c26bfc4c01",
+      "armored_bytes": 1032149,
+      "armored_sha256": "38088f8c4b2c48422bd458d146313720f23c88ce5e89493b65f36b4bf137c93f",
+      "git_blob_sha": "bd4f41e7fb83e029c3e6484223d778664ee196c4",
+      "rows": 14961
+    },
+    {
+      "range_start": 318288,
+      "range_end": 326862,
+      "filename": "events-318288-326862.jsonl.asc",
+      "n": 8558,
+      "unique_ids": 8558,
+      "first_id": 318288,
+      "last_id": 326862,
+      "plain_bytes": 13621020,
+      "plain_sha256": "672d7e1a6d57e52e11d68f6024ce77eb196cf181c1b7375f49053fa83bff99ec",
+      "armored_bytes": 585278,
+      "armored_sha256": "b85b135b76d1eef8912ab17a4165fe71f07124b6a131cf15077627498523bc3c",
+      "git_blob_sha": "75396365c1457100d4fe9b1f36a54409483932f0",
+      "rows": 8558
+    }
+  ],
+  "verification": {
+    "source_population_reconciled": true,
+    "fresh_source_sha256_match_all_chunks": true,
+    "full_ciphertext_readback": false,
+    "independent_decryption": false,
+    "cleanup_authorized": false
+  }
+}

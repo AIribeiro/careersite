@@ -54,6 +54,7 @@ if "review_started" not in st.session_state:
         st.session_state["wvl_follow_section"]=st.query_params.get("section","Action plan")
     if st.query_params.get("page")!="readers":
         st.session_state["wvl_progress_draft"]=deepcopy(EXAMPLES["report"] if mode=="report" else d if mode=="personal" else EXAMPLES["invoice"])
+        if mode=="report":st.session_state["wvl_progress_ui_compare"]=True
 st.caption("Isolated browser test fixture — no real account, email or database writes")
 if mode in ("resume","action","overview") or st.session_state.get("review_authenticated"):
     st.session_state.review_authenticated=True

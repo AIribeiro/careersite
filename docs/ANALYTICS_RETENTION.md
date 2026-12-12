@@ -1,0 +1,35 @@
+# Analytics retention and lifetime evidence — owner decision, 12 December 2026
+
+## Policy and release boundary
+
+Approved architecture: full visitor raw data for 30 days; routine confirmed internal QA raw data for 7 days; permanent factual summaries and analysis. Keep the 90-day deletion job (ID 5) inactive until the owner approves a fixed, restore-tested archive and the release passes reporting parity. This document and the current migrations do not authorize any purge, reset, index removal or physical compaction.
+
+## Live database changes
+
+- Canonical audience view now excludes application/test in addition to internal QA, browser automation and flagged session cohorts. Preserve security_invoker, the original columns and restricted grants.
+- The scheduled writer in careersite_internal.refresh_analytics_rollup_v1 excludes application/test, uses Stockholm dates, normalizes attribution with UTM fallback, and uses maximum duration per session/dimension group, summed across sessions. A full closed-day comparison through 11 December 2026 returned 98,507 eligible events and zero daily differences. The original 17,260-event discrepancy was intentionally excluded application/test traffic; a mistaken temporary aggregate backfill was reverted, without touching raw history.
+- Private analytics_lifetime_daily_v1 stores daily site-wide facts; analytics_lifetime_insights_v1 stores factual evidence and versioned analysis. The initial 87-day backfill reconciled with production rollup counts. Daily refresh job 12, 03:10 UTC, is non-destructive and blocks a refresh when raw counts decline below retained evidence.
+- Daily sessions are not unique people. Summing daily sessions across dates produces session-days, not globally distinct sessions. QA tags and automation flags may overlap. No persistent visitor fingerprint or new user identifiers are introduced.
+- First lifetime analysis for 5–11 December compared with 28 November–4 December is stored. Recurring AI analysis is not enabled: ChatGPT's active task limit was reached.
+
+## Collector rollout
+
+Compact telemetry is an explicit opt-in requiring qa_telemetry=compact, webdriver=true, source=internal_qa, and role=smoke or renewal_smoke. These are client-side hints only; no authorization decision uses them. Routine production health workflow opts in; analytics regression workflows remain full fidelity. Keep navigation, conversion and other key event types. Before deploying, run Python/source contracts and real browser tests covering untagged traffic, browser automation without opt-in, tagged QA without opt-in, and compact QA. Confirm the latter suppresses only the seven designated verbose event types; all real visitor telemetry stays unchanged. Confirm errors and QA outcomes still visible. Rollback: revert collector/workflow changes; database migrations are additive except the intended audience filter.
+
+## Archival and parity gate
+
+1. Freeze a UTC reference timestamp and manifest for the union of raw events older than 30 days and explicitly confirmed internal QA (browser_automation true, attribution_source internal_qa, role smoke or renewal_smoke) older than 7 days. Use a single read-only repeatable-read source snapshot and preserve each full row and ID. Separate eligible audience events and QA in counts. Unknown automated traffic follows ordinary 30-day policy, not the early QA policy.
+2. Select an owner-authorized private encrypted archive destination with defined privacy retention and recovery access. Never put raw data, session identifiers, credentials, or archives in GitHub or public workflow artifacts. Record schema/column types, UTC cutoffs, project reference, row count, distinct IDs, min/max timestamps, event-type/day totals, byte count and cryptographic checksum in a private manifest. Export via a least-privilege read-only database connection; stream to encrypted storage.
+3. Independently decrypt and restore into a separate isolated database with compatible schema. Verify row counts, primary keys, normalized row checksums and reporting cohort/day totals. Keep the original encrypted archive and manifest recoverable. Do not claim a restore test if only the file checksum is known.
+4. Verify all lifetime and historical consumer contracts, including careersite_lifetime_views_v1, careersite_public_article_reads, careersite_analytics_articles/v2, careersite_analytics_dashboard and careersite_portfolio_overview_fast_v1/v2. These still reference the raw reporting view. Existing monthly totals cover only some views and daily group-level session counts cannot be added to reproduce exact lifetime distinct sessions. Preserve reset_at semantics, canonical page/article classifications, article lifetime distinct session counting, historical analytics drilldowns, and legacy content. Do not silently substitute session-days for distinct sessions. Implement a versioned historical fact model with exact metric-specific deduplication (including sessions spanning a cutoff), or leave a metric explicitly unavailable rather than inventing parity. No new persistent visitor tracking.
+5. Produce a shadow comparison against the live raw implementation for every existing reporting window (including yesterday, month, year and lifetime). Validate registration funnel separately; neither CTA clicks nor general events establish verified registrations. Preserve private/public access boundaries and all account/consent records.
+6. Only after owner approval of the fixed manifest and verified parity may a separate maintenance operation delete exactly the archived IDs. Fail closed if facts/insights/manifest/restoration are missing, raw counts changed, an ID is absent, or archive destination is inaccessible. Do not run generic age-based DELETE. Batch safely; confirm the exact PostgreSQL disk headroom and locks before any physical compaction. Normal VACUUM is not equivalent to quota recovery.
+7. Recheck Supabase project status and database size, raw and retained facts, public dashboard, article statistics, auth and registration; retain audit evidence. Keep deletion disabled on any mismatch.
+
+## 12 December capacity checkpoint
+
+At 17:02 UTC the rolling policy selected 274,289 candidates: 77,011 older than 30 days plus 197,278 additional confirmed QA. 69,694 are currently eligible reporting events. This is a read-only estimate, not a frozen archive. Gross proportional savings are around 127.6 MB, subject to physical allocation, new summary costs and temporary disk availability. No raw records have been removed. The archived reporting population makes lifetime consumer migration a hard prerequisite.
+
+## Acceptance status
+
+Live: canonical audience filter, corrected reconciliation, private daily facts, initial narrative and non-destructive refresh. Staged: collector change and test contracts. Not complete: end-to-end browser validation/deployment, archive destination/export/restoration, full dashboard historical parity, registration instrumentation, automatic recurring AI narratives, purge and physical compaction.

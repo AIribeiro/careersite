@@ -104,11 +104,11 @@ async def registered_resource(request, resource: str) -> Response:
             response = Response(data, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="AI_Decision_Studio_User_Handbook.pdf"'})
             return _set_session(response, request, session) if session else _no_store(response)
         data = await run_in_threadpool(load_resource, token, resource)
+        if data is None:
+            return _no_store(RedirectResponse(READER_URL, status_code=303))
         if resource in ("workbench","example"):
             from work_value_online_document import offline_currency_document
             data = offline_currency_document(data.decode("utf-8")).encode("utf-8")
-        if data is None:
-            return _no_store(RedirectResponse(READER_URL, status_code=303))
         filename, media = ASSETS[resource]
         headers = {}
         if media == "application/pdf":

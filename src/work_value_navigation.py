@@ -47,7 +47,7 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
     note = ("Save or export unsaved work before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else
-            "Start with a public assessment, handbook or case. A free verified Reader account lets you save your assessment, manage an improvement plan and use the full Workbench when needed.")
+            "Start with a public assessment, handbook or case. Create a free verified Reader account to save your work explicitly, manage an improvement plan in My improvements and use the full Workbench for formal review.")
     return (CSS + '<nav class="wvl-journey' + (' wvl-journey-end' if closing else '') +
             '" aria-label="AI Decision Studio navigation"><div class="wvl-journey-inner">'
             '<span class="wvl-journey-title">' + heading + '</span><div class="wvl-journey-links">'

@@ -489,6 +489,15 @@ else:
         st.html(shared_styles + '<div class="site">' + demo_reading + '</div>')
         render_public_market_demo_download()
         st.html('<div class="site">' + demo_closing + '</div>')
+    elif PAGE in {"work-value-loop", "advisory"} and "</main>" in responsive_document:
+        # Keep the optional native feedback panel before the site footer.
+        from studio_feedback import render_feedback
+        reading, closing = responsive_document.split("</main>", 1)
+        st.html(shared_styles + '<div class="site">' + reading + '</main></div>')
+        with st.container(key="studio_public_feedback"):
+            st.html('<style>.st-key-studio_public_feedback{width:calc(100% - 48px);max-width:1160px;margin:0 auto 16px}</style>')
+            render_feedback("overview" if PAGE=="work-value-loop" else "advisory")
+        st.html('<div class="site">' + closing + '</div>')
     elif WVL_ARTICLE and CMS_ARTICLE_META is not None:
         from page_work_value_demo import split_article_at_hero, render_article_demo_action
         article_parts = split_article_at_hero(responsive_document)

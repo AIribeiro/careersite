@@ -271,6 +271,8 @@ def render_followthrough(token,open_view,open_saved):
                 st.download_button("Download "+kind+" (PDF)",pdf,"studio-"+kind.lower().replace(" ","-")+".pdf","application/pdf",key=key+kind,on_click="ignore")
             st.download_button("Export improvement record (JSON)",json.dumps({"assessment":state,"plan":row},ensure_ascii=False,indent=2),"studio-improvement.json","application/json",key=key+"json",on_click="ignore")
         st.markdown("[Explore Executive Advisory](?page=advisory). Share a downloaded decision document only if you choose and are authorized. Requests are separate and subject to availability.")
+    from studio_feedback import render_feedback
+    render_feedback({"Action plan":"guidance","Evidence":"evidence","Improve workflow":"design","Test plan":"tests","Business value":"value","Review results":"results","Decision documents":"documents"}[section],member=True,key="improvement")
     st.divider()
     st.button("Open this saved assessment for formal review",on_click=open_saved,args=(aid,),key=key+"formal")
     st.caption("The Workbench opens this exact saved assessment. Plan changes never change formal evidence or decision gates.")

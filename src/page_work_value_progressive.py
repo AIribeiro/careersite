@@ -225,6 +225,9 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):
                     on_enterprise(seed)
                     st.rerun()
+        if ready(d) or d["example"]:
+            from studio_feedback import render_feedback
+            render_feedback("assessment" if not d["example"] else "case",member=member,key="guided")
         if not member:
             if not ready(d) and not d["example"]:
                 st.button("Create or open my free workspace",key=KEY+"footer_join",on_click=begin_join)

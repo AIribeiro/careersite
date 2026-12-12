@@ -599,7 +599,7 @@ def privacy() -> str:
  <p class="service-eyebrow">Privacy / Reader trust</p>
  <h1>Privacy &amp; data.</h1>
  <p>A short explanation of what this website handles, why, and how to contact me. Registration does not sign you up for editorial emails.</p>
- <p class="privacy-effective">Last updated: 11 December 2026</p>
+ <p class="privacy-effective">Last updated: 12 December 2026</p>
 </div></section>
 <div class="container privacy-body">
  <nav class="privacy-toc" aria-label="Privacy notice sections">
@@ -618,6 +618,7 @@ def privacy() -> str:
   <section id="privacy-collection"><h2>Information and why it is used</h2>
    <p>When you register, I process your name, email address, authentication and account records to provide access. Download and saved-content records support your library. Professional profile fields are optional unless needed for a service you request.</p>
    <p>If you request Advisory support, submit an assessment, or join a workshop, I process the information and correspondence you choose to provide to deliver that service. Some collaborative workshops let participants choose whether to share their responses with the organizer; the relevant sharing choice is presented in the workshop.</p>
+   <p><strong>Optional AI Decision Studio feedback:</strong> if you choose to send feedback, the rating, optional topic and comment, journey touchpoint, public or member context and submission time are stored to improve the product. Feedback is not linked to your Reader identity, saved assessments or contact details. Do not include personal or confidential information in comments. Access is restricted to the portfolio owner; responses and internal review notes are deleted after 180 days, subject to temporary provider backup retention. Feedback does not change your access, subscribe you to emails or authorize contact. Contact the privacy address below if you wish to request deletion.</p>
    <p><strong>Optional Advisory service feedback:</strong> if you leave a rating or comment, it may be used to understand and improve the service. Leaving feedback is optional and does not enroll you in editorial emails.</p>
    <p>The legal grounds are providing requested services or taking steps you request before an agreement (GDPR Article 6(1)(b)); legitimate interests in securing the site and responding to inquiries (Article 6(1)(f)); consent for optional editorial emails (Article 6(1)(a)); and legal obligations where applicable (Article 6(1)(c)). Editorial emails are always optional; site-usage measurement is part of the website experience. Providing an email address is required for registered access.</p>
    <p>Please do not submit sensitive personal details or confidential business material unless suitable handling arrangements have been agreed.</p>

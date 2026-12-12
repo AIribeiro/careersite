@@ -122,6 +122,8 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
             st.write("Use a guided assessment to apply the method to your own process, or open your free private workspace to develop and track your improvement plan.")
             st.link_button("Assess my own process","?page=work-value-demo&view=assess",type="primary")
             st.button("Create my free workspace",key=key_prefix+"_join",on_click=begin_join)
+    from studio_feedback import render_feedback
+    render_feedback("handbook",member=member,key=key_prefix)
     st.divider()
     download_handbook_pdf(key_prefix+"_download")
     if not member:

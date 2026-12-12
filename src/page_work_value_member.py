@@ -235,6 +235,9 @@ def render_workspace(session: dict, user: dict):
             st.markdown("### Your printable resources")
             download_handbook_pdf("wvl_handbook_offline")
             _download(token, "decision-map-pdf", "Download executive decision map (A4 PDF)")
+        if view in ("Overview","Example assessment","Workbench","Assessment","Workshop","Downloads"):
+            from studio_feedback import render_feedback
+            render_feedback({"Overview":"workspace","Example assessment":"case","Downloads":"documents"}.get(view,"workbench"),member=True,key="member")
         st.divider()
         st.caption("Save online or export your assessment before leaving. You can reopen saved assessments in this workspace.")
         st.button("Workspace overview", key="wvl_workspace_overview_end", on_click=_open, args=("Overview",), width="stretch")

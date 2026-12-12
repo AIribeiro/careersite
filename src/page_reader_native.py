@@ -470,6 +470,9 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
                 "above. After signing in, set a password in My Profile."
             )
             st.caption(f"Reader support: {READERS_EMAIL} · [Privacy notice](?page=privacy)")
+            if studio:
+                from studio_feedback import render_feedback
+                render_feedback("access")
             return
 
     with st.form("reader_native_login_form"):
@@ -538,6 +541,9 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         "free account. Editorial emails require a separate, optional choice."
     )
     st.caption(f"Questions about access? {READERS_EMAIL} · [Privacy notice](?page=privacy)")
+    if studio:
+        from studio_feedback import render_feedback
+        render_feedback("access")
 
 
 def _record_download(token: str, user_id: str, slug: str) -> None:

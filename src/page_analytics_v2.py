@@ -153,13 +153,14 @@ _WORKSPACE_LABELS = {
     "cms": "Content Studio",
     "readers": "Reader Management",
     "advisory": "Advisory Management",
+    "studio-feedback": "Studio Feedback",
 }
 
 
 def _resolve_workspace(requested: object, authenticated: bool) -> str:
     """Never route an anonymous browser to a private analytics/CMS renderer."""
     value = str(requested or "public").lower().strip()
-    return value if authenticated and value in ("private", "cms", "linkedin", "readers", "advisory") else "public"
+    return value if authenticated and value in ("private", "cms", "linkedin", "readers", "advisory", "studio-feedback") else "public"
 
 
 def _workspace_from_url(authenticated: bool) -> str:
@@ -179,7 +180,7 @@ def _workspace_from_url(authenticated: bool) -> str:
 def _update_workspace_url() -> None:
     """Switch workspaces without carrying a different domain's report route."""
     workspace = st.session_state.get(_WORKSPACE_STATE_KEY, "public")
-    if workspace in ("private", "cms", "linkedin", "readers", "advisory"):
+    if workspace in ("private", "cms", "linkedin", "readers", "advisory", "studio-feedback"):
         st.query_params["workspace"] = workspace
     else:
         st.query_params.pop("workspace", None)
@@ -271,6 +272,10 @@ def render_analytics_dashboard() -> None:
     if workspace == "readers":
         from page_owner_reader_management import render_owner_reader_management
         render_owner_reader_management(owner)
+        return
+    if workspace == "studio-feedback":
+        from page_owner_studio_feedback import render_owner_studio_feedback
+        render_owner_studio_feedback(owner)
         return
     if workspace == "advisory":
         # Refresh the owner inbox in long-lived authenticated browser sessions.

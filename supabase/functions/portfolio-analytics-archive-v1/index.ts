@@ -34,9 +34,16 @@ async function storage(path:string,method:string,body?:Uint8Array|object) {
   return await fetch(url+"/storage/v1/"+path,{method,headers,body:payload});
 }
 async function ensureBucket(){
-  let r=await storage("bucket/"+BUCKET,"GET");
-  if(r.status===404){const c=await storage("bucket","POST",{id:BUCKET,name:BUCKET,public:false});if(!c.ok)throw Error("bucket-create");r=await storage("bucket/"+BUCKET,"GET");}
-  if(!r.ok)throw Error("bucket-read");
+  const listing=await storage("bucket","GET");
+  if(!listing.ok)throw Error("bucket-list-"+listing.status);
+  const buckets=await listing.json();
+  if(!Array.isArray(buckets))throw Error("bucket-list-format");
+  if(!buckets.some(b=>b.id===BUCKET)){
+    const c=await storage("bucket","POST",{id:BUCKET,name:BUCKET,public:false});
+    if(!c.ok)throw Error("bucket-create-"+c.status);
+  }
+  const r=await storage("bucket/"+BUCKET,"GET");
+  if(!r.ok)throw Error("bucket-read-"+r.status);
   const b=await r.json();if(b.public!==false)throw Error("bucket-not-private");
 }
 async function seal(plain:Uint8Array,key:CryptoKey,aad:string){
@@ -106,5 +113,5 @@ Deno.serve(async(req)=>{
       await tx.unsafe("insert into careersite_internal.analytics_archive_chunk_v1(run_id,first_id,last_id,event_count,object_path,plaintext_sha256,ciphertext_sha256,encrypted_bytes) values($1::uuid,$2::bigint,$3::bigint,$4,$5,$6,$7,$8)",[run.run_id,first,last,rows.length,path,ph,await digest(stored),stored.length]);
       return json({state:"pending",batch:rows.length,archived:Number(progress[0].done)+rows.length,expected:Number(run.expected_count),encrypted_bytes:stored.length,last_id:last,typed_restore_mismatches:0});
     });
-  }catch(_err){return json({error:"archive_failed",stage},500);}
+  }catch(err){const m=err instanceof Error?err.message:"";return json({error:"archive_failed",stage,detail:/^bucket-(list|create|read)-[0-9]{3}$|^bucket-(not-private|list-format)$/.test(m)?m:undefined},500);}
 });

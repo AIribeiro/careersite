@@ -1,0 +1,112 @@
+{
+  "edition_slug": "sweden-ai-data-market-review-2026-12-draft",
+  "title": "Swedish AI & Data Market Signals — December 2026",
+  "subtitle": "National recovery and specialist demand: what executives should decide",
+  "status": "draft_internal_hold",
+  "publish": false,
+  "issue_date": null,
+  "as_of": "2026-12-12",
+  "evidence_cutoff_timezone": "Europe/Stockholm",
+  "target_release_date": "2026-12-18",
+  "research_owner": "Market Signals Advisory",
+  "cos_role": "executive audience, independent evidence challenge, originality and premium editorial QA only",
+  "specialist_plugin": "market-signal-intelligence",
+  "specialist_min_version": "1.1.0",
+  "editorial_standard": "docs/market_signals/INDEPENDENT_RESEARCH_EDITORIAL_STANDARD.md",
+  "manuscript": "docs/market_signals/DECEMBER_2026_EXECUTIVE_DRAFT.md",
+  "source_registry": "public.job_market_source_registry and public.job_market_sources_due",
+  "upstream_data": "public.job_market_insights (read-only intake)",
+  "customer_evidence_owner": "portfolio_market_signal_points / existing owner approval only",
+  "reference_edition": "sweden-ai-data-market-review-2026-11-unionen-2-1",
+  "original_previous_edition_preserved": true,
+  "no_private_career_evidence": true,
+  "current_unapproved_upstream_records_disallowed_from_publication": true,
+  "primary_evidence": [
+    {
+      "source_key": "af_monthly_stats",
+      "publisher": "Arbetsförmedlingen",
+      "release_date": "2026-12-10",
+      "observation_period": "2026-11",
+      "url": "https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0",
+      "status": "verified_upstream_pending_edition_source_approval"
+    },
+    {
+      "source_key": "scb_recruitment_needs_lor",
+      "publisher": "SCB",
+      "release_date": "2026-11-27",
+      "observation_period": "2026-Q3",
+      "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/labour-market/labour-force-demand/job-openings-and-recruitment-needs/pong/statistical-news/job-openings-and-recruitment-needs-3rd-quarter-2026/",
+      "status": "verified_upstream_pending_edition_source_approval"
+    },
+    {
+      "source_key": "ki_konjunkturbarometern",
+      "publisher": "Konjunkturinstitutet",
+      "release_date": "2026-11-27",
+      "observation_period": "2026-11",
+      "url": "https://www.konj.se/publikationer/konjunkturbarometern/2026-11-27-ytterligare-forsamring-av-konsumentfortroendet/",
+      "status": "verified_upstream_pending_edition_source_approval"
+    },
+    {
+      "source_key": "brainville_consulting_market",
+      "publisher": "Brainville",
+      "release_date": "2026-12-01",
+      "observation_period": "2026-11",
+      "url": "https://www.brainville.com/sv/Blog/Post/1949",
+      "status": "verified_upstream_pending_edition_source_approval"
+    },
+    {
+      "source_key": "techsverige_market_analysis",
+      "publisher": "TechSverige",
+      "release_date": "2026-12-01",
+      "observation_period": "2025 / 2026-Q2",
+      "url": "https://techsverige.se/2026/12/svenska-techbranschen-2026/",
+      "status": "verified_upstream_source_family_needs_review"
+    },
+    {
+      "source_key": "af_jobtech_target_demand",
+      "publisher": "JobTech",
+      "release_date": "2026-12-10",
+      "observation_period": "2026-11 full and 2026-12 partial",
+      "url": "https://historical.api.jobtechdev.se/search",
+      "status": "hold_period_reconciliation_and_mislabeled_december_mtd"
+    }
+  ],
+  "required_future_releases": [
+    {
+      "publisher": "Arbetsförmedlingen",
+      "planned_release": "2026-12-16T06:00:00+01:00",
+      "scope": "2026–2028 national and regional labour market outlook",
+      "status": "not_yet_published"
+    },
+    {
+      "publisher": "Konjunkturinstitutet",
+      "planned_release": "2026-12-17T09:00:00+01:00",
+      "scope": "Konjunkturläget economic forecast",
+      "status": "not_yet_published"
+    }
+  ],
+  "qa_gates": [
+    "full source-to-claim reconciliation",
+    "JobTech v1 population and period correction",
+    "independent counterevidence and alternative interpretation",
+    "publish only approved immutable new source codes",
+    "COS audience/usefulness/humanizer pass followed by factual QA",
+    "premium PDF plus five focused briefs derived from one editorial version",
+    "PDF raster and accessible links",
+    "member RLS and anonymous preview verification",
+    "approved owner publication and readback"
+  ],
+  "current_release_blockers": [
+    "future_16_dec_outlook",
+    "future_17_dec_forecast",
+    "nov_jobtech_reconciliation",
+    "unreviewed_techsverige_customer_source",
+    "no_approved_customer_edition_manifest",
+    "no_final_pdf_or_member_QA"
+  ],
+  "revision_policy": "Never alter or withdraw previously published edition during draft; successor version only through owner workflow.",
+  "social_distribution": {
+    "status": "not_requested",
+    "authorization": false
+  }
+}

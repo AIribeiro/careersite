@@ -28,7 +28,7 @@ class HandbookTests(unittest.TestCase):
     def test_complete_source_and_download(self):
         self.assertEqual(HANDBOOK["title"],"AI Decision Studio: the user handbook")
         self.assertIn("Enterprise AI Work–Value Loop",CHAPTERS[0]["body"])
-        self.assertEqual(HANDBOOK["version"],"3.5")
+        self.assertEqual(HANDBOOK["version"],"3.6")
         self.assertNotIn("warranty", handbook_html().casefold())
         self.assertIn("vehicle turnaround", handbook_html().casefold())
         self.assertEqual(len(CHAPTERS),17)
@@ -39,6 +39,8 @@ class HandbookTests(unittest.TestCase):
         self.assertIn("recurring discussions with AI peers and business leaders", INTRODUCTION["body"])
         self.assertNotIn("Krasulya", doc)
         self.assertIn("NIST AI Risk Management Framework", INTRODUCTION["body"])
+        for term in ("Prepare my editable workflow","Add suggested test drafts","Save observed value","Add review reminders to my calendar","question mark (?)","20 supported assessment currencies"):
+            self.assertIn(term,doc)
         p = DocumentParser()
         p.feed(doc)
         self.assertEqual(len(p.ids),len(set(p.ids)))

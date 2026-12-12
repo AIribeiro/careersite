@@ -32,6 +32,8 @@ for title,_,_ in FIELD_HELP.values():
     assert norm(title) in text, (title, text[max(0,text.find("main difficulty")-80):text.find("main difficulty")+120])
 assert "the thinking behind the method" in norm(pdf.pages[0].extract_text() or "")
 assert "worked complaint-resolution example" in text
+for term in ("prepare my editable workflow","save observed value","add review reminders to my calendar","20 supported assessment currencies"):
+    assert term in text,term
 assert sum(len(p.images) for p in pdf.pages)>=34
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 spec={"version":version,"case_version":manifest()["case_version"],"capture_manifest_sha256":sha(ASSET_DIR/"manifest.json"),"handbook_source_sha256":sha(root/"src/work_value_handbook.json"),"sha256":sha(target),"pages":len(pdf.pages),"illustrations":34}

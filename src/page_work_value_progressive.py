@@ -63,7 +63,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
     from work_value_registration import ready,preview,begin_join,mark,PREFIX as JOIN_PREFIX
     if not member: mark("visit")
     with st.container(key="wvl_progress_panel"):
-        st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
+        st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. Use the ? beside each field for help and an example. Leave unknown values blank. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
         st.caption("Use fictional or de-identified information. Guidance is calculated in this app session. Temporary transfer during registration is optional; permanent saving requires your explicit confirmation in the verified workspace.")
         st.caption("Loading a learning example or starting over replaces this temporary guided draft. Export your work first if you need it.")
         cols=st.columns(3)
@@ -208,7 +208,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     st.write("**Start here:** "+plan["tasks"][0]["action"])
                     st.caption("Success measure: "+plan["context"]["measure"])
                     st.caption("Your plan carries forward your objective, proposed actions, measures and unresolved conditions. Set owners and milestones after saving.")
-                st.write("Save your work, track actions and evidence, compare actual outcomes and prepare decision documents. Use formal review only when needed.")
+                st.write("Save your work, follow the suggested next activity, develop an editable workflow, prepare comparison tests and record actual outcomes. Keep your selected currency and download decision documents. Use formal review only when needed.")
                 st.button("Create my free workspace and continue",type="primary",width="stretch",key=KEY+"join",on_click=begin_join,args=(d,detailed))
                 st.button("I already have an account — continue",width="stretch",key=KEY+"join_existing",on_click=begin_join,args=(d,detailed),kwargs={"returning":True})
                 st.caption("Free access · Email verification · No payment details. Temporary transfer is optional; permanent saving is separate.")

@@ -180,7 +180,7 @@ def render_workspace(session: dict, user: dict):
             st.caption("Reopen saved work, track actions, record evidence, compare actual outcomes and download decision documents.")
             st.button("Start guided assessment", key="wvl_open_guided", type="primary", width="stretch", on_click=_open, args=("Guided assessment",))
             st.caption("Start simply. Save your plan in My improvements; use the full Workbench only when formal review is needed.")
-            st.info("Choose Guided assessment for a new business problem, My improvements for saved work, or Example assessment to learn from the fictional rental case. The Workbench, Assessment and Workshop sections are for more detailed formal review.")
+            st.info("Choose Guided assessment for a new problem (use the ? beside each field for help). My improvements holds saved plans, suggested next steps, workflow design, tests, observed value and reviews. Example assessment is fictional learning material; Workbench, Assessment and Workshop are for formal review.")
             st.button("Explore the example assessment", type="secondary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
             with left:

@@ -60,7 +60,9 @@ def new_plan(state, guided=None, *, include_estimates=True):
         tests.append(record(alternative="Redesign without AI",hypothesis="Test the simpler operating alternative against the current baseline. "+r["actions"][1][1],sample="Define a representative comparable sample and measurement window before testing.",threshold="Set a measurable acceptance threshold for: "+r["measure"],safeguard="Obtain required authorization; preserve existing human decisions and recovery. "+r["decision"],owner=owner,result=TEST_RESULTS[0],evidence=""))
         if depth!=ENTERPRISE:
             tests.append(record(alternative="AI-assisted redesign",hypothesis="Compare incremental AI contribution against redesign without AI, not just the current operation.",sample="Use comparable authorized offline cases; record case coverage.",threshold="Agree quality, review effort and exception criteria; "+r["measure"],safeguard="No production release or consequential decisions. Confirm applicable obligations and retain authorized human review.",owner=owner,result=TEST_RESULTS[0],evidence=""))
-    return validate_plan({"version":"1.0","context":context,"tasks":tasks,"evidence":[],"tests":tests,"measures":[],"reviews":[],"priority":PRIORITIES[0]})
+    from work_value_assistance import suggested_measures
+    measures=suggested_measures(state["project"],context["objective"],owner) if guided is not None else []
+    return validate_plan({"version":"1.0","context":context,"tasks":tasks,"evidence":[],"tests":tests,"measures":measures,"reviews":[],"priority":PRIORITIES[0]})
 
 def validate_plan(p):
     if not isinstance(p,dict) or set(p)!={"version","context","tasks","evidence","tests","measures","reviews","priority"} or p["version"]!="1.0" or p["priority"] not in PRIORITIES:

@@ -5,6 +5,7 @@ import streamlit as st
 from work_value_online import perform
 from work_value_followthrough import *
 from work_value_followthrough_pdf import decision_pdf
+from work_value_assistance import current_assistance, suggested_measures, worksheet, portfolio_attention
 
 PREFIX="wvl_follow_"
 def _attempt(fn):
@@ -54,6 +55,14 @@ def render_followthrough(token,open_view,open_saved):
             tasks=p["tasks"] if p else []
             reviews=p["reviews"] if p else []
             rows.append({"Assessment":x["title"],"Priority":p["priority"] if p else "Not assigned","Actions":f'{sum(t["status"]=="Completed" for t in tasks)}/{len(tasks)}' if p else "No plan","Next review":reviews[-1]["next_review"] if reviews else "Not set","Plan basis":"Current" if r and r["source_revision"]==x["revision"] else "Older revision" if r else "No plan"})
+        try:
+            attention={x["assessment_id"]:x for x in portfolio_attention(token)}
+        except (ValueError,RuntimeError,TimeoutError,OSError,KeyError,TypeError):
+            attention={}
+        for report,item0 in zip(rows,items):
+            a=attention.get(item0["id"])
+            if a:
+                report.update({"Needs attention":a["attention"],"Blocked":a["blocked_actions"],"Overdue":a["overdue_actions"],"Review due":"Yes" if a["review_due"] else "—"})
         st.dataframe(rows,hide_index=True,width="stretch")
         st.download_button("Download portfolio (JSON)",json.dumps(rows,ensure_ascii=False,indent=2),"studio-portfolio.json","application/json",on_click="ignore")
     labels={x["id"]:x["title"]+" · "+x["updated_at"][:10]+" · "+x["id"][:8] for x in items}
@@ -92,14 +101,21 @@ def render_followthrough(token,open_view,open_saved):
     done=sum(t["status"]=="Completed" for t in p["tasks"])
     st.progress(done/max(len(p["tasks"]),1),text=f"{done}/{len(p['tasks'])} actions completed (self-reported)")
     pending=next((t for t in p["tasks"] if t["status"]!="Completed"),None)
-    if pending:
-        with st.container(border=True,key="wvl_follow_first_action"):
-            st.caption("YOUR NEXT ACTION")
-            st.subheader(pending["title"])
-            st.write(pending["action"])
-            st.caption("Suggested owner: "+pending["owner"]+" · Set a target date or milestone below.")
-            st.button("Work on this action",key=PREFIX+"focus_action",on_click=lambda:st.session_state.update({PREFIX+"section":"Action plan"}))
-    else:st.caption("Next action: Review recorded results and agree the next decision.")
+    guidance=current_assistance(p,state,stale=stale)
+    def focus_guidance():
+        if guidance["section"]=="Test plan":
+            st.session_state[PREFIX+"advanced"]=True
+        st.session_state[PREFIX+"section"]=guidance["section"]
+    with st.container(border=True,key="wvl_follow_first_action"):
+        st.caption("YOUR NEXT STEP · BASED ON YOUR SAVED RECORDS")
+        st.subheader(guidance["title"])
+        st.write(guidance["body"])
+        st.button("Continue this step",type="primary",key=PREFIX+"continue_guidance",on_click=focus_guidance)
+        if pending:
+            st.caption("Next recorded action: "+pending["title"]+" · "+pending["owner"])
+            if guidance["section"]!="Action plan":
+                st.button("Open my action plan",key=PREFIX+"focus_action",on_click=lambda:st.session_state.update({PREFIX+"section":"Action plan"}))
+        st.caption("Working guidance updates when you save new records. It does not change the original assessment or authorize a decision.")
     advanced=c["depth"]!="Quick assessment" or st.toggle("Show comparative test tools",key=PREFIX+"advanced")
     sections=["Action plan","Evidence"]+(["Test plan"] if advanced else [])+["Review results","Decision documents"]
     if st.session_state.get(PREFIX+"section") not in sections:st.session_state[PREFIX+"section"]="Action plan"
@@ -128,6 +144,15 @@ def render_followthrough(token,open_view,open_saved):
         if st.button("Save priority",key=key+"save_priority"):p["priority"]=priority;_save(token,item,p,row)
     elif section=="Evidence":
         st.caption("Record source references and observations, not confidential raw documents. A record is not verified evidence by itself.")
+        ws=worksheet(item["title"],c["objective"])
+        with st.container(border=True):
+            st.subheader("Investigate the current work")
+            st.write("**Start by walking through:** "+ws["scope"]+".")
+            st.write("**Look for evidence in:** "+ws["sources"]+".")
+            st.write("Observe representative eligible cases over an agreed window. Record start and finish, active work separately from waiting, corrections and exceptions; check the people and controls involved.")
+            st.write("**Keep this safeguard:** "+ws["control"])
+            st.caption("Suggested investigation, not a finding about your operation.")
+            st.button("Open my success measures",key=key+"measure_focus",on_click=lambda:st.session_state.update({PREFIX+"section":"Review results"}))
         for e in p["evidence"]:
             with st.container(border=True):
                 st.write(e["stage"]+" · "+e["source"]);st.write(e["observation"]);st.caption(e["date"]+" · "+e["owner"])
@@ -138,6 +163,16 @@ def render_followthrough(token,open_view,open_saved):
                 else:p["evidence"].append(record(stage=stage,source=source,observation=observation,date=when,owner=owner));_save(token,item,p,row)
     elif section=="Test plan":
         st.caption("Plan a bounded comparison. Never execute without required authorization. A reported test result cannot clear a formal safeguard.")
+        ws=worksheet(item["title"],c["objective"])
+        with st.container(border=True):
+            st.subheader("Design the comparison")
+            st.write("**A · Current operation:** "+ws["scope"]+".")
+            st.write("**B · Candidate redesign without AI:** "+ws["without_ai"]+".")
+            st.write("**C · Candidate additional AI assistance:** "+ws["with_ai"]+".")
+            st.write(ws["control"])
+            st.caption("These are starting hypotheses. Adapt them to your measured constraint, actual process and authorization. A vs B isolates redesign; B vs C isolates added AI.")
+        if not p["tests"]:
+            st.caption("Start with the non-AI comparison and add AI only when there is a specific incremental hypothesis.")
         for t in p["tests"]:
             with st.expander(t["alternative"]+" · "+t["result"]):
                 with st.form(key+t["id"]):
@@ -154,6 +189,11 @@ def render_followthrough(token,open_view,open_saved):
                 else:p["tests"].append(record(alternative=alt,hypothesis=hypothesis,sample=sample,threshold=threshold,safeguard=safeguard,owner=owner,result=TEST_RESULTS[0],evidence=""));_save(token,item,p,row)
     elif section=="Review results":
         st.write("Suggested success measure: "+c["measure"])
+        if not p["measures"]:
+            new_measures=suggested_measures(item["title"],c["objective"],state["gates"][0]["fields"]["Sponsor / owner"] or "Confirm a process owner")
+            st.caption("Suggested editable measures are starting points, not observed performance.")
+            if st.button("Add suggested measures",key=key+"seed_measures"):
+                p["measures"].extend(new_measures);_save(token,item,p,row)
         st.caption("Compare actual observations using the same scope, unit and time basis. Capacity is not cash; record actual financial evidence separately.")
         for m in p["measures"]:
             result,delta=measurement(m)
@@ -162,15 +202,25 @@ def render_followthrough(token,open_view,open_saved):
                 st.caption("Baseline: "+m["baseline_window"]+" · "+m["baseline_source"])
                 if delta is not None:st.write(("Signed improvement" if m["direction"]!=DIRECTIONS[2] else "Change")+": "+f"{delta:,.2f} "+m["unit"])
                 with st.form(key+m["id"]):
+                    locked=any(m[k] is not None for k in ("baseline","target","actual"))
+                    name=st.text_input("Measure name",value=m["name"],max_chars=1000,disabled=locked)
+                    unit=st.text_input("Unit",value=m["unit"],max_chars=1000,disabled=locked)
+                    direction=st.selectbox("Improvement direction",DIRECTIONS,index=DIRECTIONS.index(m["direction"]),disabled=locked)
+                    owner=_text("Measure owner",m["owner"])
+                    if locked:st.caption("To change a recorded measure's definition, add a separate measure; preserve its original meaning and evidence.")
                     baseline=st.number_input("Measured baseline",value=float(m["baseline"]) if m["baseline"] is not None else None);target=st.number_input("Target",value=float(m["target"]) if m["target"] is not None else None);bw=_text("Baseline window",m["baseline_window"]);bs=_area("Baseline source",m["baseline_source"]);actual=st.number_input("Actual observation",value=float(m["actual"]) if m["actual"] is not None else None);period=_text("Comparable measurement window",m["period"]);source=_area("Source and comparability notes",m["source"])
                     if st.form_submit_button("Save measurements"):
-                        if (actual is not None and (not period.strip() or not source.strip())) or (baseline is not None and (not bw.strip() or not bs.strip())):st.warning("Record the applicable measurement windows and sources.")
+                        if not name.strip() or not unit.strip() or unit=="choose unit and direction":st.warning("Confirm the name, unit and direction of this measure.")
+                        elif (actual is not None and (not period.strip() or not source.strip())) or (baseline is not None and (not bw.strip() or not bs.strip())):st.warning("Record the applicable measurement windows and sources.")
                         else:
-                            before={k:m[k] for k in ("baseline","target","actual","baseline_window","baseline_source","period","source")}
-                            updated=dict(baseline=baseline,target=target,actual=actual,baseline_window=bw,baseline_source=bs,period=period,source=source)
+                            before={k:m[k] for k in ("name","unit","direction","owner","baseline","target","actual","baseline_window","baseline_source","period","source")}
+                            updated=dict(name=name,unit=unit,direction=direction,owner=owner,baseline=baseline,target=target,actual=actual,baseline_window=bw,baseline_source=bs,period=period,source=source)
                             if before!=updated and any(before[k] is not None for k in ("baseline","target","actual")):
                                 p["evidence"].append(record(stage="Realize",source="Previous measurement — "+m["name"],observation=json.dumps(before,ensure_ascii=False),date=today(),owner=m["owner"]))
                             m.update(updated);_save(token,item,p,row)
+                if not any(m[k] is not None for k in ("baseline","target","actual")):
+                    if st.button("Remove unused measure",key=key+"remove_"+m["id"]):
+                        p["measures"]=[x for x in p["measures"] if x["id"]!=m["id"]];_save(token,item,p,row)
         with st.form(key+"measure"):
             name=_text("Measure name");unit=_text("Unit (for example minutes, cases, SEK)");direction=_select("Improvement direction",DIRECTIONS);baseline=st.number_input("Measured baseline",value=None);target=st.number_input("Proposed target",value=None);owner=_text("Measure owner");period=_text("Baseline window");source=_area("Source and limitations")
             if st.form_submit_button("Add success measure"):

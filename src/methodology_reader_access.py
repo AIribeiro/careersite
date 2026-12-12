@@ -91,6 +91,18 @@ async def registered_resource(request, resource: str) -> Response:
             session = await run_in_threadpool(_refresh, refresh)
             token = str(session["access_token"])
         await run_in_threadpool(_verified_member, token)
+        # Old guide URLs are compatibility routes. Never deliver an obsolete guide
+        # from the archived database resource when the canonical handbook is public.
+        if resource == "guide":
+            response = RedirectResponse("/?page=work-value-demo&view=guide", status_code=303)
+            return _set_session(response, request, session) if session else _no_store(response)
+        if resource == "guide-pdf":
+            from work_value_handbook_images import illustrated_pdf
+            data = await run_in_threadpool(illustrated_pdf)
+            if not data:
+                return _no_store(RedirectResponse("/?page=work-value-demo&view=guide", status_code=303))
+            response = Response(data, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="AI_Decision_Studio_User_Handbook.pdf"'})
+            return _set_session(response, request, session) if session else _no_store(response)
         data = await run_in_threadpool(load_resource, token, resource)
         if data is None:
             return _no_store(RedirectResponse(READER_URL, status_code=303))

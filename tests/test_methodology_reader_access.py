@@ -56,14 +56,26 @@ class MethodologyReaderTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_verified_identity_without_rls_row_denied(self):
         with patch("methodology_reader_access._verified_member", return_value={"id":"test"}), patch("methodology_reader_access._request_json", return_value=[]):
-            response = await registered_resource(request(session_cookie()), "guide-pdf")
+            response = await registered_resource(request(session_cookie()), "example")
             self.assertEqual(response.status_code, 303)
 
     async def test_corrupt_content_never_served(self):
-        row={"filename":"guide.html","media_type":"text/html","content_b64":base64.b64encode(b"<!doctype html>test").decode(),"sha256":"0"*64}
+        row={"filename":"synthetic-property-maintenance-example.html","media_type":"text/html","content_b64":base64.b64encode(b"<!doctype html>test").decode(),"sha256":"0"*64}
         with patch("methodology_reader_access._verified_member", return_value={"id":"test"}), patch("methodology_reader_access._request_json", return_value=[row]):
-            response = await registered_resource(request(session_cookie()), "guide")
+            response = await registered_resource(request(session_cookie()), "example")
             self.assertEqual(response.status_code, 303)
+
+    async def test_old_guide_routes_use_canonical_handbook(self):
+        with patch("methodology_reader_access._verified_member", return_value={"id":"test"}), patch("methodology_reader_access.load_resource") as archived, patch("work_value_handbook_images.illustrated_pdf", return_value=b"%PDF-1.4 current handbook"):
+            response = await registered_resource(request(session_cookie()), "guide.html")
+            self.assertEqual(response.status_code, 303)
+            self.assertEqual(response.headers["location"], "/?page=work-value-demo&view=guide")
+            response = await registered_resource(request(session_cookie()), "methodology-guide.pdf")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.body, b"%PDF-1.4 current handbook")
+            self.assertIn("attachment", response.headers["content-disposition"])
+            self.assertIn("no-store", response.headers["cache-control"])
+            archived.assert_not_called()
 
     def test_postgresql_wrapped_base64_example_loads(self):
         payload = b"<!doctype html><html>" + b"synthetic exercise " * 200 + b"</html>"

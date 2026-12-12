@@ -1,6 +1,6 @@
 """Print and verify the shared online handbook for distribution."""
 from pathlib import Path
-import hashlib, json
+import hashlib, json, unicodedata
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 from work_value_handbook import handbook_html,HANDBOOK,CHAPTERS,INTRODUCTION
@@ -25,11 +25,14 @@ with sync_playwright() as p:
 pdf=PdfReader(target)
 assert len(pdf.pages)>20
 assert all(abs(float(p.mediabox.width)-595.28)<2 and abs(float(p.mediabox.height)-841.89)<2 for p in pdf.pages)
-text=" ".join(" ".join((p.extract_text() or "").split()) for p in pdf.pages)
+def norm(value):
+    return " ".join(unicodedata.normalize("NFKC",value).replace("\u00ad","").replace("\u200b","").split()).casefold()
+text=norm(" ".join(p.extract_text() or "" for p in pdf.pages))
 for title,_,_ in FIELD_HELP.values():
-    assert " ".join(title.split()) in text, title
-assert "The thinking behind the method" in (pdf.pages[0].extract_text() or "")
+    assert norm(title) in text, (title, text[max(0,text.find("main difficulty")-80):text.find("main difficulty")+120])
+assert "the thinking behind the method" in norm(pdf.pages[0].extract_text() or "")
 assert "worked complaint-resolution example" in text
+assert sum(len(p.images) for p in pdf.pages)>=34
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 spec={"version":version,"case_version":manifest()["case_version"],"capture_manifest_sha256":sha(ASSET_DIR/"manifest.json"),"handbook_source_sha256":sha(root/"src/work_value_handbook.json"),"sha256":sha(target),"pages":len(pdf.pages),"illustrations":34}
 (ASSET_DIR/"pdf_manifest.json").write_text(json.dumps(spec,indent=2)+"\n")

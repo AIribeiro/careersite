@@ -39,8 +39,9 @@ jobs:
 
           def qa_url(url):
               # Keep full production smoke coverage without counting test runs as readers.
-              # The analytics collector retains events; reporting filters this explicit QA cohort.
-              return url + ("&" if "?" in url else "?") + "source=internal_qa&role=smoke"
+              # Retain navigation and key signals; suppress verbose routine QA telemetry.
+              # Analytics regression workflows deliberately remain in full mode.
+              return url + ("&" if "?" in url else "?") + "source=internal_qa&role=smoke&qa_telemetry=compact"
           from playwright.sync_api import sync_playwright
 
           with sync_playwright() as p:

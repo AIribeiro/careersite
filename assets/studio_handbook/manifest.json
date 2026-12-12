@@ -204,70 +204,75 @@
       "file": "guided_choices.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "d427e9026658470f9860bf29d3b96b34ca83ac56ef71e44793491cf8153e04bd",
+      "sha256": "5bc9f4171d8f87cf82743c3e629cf31d2d339e755bd6e1b4ddd0ce957bf0c2cb",
       "title": "Choose a business process",
-      "caption": "The selected fictional reporting task and outcome illustrate the searchable lists; select Other — specify for an unlisted situation.",
+      "caption": "Searchable reporting example with question-mark help beside each guided question. Use Other — specify for unlisted context.",
       "context": "public guided assessment",
-      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1960,
-        1332
+        1470,
+        1149
       ]
     },
     "quick": {
       "file": "quick.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "c4f24fee32d21145131ed0b716457982ae56f0027aff1ea391f9f0cc7b64cc9a",
+      "sha256": "fb15c25464e3f2b6e693e1d59b10e89b67c3a20909c3b6847e5b9f8d6ba69cea",
       "title": "Quick assessment — weekly reporting",
       "caption": "The fully populated fictional reporting example separates redesign from incremental AI and provides concrete next steps. No investment approval is implied.",
       "context": "public guided assessment",
-      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1960,
-        2484
+        1470,
+        1863
       ]
     },
     "guided_multi": {
       "file": "guided_multi.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "6bc74ad43a45753299e60493d80d44a9d35fb4427c671a13c8576695f88e6d35",
+      "sha256": "4c95837902c317a6e9f16fbf37ffa028905dd5825e7dd85411f02c2834568541",
       "title": "Select evidence and alternatives",
-      "caption": "The original fictional invoice example demonstrates multi-select controls. Selections are self-reported, not independently verified evidence.",
+      "caption": "Fictional invoice comparison with field-level guidance. Evidence selections remain self-reported.",
       "context": "public guided assessment",
-      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1844,
-        328
+        1470,
+        1491
       ]
     },
     "business": {
       "file": "business.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "bce554a45e1f74d70af090f708ed8880f541b9478c506077fe8ac8229a047432",
+      "sha256": "f8da8e3ab52077c64d596ef45f92e0b674f1841fd2a52e5dc851c3fd7dc2c835",
       "title": "Business assessment — invoices",
       "caption": "The negative modeled incremental AI result favors a separate redesign comparison. The original fictional financial inputs are unchanged.",
       "context": "public guided assessment",
-      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1960,
-        2532
+        1470,
+        1901
       ]
     },
     "member_overview": {
       "file": "member_overview.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "5b04f696803d4a22e5d30b964db033fe58f8eefd1f976b2828aebde8518edddc",
+      "sha256": "4a12549d201deebe59e653d0cd3f0c19e12eb6039e35c151b8c49991800df6a3",
       "title": "My workspace — start with your decision",
       "caption": "Actual member renderer with an isolated fictional identity. My assessments, plans and results opens the follow-through workspace.",
       "context": "member workspace (isolated test session)",
-      "source_commit": "1efc6fe78281f1f825de2dd570d31769e97156ce",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        2880,
-        1370
+        2160,
+        1088
       ]
     },
     "member_inputs": {
@@ -330,14 +335,15 @@
       "file": "accounts_payable.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "6d3b5c29a19e0e33f855562d840f628c613ee93ad6cf26451e2e6804f399f52f",
-      "title": "Accounts payable — next decision",
-      "caption": "Illustrative selections without financial assumptions. The result gives specific measurements and alternatives without inventing evidence.",
+      "sha256": "09f3a7e934c5220dc8290f77163d68329dbeeaa481dd98528ffd3b8cc729ef1d",
+      "title": "Supplier invoice — EUR assessment",
+      "caption": "Synthetic invoice comparison in EUR. Values are illustrative; no evidence or approval is inferred.",
       "context": "public guided assessment",
-      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1960,
-        2034
+        1470,
+        1899
       ]
     },
     "reference": {
@@ -372,84 +378,90 @@
       "file": "improvement_test.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "63aae037d15e26161ad679ef1c42277b122d0031cb49b178854247e3ef5cf263",
+      "sha256": "8416f3d4b358fead016a54073357dcac9900e70a1b95cf56556299043881f249",
       "title": "Comparative test design",
-      "caption": "The actual proposed non-AI comparison template remains Not run. Edit the sample, thresholds, safeguards and owner before an authorized test.",
+      "caption": "Prepare or refresh authorized comparative test drafts using workflow hypotheses and measure targets.",
       "context": "member improvement workspace (isolated synthetic fixture)",
-      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        2560,
-        2008
+        2160,
+        315
       ]
     },
     "improvement_review": {
       "file": "improvement_review.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "51d5599ac1f2b4ad4601f7fd8eebe3e4acb63dc37cf78b6a59d3a992140332cd",
+      "sha256": "f4f42835d66db4437b6203806bbb6a0c4f8b31021ee0a1f32299b2cb92c350bd",
       "title": "Record and review actual outcomes",
-      "caption": "Fictional 12-minute baseline, 8-minute target and 9-minute observation illustrate a reported improvement without meeting the target. No real client result is implied.",
+      "caption": "Review prepared outcome and guardrail measures. Unknowns remain blank; reported observations require comparable evidence.",
       "context": "member improvement workspace (isolated synthetic fixture)",
-      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        2560,
-        1928
+        2160,
+        1647
       ]
     },
     "improvement_docs": {
       "file": "improvement_docs.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "07755b51ada30d0ce4c1de676a79884154b9008d0996caa1b3c0eaa7108e1423",
+      "sha256": "4b3d3de6d4d5e3b65873dd63544167c5c052312f666abdec873ff3159c6c194b",
       "title": "Decision documents",
       "caption": "Actual download controls for the saved fictional improvement record. PDFs use reported information and never authorize release.",
       "context": "member improvement workspace (isolated synthetic fixture)",
-      "source_commit": "59e2656a4554381d1f94e76d7b605e8477999c3b",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        2560,
-        874
+        2160,
+        512
       ]
     },
     "report_assumptions": {
       "file": "report_assumptions.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "e17c98ef4234a41d9c732575e26e7a33559ad3651784b79f97059e4654e416e6",
+      "sha256": "cc08bd8af4eb9449a2dabcba6bff1b58171b4fd14bfb93b59b0da3de872fb9c0",
       "title": "Weekly reporting — financial assumptions",
-      "caption": "All fictional financial assumptions are populated. They are editable estimates, not measured or approved benefits.",
+      "caption": "Fictional SEK financial inputs and the assessment currency selector. Select ? for definitions, sources and examples.",
       "context": "public guided assessment",
-      "source_commit": "56a9f2c48b50f8618bc4b1834bab8169021503dc",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1844,
-        1290
+        1383,
+        1389
       ]
     },
     "registration_preview": {
       "file": "registration_preview.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "15f5371f210a92655e8925d2933db94c421cf08b5c6b2eda3c0eb80e0ee4b1a0",
+      "sha256": "680a720373073d0161517a9916298fa9909e3d5a5614dc76eb53b4f785f4f607",
       "title": "Your improvement plan preview",
-      "caption": "Actual public guided output for a fictional accounts-payable problem. The registration invitation follows the result and precedes optional file exports.",
+      "caption": "Synthetic personal EUR assessment; save the plan to continue working, with optional temporary draft transfer.",
       "context": "public guided assessment (isolated example)",
-      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1960,
-        1460
+        1470,
+        1095
       ]
     },
     "registration_form": {
       "file": "registration_form.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "382845ec9daceb1ea6fa33cbb5a4236a753398ca5f30cab2d914a2f4a9a99a2e",
+      "sha256": "b411254976b68e381ee10db2cf3a07788ee090501d6f758b93871cd5297215ef",
       "title": "Create your free workspace",
-      "caption": "Actual registration form with an optional, unchecked temporary draft-transfer choice. The original guided inputs are not permanently saved at registration.",
+      "caption": "The registration screen displays the assessment currency and optional transfer; permanent saving is separate.",
       "context": "Reader registration (isolated example)",
-      "source_commit": "1efc6fe78281f1f825de2dd570d31769e97156ce",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        1800,
-        1898
+        1350,
+        1512
       ]
     },
     "registration_resume": {
@@ -470,14 +482,45 @@
       "file": "first_action.webp",
       "width": 2480,
       "height": 3508,
-      "sha256": "57835dd5d69e37f032c398fdfdcb689c41dc6a26345eb84297a13991ff0fbbf1",
+      "sha256": "2c729a92e0d880e46856a7ef0e5f8141d55fbdad1a14af029d5551652bc79d89",
       "title": "Begin the first recommended action",
-      "caption": "Actual first-action onboarding for a fictional saved improvement plan. Confirm the owner and milestone, then record evidence; no task is automatically completed.",
+      "caption": "Next-step guidance reacts to saved evidence, targets, blockers and reviews; it does not clear a formal safeguard.",
       "context": "member improvement workspace (isolated synthetic fixture)",
-      "source_commit": "838870ac90874ce833ae7a0dc3c07d65e4a5ae57",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
       "capture_pixels": [
-        2880,
-        436
+        2160,
+        455
+      ]
+    },
+    "workflow_design": {
+      "file": "workflow_design.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "d5b5828e6ae3ae558b1cb48e30ed3056396cf39ad0ff807e6308a3eb57d929ca",
+      "title": "Improve workflow — candidate design",
+      "caption": "Editable candidate activities compare A, B and optional C, with an owner, evidence and controls.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
+      "capture_pixels": [
+        2160,
+        1506
+      ]
+    },
+    "observed_value": {
+      "file": "observed_value.webp",
+      "width": 2480,
+      "height": 3508,
+      "sha256": "0da8ee7194348d1ff277314820802a953abd661054ff34d34d1c16bdd95bccd8",
+      "title": "Estimated versus observed value",
+      "caption": "Compare modeled and self-reported observed value in the saved currency; capacity is not cash.",
+      "context": "member improvement workspace (isolated synthetic fixture)",
+      "source_commit": "42f93e7234f917d8f5a4f119ee3a7804a0f1fd3c",
+      "documentation_version": "3.6",
+      "capture_pixels": [
+        2160,
+        522
       ]
     }
   },

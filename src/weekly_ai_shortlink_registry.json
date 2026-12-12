@@ -159,6 +159,24 @@
         "EY",
         "AWS"
       ]
+    },
+    {
+      "iso_year": 2026,
+      "iso_week": 50,
+      "slug": "weekly-ai-2026-12-11",
+      "distribution_mode": "friday_wrap",
+      "story_keys": [
+        "gartner_ai_pilot_operating_model",
+        "google_workspace_team_minis",
+        "hpe_ai_value_cost_visibility"
+      ],
+      "edition_title": "AI Value Depends on How Work Is Designed",
+      "cover_subtitle": "Friday perspective · one minute",
+      "publisher_names": [
+        "Gartner",
+        "Google Workspace",
+        "HPE"
+      ]
     }
   ]
 }

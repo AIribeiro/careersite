@@ -13,7 +13,7 @@ PLACEMENTS = {
     "start": [(None, "overview")],
     "progressive": [("## Business assessment","guided_choices"),("## Business assessment","report_assumptions"),("## Business assessment","quick"),("## Read your recommendation","guided_multi"),("## Read your recommendation","business"),("## Enterprise assessment","accounts_payable")],
     "first-session": [("## When the full Workbench is needed","registration_preview"),("## When the full Workbench is needed","registration_form"),("## Who should contribute?", "member_overview")],
-    "followthrough": [("## Action plan and evidence","registration_resume"),("## Action plan and evidence","first_action"),("## Action plan and evidence","improvement_plan"),("## Record actual outcomes","improvement_test"),("## Documents and portfolio","improvement_review"),("## Formal review and advisory","improvement_docs")],
+    "followthrough": [("## Action plan and evidence","registration_resume"),("## Action plan and evidence","first_action"),("## Action plan and evidence","improvement_plan"),("## Compare and test","workflow_design"),("## Record actual outcomes","improvement_test"),("## Business value — compare estimated and observed outcomes","improvement_review"),("## Review agenda and continued improvement","observed_value"),("## Formal review and advisory","improvement_docs")],
     "frame": [("## Why it matters", "frame")],
     "diagnose": [("## When to move on", "diagnose")],
     "reconstruct": [("## Use the Work allocation tab", "reconstruct"), ("## When to move on", "allocation")],
@@ -48,7 +48,7 @@ def manifest():
     except (OSError, ValueError, TypeError):
         return {}
 
-@lru_cache(maxsize=34)
+@lru_cache(maxsize=36)
 def screenshot(key):
     item = manifest().get("images", {}).get(key)
     if not item or item.get("file") != key + ".webp":
@@ -79,7 +79,7 @@ def chapter_parts(chapter):
     if body[cursor:]:
         yield "text",body[cursor:]
 
-@lru_cache(maxsize=34)
+@lru_cache(maxsize=36)
 def screen_capture(key):
     """Extract the original interface rectangle from the verified A4 sheet.
 

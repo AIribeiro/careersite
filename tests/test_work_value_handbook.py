@@ -103,7 +103,7 @@ class HandbookTests(unittest.TestCase):
         from PIL import Image
         self.assertEqual(set(PLACEMENTS),{c['id'] for c in CHAPTERS})
         self.assertEqual(set(manifest()["images"]),{key for pairs in PLACEMENTS.values() for _, key in pairs})
-        self.assertEqual(len(manifest()["images"]),34)
+        self.assertEqual(len(manifest()["images"]),36)
         doc=handbook_html()
         for chapter in CHAPTERS:
             parts=list(chapter_parts(chapter))

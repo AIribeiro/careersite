@@ -1,0 +1,48 @@
+name: Studio documentation 3.6 review
+on:
+  push:
+    branches:
+      - review/studio-documentation-v36
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      CAREERSITE_STUDIO_FUNNEL_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt playwright
+      - run: python -m playwright install chromium
+      - name: Capture current application
+        env:
+          STUDIO_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python -m streamlit run review/studio_v36_app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > /tmp/studio.log 2>&1 &
+          for i in $(seq 1 50); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && break
+            sleep 1
+          done
+          python review/studio_v36_capture.py || { cat /tmp/studio.log; exit 1; }
+      - run: python review/print_field_help_handbook.py
+      - run: python -m unittest -v tests.test_work_value_handbook tests.test_studio_field_help tests.test_studio_currency tests.test_studio_improvement tests.test_studio_assistance tests.test_work_value_demo tests.test_work_value_member
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Studio-Handbook-v3.6
+          path: |
+            assets/studio_handbook/handbook-v3.6.pdf
+            assets/studio_handbook/pdf_manifest.json
+            handbook-review/*_compact.png
+      - name: Save verified documentation assets
+        run: |
+          git config user.name "Decision Studio release review"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/studio_handbook
+          git commit -m "Verified handbook 3.6 and updated browser captures [skip ci]"
+          git push origin HEAD:review/studio-documentation-v36

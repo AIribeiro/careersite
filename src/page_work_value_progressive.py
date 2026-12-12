@@ -1,6 +1,7 @@
 """Shared public and member guided entry, with optional detailed economics."""
 import json
 from copy import deepcopy
+from work_value_field_help import field_help
 from work_value_currency import CURRENCIES,GUIDED_MONEY,currency_of,currency_label,estimate_label
 import streamlit as st
 from work_value_choices import CATALOG, OTHER, initial_single, initial_multiple, resolve_single, resolve_multiple
@@ -70,7 +71,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
             with col:
                 st.button(label,key=KEY+"preset_"+str(example),on_click=reset_progress,args=(example,),width="stretch")
         with st.expander("Resume a portable guided draft"):
-            incoming=st.file_uploader("Guided draft JSON (replaces this temporary draft)",type=["json"],key=KEY+"import_guided")
+            incoming=st.file_uploader("Guided draft JSON (replaces this temporary draft)",type=["json"],key=KEY+"import_guided",help=field_help("import"))
             if incoming is not None and st.button("Import guided draft",key=KEY+"confirm_import"):
                 from work_value_followthrough import validate_guided
                 try:
@@ -83,6 +84,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
         if d["example"]:
             st.info("Fictional learning example. All numeric values are illustrative assumptions, not measured performance. Select Start my own assessment to create a personal draft.")
         def field(k,label,choices=None,help=None):
+            help=field_help(k)
             key=KEY+"field_"+k
             if choices:
                 if key not in st.session_state:
@@ -109,11 +111,11 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 if custom_key not in st.session_state:
                     st.session_state[custom_key]=custom
                 extra=st.text_area("Specify "+{"project":"your task or process","outcome":"your intended outcome","owner":"the accountable role","evidence":"other evidence or context","alternatives":"other alternatives"}[k],
-                                   key=custom_key,max_chars=150 if k=="project" else 2000,height=80)
+                                   key=custom_key,max_chars=150 if k=="project" else 2000,height=80,help=field_help("other"))
             d[k]=resolve_multiple(selected,extra) if multi else resolve_single(selected,extra)
         with st.container(border=True,key="wvl_progress_decision"):
             st.subheader("1. Describe the decision")
-            st.caption("Search the dropdowns by keyword. Choose Other — specify if your situation is not listed.")
+            st.caption("Search the dropdowns by keyword. Choose Other — specify if your situation is not listed. Select the ? beside each field for help and an example.")
             field("project","What task or process would you like to improve?")
             field("outcome","What should improve?")
             field("constraint","What is the main difficulty?",CONSTRAINTS)
@@ -126,11 +128,11 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
         st.caption("Suggested depth reflects your intended commitment, scope and consequences. A simple task with material risk still requires accountable review.")
         detailed=depth!=QUICK
         if not detailed:
-            detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare")
+            detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare",help=field_help("compare"))
         if detailed:
             with st.container(border=True,key="wvl_progress_comparison"):
                 st.subheader("2. Compare the alternatives")
-                st.caption("Choose relevant evidence and alternatives from the lists. Selections are self-reported, not verified evidence.")
+                st.caption("Choose relevant evidence and alternatives from the lists. Selections are self-reported, not verified evidence. Use the ? beside any field for guidance.")
                 field("owner","Who owns the process or decision?")
                 field("evidence","What evidence do you have? (optional)")
                 field("alternatives","What could change without AI, and what could AI add? (optional)")
@@ -138,14 +140,14 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 for k,label,maxval in [("volume","Cases per month",1e9),("original","Current minutes per case",1e6),("redesign","Redesigned without AI: minutes per case",1e6),("ai","Redesigned with AI: minutes per case",1e6)]:
                     key=KEY+"field_"+k
                     if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
-                    d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
+                    d[k]=st.number_input(label,min_value=0.,max_value=float(maxval),step=1.,key=key,value=None,help=field_help(k))
                 is_report=d["example"] and d["project"]==EXAMPLES["report"]["project"]
                 finance=st.container(key="wvl_progress_reporting_finance",border=True) if is_report else st.expander("Add financial assumptions",expanded=False)
                 with finance:
                     if is_report: st.markdown("**Financial assumptions — fictional example**")
                     locked=d["example"] or any(st.session_state.get(KEY+"field_"+k,d.get(k)) is not None for k in GUIDED_MONEY)
                     if KEY+"field_currency" not in st.session_state:st.session_state[KEY+"field_currency"]=d["currency"]
-                    d["currency"]=st.selectbox("Assessment currency",CURRENCIES,key=KEY+"field_currency",format_func=currency_label,disabled=locked)
+                    d["currency"]=st.selectbox("Assessment currency",CURRENCIES,key=KEY+"field_currency",format_func=currency_label,disabled=locked,help=field_help("currency"))
                     if d["example"]:
                         st.caption("Fictional example uses SEK. Start your own assessment to choose another currency.")
                     elif locked:
@@ -159,7 +161,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     for k,label,maxval in [("value","Value per released hour (SEK)",1e9),("capture","Estimated economic capture (%)",100),("red_run","Redesign recurring cost per month (SEK)",1e12),("run","Incremental AI recurring cost per month (SEK)",1e12),("red_inv","Redesign one-time investment (SEK)",1e12),("ai_inv","Incremental AI one-time investment (SEK)",1e12),("months","Steady-state months in first year",12)]:
                         key=KEY+"field_"+k
                         if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
-                        d[k]=st.number_input(label.replace("SEK",d["currency"]),min_value=0.,max_value=float(maxval),step=1.,key=key,value=None)
+                        d[k]=st.number_input(label.replace("SEK",d["currency"]),min_value=0.,max_value=float(maxval),step=1.,key=key,value=None,help=field_help(k))
         st.session_state[DRAFT]=deepcopy(d)
         r=preliminary(d,include_estimates=detailed)
         if not member and not d["example"] and d["project"].strip():mark("assessment_started")
@@ -222,7 +224,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 if st.session_state.get(JOIN_PREFIX+"resumed"):
                     st.success("Your assessment has been restored. Confirm the inputs above, then save your plan to begin the first action.")
                 st.write("Save your assessment, organize actions, record evidence and test results, and review actual outcomes in your private workspace.")
-                consent=st.checkbox("I understand my assessment and plan will be stored in my Reader account and I am authorized to save this information.",key=KEY+"plan_consent")
+                consent=st.checkbox("I understand my assessment and plan will be stored in my Reader account and I am authorized to save this information.",key=KEY+"plan_consent",help=field_help("consent"))
                 if st.button("Save assessment and create improvement plan",type="primary",width="stretch",disabled=not consent,key=KEY+"create_plan"):
                     on_plan(d,detailed)
         if d["project"].strip() and not d["example"]:

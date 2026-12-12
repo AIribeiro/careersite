@@ -41,4 +41,56 @@ class ImprovementTests(unittest.TestCase):
         cal=review_calendar(self.p)
         self.assertIn("BEGIN:VEVENT",cal)
         self.assertNotIn(self.s["project"],cal)
+    def test_interactive_design_test_and_value_journey(self):
+        from streamlit.testing.v1 import AppTest
+        fixture="""import streamlit as st
+from copy import deepcopy
+from work_value_progressive import EXAMPLES,to_enterprise
+from work_value_followthrough import new_plan,validate_plan
+from page_work_value_improvement import render_design,render_test_preparation,render_value,render_agenda
+d={**EXAMPLES["report"],"example":False}
+state=to_enterprise(d)
+item={"title":d["project"],"revision":1}
+if "plan" not in st.session_state:st.session_state.plan=new_plan(state,d)
+p=deepcopy(st.session_state.plan)
+def save():
+    st.session_state.plan=validate_plan(p)
+    st.rerun()
+section=st.radio("Working section",["Design","Test","Value","Agenda"],key="section")
+if section=="Design":render_design(p,state,item,"fixture_",save)
+elif section=="Test":render_test_preparation(p,state,item,"fixture_",save)
+elif section=="Value":render_value(p,item,"fixture_",save)
+else:render_agenda(p,"fixture_")
+"""
+        a=AppTest.from_string(fixture,default_timeout=30).run()
+        self.assertFalse(a.exception,str(a.exception))
+        a.button(key="fixture_design_seed").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(len(a.session_state.plan["design"]),4)
+        next(x for x in a.text_area if x.label.startswith("A ·")).set_value("Manual source collection")
+        next(x for x in a.text_area if x.label=="Observation source / evidence").set_value("Fictional walkthrough")
+        next(x for x in a.button if x.label=="Save workflow activity").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(a.session_state.plan["design"][0]["current"],"Manual source collection")
+        a.radio(key="section").set_value("Test").run()
+        self.assertFalse(a.exception,str(a.exception))
+        a.checkbox(key="fixture_include_ai").check().run()
+        a.button(key="fixture_test_seed").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        self.assertEqual(len(a.session_state.plan["tests"]),2)
+        self.assertTrue(all(x["result"]=="Not run" for x in a.session_state.plan["tests"]))
+        a.radio(key="section").set_value("Value").run()
+        self.assertFalse(a.exception,str(a.exception))
+        for label,value in [("Month / measurement window","Fictional month"),("Comparable eligible workload and exclusions","Comparable monthly reports"),("Accountable benefits owner","Owner")]:
+            next(x for x in a.text_input if x.label==label).set_value(value)
+        next(x for x in a.text_area if x.label.startswith("Evidence references")).set_value("Fictional time study and cost ledger")
+        for label,value in [("Comparable cases per month",4),("A · Current active minutes per case",180),("B · Redesign active minutes per case",120),("C · AI-assisted active minutes per case",90),("B · Captured monthly benefit (SEK)",100),("B · Additional monthly recurring cost (SEK)",0),("C · Additional captured monthly benefit versus B (SEK)",0),("C · Additional monthly recurring cost versus B (SEK)",200)]:
+            next(x for x in a.number_input if x.label==label).set_value(float(value))
+        next(x for x in a.checkbox if x.label.startswith("I have checked")).check()
+        next(x for x in a.button if x.label=="Save observed value").click().run()
+        self.assertFalse(a.exception,str(a.exception))
+        actual=value_comparison(a.session_state.plan["value_records"][0])
+        self.assertEqual(actual["redesign_hours"],4)
+        self.assertEqual(actual["incremental_ai_monthly"],-200)
+        self.assertEqual(a.session_state.plan["context"]["estimates"],self.p["context"]["estimates"])
 if __name__=="__main__":unittest.main()

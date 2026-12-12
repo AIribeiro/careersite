@@ -1,0 +1,153 @@
+name: Private encrypted portfolio analytics backup
+on:
+  push:
+    branches: [analytics/native-backup-runner-20261212]
+    paths: ['.github/workflows/portfolio-analytics-encrypted-backup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-analytics-encrypted-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      restore:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-disposable-restore-only
+          POSTGRES_DB: restorecheck
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d restorecheck"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    env:
+      SOURCE_DSN: ${{ secrets.PORTFOLIO_ANALYTICS_BACKUP_DSN }}
+      AGE_IDENTITY: ${{ secrets.PORTFOLIO_BACKUP_AGE_IDENTITY }}
+    steps:
+      - name: Require authorized credentials
+        shell: bash
+        run: |
+          set -eu
+          if [ -z "$SOURCE_DSN" ] || [ -z "$AGE_IDENTITY" ]; then
+            echo "::error::Required repository secrets PORTFOLIO_ANALYTICS_BACKUP_DSN and PORTFOLIO_BACKUP_AGE_IDENTITY are not both configured."
+            exit 1
+          fi
+          echo "Required secret inputs are present. Values will not be printed."
+      - name: Install native backup dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age
+          python -m pip install 'psycopg[binary]==3.2.9'
+      - name: Export, encrypt, independently restore and verify
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          mkdir -p "$RUNNER_TEMP/portfolio-archive"
+          export ARCHIVE_DIR="$RUNNER_TEMP/portfolio-archive"
+          export KEY_FILE="$RUNNER_TEMP/portfolio-age-identity"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s\n' "$AGE_IDENTITY" > "$KEY_FILE"
+          unset AGE_IDENTITY
+          export RECIPIENT="$(age-keygen -y "$KEY_FILE")"
+          python - <<'PY'
+          import datetime as dt
+          import gzip, hashlib, json, os, pathlib, subprocess, sys
+          import psycopg
+          from psycopg import sql
+
+          def run():
+              out = pathlib.Path(os.environ["ARCHIVE_DIR"])
+              archive = out / "analytics-expired.copy.gz.age"
+              types = {"bigint","integer","boolean","numeric","text","timestamp with time zone","uuid"}
+              with psycopg.connect(os.environ["SOURCE_DSN"], sslmode="verify-full", sslrootcert="system") as src, psycopg.connect("host=127.0.0.1 port=5432 dbname=restorecheck user=postgres password=local-disposable-restore-only") as dst:
+                  with src.cursor() as s, dst.cursor() as t:
+                      s.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+                      for c in (s,t):
+                          c.execute("SET TIME ZONE 'UTC'")
+                          c.execute("SET DateStyle TO 'ISO, YMD'")
+                          c.execute("SET client_encoding TO 'UTF8'")
+                      s.execute("SELECT inet_server_addr()::text, current_setting('server_version_num')::integer, now(), now()-interval '30 days'")
+                      addr, ver, snapshot, cutoff = s.fetchone()
+                      if addr in (None,"127.0.0.1","::1") or not 170000<=ver<180000:
+                          raise RuntimeError("unexpected source")
+                      t.execute("SELECT current_setting('server_version_num')::integer, current_database()")
+                      version, db = t.fetchone()
+                      if not 170000<=version<180000 or db!="restorecheck":
+                          raise RuntimeError("unexpected restore target")
+                      s.execute("SELECT attname,format_type(atttypid,atttypmod) FROM pg_attribute WHERE attrelid='public.careersite_analytics_events'::regclass AND attnum>0 AND NOT attisdropped ORDER BY attnum")
+                      cols=s.fetchall()
+                      if not cols or any(typ not in types for _,typ in cols) or not {"id","occurred_at"}.issubset({name for name,_ in cols}):
+                          raise RuntimeError("unexpected schema")
+                      names=sql.SQL(", ").join(sql.Identifier(name) for name,_ in cols)
+                      pred=sql.SQL("occurred_at < {}").format(sql.Literal(cutoff))
+                      s.execute(sql.SQL("SELECT count(*),count(DISTINCT id),min(id),max(id),min(occurred_at),max(occurred_at) FROM public.careersite_analytics_events WHERE {}").format(pred))
+                      stats=s.fetchone()
+                      if stats[0]!=stats[1]:
+                          raise RuntimeError("nonunique IDs")
+                      s.execute(sql.SQL("SELECT event_name,count(*) FROM public.careersite_analytics_events WHERE {} GROUP BY 1 ORDER BY 1").format(pred))
+                      event_counts=s.fetchall()
+                      source_hash=hashlib.sha256()
+                      with archive.open("xb") as encrypted:
+                          proc=subprocess.Popen(["age","--encrypt","--recipient",os.environ["RECIPIENT"]],stdin=subprocess.PIPE,stdout=encrypted)
+                          try:
+                              with gzip.GzipFile(fileobj=proc.stdin,mode="wb",mtime=0) as compressed,s.copy(sql.SQL("COPY (SELECT {} FROM public.careersite_analytics_events WHERE {} ORDER BY id) TO STDOUT WITH (FORMAT text)").format(names,pred)) as cp:
+                                  for block in cp:
+                                      source_hash.update(block)
+                                      compressed.write(block)
+                              proc.stdin.close()
+                              if proc.wait()!=0:
+                                  raise RuntimeError("encryption failure")
+                          finally:
+                              if proc.poll() is None:
+                                  proc.kill();proc.wait()
+                      definitions=sql.SQL(", ").join(sql.SQL("{} {}").format(sql.Identifier(name),sql.SQL(typ)) for name,typ in cols)
+                      t.execute(sql.SQL("CREATE TEMP TABLE restore_rows ({}, PRIMARY KEY(id)) ON COMMIT DROP").format(definitions))
+                      proc=subprocess.Popen(["age","--decrypt","--identity",os.environ["KEY_FILE"],str(archive)],stdout=subprocess.PIPE)
+                      try:
+                          with gzip.GzipFile(fileobj=proc.stdout,mode="rb") as plain,t.copy(sql.SQL("COPY pg_temp.restore_rows ({}) FROM STDIN WITH (FORMAT text)").format(names)) as cp:
+                              while block:=plain.read(1024*1024):
+                                  cp.write(block)
+                          proc.stdout.close()
+                          if proc.wait()!=0:
+                              raise RuntimeError("decryption failure")
+                      finally:
+                          if proc.poll() is None:
+                              proc.kill();proc.wait()
+                      t.execute("SELECT count(*),count(DISTINCT id),min(id),max(id),min(occurred_at),max(occurred_at) FROM pg_temp.restore_rows")
+                      if t.fetchone()!=stats:
+                          raise RuntimeError("restore count/ID/time mismatch")
+                      t.execute("SELECT event_name,count(*) FROM pg_temp.restore_rows GROUP BY 1 ORDER BY 1")
+                      if t.fetchall()!=event_counts:
+                          raise RuntimeError("restore event count mismatch")
+                      restore_hash=hashlib.sha256()
+                      with t.copy(sql.SQL("COPY (SELECT {} FROM pg_temp.restore_rows ORDER BY id) TO STDOUT WITH (FORMAT text)").format(names)) as cp:
+                          for block in cp:
+                              restore_hash.update(block)
+                      if restore_hash.digest()!=source_hash.digest():
+                          raise RuntimeError("restore content mismatch")
+                      encrypted_hash=hashlib.file_digest(archive.open("rb"),"sha256").hexdigest()
+                      manifest={"status":"verified_typed_restore","policy":"30-days-all","snapshot_utc":snapshot.isoformat(),"cutoff_utc":cutoff.isoformat(),"rows":stats[0],"distinct_ids":stats[1],"schema":[{"column":n,"type":v} for n,v in cols],"event_type_counts":dict(event_counts),"source_sha256":source_hash.hexdigest(),"restored_sha256":restore_hash.hexdigest(),"encrypted_sha256":encrypted_hash,"encrypted_bytes":archive.stat().st_size,"restore_target":"disposable PostgreSQL 17","cleanup_authorized":False,"note":"Requires durable private recovery copy, full reporting parity, fresh source verification and separate cleanup gate."}
+                      (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+                      print(f"Verified independent typed restoration of {stats[0]} expired analytics events. Production was read-only.")
+          try:
+              run()
+          except Exception as e:
+              print("Backup failed; no purge is authorized. Error class: "+type(e).__name__,file=sys.stderr)
+              sys.exit(1)
+          PY
+      - name: Store only encrypted archive and verification manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-analytics-encrypted-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/portfolio-archive/analytics-expired.copy.gz.age
+            ${{ runner.temp }}/portfolio-archive/manifest.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Closeout
+        run: echo "Verified encrypted artifact is temporary GitHub storage. Preserve an independent durable private copy before any production cleanup."

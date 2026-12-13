@@ -23,10 +23,10 @@ class ExecutiveBriefingReaderTests(unittest.TestCase):
 
     def test_landing_uses_original_artwork_and_direct_cta(self):
         page = source("src/thinking_landing.py")
-        self.assertIn("PROMO_CSS", page)
-        self.assertIn("{briefing_visual()}", page)
+        self.assertIn('id="thinking-briefings"', page)
         self.assertIn('data-analytics-section="thinking-executive-briefings"', page)
-        self.assertIn('data-hq-event="thinking_briefings_contact"', page)
+        self.assertIn('href="?page=thinking#thinking-briefings"', page)
+        self.assertIn('data-hq-event="thinking_format_briefings"', page)
 
     def test_promo_banner_is_self_contained_and_compact_sixteen_nine(self):
         visuals = source("src/briefings_visual.py")
@@ -40,7 +40,7 @@ class ExecutiveBriefingReaderTests(unittest.TestCase):
         self.assertIn("aspect-ratio:16/9", visuals)
         self.assertIn('BRIEFINGS_CSS + nav("thinking")', briefings)
         self.assertIn("BRIEFINGS_CSS", briefings)
-        self.assertIn("PROMO_CSS", source("src/thinking_landing.py"))
+        self.assertIn("thinking-executive-briefings", source("src/thinking_landing.py"))
         self.assertNotIn('src="/executive-ai-briefings.svg"', visuals)
         self.assertNotIn("<img", visuals)
 
@@ -59,7 +59,7 @@ class ExecutiveBriefingReaderTests(unittest.TestCase):
         self.assertIn('class="briefing-reader-detail"', page)
         self.assertIn("article.content_html", page)
         self.assertIn("{tags}{source}", page)
-        self.assertIn('data-hq-event="briefing_reader_contact"', page)
+        self.assertIn('data-hq-event="briefings_contact_open"', page)
         self.assertIn('if article.kind == "Executive Briefing":', cms)
         self.assertIn("executive_briefing_article(", cms)
 

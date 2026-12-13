@@ -24,8 +24,8 @@ class ExecutiveAiBriefingTests(unittest.TestCase):
         self.assertIn("published_briefings", page)
         self.assertIn('BRIEFING_KIND = "Executive Briefing"', page)
         self.assertIn("not a ladder", page)
-        self.assertIn('href="?page=briefings"', content("src/thinking_landing.py"))
-        self.assertIn("home_briefings_strip()", content("src/page_home.py"))
+        self.assertIn('href="?page=thinking#thinking-briefings"', content("src/thinking_landing.py"))
+        self.assertIn("home_featured_article", content("src/page_home.py"))
 
     def test_content_studio_and_article_return_path(self):
         self.assertIn('"Executive Briefing"', content("src/page_admin.py"))
@@ -52,7 +52,7 @@ class ExecutiveAiBriefingTests(unittest.TestCase):
         self.assertIn('"briefings": "Executive AI Briefings', content("src/site_meta.py"))
         page = content("src/page_executive_briefings.py")
         self.assertIn('data-analytics-section="briefings-capability-map"', page)
-        self.assertIn('briefings_featured_open', page)
+        self.assertIn('briefings_article_open', page)
         self.assertIn('class="briefings-library-grid"', page)
         self.assertIn('def executive_briefing_page()', page)
 

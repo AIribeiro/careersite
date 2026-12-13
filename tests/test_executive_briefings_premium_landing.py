@@ -39,18 +39,24 @@ def render(articles):
 
 
 class PremiumBriefingsLandingTest(unittest.TestCase):
-    def test_latest_is_featured_and_every_publication_has_one_url(self):
+    def test_latest_is_first_and_every_publication_has_one_url(self):
         older = article("ai-governance-explained-to-executives", "2026-10-30", "Governance")
         newest = article("eu-ai-act-what-executives-must-decide", "2026-11-02", "EU AI Act")
         other = article("seven-questions-for-better-ai-decisions", "2026-10-31", "Questions")
-        page = render((older, other, newest))
+        with patch("streamlit.query_params", {"briefings_page":"1"}):
+            page = render((older, other, newest))
 
-        self.assertEqual(page.count('class="briefings-library-card"'), 3)
-        self.assertEqual(page.count('data-hq-event="briefings_featured_open"'), 1)
+        self.assertEqual(page.count('class="briefings-library-card"'), 2)
         self.assertEqual(page.count('data-hq-event="briefings_article_open"'), 2)
-        self.assertEqual(page.count('href="?page=briefing&amp;article='), 3)
-        feature = page.split('<div class="be-feature">', 1)[1].split("</div></a></div>", 1)[0]
-        self.assertIn("EU AI Act", feature)
+        self.assertEqual(page.count('href="?page=briefing&amp;article='), 2)
+        self.assertLess(page.index("EU AI Act"), page.index("Questions"))
+        self.assertIn("Page 1 of 2", page)
+        with patch("streamlit.query_params", {"briefings_page":"2"}):
+            second = render((older, other, newest))
+        self.assertEqual(second.count('class="briefings-library-card"'), 1)
+        self.assertIn("Governance", second)
+        self.assertNotIn(">EU AI Act</h3>", second)
+        self.assertIn("Page 2 of 2", second)
         self.assertNotIn("<svg", page)
         self.assertNotIn("<img", page)
         self.assertIn('id="briefings-library"', page)

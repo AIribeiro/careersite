@@ -100,15 +100,15 @@ class ReaderLibraryMembershipTests(unittest.TestCase):
         self.assertIn("reader-member-stats", native)
         self.assertIn("reader-member-number", shell)
         self.assertIn('reader-tab-hint', native)
-        self.assertIn('Swipe to see all six sections', native)
+        self.assertIn('Swipe to see all seven sections', native)
         self.assertIn('aria-selected="true"', shell)
         self.assertIn('min-height:49px', shell)
         self.assertIn('overflow-x:auto', shell)
         self.assertIn('grid-template-columns:repeat(3,minmax(0,1fr))', shell)
-        self.assertIn('st.tabs([', native)
+        self.assertIn('st.tabs(collections)', native)
         for tab in (
             '"All briefings"', '"Articles"', '"Weekly AI"',
-            '"Saved"', '"My PDFs"', '"My profile"',
+            '"Methods"', '"Saved"', '"My PDFs"', '"My profile"',
         ):
             self.assertIn(tab, native)
         for section in (
@@ -153,7 +153,7 @@ class ReaderLibraryMembershipTests(unittest.TestCase):
         self.assertFalse(app.exception, [str(x.message) for x in app.exception])
         self.assertEqual(
             [str(tab.label) for tab in app.tabs],
-            ["All briefings", "Articles", "Weekly AI", "Saved", "My PDFs", "My profile"],
+            ["All briefings", "Articles", "Weekly AI", "Methods", "Saved", "My PDFs", "My profile"],
         )
         search_labels = {str(item.label) for item in app.text_input}
         for expected in (

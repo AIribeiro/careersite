@@ -61,7 +61,7 @@ class AdvisoryAdminVisibilityTests(unittest.TestCase):
         self.assertNotIn('data-analytics-section="advisory-rollout"', html)
         self.assertNotIn('data-analytics-section="advisory-scorecard"', html)
         self.assertNotIn('data-analytics-section="advisory-leadership-workshop"', html)
-        self.assertIn("01 / Available now", html)
+        self.assertIn("02 / Available now", html)
         self.assertNotIn("Temporarily unavailable</span>", html)
 
     def test_admin_still_gets_all_cards_and_clickable_ctas(self):
@@ -81,7 +81,7 @@ class AdvisoryAdminVisibilityTests(unittest.TestCase):
             'href="?page=advisory-market-signals"',
         ):
             self.assertIn(target, html)
-        self.assertIn("06 / Available now", html)
+        self.assertIn("07 / Available now", html)
 
     def test_verified_admin_rpc_and_owner_controlled_role_writer(self):
         role_source = (ROOT / "src/advisory_service_visibility.py").read_text(encoding="utf-8")

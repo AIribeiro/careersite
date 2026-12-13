@@ -104,9 +104,11 @@ class ReaderManagementTests(unittest.TestCase):
         self.assertIn('"readers": "Reader Management"', src)
         self.assertIn('if workspace == "readers":', src)
         self.assertIn("render_owner_reader_management(owner)", src)
-        self.assertIn('value in ("private", "cms", "linkedin", "readers", "advisory")', src)
-        self.assertIn('return value if authenticated and value in', src)
-        self.assertIn('else "public"', src)
+        from page_analytics_v2 import _resolve_workspace
+        for destination in ("private", "cms", "linkedin", "readers", "advisory", "studio-feedback"):
+            self.assertEqual(_resolve_workspace(destination, False), "public")
+            self.assertEqual(_resolve_workspace(destination, True), destination)
+        self.assertEqual(_resolve_workspace("unknown", True), "public")
         backoffice = self.source("src/page_owner_reader_management.py")
         self.assertIn('_verify_owner(session)', backoffice)
         self.assertIn('Consent timestamp', backoffice)

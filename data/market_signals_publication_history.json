@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "updated_on": "2026-12-13",
+  "documentation": "Public-safe release history grounded in approved customer publication and archive records. Only add an edition after owner approval, member readback and both PDFs where applicable. Do not populate from private upstream source checks or drafts.",
+  "pending_notice": "December 2026 research is under source verification. No December edition is published yet.",
+  "revisions": [
+    {
+      "date": "2026-11-17",
+      "edition_slug": "sweden-ai-data-market-review-2026-11-v2",
+      "status": "withdrawn",
+      "note": "Early Executive Edition 2.0, retained in the verified member archive; superseded by v2.0.2."
+    },
+    {
+      "date": "2026-11-17",
+      "edition_slug": "sweden-ai-data-market-review-2026-11-v2-0-1",
+      "status": "withdrawn",
+      "note": "Executive Edition 2.0.1, retained for audit; superseded by v2.0.2."
+    }
+  ],
+  "editions": [
+    {
+      "key": "2026-11-21",
+      "edition_slug": "sweden-ai-data-market-review-2026-11-unionen-2-1",
+      "published_on": "2026-11-21",
+      "issue_label": "November 2026 · Workforce research update",
+      "title": "AI adoption is changing professional work. Hiring is responding unevenly.",
+      "subtitle": "Unionen workplace evidence adds the missing workforce perspective to Sweden's AI and Data market.",
+      "status": "published",
+      "label": "Unionen workforce update",
+      "executive_version": "2.1.0",
+      "jobseeker_version": "1.2",
+      "observations": 53,
+      "evidence_series": 7,
+      "publishers": 6,
+      "lens_count": 5,
+      "description": "The signed-off November update adds Unionen's autumn professional-workforce research to SCB, KI, JobTech, Brainville and related evidence. It does not claim that workplace AI use directly caused net recruitment or redundancies.",
+      "limitations": "Unionen findings are about responding workplace clubs and selected subgroups, not all employees or vacancies. SCB enterprises, JobTech titles, company confidence and Brainville marketplace listings measure different populations.",
+      "perspectives": {
+        "executive": {
+          "audience": "Employers and business leaders",
+          "title": "Decide what AI changes in the business—not just which tools to buy.",
+          "lead": "Five business decision analyses connect AI investment, professional work, internal capability, sourcing and management accountability with the new Unionen evidence.",
+          "value": "Plan investment, hiring, employee involvement, internal development and external support through measured needs and accountable decisions.",
+          "focus": [
+            [
+              "Investment",
+              "Distinguish technology access from measurable workflow return."
+            ],
+            [
+              "Professional workforce",
+              "Interpret Unionen's reports of changing staffing needs without turning survey responses into hiring counts."
+            ],
+            [
+              "Operating capability",
+              "Define ownership, safeguards, workforce consultation and data responsibilities."
+            ],
+            [
+              "Sourcing",
+              "Compare retained accountability, internal development and specialist external help."
+            ],
+            [
+              "Executive action",
+              "Use conditional scenarios, reversal triggers and an accountable management agenda."
+            ]
+          ],
+          "deliverable": "Five decision analyses, three conditional scenarios, leadership agenda, 53-observation source register and complete Executive PDF.",
+          "preview_files": [
+            {
+              "path": "static/market-signals/previews/unionen-2026-11/executive-unionen-workforce.png",
+              "heading": "More business activity, slower professional hiring",
+              "page": 6
+            },
+            {
+              "path": "static/market-signals/previews/unionen-2026-11/executive-ai-investment.png",
+              "heading": "AI adoption is not a business case for the next investment",
+              "page": 3
+            }
+          ]
+        },
+        "jobseeker": {
+          "audience": "People looking for work in Sweden",
+          "title": "Understand changing work—and where your experience may fit.",
+          "lead": "Five career-market analyses examine professional roles, AI-related responsibilities and recruitment evidence without mistaking business adoption for an advertised vacancy.",
+          "value": "Read actual employer requirements, compare career pathways, demonstrate relevant capabilities and review your search over four weeks.",
+          "focus": [
+            [
+              "Recruitment routes",
+              "Compare advertised vacancies and other hiring channels without inventing hidden AI positions."
+            ],
+            [
+              "Role discovery",
+              "Look beyond 'AI' in job titles, from entry-level analysis to leadership."
+            ],
+            [
+              "Proof of skills",
+              "Describe concrete work, projects and learning rather than tool names alone."
+            ],
+            [
+              "Location and requirements",
+              "Check Swedish-language, eligibility and presence requirements in real job descriptions."
+            ],
+            [
+              "Career decision",
+              "Compare job types and use a four-week evidence-led review."
+            ]
+          ],
+          "deliverable": "Five candidate-specific analyses, professional pathways, four-week plan, complete source register and Jobseeker PDF.",
+          "preview_files": [
+            {
+              "path": "static/market-signals/previews/unionen-2026-11/jobseeker-unionen-workforce.png",
+              "heading": "More business activity, slower professional hiring",
+              "page": 5
+            },
+            {
+              "path": "static/market-signals/previews/unionen-2026-11/jobseeker-four-week-plan.png",
+              "heading": "Turn the research into a simple four-week plan",
+              "page": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "2026-11-17",
+      "edition_slug": "sweden-ai-data-market-review-2026-11-v2-0-2",
+      "published_on": "2026-11-17",
+      "issue_label": "November 2026 · Original executive and career review",
+      "title": "AI use is widespread. Specialist hiring and capability need separate evidence.",
+      "subtitle": "The first complete November research review combines enterprise adoption, staffing, consulting and selected leadership advertisements.",
+      "status": "published",
+      "label": "Original complete research",
+      "executive_version": "2.0.2",
+      "jobseeker_version": "1.1",
+      "observations": 43,
+      "evidence_series": 6,
+      "publishers": 5,
+      "lens_count": 5,
+      "description": "The original November research assesses AI adoption, internal analytics capability, leadership demand, consulting activity and the Swedish business climate.",
+      "limitations": "JobTech records represent a narrow, retrospectively classified basket of senior advertisements, not complete AI vacancies or hired workers. SCB adoption does not prove business value; Brainville covers multiple consulting disciplines.",
+      "perspectives": {
+        "executive": {
+          "audience": "Employers and business leaders",
+          "title": "Treat AI adoption, market hiring and business outcomes as separate decisions.",
+          "lead": "The original Executive Edition compares six evidence series to frame investment, leadership ownership, analytics capability and sourcing choices.",
+          "value": "Determine where management needs evidence before funding new AI roles, technology or external capability.",
+          "focus": [
+            [
+              "Investment",
+              "Evaluate outcome ownership before additional spending."
+            ],
+            [
+              "Workforce",
+              "Keep confidence indicators, recruitment survey and selected job titles separate."
+            ],
+            [
+              "Operating capability",
+              "Clarify data and process decision rights before wider use."
+            ],
+            [
+              "Sourcing",
+              "Assess permanent roles, internal development and defined external mandates."
+            ],
+            [
+              "Executive agenda",
+              "Use five analyses, conditional scenarios and first management actions."
+            ]
+          ],
+          "deliverable": "Five executive perspectives, conditional scenarios, a practical management agenda, source register and the complete original Executive PDF.",
+          "preview_files": [
+            {
+              "path": "static/market-signals/previews/executive-ai-investment.png",
+              "heading": "AI adoption is not a business case for the next investment",
+              "page": 5
+            },
+            {
+              "path": "static/market-signals/previews/executive-capability.png",
+              "heading": "The capability gap is a management question",
+              "page": 8
+            }
+          ]
+        },
+        "jobseeker": {
+          "audience": "People looking for work in Sweden",
+          "title": "Use real employer needs—not broad AI statistics—to plan your next move.",
+          "lead": "The original Jobseeker Edition draws on the same November evidence but asks different questions about relevant roles, pathways, demonstrated skills and search channels.",
+          "value": "Compare realistic openings and requirements, create evidence-backed career examples and use the four-week action plan.",
+          "focus": [
+            [
+              "Recruitment channels",
+              "Use job ads, relevant contacts and employer outreach selectively."
+            ],
+            [
+              "Adjacent roles",
+              "Consider analytics, operations, product and data responsibilities."
+            ],
+            [
+              "Capability proof",
+              "Present real results or learning from work and projects."
+            ],
+            [
+              "Practical constraints",
+              "Read location, language and experience requirements carefully."
+            ],
+            [
+              "Four-week review",
+              "Learn from meaningful responses, not application volume."
+            ]
+          ],
+          "deliverable": "Five original career-market readings, four-week search plan, source register and complete Jobseeker PDF.",
+          "preview_files": [
+            {
+              "path": "static/market-signals/previews/jobseeker-adoption-capabilities.png",
+              "heading": "Business AI adoption and hiring are different measures",
+              "page": 4
+            },
+            {
+              "path": "static/market-signals/previews/jobseeker-four-week-plan.png",
+              "heading": "Turn the research into a simple four-week plan",
+              "page": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "2026-11-16",
+      "edition_slug": "ai-data-market-review-2026-11-edition-01",
+      "published_on": "2026-11-16",
+      "issue_label": "November 2026 · Initial research release",
+      "title": "An early view of AI and Data leadership demand in Sweden.",
+      "subtitle": "The original bounded source catalogue, before the expanded November executive and jobseeker reports.",
+      "status": "published",
+      "label": "Initial edition · Historic record",
+      "executive_version": "1.0",
+      "jobseeker_version": null,
+      "observations": 30,
+      "evidence_series": 3,
+      "publishers": 3,
+      "lens_count": 4,
+      "description": "The initial published Market Review comprised 30 curated observations and four decision interpretations. Later November editions superseded its analysis while preserving its historical evidence.",
+      "limitations": "This initial release preceded the fully independent two-audience publication format. It must not be presented as a current research report or as a complete candidate edition.",
+      "perspectives": {
+        "executive": {
+          "audience": "Business leaders · Original archive",
+          "title": "Explore the first published, bounded market evidence catalogue.",
+          "lead": "An original four-perspective publication retained for research provenance, not a current decision recommendation.",
+          "value": "Trace how the initial research catalogue developed before November's expanded two-edition approach.",
+          "focus": [
+            [
+              "Initial evidence",
+              "Read the bounded original observations, not a claim about all Swedish AI jobs."
+            ],
+            [
+              "Original interpretation",
+              "Review the four historical decision notes alongside their dates."
+            ],
+            [
+              "Source history",
+              "Understand the difference between this original issue and later November releases."
+            ]
+          ],
+          "deliverable": "Original archival analysis and source record through the verified member observatory. A complete modern Jobseeker PDF was not part of this release.",
+          "preview_files": []
+        }
+      }
+    }
+  ]
+}

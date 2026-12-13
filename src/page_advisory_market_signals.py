@@ -769,13 +769,30 @@ def render_market_signals_member_video() -> None:
     )
 
 
-def advisory_market_signals() -> str:
-    """Public two-audience Market Review landing; no privileged API reads."""
+def advisory_market_signals(edition: str = "", perspective: str = "executive") -> str:
+    """Evergreen research library or a stable dated edition landing.
+
+    Individual public edition pages use only owner-approved immutable release
+    metadata. Their PDFs remain behind the existing verified member account.
+    The original November overview has an archive route for permanent provenance.
+    """
+    from market_signals_publications import (
+        LIBRARY_CSS, edition_landing_html, service_library_html,
+    )
+    if not edition:
+        content = service_library_html()
+    elif edition == "2026-11-21" and perspective == "overview":
+        # Preserve the entire published original landing, video, dated figures
+        # and media instead of silently rewriting or discarding November.
+        content = MARKET_SIGNALS_LANDING_HTML
+    else:
+        content = edition_landing_html(edition, perspective)
     return (
         SERVICES_CSS
         + MARKET_SIGNALS_LANDING_CSS
+        + LIBRARY_CSS
         + nav("advisory")
-        + MARKET_SIGNALS_LANDING_HTML.replace(
+        + content.replace(
             "</main>",
             portfolio_next_navigation("advisory-market-signals") + "</main>",
         )
@@ -1169,6 +1186,25 @@ def render_private_market_signals(session: dict, user: dict) -> None:
                 st.session_state.get("market_signals_seen_current_slug")!=new_slug):
             st.session_state["market_signals_monthly_vintage"]=newest
             st.session_state["market_signals_seen_current_slug"]=new_slug
+        # A dated public landing may send a reader to one *specific published*
+        # edition. Match only a frozen archive slug supplied by the existing
+        # verified member endpoint; never fetch unpublished editions by URL.
+        requested_edition = str(st.query_params.get("edition") or "").strip()
+        if (requested_edition
+                and requested_edition != st.session_state.get("market_signals_last_linked_edition")):
+            requested_archive = next((
+                item for item in monthly_archives
+                if item.get("archive_kind") == "published_edition"
+                and str(item.get("edition_slug") or "") == requested_edition
+            ), None)
+            if requested_archive is not None:
+                st.session_state["market_signals_monthly_vintage"] = requested_archive
+                st.session_state["market_signals_last_linked_edition"] = requested_edition
+            else:
+                st.warning(
+                    "The requested edition is not in the verified published "
+                    "archive. Choose another dated research issue below."
+                )
         selected_month=st.selectbox(
             "Market observatory · Monthly editions",
             monthly_archives,

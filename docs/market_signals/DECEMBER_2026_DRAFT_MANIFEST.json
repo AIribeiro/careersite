@@ -106,7 +106,11 @@
     "Jobseeker Edition: five career-market interpretations, pathways, criteria and four-week plan; independent complete PDF",
     "one dated source register and source IDs identical across both editions, with no numerical drift or private COS data",
     "both perspectives independently selectable on market landing and member account, free after registration",
-    "both editions verified before replacing November, including tablet and mobile previews"
+    "both editions verified before replacing November, including tablet and mobile previews",
+    "Publish the permanent service landing with the latest approved dated release and archive; preserve November releases and superseded version notes",
+    "Create distinct edition landing pages for both December Executive and Jobseeker releases, each with a stable URL, claim-consistent summary, real PDF preview and source limitations",
+    "Verify each December landing's canonical metadata, return navigation, free registration, exact edition deep link, two complete PDF downloads and responsive presentation",
+    "Update data/market_signals_publication_history.json only after owner-approved published December edition and both reader PDF readbacks"
   ],
   "current_release_blockers": [
     "future_16_dec_outlook",
@@ -116,7 +120,8 @@
     "no_approved_customer_edition_manifest",
     "no_final_pdf_or_member_QA",
     "december_jobseeker_reader_and_complete_pdf_not_generated",
-    "shared_edition_manifest_not_yet_owner_approved_for_both_perspectives"
+    "shared_edition_manifest_not_yet_owner_approved_for_both_perspectives",
+    "december_edition_landing_and_real_pdf_previews_not_yet_published"
   ],
   "revision_policy": "Never alter or withdraw previously published edition during draft; successor version only through owner workflow.",
   "social_distribution": {
@@ -183,5 +188,12 @@
     "previous_edition_policy": "November 2026 Executive 2.1 and Jobseeker 1.2 remain published and immutable until normal owner-controlled release.",
     "release_policy": "Neither December edition may go public until BOTH final reader views and BOTH complete PDFs pass independent source, accessibility, responsive and access QA."
   },
-  "previous_edition_unchanged": true
+  "previous_edition_unchanged": true,
+  "publication_library": {
+    "service_route": "?page=advisory-market-signals",
+    "catalogue": "data/market_signals_publication_history.json",
+    "reader_landing_query": "?page=advisory-market-signals&edition=YYYY-MM-DD&perspective=executive|jobseeker",
+    "publication_standard": "docs/market_signals/PUBLICATION_LIBRARY_AND_EDITION_PAGES.md",
+    "status": "site architecture prepared; December issue not published; register only after owner approval"
+  }
 }

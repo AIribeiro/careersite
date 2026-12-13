@@ -120,7 +120,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
         with st.container(border=True):
             st.subheader("Put this chapter into practice")
             st.write("Try the guided assessment with a process of your own. If you want to save your work and track an improvement plan, create or open your free Reader workspace.")
-            st.link_button("Assess my own process","?page=work-value-demo&view=assess",type="primary")
+            st.html('<a class="wvl-handbook-nav" href="?page=work-value-demo&amp;view=assess" target="_self">Assess my own process →</a>')
             st.button("Create my free workspace",key=key_prefix+"_join",on_click=begin_join)
     from studio_feedback import render_feedback
     render_feedback("handbook",member=member,key=key_prefix)

@@ -17,6 +17,7 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest=json.loads((BASE/"DECEMBER_2026_DRAFT_MANIFEST.json").read_text(encoding="utf-8"))
         cls.draft=(BASE/"DECEMBER_2026_EXECUTIVE_DRAFT.md").read_text(encoding="utf-8")
+        cls.jobseeker=(BASE/"DECEMBER_2026_JOBSEEKER_DRAFT.md").read_text(encoding="utf-8")
         cls.policy=(BASE/"INDEPENDENT_RESEARCH_EDITORIAL_STANDARD.md").read_text(encoding="utf-8")
         cls.runbook=(BASE/"OWNER_MANAGEMENT_RUNBOOK.md").read_text(encoding="utf-8")
 
@@ -51,7 +52,8 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
             self.assertTrue(source["status"] in (
                 "verified_upstream_pending_edition_source_approval",
                 "verified_upstream_source_family_needs_review",
-                "hold_period_reconciliation_and_mislabeled_december_mtd"))
+                "hold_period_reconciliation_and_mislabeled_december_mtd",
+                "published_prior_edition_requires_explicit_approval_for_new_evidence_manifest"))
         for publisher in ["Arbetsförmedlingen","SCB","Konjunkturinstitutet","Brainville","TechSverige"]:
             self.assertIn(publisher,self.draft)
         self.assertIn("JOBTECH",self.draft.upper())
@@ -70,7 +72,7 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
         self.assertIn("PUBLIC_ADVISORY",self.runbook)
 
     def test_separation_and_immutability(self):
-        combined=self.draft+" "+self.policy+" "+json.dumps(self.manifest)
+        combined=self.draft+" "+self.jobseeker+" "+self.policy+" "+json.dumps(self.manifest)
         for prohibited in [
             "salary_floor_sek_month", "leoVegas", "kpmg", "personal job offer probability",
             "probability_working_30d", "private recruiter message", "a-kassa claimant"
@@ -78,6 +80,65 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
             self.assertNotIn(prohibited.lower(),combined.lower())
         self.assertIn("not published",combined.lower())
         self.assertIn("new immutable edition",self.draft.lower())
+
+    def test_two_independent_customer_editions_are_mandatory(self):
+        m=self.manifest
+        self.assertEqual(m["edition_model_version"],"dual_edition_v1")
+        self.assertEqual(set(m["editions"]),{"executive","jobseeker"})
+        for key in ("executive","jobseeker"):
+            entry=m["editions"][key]
+            self.assertEqual(entry["publication_status"],"draft_internal_hold")
+            self.assertIn("downloadable",entry["format"])
+            self.assertIn("free after",entry["access"])
+            self.assertTrue((ROOT/entry["manuscript"]).exists())
+        self.assertNotEqual(
+            m["editions"]["executive"]["manuscript"],
+            m["editions"]["jobseeker"]["manuscript"]
+        )
+        self.assertTrue(m["shared_evidence_contract"]["release_policy"].startswith("Neither December edition"))
+        self.assertTrue(m["previous_edition_unchanged"])
+        self.assertIn("one",m["shared_evidence_contract"]["mode"])
+        self.assertIn("two",m["shared_evidence_contract"]["mode"])
+
+    def test_jobseeker_is_not_an_executive_summary(self):
+        job=self.jobseeker
+        for label in (
+            "entry-level", "Five ways to read the market",
+            "### 01 /", "### 02 /", "### 03 /", "### 04 /", "### 05 /",
+            "Your four-week AI & Data career review",
+            "Week 1", "Week 2", "Week 3", "Week 4",
+            "job descriptions", "Svensk läsarvägledning",
+            "not a job board"
+        ):
+            self.assertIn(label.lower(),job.lower())
+        self.assertIn("INTERNAL, UNPUBLISHED",job)
+        self.assertIn("Jobseeker Edition",self.policy)
+        self.assertIn("Executive Edition",self.policy)
+        self.assertIn("two-edition",self.runbook)
+
+    def test_both_perspectives_in_existing_november_product(self):
+        landing=(ROOT/"src/page_advisory_market_signals.py").read_text(encoding="utf-8")
+        existing=(ROOT/"src/market_jobseeker_edition.py").read_text(encoding="utf-8")
+        self.assertIn("Two editions. One evidence base.",landing)
+        self.assertIn("Read the Executive Edition",landing)
+        self.assertIn("Read the Jobseeker Edition",landing)
+        self.assertIn("perspective=jobseeker",landing)
+        self.assertIn("def jobseeker_market_pdf",existing)
+        self.assertIn("Your four-week job-search plan",existing)
+        # December stays in docs as unapproved; do not overwrite old numeric contracts.
+        self.assertIn("JOBSEEKER_RELEASE = ",existing)
+        self.assertIn("November 2026",existing)
+
+    def test_customer_evidence_frozen_and_private_context_excluded(self):
+        x=self.manifest["shared_evidence_contract"]
+        self.assertIn("source code",x["identical_across_editions"])
+        self.assertIn("revision vintage",x["identical_across_editions"])
+        self.assertIn("reader question",x["distinct_across_editions"])
+        combined=self.draft+" "+self.jobseeker
+        self.assertNotIn("KPMG",combined)
+        self.assertNotIn("LeoVegas",combined)
+        self.assertIn("same",self.jobseeker.lower())
+        self.assertIn("reconciliation",self.jobseeker.lower())
 
 if __name__=="__main__":
     unittest.main()

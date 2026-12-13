@@ -1,7 +1,7 @@
 {
   "edition_slug": "sweden-ai-data-market-review-2026-12-draft",
   "title": "Swedish AI & Data Market Signals — December 2026 | Dual-Edition Research",
-  "subtitle": "Two reader editions, one independently verified evidence base",
+  "subtitle": "Two reader drafts, one candidate evidence register awaiting independent publication approval",
   "status": "draft_internal_hold",
   "publish": false,
   "issue_date": null,
@@ -11,7 +11,7 @@
   "research_owner": "Market Signals Advisory",
   "cos_role": "executive audience, independent evidence challenge, originality and premium editorial QA only",
   "specialist_plugin": "market-signal-intelligence",
-  "specialist_min_version": "1.1.0",
+  "specialist_min_version": "1.2.0",
   "editorial_standard": "docs/market_signals/INDEPENDENT_RESEARCH_EDITORIAL_STANDARD.md",
   "manuscript": "docs/market_signals/DECEMBER_2026_EXECUTIVE_DRAFT.md",
   "source_registry": "public.job_market_source_registry and public.job_market_sources_due",
@@ -28,15 +28,26 @@
       "release_date": "2026-12-10",
       "observation_period": "2026-11",
       "url": "https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0",
-      "status": "verified_upstream_pending_edition_source_approval"
+      "status": "verified_upstream_pending_edition_source_approval",
+      "customer_release_approved": false,
+      "methodology_note": "AF administrative registered-unemployed measure, not official SCB AKU; 2026 unemployment rate base ages 16–66 versus 2025 16–65; registered employment transitions != national completed hires.",
+      "independent_counterevidence": [
+        "27,658 registered jobseekers entered work in November 2026 vs 27,567 in 2025",
+        "4,317 people covered by redundancy notices vs 4,089",
+        "144,727 long-term registered unemployed"
+      ],
+      "publication_eligibility": "requires_signed_off_source_code"
     },
     {
       "source_key": "scb_recruitment_needs_lor",
       "publisher": "SCB",
       "release_date": "2026-11-27",
       "observation_period": "2026-Q3",
-      "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/labour-market/labour-force-demand/job-openings-and-recruitment-needs/pong/statistical-news/job-openings-and-recruitment-needs-3rd-quarter-2026/",
-      "status": "verified_upstream_pending_edition_source_approval"
+      "url": "https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/efterfragan-pa-arbetskraft/lediga-jobb-och-rekryteringsbehov/pong/statistiknyhet/lediga-jobb-och-rekryteringsbehov-3e-kvartalet-2026/",
+      "status": "verified_upstream_pending_edition_source_approval",
+      "customer_release_approved": false,
+      "methodology_note": "SCB Q3 whole-economy vacancy survey point estimates. Do not claim statistically significant increase without variance check; other recruitment methods do not imply unadvertised AI roles.",
+      "publication_eligibility": "requires_signed_off_source_code"
     },
     {
       "source_key": "ki_konjunkturbarometern",
@@ -44,7 +55,10 @@
       "release_date": "2026-11-27",
       "observation_period": "2026-11",
       "url": "https://www.konj.se/publikationer/konjunkturbarometern/2026-11-27-ytterligare-forsamring-av-konsumentfortroendet/",
-      "status": "verified_upstream_pending_edition_source_approval"
+      "status": "verified_upstream_pending_edition_source_approval",
+      "customer_release_approved": false,
+      "methodology_note": "Business survey confidence 108.0 vs revised Oct 109.6; employment expectations +3m net 7 unchanged vs Oct; compare values from Nov standardisation vintage only. Not a forecast or filled hires.",
+      "publication_eligibility": "requires_signed_off_source_code"
     },
     {
       "source_key": "brainville_consulting_market",
@@ -52,7 +66,10 @@
       "release_date": "2026-12-01",
       "observation_period": "2026-11",
       "url": "https://www.brainville.com/sv/Blog/Post/1949",
-      "status": "verified_upstream_pending_edition_source_approval"
+      "status": "verified_upstream_pending_edition_source_approval",
+      "customer_release_approved": false,
+      "methodology_note": "Cross-discipline Brainville Sweden platform. Nov assignments YoY −1.0%, available consultants YoY +23.8%. Not AI-specific availability, price or independent count of jobs.",
+      "publication_eligibility": "requires_signed_off_source_code"
     },
     {
       "source_key": "techsverige_market_analysis",
@@ -60,7 +77,10 @@
       "release_date": "2026-12-01",
       "observation_period": "2025 / 2026-Q2",
       "url": "https://techsverige.se/2026/12/svenska-techbranschen-2026/",
-      "status": "verified_upstream_source_family_needs_review"
+      "status": "verified_upstream_source_family_needs_review",
+      "customer_release_approved": false,
+      "publication_eligibility": "quarantined_pending_source_family_review",
+      "methodology_note": "2025 revenue +7.2% and 2026 Q2 employment −1.1% are distinct dates and broad tech populations. Not evidence of AI productivity/causal displacement."
     },
     {
       "source_key": "af_jobtech_target_demand",
@@ -68,15 +88,21 @@
       "release_date": "2026-12-10",
       "observation_period": "2026-11 full and 2026-12 partial",
       "url": "https://historical.api.jobtechdev.se/search",
-      "status": "hold_period_reconciliation_and_mislabeled_december_mtd"
+      "status": "hold_period_reconciliation_and_mislabeled_december_mtd",
+      "customer_release_approved": false,
+      "publication_eligibility": "quarantined_pending_month_label_and_cohort_reconciliation",
+      "methodology_note": "Nov full-month v1 22 vs Oct 29 conflicts with earlier Nov MTD and Dec 10 records labelled Oct MTD; do not present any growth/decline or geography inference until record-level extraction reproduced."
     },
     {
       "source_key": "scb_enterprise_ai_adoption",
       "publisher": "SCB",
-      "release_date": "2026",
+      "release_date": "2026-11-05",
       "observation_period": "2026",
-      "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/research-and-the-digital-society/the-digital-society/ict-usage-in-enterprises/pong/statistical-news/ict-usage-in-enterprises-2026/",
-      "status": "published_prior_edition_requires_explicit_approval_for_new_evidence_manifest"
+      "url": "https://www.scb.se/hitta-statistik/statistik-efter-amne/forskning-och-det-digitala-samhallet/det-digitala-samhallet/it-anvandning-i-foretag/pong/statistiknyhet/it-anvandning-i-foretag-2026/",
+      "status": "published_prior_edition_requires_explicit_approval_for_new_evidence_manifest",
+      "customer_release_approved": false,
+      "methodology_note": "2026 enterprise AI use 49% 10+ employees, 85% 250+, internal analytics 33% all surveyed, expertise barrier 62% subgroup that considered but did not adopt AI. 2026 industries/SNI changed from 2025, no clean year-on-year or AI job-demand inference.",
+      "publication_eligibility": "requires_signed_off_source_code"
     }
   ],
   "required_future_releases": [
@@ -110,7 +136,12 @@
     "Publish the permanent service landing with the latest approved dated release and archive; preserve November releases and superseded version notes",
     "Create distinct edition landing pages for both December Executive and Jobseeker releases, each with a stable URL, claim-consistent summary, real PDF preview and source limitations",
     "Verify each December landing's canonical metadata, return navigation, free registration, exact edition deep link, two complete PDF downloads and responsive presentation",
-    "Update data/market_signals_publication_history.json only after owner-approved published December edition and both reader PDF readbacks"
+    "Update data/market_signals_publication_history.json only after owner-approved published December edition and both reader PDF readbacks",
+    "No national AI/Data hiring direction inferred from the reconciled JobTech title basket without fixed cohort, sample method and independent demand evidence",
+    "Quantified sector context from TechSverige requires source-family approval and explicit 2025-vs-2026 timing; no unsupported causal AI claims",
+    "AF registered/unregistered and 2025-vs-2026 age-base caveat, SCB 2026 AI scope break, and positive and negative counterevidence are required in both reader texts",
+    "Add validated actual employer requirements before promising current role qualification, sector/geography rankings or in-demand skill estimates",
+    "Both perspective manuscripts independently reviewed after the 16–17 December releases; no inherited market conclusion when sources change"
   ],
   "current_release_blockers": [
     "future_16_dec_outlook",
@@ -121,7 +152,10 @@
     "no_final_pdf_or_member_QA",
     "december_jobseeker_reader_and_complete_pdf_not_generated",
     "shared_edition_manifest_not_yet_owner_approved_for_both_perspectives",
-    "december_edition_landing_and_real_pdf_previews_not_yet_published"
+    "december_edition_landing_and_real_pdf_previews_not_yet_published",
+    "december_20261213_independent_editorial_audit_not_signed_off",
+    "jobseeker_no_representative_current_employer_requirement_dataset",
+    "scb_2026_survey_break_and_af_denominator_must_be_verified_in_final_pdf"
   ],
   "revision_policy": "Never alter or withdraw previously published edition during draft; successor version only through owner workflow.",
   "social_distribution": {
@@ -195,5 +229,35 @@
     "reader_landing_query": "?page=advisory-market-signals&edition=YYYY-MM-DD&perspective=executive|jobseeker",
     "publication_standard": "docs/market_signals/PUBLICATION_LIBRARY_AND_EDITION_PAGES.md",
     "status": "site architecture prepared; December issue not published; register only after owner approval"
+  },
+  "editorial_audit": {
+    "audit_date": "2026-12-13",
+    "result": "HOLD: factual qualifications applied; source approval and independent verification outstanding",
+    "audit_document": "docs/market_signals/DECEMBER_2026_EDITORIAL_AUDIT_20261213.md",
+    "material_risks": [
+      "headline recovery overclaim removed",
+      "AF age denominator 2025 16–65 vs 2026 16–66 disclosed",
+      "AF 27,658 versus 27,567 registered transitions into employment and 4,317 versus 4,089 redundancy notices retained as counter-evidence",
+      "SCB Q3 vacancies point-estimate change not claimed statistically significant",
+      "JobTech 22 vs 29 and mislabelled December MTD quarantined, not publication-eligible",
+      "Brainville competition restricted to cross-discipline listing platform",
+      "TechSverige customer source family not yet cleared, figures withheld from reader evidence",
+      "SCB enterprise AI survey changed industry scope/classification in 2026; no unqualified trend or job-creation link",
+      "no representative role-specific employer requirements or AI recruitment survey currently exists in release"
+    ],
+    "public_content_approved": false,
+    "evidence_manifest_approved": false,
+    "both_pdf_generated": false
+  },
+  "release_readiness": "not_ready",
+  "customer_claim_policy": {
+    "data_status": "Internal candidate sources only; no approved December source codes yet",
+    "source_verified_does_not_equal_editorial_approval": true,
+    "quarantined_sources": [
+      "af_jobtech_target_demand",
+      "techsverige_market_analysis"
+    ],
+    "publication_rule": "No confident market-direction headline without relevant directly measured demand; report mixed aggregate evidence with contradictory measures",
+    "scope": "Sweden; nationally measured employment/vacancies do not establish national AI/Data role or personal recruitment outcomes"
   }
 }

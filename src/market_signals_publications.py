@@ -24,6 +24,7 @@ LIBRARY_CSS = """
 <style>
 .site.ms-library {overflow-x:clip;max-width:100%;background:#f8f6f1}
 .site.ms-library * {box-sizing:border-box}
+.site.ms-library .container {width:calc(100% - clamp(30px,5vw,88px));max-width:1280px;margin-left:auto;margin-right:auto}
 .site.ms-library .msl-hero {background:#12283b;color:#f5f4f0;padding:clamp(48px,7vw,98px) 0}
 .site.ms-library .msl-hero--detail {padding:clamp(41px,5vw,75px) 0}
 .site.ms-library .msl-eyebrow {color:#b87954;font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;line-height:1.55}

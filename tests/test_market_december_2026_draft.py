@@ -26,22 +26,24 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
         self.assertEqual(m["status"],"draft_internal_hold")
         self.assertIs(m["publish"],False)
         self.assertIsNone(m["issue_date"])
-        self.assertEqual(m["target_release_date"],"2026-12-18")
+        self.assertEqual(m["target_release_date"],"2026-12-23")
         self.assertTrue(m["original_previous_edition_preserved"])
         self.assertTrue(m["no_private_career_evidence"])
         self.assertTrue(m["current_unapproved_upstream_records_disallowed_from_publication"])
 
     def test_hard_gates_and_future_release_chronology(self):
         m=self.manifest
-        self.assertEqual(len(m["required_future_releases"]),2)
+        self.assertEqual(len(m["required_future_releases"]),3)
         names=[x["publisher"] for x in m["required_future_releases"]]
-        self.assertEqual(names,["Arbetsförmedlingen","Konjunkturinstitutet"])
+        self.assertEqual(names,["Arbetsförmedlingen","Konjunkturinstitutet","Konjunkturinstitutet"])
         for x in m["required_future_releases"]:
             self.assertEqual(x["status"],"not_yet_published")
             self.assertLess(x["planned_release"][:10],m["target_release_date"])
         self.assertGreaterEqual(len(m["qa_gates"]),7)
         self.assertIn("16 December",self.draft)
         self.assertIn("17 December",self.draft)
+        self.assertIn("22 December 08:00",self.draft)
+        self.assertEqual(self.manifest["planned_final_source_release"]["official_publication_time"],"2026-12-22T08:00:00+01:00")
         self.assertIn("HOLD",self.draft)
 
     def test_independent_source_register(self):

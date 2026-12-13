@@ -19,7 +19,7 @@ class WeeklyAiAudioDeliveryTests(unittest.TestCase):
             with patch("weekly_ai_audio.AUDIO_DIR", Path(folder)):
                 self.assertTrue(
                     audio_url(slug).startswith(
-                        f"https://jairribeiro-ai.streamlit.app/weekly-ai-audio/{slug}.mp3?v="
+                        f"https://raw.githubusercontent.com/AIribeiro/careersite/main/static/weekly-ai/{slug}.mp3?v="
                     )
                 )
                 previous_url = audio_url(slug)

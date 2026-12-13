@@ -58,7 +58,7 @@ class LeadershipPublicExperienceTests(unittest.TestCase):
         self.assertIn('PAGE == "advisory-leadership"', main)
         self.assertIn('"advisory-leadership"', main)
         self.assertIn('"advisory-leadership"', nav)
-        self.assertIn('href="?page=advisory-leadership"', service_grid)
+        self.assertIn('public_service_cta("workshop", "?page=advisory-leadership"', service_grid)
         self.assertNotIn('data-hq-event="advisory_workshop_service">Open leadership workshop', service_grid)
 
     def test_account_context_preserves_verification_without_generic_intake_pitch(self):

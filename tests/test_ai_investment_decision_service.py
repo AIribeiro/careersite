@@ -124,7 +124,7 @@ class ExecutiveDecisionAdvisorTests(unittest.TestCase):
         self.assertLess(page.index('data-analytics-section="advisory-work-value-loop"'),
                         min(page.index(f'data-analytics-section="{section}"') for section in sections[1:]))
         self.assertIn('href="?page=advisory-decision"', page)
-        self.assertIn("no individual service approval required", page.lower())
+        self.assertIn("no individual approval required", page.lower())
 
     def test_premium_workspace_has_distinct_pages_and_private_history(self):
         from page_advisory_investment_experience import (

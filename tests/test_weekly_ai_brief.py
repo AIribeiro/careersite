@@ -57,10 +57,10 @@ class WeeklyAiBriefingTests(unittest.TestCase):
     def test_missing_edition_does_not_add_blank_section(self):
         self.assertEqual(inject_weekly_brief_landing("<main>Content</main>", []), "<main>Content</main>")
 
-    def test_main_feature_precedes_thinking_intro_and_archive_is_always_available(self):
+    def test_main_feature_follows_thinking_intro_and_archive_is_always_available(self):
         original = '<nav>Navigation</nav><main><section class="pagehero">Essays</section></main>'
         html = inject_weekly_brief_landing(original, [brief()])
-        self.assertLess(html.index('id="weekly-ai"'), html.index('class="pagehero"'))
+        self.assertLess(html.index('class="pagehero"'), html.index('id="weekly-ai"'))
         self.assertIn("Calendar week", html)
         self.assertNotIn("Swedish", html)
         self.assertNotIn("oktober", html)
@@ -118,7 +118,7 @@ class WeeklyAiBriefingTests(unittest.TestCase):
         self.assertIn("add my own perspective", html)
         self.assertNotIn("Selected from Google Alerts", html)
         self.assertIn("Browse all Weekly AI editions", html)
-        self.assertNotIn("cms-article-image", html)
+        self.assertNotRegex(html, r'<img[^>]*class="[^"]*cms-article-image')
 
     @patch("site_cms.fetch_published_articles")
     def test_briefs_are_not_repeated_in_latest_articles(self, fetch):

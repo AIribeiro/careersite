@@ -1,7 +1,7 @@
 {
   "edition_slug": "sweden-ai-data-market-review-2026-12-draft",
-  "title": "Swedish AI & Data Market Signals — December 2026",
-  "subtitle": "National recovery and specialist demand: what executives should decide",
+  "title": "Swedish AI & Data Market Signals — December 2026 | Dual-Edition Research",
+  "subtitle": "Two reader editions, one independently verified evidence base",
   "status": "draft_internal_hold",
   "publish": false,
   "issue_date": null,
@@ -69,6 +69,14 @@
       "observation_period": "2026-11 full and 2026-12 partial",
       "url": "https://historical.api.jobtechdev.se/search",
       "status": "hold_period_reconciliation_and_mislabeled_december_mtd"
+    },
+    {
+      "source_key": "scb_enterprise_ai_adoption",
+      "publisher": "SCB",
+      "release_date": "2026",
+      "observation_period": "2026",
+      "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/research-and-the-digital-society/the-digital-society/ict-usage-in-enterprises/pong/statistical-news/ict-usage-in-enterprises-2026/",
+      "status": "published_prior_edition_requires_explicit_approval_for_new_evidence_manifest"
     }
   ],
   "required_future_releases": [
@@ -91,10 +99,14 @@
     "independent counterevidence and alternative interpretation",
     "publish only approved immutable new source codes",
     "COS audience/usefulness/humanizer pass followed by factual QA",
-    "premium PDF plus five focused briefs derived from one editorial version",
     "PDF raster and accessible links",
     "member RLS and anonymous preview verification",
-    "approved owner publication and readback"
+    "approved owner publication and readback",
+    "Executive Edition: five business analyses, conditional scenarios and agenda; premium complete PDF and five decision briefs",
+    "Jobseeker Edition: five career-market interpretations, pathways, criteria and four-week plan; independent complete PDF",
+    "one dated source register and source IDs identical across both editions, with no numerical drift or private COS data",
+    "both perspectives independently selectable on market landing and member account, free after registration",
+    "both editions verified before replacing November, including tablet and mobile previews"
   ],
   "current_release_blockers": [
     "future_16_dec_outlook",
@@ -102,11 +114,74 @@
     "nov_jobtech_reconciliation",
     "unreviewed_techsverige_customer_source",
     "no_approved_customer_edition_manifest",
-    "no_final_pdf_or_member_QA"
+    "no_final_pdf_or_member_QA",
+    "december_jobseeker_reader_and_complete_pdf_not_generated",
+    "shared_edition_manifest_not_yet_owner_approved_for_both_perspectives"
   ],
   "revision_policy": "Never alter or withdraw previously published edition during draft; successor version only through owner workflow.",
   "social_distribution": {
     "status": "not_requested",
     "authorization": false
-  }
+  },
+  "edition_model_version": "dual_edition_v1",
+  "audiences": {
+    "executive": "Employers and business leaders assessing AI investment, hiring, internal skills and external advisory capacity",
+    "jobseeker": "People seeking work in Sweden, from entry-level analysis and adjacent professional functions to senior AI/Data leadership"
+  },
+  "editions": {
+    "executive": {
+      "perspective": "employers_and_business_leaders",
+      "publication_status": "draft_internal_hold",
+      "manuscript": "docs/market_signals/DECEMBER_2026_EXECUTIVE_DRAFT.md",
+      "format": "standalone reader edition plus complete downloadable A4 executive PDF, source register and five decision analyses",
+      "content_contract": [
+        "Five business decision perspectives",
+        "Three conditional scenarios",
+        "Accountable management agenda",
+        "Full approved source register"
+      ],
+      "access": "free after existing verified Advisory account registration",
+      "release_gate": "approved shared evidence + finished independent executive PDF and page/source tests"
+    },
+    "jobseeker": {
+      "perspective": "people_looking_for_work_in_sweden",
+      "publication_status": "draft_internal_hold",
+      "manuscript": "docs/market_signals/DECEMBER_2026_JOBSEEKER_DRAFT.md",
+      "format": "standalone reader edition plus complete downloadable A4 jobseeker PDF and shared source register",
+      "content_contract": [
+        "Five independent career-market readings for all levels",
+        "Career pathways and real employer conditions",
+        "Capability proof and recruitment channels",
+        "Four-week job-search plan",
+        "Swedish signposting, report in English"
+      ],
+      "access": "free after existing verified Advisory account registration",
+      "release_gate": "approved shared evidence + finished independent jobseeker PDF and page/source tests"
+    }
+  },
+  "shared_evidence_contract": {
+    "evidence_key": "sweden-ai-data-market-signals-2026-12-approved-source-manifest",
+    "mode": "one frozen approved edition manifest, separate reader interpretations and PDFs",
+    "identical_across_editions": [
+      "source code",
+      "publisher URL",
+      "release/observation date",
+      "geography",
+      "measured population",
+      "unit",
+      "value",
+      "revision vintage",
+      "limitation"
+    ],
+    "distinct_across_editions": [
+      "reader question",
+      "interpretation and alternative explanation",
+      "management or career decisions",
+      "cases and action plan",
+      "PDF narrative and reading experience"
+    ],
+    "previous_edition_policy": "November 2026 Executive 2.1 and Jobseeker 1.2 remain published and immutable until normal owner-controlled release.",
+    "release_policy": "Neither December edition may go public until BOTH final reader views and BOTH complete PDFs pass independent source, accessibility, responsive and access QA."
+  },
+  "previous_edition_unchanged": true
 }

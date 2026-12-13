@@ -160,6 +160,9 @@ def _release_links(entry: dict) -> str:
         if persona in entry["perspectives"]:
             out.append('<a href="'+_h(edition_href(entry["key"],persona))+
                  '" target="_self">'+_h("Read "+name+" overview")+'</a>')
+    if entry["key"] == "2026-11-21":
+        out.append('<a href="'+_h(edition_href(entry["key"],"overview"))+
+                   '" target="_self">Full original release overview and video</a>')
     return '<div class="msl-links">'+''.join(out)+'</div>'
 
 

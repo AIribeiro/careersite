@@ -54,6 +54,31 @@ def mark(stage,ident=None):
           "element_label":stage,"element_placement":"studio-funnel"},prefer="return=minimal",timeout=2)
     except (RuntimeError,ValueError,TimeoutError,OSError):LOG.debug("Studio milestone not recorded: %s",stage)
 
+def prepare_workspace_navigation(route, current):
+    """Prepare a local draft only, without sending inputs or saving anything online."""
+    if current.get("page") == "readers" and current.get("methodology") == "work-value-loop":
+        return
+    if st.session_state.get(PREFIX+"local"):
+        return
+    # Public drafts are local to the current session. Never stage a member's
+    # draft on a generic link or change an existing draft's email binding.
+    if not st.session_state.get("wvl_progress_member_identity"):
+        from page_work_value_progressive import DRAFT, KEY
+        draft = st.session_state.get(DRAFT)
+        if ready(draft):
+            try:
+                payload = validate_transfer(draft, bool(st.session_state.get(KEY+"ui_compare", False)))
+            except (ValueError, TypeError, KeyError):
+                return
+            payload["journey"] = journey()
+            st.session_state[PREFIX+"local"] = payload
+            st.session_state.pop(PREFIX+"resumed", None)
+            st.session_state.pop(PREFIX+"start_new", None)
+            mark("join_clicked")
+            return
+    st.session_state["wvl_member_view"] = "Overview"
+
+
 def begin_join(d=None,detailed=False,*,returning=False):
     st.session_state.pop(PREFIX+"resumed",None)
     st.session_state.pop(PREFIX+"pending",None)
@@ -67,8 +92,10 @@ def begin_join(d=None,detailed=False,*,returning=False):
         st.session_state[PREFIX+"local"]=p
         st.session_state.pop(PREFIX+"start_new",None)
     else:
-        st.session_state.pop(PREFIX+"local",None)
-        st.session_state[PREFIX+"start_new"]=True
+        # Do not silently discard a personal assessment on a generic join CTA.
+        prepare_workspace_navigation({"page":"readers","methodology":"work-value-loop"}, dict(st.query_params))
+        if not st.session_state.get(PREFIX+"local"):
+            st.session_state[PREFIX+"start_new"]=True
     mark("join_clicked")
     route={"page":"readers","methodology":"work-value-loop"}
     if returning:route["signin"]="1"

@@ -40,8 +40,8 @@ class GovernanceFastPathTests(unittest.TestCase):
                    side_effect=AssertionError("Unexpected blocking CMS fetch")):
             rendered = inject_writing_footer(sample, "ai-data-governance")
         self.assertIn("Governance content", rendered)
-        self.assertEqual(rendered.count('data-analytics-section="site-writing-footer"'), 1)
-        self.assertIn("writing-footer-art", rendered)
+        self.assertEqual(rendered, sample)
+        self.assertNotIn('data-analytics-section="site-writing-footer"', rendered)
 
     def test_randomized_contextual_link_points_to_a_real_published_item(self):
         for source in GOVERNANCE_WRITING:

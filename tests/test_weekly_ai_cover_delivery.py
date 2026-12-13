@@ -47,7 +47,7 @@ class WeeklyAiCoverDeliveryTests(unittest.TestCase):
                 url = weekly_edition_cover_url(article.slug)
                 self.assertEqual(
                     url,
-                    "https://jairribeiro-ai.streamlit.app/weekly-ai-cover/"
+                    "https://jairribeiro.com/weekly-ai-cover/"
                     f"weekly-ai-2026-11-06.png?v={expected_hash}",
                 )
                 self.assertEqual(effective_header_image_url(article), url)

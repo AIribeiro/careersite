@@ -31,7 +31,8 @@ class AdvisoryServiceVisibilityTests(unittest.TestCase):
                          {"requests", "decision", "rollout", "scorecard", "workshop", "renewal", "market-signals"})
         self.assertEqual(set(PAGE_SERVICES),
                          {"advisory-decision", "advisory-rollout",
-                          "advisory-scorecard", "advisory-leadership", "advisory-renewal", "advisory-market-signals"})
+                          "advisory-scorecard", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo"})
+        self.assertEqual(PAGE_SERVICES["advisory-market-demo"], "market-signals")
 
     @patch("advisory_service_visibility.service_enabled", return_value=True)
     def test_enabled_cta_is_an_actual_link(self, _enabled):

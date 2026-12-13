@@ -19,7 +19,7 @@ def mock_article(slug="example", title="Executive AI Operating Model"):
         subtitle="A clear executive decision with evidence and accountable owners.",
         content_html="<h2>The business outcome</h2><p>Context and evidence.</p>"
                      "<h2>Decision rights</h2><p>Owner and next gate.</p>",
-        kind="Executive Briefing",
+        kind="Executive Briefing", created_at="2026-10-01T00:00:00Z",
     )
 
 

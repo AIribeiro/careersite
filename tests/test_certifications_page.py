@@ -138,7 +138,9 @@ class CertificationsPageTests(unittest.TestCase):
             self.assertEqual(image.size, (2172, 724))
             image.verify()
 
-        self.assertTrue(openai_ai_leadership.startswith("/portfolio-image/credentials/openai_ai_leadership_premium.jpg?v="))
+        self.assertTrue(openai_ai_leadership.startswith("https://raw.githubusercontent.com/AIribeiro/careersite/main/images/"))
+        self.assertIn("credentials/openai_ai_leadership_premium.jpg", openai_ai_leadership)
+        self.assertIn("?v=", openai_ai_leadership)
         page = certifications()
         self.assertIn("Highlighted badge · OpenAI Academy", page)
         self.assertIn("<h3>AI Leadership</h3>", page)
@@ -164,7 +166,7 @@ class CertificationsPageTests(unittest.TestCase):
         self.assertNotIn("Valid through Apr 2027", page)
         self.assertIn("Architecture-level judgment without engineering positioning", page)
         self.assertGreaterEqual(page.count("Verify credential ↗"), 10)
-        self.assertIn("Ten selected credentials complement the featured EITCA/AI programme", page)
+        self.assertIn("Ten further selected credentials complement the newest HBR specialization and featured EITCA/AI programme", page)
         diploma = ROOT / "images/credentials/microsoft_leadership_innovation_diploma.png"
         self.assertTrue(diploma.exists())
         with Image.open(diploma) as image:
@@ -173,7 +175,9 @@ class CertificationsPageTests(unittest.TestCase):
             self.assertGreaterEqual(image.height, 500)
             image.verify()
         from site_media import microsoft_leadership_innovation_diploma
-        self.assertTrue(microsoft_leadership_innovation_diploma.startswith("/portfolio-image/credentials/microsoft_leadership_innovation_diploma.png?v="))
+        self.assertTrue(microsoft_leadership_innovation_diploma.startswith("https://raw.githubusercontent.com/AIribeiro/careersite/main/images/"))
+        self.assertIn("credentials/microsoft_leadership_innovation_diploma.png", microsoft_leadership_innovation_diploma)
+        self.assertIn("?v=", microsoft_leadership_innovation_diploma)
 
         self.assertIn("Current credentials across enterprise AI and leadership priorities.", page)
         self.assertIn("Leadership highlight · Microsoft", page)
@@ -204,7 +208,9 @@ class CertificationsPageTests(unittest.TestCase):
             self.assertEqual(image.size, (1280, 720))
             image.verify()
         from site_media import eitca_eu_banner
-        self.assertTrue(eitca_eu_banner.startswith("/portfolio-image/eitca_eu_banner.webp?v="))
+        self.assertTrue(eitca_eu_banner.startswith("https://raw.githubusercontent.com/AIribeiro/careersite/main/images/"))
+        self.assertIn("eitca_eu_banner.webp", eitca_eu_banner)
+        self.assertIn("?v=", eitca_eu_banner)
         self.assertIn("Scope and relevance", page)
         self.assertIn("EITCA/AI adds structured technical breadth", page)
         self.assertIn("The credential supports business-facing work", page)

@@ -72,6 +72,7 @@ class OperatingAuthorityArtworkTests(unittest.TestCase):
 
         article = SimpleNamespace(
             id="known-article",
+            kind="Executive Briefing", created_at="2026-10-01T00:00:00Z",
             slug="ai-was-approved-who-can-stop-it",
             title="The AI Is Live. Who Holds the Authority?",
             subtitle="Original twenty-decision operating mandate.",

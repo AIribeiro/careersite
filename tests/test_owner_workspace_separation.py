@@ -24,9 +24,10 @@ class OwnerWorkspaceSeparationTests(unittest.TestCase):
         self.assertEqual(
             list(_WORKSPACE_LABELS.values()),
             ["Portfolio Analytics", "Job Hiring Analytics",
-             "Social Media Presence", "Content Studio"],
+             "Social Media Presence", "Content Studio", "Reader Management", "Advisory Management", "Studio Feedback"],
         )
-        self.assertEqual(_resolve_workspace("linkedin", False), "public")
+        for requested in _WORKSPACE_LABELS:
+            self.assertEqual(_resolve_workspace(requested, False), "public")
         self.assertEqual(_resolve_workspace("private", False), "public")
         self.assertEqual(_resolve_workspace("cms", False), "public")
         self.assertEqual(_resolve_workspace("linkedin", True), "linkedin")

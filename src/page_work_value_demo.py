@@ -66,6 +66,7 @@ def render_article_demo_action() -> None:
         st.button("Try the public demonstration", key="wvl_article_demo_open",
                   on_click=open_public_demo, use_container_width=True)
         st.caption("Interactive automotive rental fleet assessment · Public access · No registration required")
+        st.html('<a href="?page=work-value-loop" target="_self">Explore AI Decision Studio overview →</a>')
 
 
 def capacity_result(volume: int, baseline: float, redesign: float, ai: float) -> dict:
@@ -215,11 +216,11 @@ def render_work_value_demo():
     }</style>""")
     with st.container(key="wvl_demo_content"):
         from work_value_photography import studio_photo
-        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI to prepare rental vehicles faster?</h2><p>Explore a complete fictional rental vehicle turnaround assessment. Change the operating assumptions, challenge controls and see how the decision responds.</p><p>Public simulation · No registration · No saved records</p></section>""")
+        st.html("""<section class="wvl-demo-hero"><small>AI DECISION STUDIO · INTERACTIVE CASE LAB</small><h2>Would you invest in AI to prepare rental vehicles faster?</h2><p>Explore a fictional rental business that wants to prepare returned vehicles faster. Change the assumptions about the work, costs and safeguards to see how they affect the recommendation.</p><p>Free public simulation · No account required · Changes are not saved</p></section>""")
         photo = studio_photo("alternatives", variant="case")
         if photo:
             st.html(photo)
-        st.caption("The original evidence is the same synthetic case used in the Reader workbench. What-if changes are hypothetical and stay in this app session. This public preview uses bounded rules, not the full member decision engine.")
+        st.caption("The starting figures and evidence are fictional, and the same example is available in the Reader Workbench. Changes you make here are hypothetical and last only for this session. This public preview uses a limited set of rules, rather than the full member Decision Engine.")
         st.markdown("[Read the user handbook](?page=work-value-demo&view=guide) · What the tools do, how to use them and how to interpret the results.")
         st.markdown("[Start with a simpler business problem](?page=work-value-demo&view=assess) · Try the reporting or invoice example before this full enterprise case.")
         controls = st.columns(4)
@@ -329,7 +330,7 @@ def render_work_value_demo():
                 st.markdown("**"+name.title()+"**")
                 st.write(SEED["workshop"][name])
             st.selectbox("Hypothetical accountable decision",("Hold","Redesign","Stop","Proceed"),key="wvl_demo_workshop")
-            st.caption("A simulated Proceed decision never overrides an unresolved safeguard.")
+            st.caption("A simulated Proceed recommendation does not remove any unresolved safeguard.")
         with tabs[6]:
             st.markdown("### Executive decision preview")
             st.markdown("**"+result["decision"]+"**")
@@ -350,7 +351,7 @@ def render_work_value_demo():
             for priority,action in sorted(result["actions"]):
                 st.write(f"**{priority} ·** {action}")
             if not result["findings"]:
-                st.info("No blockers in this bounded simulation. Independent evidence and accountable approval are still required.")
+                st.info("No blockers were identified by this limited simulation. Real evidence and approval from the responsible decision-makers are still required.")
             with st.expander("Original example · verified database engine reference"):
                 ref=EXAMPLE["reference"]
                 st.caption("Reference engine "+ref["engine_version"]+" · Original inputs only")
@@ -359,6 +360,6 @@ def render_work_value_demo():
                     st.write(f"**{f['priority']} ·** {f['title']}")
                 for a in ref["actions"]:
                     st.write(f"**{a['priority']} · {a['title']}** — {a['action']} · {a['owner']}")
-        st.html("""<section class="wvl-next"><small>CONTINUE WITH YOUR OWN PROCESS</small><h3>Apply the methodology to your own process</h3><p>Start your own process assessment, then create a free workspace to plan actions, collect evidence, compare results and prepare formal investment decisions when needed. This fictional case does not become your personal record.</p><a href="?page=work-value-demo&amp;view=assess" target="_self">Assess my own process</a> <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Create my free workspace</a><p style="font-size:12px">Free Reader membership · No separate subscription</p><p><a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a> · <a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide" target="_self">Read the user handbook</a></p></section>""")
+        st.html("""<section class="wvl-next"><small>CONTINUE WITH YOUR OWN PROCESS</small><h3>Apply the methodology to your own process</h3><p>Ready to explore a process of your own? Start a guided assessment. When you want to save it, create a free Reader account to plan actions, collect evidence, compare results and prepare a more detailed decision if needed. The fictional case is kept separate from your own records.</p><a href="?page=work-value-demo&amp;view=assess" target="_self">Assess my own process</a> <a href="?page=readers&amp;methodology=work-value-loop" target="_self">Create my free workspace</a><p style="font-size:12px">Free Reader membership · No separate subscription</p><p><a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-loop" target="_self">Return to AI Decision Studio overview</a> · <a style="background:transparent;color:#17354d!important;padding:0" href="https://jairribeiro.com/?page=work-value-demo&amp;view=guide" target="_self">Read the user handbook</a></p></section>""")
         from studio_feedback import render_feedback
         render_feedback("case",key="lab")

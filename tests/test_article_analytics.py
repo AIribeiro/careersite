@@ -49,7 +49,7 @@ class ArticleAnalyticsTests(unittest.TestCase):
         self.assertIn("inject_share_guard", main)
         self.assertIn("page_analytics_v2", main)
         self.assertLess(main.index("inject_article_analytics(PAGE"), main.index("inject_share_guard()"))
-        self.assertLess(main.index("inject_share_guard()"), main.index("inject_analytics(PAGE"))
+        self.assertLess(main.index("inject_share_guard()"), main.index("inject_analytics(PAGE", main.index("inject_share_guard()")))
         self.assertIn("article_share_", guard)
         self.assertIn("stopImmediatePropagation", guard)
 

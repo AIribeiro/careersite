@@ -17,10 +17,15 @@ class WorkValueDemoTests(unittest.TestCase):
         with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("work_value_registration.mark"), patch("advisory_service_visibility.service_enabled", return_value=False):
             rendered = work_value_loop()
         hero = rendered.split('data-analytics-section="wvl-product-hero"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("Assess my business problem", hero)
-        self.assertLess(hero.index("Assess my business problem"), hero.index('aria-label="Who the Studio is for"'))
         self.assertIn("No account or technical background required", hero)
-        self.assertIn("Keep your improvement work together", rendered)
+        self.assertIn("Download Executive Guide (PDF)", hero)
+        self.assertIn("Assess my business problem", rendered)
+        self.assertIn("Explore the interactive case", rendered)
+        self.assertIn("Create my free workspace", rendered)
+        self.assertIn("Save your assessment and continue", rendered)
+        self.assertLess(rendered.index("Assess my business problem"), rendered.index("Save your assessment and continue"))
+        self.assertNotIn("480 h", rendered)
+        self.assertNotIn("Business Value Contract", rendered)
         self.assertIn(".site .wvl-product > section > .container", PRODUCT_CSS)
         self.assertIn("max-width:none", PRODUCT_CSS)
         self.assertIn("grid-template-columns:minmax(0,1fr)", PRODUCT_CSS)
@@ -146,32 +151,34 @@ class WorkValueDemoTests(unittest.TestCase):
     def test_old_route_has_compatibility_redirect(self):
         app = (ROOT / "app.py").read_text()
         self.assertIn('if resource in {"demo", "demo.html"}:', app)
-        self.assertIn('RedirectResponse("/?page=work-value-demo", status_code=307', app)
-        page = (ROOT / "src/page_work_value_loop.py").read_text()
-        self.assertNotIn('href="/methodology/work-value-loop/demo"', page)
+        self.assertIn('urlencode({"page": "work-value-demo", **attribution})', app)
+        self.assertIn('urlencode({"page": "work-value-loop", **attribution})', app)
+        self.assertIn('if resource == "executive-guide.pdf":', app)
+        guide = ROOT / "static/work-value-loop/executive-guide.pdf"
+        import hashlib
+        self.assertEqual(hashlib.sha256(guide.read_bytes()).hexdigest(),
+                         "58409c7b5d6ce9291d96e4af7b691573cf3c9113f2d3da38d79e23f6a26a0fc0")
         from page_work_value_loop import work_value_loop, work_value_feature
-        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("advisory_service_visibility.service_enabled", return_value=False):
-            rendered = work_value_loop()
-        self.assertIn('href="?page=work-value-demo"', rendered)
-        self.assertIn('href="?page=readers&amp;methodology=work-value-loop"', rendered)
-        self.assertIn("New personal requests currently paused", rendered)
-        self.assertNotIn(">Request an Executive Advisory review</a>", rendered)
-        self.assertIn("Business Value Contract", rendered)
-        self.assertIn("480 h", rendered)
-        self.assertIn("Multi-brand rental vehicle turnaround",rendered)
-        self.assertNotIn("warranty",rendered.casefold())
-        self.assertIn("not an empirically validated framework", rendered)
-        self.assertIn("Improve how your business works. Know where AI is worth the investment.", rendered)
-        self.assertIn("It cannot independently verify your evidence", rendered)
-        self.assertLess(rendered.index("Why this approach matters"), rendered.index("What you can do with AI Decision Studio"))
-        self.assertLess(rendered.index("Explore how an AI investment decision is made"), rendered.index("Continue working on your business problem"))
-        self.assertLess(rendered.index("Questions about access and use"), rendered.index("Create my free workspace</a>"))
-        hero = rendered.split('data-analytics-section="wvl-product-hero"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn("page=readers", hero)
-        self.assertNotIn("480 h", hero)
-        self.assertIn("Read the user handbook", hero)
-        self.assertNotIn("unlock", rendered.casefold())
-        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("advisory_service_visibility.service_enabled", return_value=True):
+        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("work_value_registration.mark"), patch("advisory_service_visibility.service_enabled", return_value=False):
+            pages = {}
+            for view in ("", "learn", "approach", "tools", "example", "questions"):
+                with patch("streamlit.query_params", {"view":view}):
+                    pages[view] = work_value_loop()
+        self.assertIn('href="?page=work-value-demo"', pages[""])
+        self.assertIn('href="?page=readers&amp;methodology=work-value-loop"', pages[""])
+        self.assertIn("Learn about the Studio", pages["learn"])
+        self.assertIn("User handbook", pages["learn"])
+        self.assertIn("Business Value Contract", pages["approach"])
+        self.assertIn("Why this approach matters", pages["approach"])
+        self.assertIn("New personal requests currently paused", pages["tools"])
+        self.assertNotIn(">Request an Executive Advisory review</a>", pages["tools"])
+        self.assertIn("480 h", pages["example"])
+        self.assertIn("Multi-brand rental vehicle turnaround", pages["example"])
+        self.assertIn("not an empirically validated framework", pages["questions"])
+        for view in ("learn","approach","tools","example","questions"):
+            self.assertIn("AI Decision Studio overview", pages[view])
+            self.assertNotIn("Krasulya", pages[view])
+        with patch("page_work_value_loop.nav", return_value=""), patch("page_work_value_loop.footer", return_value=""), patch("work_value_registration.mark"), patch("advisory_service_visibility.service_enabled", return_value=True), patch("streamlit.query_params", {"view":"tools"}):
             available = work_value_loop()
         self.assertIn(">Request an Executive Advisory review</a>", available)
         for origin in ("home", "advisory"):
@@ -180,8 +187,7 @@ class WorkValueDemoTests(unittest.TestCase):
             self.assertIn('href="?page=work-value-demo"', featured)
             self.assertIn("Free Reader membership".lower(), featured.lower())
             self.assertIn("Assess my business problem", featured)
-            self.assertIn("No Advisory approval is needed", featured)
-        self.assertNotIn("Krasulya",rendered)
+            self.assertIn("without Advisory approval", featured)
         self.assertNotIn("work_value_feature", (ROOT / "src/page_home.py").read_text())
 
     def test_advisory_toolkit_is_single_and_governance_links_to_it(self):
@@ -230,11 +236,13 @@ class WorkValueDemoTests(unittest.TestCase):
             def handle_starttag(self, tag, attrs):
                 if tag == "a":
                     self.anchors.append(dict(attrs))
-        for active in ROUTES:
+        for active in (*ROUTES, "handbook", "approach", "tools", "example", "questions"):
             parsed = Links()
             parsed.feed(studio_navigation(active))
             self.assertEqual(len(parsed.anchors), len(ROUTES))
-            self.assertEqual(sum(a.get("aria-current") == "page" for a in parsed.anchors), 1)
+            self.assertEqual(sum(a.get("aria-current") in {"page","location"} for a in parsed.anchors), 1)
+            if active not in ROUTES:
+                self.assertEqual(sum(a.get("aria-current")=="location" for a in parsed.anchors),1)
             for a in parsed.anchors:
                 u = urlsplit(a["href"])
                 self.assertEqual(u.netloc, "jairribeiro.com")

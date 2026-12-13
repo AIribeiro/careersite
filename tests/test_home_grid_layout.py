@@ -42,7 +42,7 @@ class HomeGridLayoutTests(unittest.TestCase):
         self.assertIn("{home_featured_article(instant=True)}", home)
         for destination in ("impact", "ai-data-governance"):
             self.assertIn(f'href="?page={destination}"', home)
-        self.assertIn("Download CV ↓", home)
+        self.assertIn('href="?page=cv"', home)
         self.assertIn('id="leadership-references"', impact)
         self.assertEqual(impact.count('<article class="principle">'), 2)
         self.assertIn('{portfolio_next_navigation("impact")}', impact)

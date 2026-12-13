@@ -19,9 +19,9 @@ class BrandedHomepageMetadataTests(unittest.TestCase):
                          "Jair Ribeiro | Enterprise AI & Data Leadership")
         self.assertEqual(
             site_meta.DESCRIPTIONS["home"],
-            "Jair Ribeiro explores how leaders turn enterprise AI and data strategy "
-            "into business results. Executive briefings, governance perspectives "
-            "and practical insights on AI adoption.",
+            "Enterprise AI and Data leadership: AI strategy, portfolio decisions, "
+            "technical delivery, governance and adoption, with AI experience "
+            "dating to IBM Watson in 2016.",
         )
         self.assertIn("AI Strategy", site_meta.HOME_KEYWORDS)
         self.assertIn("AI Advisory", site_meta.HOME_KEYWORDS)

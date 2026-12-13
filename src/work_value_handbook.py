@@ -76,7 +76,7 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
     .wvl-handbook-intro small{color:#efc29c!important;letter-spacing:.08em;font-weight:700}
     .wvl-handbook-nav a{color:#18536c!important;text-decoration:underline}
     .st-key-wvl_guide_content{min-width:0;width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.st-key-wvl_guide_content [data-testid="stMarkdownContainer"]{overflow-wrap:anywhere;line-height:1.65}.st-key-wvl_guide_content button{min-height:44px}
-    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>Understand the method. Put it to work.</h2><p>Begin with the background and reasoning behind the Enterprise AI Work–Value Loop. Then explore the practical chapters at the depth your business decision requires.</p></section>""")
+    </style><section class="wvl-handbook-intro"><small>AI DECISION STUDIO / USER HANDBOOK</small><h2>How to use AI Decision Studio</h2><p>Learn why the Enterprise AI Work–Value Loop compares different ways of doing the same work. Then choose a chapter for practical instructions, examples and help interpreting your results.</p></section>""")
     st.caption("Handbook "+HANDBOOK["version"]+" · "+HANDBOOK["updated"]+" · Framework "+HANDBOOK["framework_version"]+" · Decision engine "+HANDBOOK["engine_version"])
     query = st.text_input("Find a topic in the handbook", placeholder="For example: payback, exceptions, save online", key=key_prefix+"_search")
     matches = search_chapters(query)
@@ -119,8 +119,8 @@ def render_handbook(*, member=False, key_prefix="wvl_guide"):
         from work_value_registration import begin_join
         with st.container(border=True):
             st.subheader("Put this chapter into practice")
-            st.write("Use a guided assessment to apply the method to your own process, or open your free private workspace to develop and track your improvement plan.")
-            st.link_button("Assess my own process","?page=work-value-demo&view=assess",type="primary")
+            st.write("Try the guided assessment with a process of your own. If you want to save your work and track an improvement plan, create or open your free Reader workspace.")
+            st.html('<a class="wvl-handbook-nav" href="?page=work-value-demo&amp;view=assess" target="_self">Assess my own process →</a>')
             st.button("Create my free workspace",key=key_prefix+"_join",on_click=begin_join)
     from studio_feedback import render_feedback
     render_feedback("handbook",member=member,key=key_prefix)

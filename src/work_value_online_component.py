@@ -31,22 +31,23 @@ def render_online_workspace(session, user, workbench, example, view):
         st.session_state[identity_key] = identity
     ctx_key = "wvl_online_context"
     ctx = st.session_state.get(ctx_key)
-    if not isinstance(ctx, dict) or ctx.get("view") != view:
-        ctx = {"view": view, "channel": secrets.token_hex(16), "reply": None, "seen": []}
+    entry = st.session_state.pop("wvl_member_workbench_entry", None)
+    if not isinstance(ctx, dict) or ctx.get("view") != "Workbench":
+        ctx = {"view": "Workbench", "initial": entry or view, "channel": secrets.token_hex(16), "reply": None, "seen": []}
         st.session_state[ctx_key] = ctx
     seed=st.session_state.pop("wvl_progress_enterprise_seed",None)
-    if isinstance(seed,dict) and seed.get("user")==uid and view=="Assessment":
+    if isinstance(seed,dict) and seed.get("user")==uid and view in ("Workbench", "Assessment"):
         from work_value_online import validate_assessment
-        ctx={"view":view,"channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":validate_assessment(seed["state"])}
+        ctx={"view":"Workbench","initial":"Assessment","channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":validate_assessment(seed["state"])}
         st.session_state[ctx_key]=ctx
     saved=st.session_state.pop("wvl_follow_formal_id",None)
-    if isinstance(saved,dict) and saved.get("user")==uid and view=="Assessment":
+    if isinstance(saved,dict) and saved.get("user")==uid and view in ("Workbench", "Assessment"):
         try:loaded=perform(token,{"action":"load","id":saved["id"]})
         except (ValueError,RuntimeError,TimeoutError,OSError,KeyError,TypeError):
             st.error("Could not reopen the saved assessment. Return to My improvements and retry.");return
-        ctx={"view":view,"channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":loaded["state"],"saved_item":loaded["item"]}
+        ctx={"view":"Workbench","initial":"Assessment","channel":secrets.token_hex(16),"reply":None,"seen":[],"draft":loaded["state"],"saved_item":loaded["item"]}
         st.session_state[ctx_key]=ctx
-    document = online_document(workbench, example, ctx["channel"], view, draft=ctx.get("draft"), saved_item=ctx.get("saved_item"))
+    document = online_document(workbench, example, ctx["channel"], ctx.get("initial", "Workbench"), draft=ctx.get("draft"), saved_item=ctx.get("saved_item"))
     event = COMPONENT(document=document, channel=ctx["channel"], reply=ctx["reply"],
                       key="wvl_online_component_" + identity + "_" + ctx["channel"], default=None)
     if not isinstance(event, dict):

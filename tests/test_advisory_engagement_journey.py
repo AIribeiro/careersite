@@ -115,9 +115,14 @@ class AdvisoryJourneyTests(unittest.TestCase):
             default_timeout=30,
         ).run()
         self.assertFalse(app.exception,[str(e.message) for e in app.exception])
-        self.assertTrue(any(w.label=="Your action" for w in app.selectbox))
-        self.assertTrue(any(w.label=="Save next step / response" for w in app.button))
-        self.assertTrue(any(w.label=="Needs your response" for w in app.metric))
+        self.assertTrue(any(w.label=="Open client conversation" for w in app.selectbox))
+        self.assertTrue(any(w.label=="Send reply" for w in app.button))
+        self.assertTrue(any(w.label=="Needs your reply" for w in app.metric))
+        self.assertNotIn("Confirm management action",[w.label for w in app.button])
+        app.pills(key="owner_dialogue_section_00000000-0000-4000-8000-000000000002").set_value("management").run()
+        self.assertFalse(app.exception,[str(e.message) for e in app.exception])
+        self.assertTrue(any(w.label=="Management action" for w in app.selectbox))
+        self.assertTrue(any(w.label=="Confirm management action" for w in app.button))
 
     def test_profile_editor_is_secondary_to_business_request(self):
         source=(ROOT/"src/page_advisory_portal.py").read_text(encoding="utf-8")
@@ -125,8 +130,8 @@ class AdvisoryJourneyTests(unittest.TestCase):
             "\ndef render_advisory_portal",1)[0]
         # The dedicated member navigation now separates requests from account
         # settings. Preserve that structure rather than the retired expander.
-        self.assertIn("member_navigation()", account)
-        self.assertIn("render_requests(session, user, profile)", account)
+        self.assertIn("member_navigation(admin=is_service_admin)", account)
+        self.assertIn("render_requests(session, user, profile, admin=is_service_admin)", account)
         self.assertIn("_advisory_account_settings(session, user, profile)", account)
         self.assertLess(account.index('if view == "overview":'),
                         account.index('elif view == "account":'))
@@ -146,7 +151,7 @@ class AdvisoryJourneyTests(unittest.TestCase):
         self.assertIn('"Pipeline"',admin)
         self.assertIn("render_advisory_action_inbox(token, people, requests)",admin)
         owner=(ROOT/"src/page_owner_advisory_requests.py").read_text(encoding="utf-8")
-        self.assertIn("Needs your response",owner)
+        self.assertIn("Needs your reply",owner)
         self.assertIn("Follow-ups due",owner)
         self.assertIn("Start agreed engagement",owner)
         self.assertIn("Mark work completed",owner)

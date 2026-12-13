@@ -295,7 +295,7 @@ def render_public_portfolio_overview() -> None:
         "attention. Site sessions are deduplicated browser sessions, not unique "
         "people; repeat content views count."
     )
-    st.caption("Site and article views, reading behaviour, navigation, referrals and performance from first-party event tracking. Full event collection resumed on 26 November 2026; the 20–26 November interval has incomplete browser-event coverage.")
+    st.caption("Basic server counts cover page and publication requests. Detailed first-party browser events depend on the visitor’s statistics choice. Historical coverage differs: full browser collection resumed on 26 November 2026, following the 20–26 November opt-in period. The current consent-based collection is not directly comparable with full-collection periods.")
     # Dynamic period selection uses observed page or editorial views, not
     # recurring behaviour telemetry or historic publication reads alone.
     # Explicit manual selections remain persistent, and can be cleared here.
@@ -333,6 +333,20 @@ def render_public_portfolio_overview() -> None:
         reader_registration_totals.clear()
         st.rerun()
 
+
+    # Independent aggregates remain accessible if optional browser reporting is absent.
+    with st.expander("Server page-load cross-check · separate from analytics", expanded=True):
+        from site_aggregate_traffic import render_basic_page_loads
+        from site_content_demand import render_content_demand
+        render_basic_page_loads(str(window))
+        render_content_demand(str(window))
+        st.caption("Independent request counts include repeated loads and may include automated clients; they are not browser sessions or readers.")
+    from portfolio_reader_kpi import reader_registration_totals, reader_registration_kpi
+    try:
+        reader_counts = reader_registration_totals(str(window))
+    except (RuntimeError, ValueError, TimeoutError, TypeError):
+        reader_counts = None
+    st.html(reader_registration_kpi(str(window), reader_counts))
 
     try:
         # Broad windows use the fast canonical reader/page counter. Detailed
@@ -548,23 +562,9 @@ def render_public_portfolio_overview() -> None:
         card["period_label"] = REPORTING_WINDOW_LABELS.get(str(window), "Selected period")
     st.html(portfolio_metric_grid(cards))
 
-    # Operational reader memberships complement the behavioural reach figures.
-    from portfolio_reader_kpi import reader_registration_totals, reader_registration_kpi
-    try:
-        reader_counts = reader_registration_totals(str(window))
-    except (RuntimeError, ValueError, TimeoutError, TypeError):
-        reader_counts = None
-    st.html(reader_registration_kpi(str(window), reader_counts))
 
-    # Preserve a separate request-level cross-check, but never use this
-    # coarse aggregate as a replacement for visitor engagement or sessions.
-    with st.expander("Server page-load cross-check · separate from analytics", expanded=False):
-        from site_aggregate_traffic import render_basic_page_loads
-        from site_content_demand import render_content_demand
-        render_basic_page_loads(str(window))
-        render_content_demand(str(window))
-        st.caption("These independent request counts include repeated page loads and may "
-                   "include automated clients; they are not browser sessions or readers.")
+
+
 
     # Retained historic content trend stays below the five detailed metric cards.
     from site_aggregate_traffic import render_monthly_optin_trend

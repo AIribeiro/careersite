@@ -108,7 +108,7 @@ class GovernanceBriefingTests(unittest.TestCase):
         self.assertIn("A 20-minute governance review.", markup)
         self.assertIn("Application notes and source references", markup)
         self.assertIn("<p>Supporting sources, not a repeated seven-layer list.</p>", markup)
-        self.assertEqual(markup.count('data-hq-event="briefing_reader_contact"'), 1)
+        self.assertEqual(markup.count('data-hq-event="briefings_contact_open"'), 1)
         self.assertNotIn("Read the full reasoning, application example", markup)
         self.assertNotIn('class="briefing-full-content"', markup)
 

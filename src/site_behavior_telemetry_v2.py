@@ -14,6 +14,10 @@ BEHAVIOR_TELEMETRY_JS = r"""
 export default function({ data }) {
   const win = window;
   const doc = document;
+  const statisticsAllowed = () => {
+    try { return win.localStorage.getItem('jair_statistics_choice_v1') === 'yes'; } catch (_) { return false; }
+  };
+  if (!statisticsAllowed()) return;
   const page = String(data?.page || 'home').slice(0, 64);
   const articleSlug = String(data?.article_slug || '').slice(0, 160);
 
@@ -72,10 +76,10 @@ export default function({ data }) {
   win.__jairBehaviorTelemetryV5 = state;
 
   const nowPerf = () => win.performance ? win.performance.now() : Date.now();
-  const sessionId = () => win.sessionStorage.getItem('jair_hq_session_v1') || '';
+  const sessionId = () => statisticsAllowed() ? (win.sessionStorage.getItem('jair_hq_session_v1') || '') : '';
 
   const send = (eventName, extra = {}) => {
-    if (!win.__jairAnalyticsSend) return false;
+    if (!statisticsAllowed() || !win.__jairAnalyticsSend) return false;
     win.__jairAnalyticsSend(eventName, extra);
     return true;
   };
@@ -307,6 +311,7 @@ export default function({ data }) {
   };
 
   const refreshObservers = () => {
+    if (!statisticsAllowed()) return;
     if (!win.__jairAnalyticsSend) return;
 
     if (state.sectionObserver) state.sectionObserver.disconnect();
@@ -621,6 +626,7 @@ export default function({ data }) {
   };
 
   const boot = () => {
+    if (!statisticsAllowed()) return;
     if (!win.__jairAnalyticsSend) {
       state.bootTimer = win.setTimeout(boot, 100);
       return;

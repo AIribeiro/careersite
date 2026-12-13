@@ -302,16 +302,15 @@ class HomeFeaturedArticleTests(unittest.TestCase):
         document = '<nav></nav><main><article>Page contents</article></main><footer></footer>'
         with patch("page_home_featured.compact_writing_footer",
                    return_value='<section id="writing-test"></section>') as render:
-            for page in ("impact", "thinking", "briefings", "briefing", "about",
-                         "contact", "ai-data-governance"):
+            for page in ("briefings", "briefing"):
                 with self.subTest(page=page):
                     enhanced = inject_writing_footer(document, page)
                     self.assertEqual(enhanced.count('id="writing-test"'), 1)
                     self.assertLess(enhanced.index('id="writing-test"'), enhanced.index('</main>'))
                     self.assertLess(enhanced.index('</main>'), enhanced.index('<footer>'))
-            for page in ("home", "analytics", "admin"):
+            for page in ("home", "analytics", "admin", "impact", "thinking", "about", "contact", "ai-data-governance"):
                 self.assertEqual(inject_writing_footer(document, page), document)
-        self.assertEqual(render.call_count, 7)
+        self.assertEqual(render.call_count, 2)
 
     def test_briefing_writing_footer_precedes_the_final_contact_call(self) -> None:
         from page_home_featured import inject_writing_footer

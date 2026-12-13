@@ -313,8 +313,8 @@ def advisory() -> str:
     ready_count = sum(service_enabled(key, admin=is_admin) for key in ("decision", "rollout", "scorecard", "workshop", "renewal", "market-signals"))
     catalogue_count = ready_count + 1  # Studio has independent public access.
     ready_lede = (
-        "Start with AI Decision Studio, the featured public toolkit for assessing business processes and AI investment alternatives. "
-        "The other tools support specific executive decisions. Compare their outputs and access conditions before you begin."
+        "Start with AI Decision Studio to explore a business process and compare improvements with and without AI. "
+        "The other tools address specific management decisions. Each service explains what you can expect and whether registration or approval is required."
         if ready_count else
         "AI Decision Studio remains available for public assessment and free Reader access. "
         "The other Advisory tools are temporarily unavailable for new starts."
@@ -446,11 +446,11 @@ def advisory() -> str:
    <article class="advisory-ready-card advisory-ready-card--featured" id="work-value-loop" data-analytics-section="advisory-work-value-loop">
     <div class="advisory-ready-card-head"><span class="advisory-ready-category">Featured decision toolkit · Public access</span><span class="advisory-ready-number">01 / 06</span></div>
     <h3>AI Decision Studio</h3>
-    <p class="advisory-ready-question">Which process improvements make sense, and where might AI add value?</p>
-    <p class="advisory-ready-description">Assess a business problem, compare improvements with and without AI, and explore the expected costs, benefits and risks. Start with a simple assessment or investigate a more complex decision in your private workspace.</p>
+    <p class="advisory-ready-question">How could this process work better, and would AI make a useful difference?</p>
+    <p class="advisory-ready-description">Start with a business problem, compare improvements with and without AI, and explore possible costs, benefits and risks. Begin with a public assessment or use a private workspace for more detailed work.</p>
     <div class="advisory-ready-card-bottom">
-     <p class="advisory-ready-detail"><span>What you receive</span><strong>Guided assessment · Comparison of alternatives · Practical next steps</strong></p>
-     <p class="advisory-ready-detail"><span>Access</span><strong>Free public assessment, interactive case and handbook. Free Reader account to save your work; no Advisory approval required.</strong></p>
+     <p class="advisory-ready-detail"><span>What you receive</span><strong>Guided assessment · Comparison of options · Suggested next steps</strong></p>
+     <p class="advisory-ready-detail"><span>Access</span><strong>The assessment, case and handbook are free. Create a free Reader account to save your work. No Advisory approval required.</strong></p>
      <a class="advisory-ready-link" href="?page=work-value-loop" target="_self" data-hq-event="wvl_advisory_product">Explore AI Decision Studio <span aria-hidden="true">→</span></a>
     </div>
    </article>
@@ -612,7 +612,7 @@ def privacy() -> str:
  <p class="service-eyebrow">Privacy / Reader trust</p>
  <h1>Privacy &amp; data.</h1>
  <p>A short explanation of what this website handles, why, and how to contact me. Registration does not sign you up for editorial emails.</p>
- <p class="privacy-effective">Last updated: 12 December 2026</p>
+ <p class="privacy-effective">Last updated: 13 December 2026</p>
 </div></section>
 <div class="container privacy-body">
  <nav class="privacy-toc" aria-label="Privacy notice sections">
@@ -633,7 +633,7 @@ def privacy() -> str:
    <p>If you request Advisory support, submit an assessment, or join a workshop, I process the information and correspondence you choose to provide to deliver that service. Some collaborative workshops let participants choose whether to share their responses with the organizer; the relevant sharing choice is presented in the workshop.</p>
    <p><strong>Optional AI Decision Studio feedback:</strong> if you choose to send feedback, the rating, optional topic and comment, journey touchpoint, public or member context and submission time are stored to improve the product. Feedback is not linked to your Reader identity, saved assessments or contact details. Do not include personal or confidential information in comments. Access is restricted to the portfolio owner; responses and internal review notes are deleted after 180 days, subject to temporary provider backup retention. Feedback does not change your access, subscribe you to emails or authorize contact. Contact the privacy address below if you wish to request deletion.</p>
    <p><strong>Optional Advisory service feedback:</strong> if you leave a rating or comment, it may be used to understand and improve the service. Leaving feedback is optional and does not enroll you in editorial emails.</p>
-   <p>The legal grounds are providing requested services or taking steps you request before an agreement (GDPR Article 6(1)(b)); legitimate interests in securing the site and responding to inquiries (Article 6(1)(f)); consent for optional editorial emails (Article 6(1)(a)); and legal obligations where applicable (Article 6(1)(c)). Editorial emails are always optional; site-usage measurement is part of the website experience. Providing an email address is required for registered access.</p>
+   <p>The legal grounds are providing requested services or taking steps you request before an agreement (GDPR Article 6(1)(b)); legitimate interests in securing the site and responding to inquiries (Article 6(1)(f)); consent for optional editorial emails and optional browser statistics (Article 6(1)(a)); and legal obligations where applicable (Article 6(1)(c)). Editorial emails and detailed browser statistics are optional; basic aggregate measurement remains separate. Providing an email address is required for registered access.</p>
    <p>Please do not submit sensitive personal details or confidential business material unless suitable handling arrangements have been agreed.</p>
   </section>
   <section id="privacy-providers"><h2>Service providers</h2>
@@ -649,8 +649,8 @@ def privacy() -> str:
    <p>You may reopen, export and delete individual saved assessments. Records remain available until deleted or account closure is completed, subject to security and legal requirements. Database backups may retain deleted information temporarily under provider retention policies. Request account-related deletion or other privacy assistance via <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>. The toolkit is not a confidential enterprise document repository.</p>
   </section>
   <section id="privacy-storage"><h2>Statistics, cookies and retention</h2>
-   <p>When you visit this portfolio, first-party website analytics record page and publication opens, source and campaign tags, the referring domain where available, clicked links and calls to action, reading and session duration, scroll depth, section exposure, reading interactions, audio milestones, and technical performance. Browser-derived context may include browser and operating-system family, device class, language, timezone, viewport and screen dimensions, network category, orientation and device capability indicators. A randomly generated, temporary per-tab session identifier links events within a visit; it is held in browser session storage. Decision Studio also records fixed journey milestones (assessment, registration, plan saving and progress) using a random journey identifier that can continue through optional draft transfer. These events contain no assessment inputs, email addresses, account identifiers or authentication credentials. This site does not use advertising trackers or record passwords, authentication codes, private form contents or private message contents as website-analytics events.</p>
-   <p>Basic server-side page and publication counts are also recorded as daily totals without session identifiers. Browser statistics run when the site loads; no separate statistics opt-in is currently shown. Browser restrictions and blocking tools can affect what can be recorded. For questions or objections relating to website-usage data, contact <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>. Essential authentication and security cookies may be used for access.</p>
+   <p>If you choose to allow optional statistics, first-party browser analytics record page and publication opens, source and campaign tags, the referring domain where available, clicked links and calls to action, reading and session duration, scroll depth, section exposure, reading interactions, audio milestones, and technical performance. Browser-derived context may include browser and operating-system family, device class, language, timezone, viewport and screen dimensions, network category and orientation. A randomly generated, temporary per-tab session identifier links events within a visit; it is held in browser session storage. Decision Studio also records fixed journey milestones (assessment, registration, plan saving and progress) using a random journey identifier that can continue through optional draft transfer. These events contain no assessment inputs, email addresses, account identifiers or authentication credentials. This site does not use advertising trackers or record passwords, authentication codes, private form contents or private message contents as website-analytics events.</p>
+   <p>Basic server-side page and publication counts are also recorded as daily totals without session identifiers. Detailed browser statistics are off until you choose Allow statistics. You can change your choice at any time using <button type="button" data-jair-privacy-settings>Website statistics settings</button>. Declining does not affect access. Browser restrictions and blocking tools can affect what can be recorded. For questions or objections relating to website-usage data, contact <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>. Essential authentication and security cookies may be used for access.</p>
    <p>Raw website analytics are scheduled for deletion after 90 days; longer-term reports may retain aggregated counts. Account information and saved service work are kept while the account or requested service is active, and reviewed for deletion on closure or a verified deletion request, subject to applicable security or legal requirements. Correspondence is kept for the inquiry and any resulting relationship, then reviewed for deletion.</p>
   </section>
   <section id="privacy-rights"><h2>Your rights</h2>

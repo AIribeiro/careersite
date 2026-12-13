@@ -25,7 +25,10 @@ class ApprovalTests(TestCase):
         self.assertNotIn("can_approve = stage == \"active\"", operation)
         self.assertIn('eligible = stage not in ("closed", "declined")', operation)
         inbox = (ROOT / "src/page_owner_advisory_requests.py").read_text("utf-8")
-        self.assertIn("render_service_access_for_request(token, req)", inbox)
+        self.assertIn("render_owner_conversation(token, req", inbox)
+        conversation = (ROOT / "src/page_owner_advisory_conversation_ui.py").read_text("utf-8")
+        self.assertIn("render_service_access_for_request(token, req)", conversation)
+        self.assertIn("_access(token, req, messages)", conversation)
 
     def test_approval_email_uses_existing_supabase_auth_and_verified_callback(self):
         from advisory_approval_email import _send_using_supabase_auth

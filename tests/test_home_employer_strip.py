@@ -23,7 +23,7 @@ class HomeEmployerStripTests(unittest.TestCase):
 
     def test_home_position_is_between_hero_and_whats_new(self) -> None:
         home = (ROOT / "src/page_home.py").read_text(encoding="utf-8")
-        hero = home.index('<section class="hero">')
+        hero = home.index('<section class="hero home-hero"')
         strip = home.index('{home_employer_strip()}')
         whats_new = home.index('{home_whats_new()}')
         self.assertLess(hero, strip)

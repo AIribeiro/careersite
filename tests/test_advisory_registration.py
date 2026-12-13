@@ -65,11 +65,11 @@ class AdvisoryRegistrationTests(unittest.TestCase):
         self.assertFalse(app.exception, [str(x.message) for x in app.exception])
         self.assertTrue(any("Advisory account" == x.label for x in app.radio))
         labels = [x.label for x in app.text_input]
-        self.assertEqual(labels, ["First name *", "Professional email *"])
+        self.assertEqual(labels, ["First name *", "Email address *"])
         self.assertFalse(app.text_area)
         self.assertFalse(app.selectbox)
         self.assertFalse(app.checkbox, "Privacy notice is information, not consent")
-        self.assertTrue(any("Email my verification link" in x.label for x in app.button))
+        self.assertTrue(any("Send verification link · Continue registration" in x.label for x in app.button))
 
     def test_returning_advisory_sign_in_does_not_demand_registration(self):
         from streamlit.testing.v1 import AppTest
@@ -146,7 +146,7 @@ class AdvisoryRegistrationTests(unittest.TestCase):
         self.assertIn('_password_signin(str(user["email"]).strip().lower(), str(password))', source)
         self.assertNotIn('with st.form("advisory_email_code")', source)
         self.assertNotIn('Email my sign-in link', source)
-        self.assertIn('Email my verification link', source)
+        self.assertIn('Send verification link · Continue registration', source)
         self.assertIn('with st.form("advisory_password_signin"', source)
 
     def test_supabase_same_password_is_idempotent_for_advisory_activation(self):

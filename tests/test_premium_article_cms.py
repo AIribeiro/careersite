@@ -120,7 +120,7 @@ class PremiumArticleCmsTests(unittest.TestCase):
         self.assertIn("Finding enterprise information", " ".join(preview))
         self.assertNotIn(PRIVATE_DETAIL, " ".join(preview))
         public = render_public_article_preview(article(), "12 November 2026 · 4 min")
-        self.assertIn("Public executive summary", public)
+        self.assertIn("Executive summary", public)
         self.assertIn(EXCERPT, public)
         self.assertNotIn(PRIVATE_DETAIL, public)
         self.assertIn("Business ownership and authority", public)
@@ -146,7 +146,7 @@ class PremiumArticleCmsTests(unittest.TestCase):
         with patch("site_cms._public_reads_or_none", return_value={}):
             public = _preview_document(article(), audience="public")
             complete = _preview_document(article(), audience="full")
-        self.assertIn("Public executive summary", public)
+        self.assertIn("Executive summary", public)
         self.assertNotIn(PRIVATE_DETAIL, public)
         self.assertIn(PRIVATE_DETAIL, complete)
 

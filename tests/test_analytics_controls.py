@@ -60,7 +60,7 @@ class AnalyticsControlTests(unittest.TestCase):
 
         for token in (
             "jair_statistics_choice_v1", "CONSENT_GATE_JS",
-            "tracking_version: 7", "utm_campaign", "session_id",
+            "tracking_version: 9", "utm_campaign", "session_id",
         ):
             self.assertIn(token, client)
         payload = client.split("const payload = {{", 1)[1].split("}};", 1)[0]
@@ -106,7 +106,7 @@ class AnalyticsControlTests(unittest.TestCase):
         self.assertIn("HEARTBEAT_MS = 10000", client)
         self.assertIn("SESSION_TIMEOUT_MS = 30 * 60 * 1000", client)
         self.assertIn("jair_hq_last_active_v3", client)
-        self.assertIn("isExcludedTestTraffic", client)
+        self.assertIn("browser_automation", client)  # QA traffic is retained and filtered at reporting time.
         self.assertIn("application", client)
         self.assertIn("test", client)
         self.assertIn("st.vega_lite_chart", dashboard)

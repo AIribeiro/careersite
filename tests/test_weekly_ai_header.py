@@ -36,7 +36,7 @@ class WeeklyAiEvergreenHeroTests(unittest.TestCase):
         )
         for html in (first, next_week):
             self.assertIn("weekly-ai-brand", html)
-            self.assertIn("A one-minute briefing", html)
+            self.assertIn("The AI week, through a leadership lens.", html)
             self.assertIn('class="weekly-ai-brand-art"', html)
             self.assertIn('src="data:image/webp;base64,', html)
             self.assertNotIn('src="/weekly-ai-cover/evergreen.webp"', html)

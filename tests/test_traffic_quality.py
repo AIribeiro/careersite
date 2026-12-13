@@ -45,8 +45,8 @@ class TrafficQualityTests(unittest.TestCase):
         dashboard = (ROOT / "src/page_analytics.py").read_text(encoding="utf-8")
         self.assertIn('TRAFFIC_QUALITY_RPC = "careersite_traffic_quality_audit_v1"', dashboard)
         self.assertIn("Traffic integrity", dashboard)
-        self.assertIn("Internal QA excluded", dashboard)
-        self.assertIn("Suspected automation excluded", dashboard)
+        self.assertIn("Internal QA is explicitly tagged", dashboard)
+        self.assertIn("Suspected automation", dashboard)
         self.assertIn("Unclassified sessions", dashboard)
         self.assertIn("not verified human visitors", dashboard)
 

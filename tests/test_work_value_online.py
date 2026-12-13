@@ -138,6 +138,25 @@ class OnlineTests(unittest.TestCase):
         self.assertIn("?page=work-value-demo", foot)
         self.assertNotIn("YOUR PERSONAL READING SPACE", header)
 
+    def test_one_editor_context_retains_channel_across_formal_tabs(self):
+        from work_value_online_component import render_online_workspace
+        state={}
+        session={"access_token":"test-token"}
+        user={"id":"test-user","email_confirmed_at":"verified"}
+        with patch("work_value_online_component.st.session_state",state), patch("work_value_online_component.online_document",return_value="<html></html>"), patch("work_value_online_component.COMPONENT",return_value=None) as component, patch("work_value_online_component.perform") as perform_call:
+            for view in ("Workbench","Assessment","Workshop","Example assessment"):
+                render_online_workspace(session,user,b"test",None,view)
+                self.assertEqual(state["wvl_online_context"]["view"],"Workbench")
+                if view=="Workbench": channel=state["wvl_online_context"]["channel"]
+                self.assertEqual(state["wvl_online_context"]["channel"],channel)
+            self.assertEqual(len({call.kwargs["key"] for call in component.call_args_list}),1)
+            perform_call.assert_not_called()
+            state["wvl_follow_formal_id"]={"user":"test-user","id":ID}
+            perform_call.return_value={"state":sample(),"item":{"id":ID,"revision":1}}
+            render_online_workspace(session,user,b"test",None,"Workbench")
+            self.assertNotEqual(state["wvl_online_context"]["channel"],channel)
+            self.assertEqual(state["wvl_online_context"]["saved_item"]["id"],ID)
+
     def test_height_messages_are_isolated_and_bounded(self):
         bridge = (ROOT / "src/work_value_component/index.html").read_text()
         self.assertIn("e.source!==frame.contentWindow", bridge)

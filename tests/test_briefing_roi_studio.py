@@ -83,6 +83,7 @@ class RoiInfographicTests(unittest.TestCase):
         from types import SimpleNamespace
         article = SimpleNamespace(
             id="0329b694-b445-4a64-b400-cac7dd395e66",
+            kind="Executive Briefing", created_at="2026-10-01T00:00:00Z",
             slug="ai-roi-what-executives-must-prove-before-scaling",
             status="published", title="AI ROI", subtitle="test", content_html="<p>test</p>"
         )

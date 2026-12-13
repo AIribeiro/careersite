@@ -16,6 +16,7 @@ const assert = require('node:assert/strict');
 const listeners = new Map();
 const storage = new Map([['jair_hq_session_v1', 'session-a']]);
 let clock = 1000;
+let consent = 'yes';
 const events = [];
 const win = {
   document: {
@@ -26,6 +27,7 @@ const win = {
     }
   },
   performance: {now: () => clock},
+  localStorage: {getItem: key => key === 'jair_statistics_choice_v1' ? consent : null},
   sessionStorage: {
     getItem: key => storage.get(key) || null,
     setItem: (key, value) => storage.set(key, value),
@@ -129,6 +131,15 @@ const tick = async (time) => {
   await new Promise(setImmediate);
   assert.equal(state().started, true);
   assert.equal(events.filter(e=>e.name==='audio_start').length, 3);
+  consent = 'no';
+  const eventCount = events.length;
+  const previousStorage = JSON.stringify([...storage]);
+  await tick(40);
+  emit('playing');
+  emit('ended');
+  await new Promise(setImmediate);
+  assert.equal(events.length, eventCount, 'withdrawn consent must stop events');
+  assert.equal(JSON.stringify([...storage]), previousStorage, 'withdrawn consent must stop audio storage');
   process.stdout.write('audio playback acknowledgement, progress, seeking, and retry passed');
 })().catch(err=>{console.error(err);process.exitCode=1});
 """

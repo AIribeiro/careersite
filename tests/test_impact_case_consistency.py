@@ -21,7 +21,7 @@ class ImpactCaseConsistencyTests(unittest.TestCase):
         impact = (ROOT / "src/page_impact.py").read_text(encoding="utf-8")
         for phrase in ("MSX International", "Volvo Group / Volvo Trucks",
                        "Kimberly-Clark", "Senior AI Business Expert",
-                       "IBM Watson solution design", "2026–2027"):
+                       "My AI experience began with IBM Watson in Poland in 2016.", "2026–2027"):
             if phrase == "2026–2027":
                 # Produced dynamically from the canonical approved roadmap date.
                 self.assertIn("MSX_ROADMAP", impact)

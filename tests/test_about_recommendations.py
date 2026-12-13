@@ -25,8 +25,8 @@ class AboutRecommendationTests(unittest.TestCase):
 
     def test_all_original_recommendations_are_retained(self) -> None:
         records = load_recommendations()
-        self.assertEqual(len(records), 23)
-        self.assertEqual(len({record["name"] for record in records}), 23)
+        self.assertEqual(len(records), 24)
+        self.assertEqual(len({record["name"] for record in records}), 24)
         for item in records:
             self.assertTrue(item["name"])
             self.assertTrue(item["role"])
@@ -44,18 +44,19 @@ class AboutRecommendationTests(unittest.TestCase):
             self.assertIn(item["quote"], markup)
             self.assertIn(item["relationship"], markup)
             self.assertIn(item["role"], markup)
-        self.assertEqual(markup.count("about-rec-item-name"), 20)  # 1 CSS selector + 19 entries
-        self.assertEqual(markup.count("<details class=\"about-rec-item\">"), 19)
+        self.assertEqual(markup.count("about-rec-item-name"), 21)  # 1 CSS selector + 20 entries
+        self.assertEqual(markup.count("<details class=\"about-rec-item\">"), 20)
         self.assertIn("LinkedIn profile", markup)
         self.assertIn("Find on LinkedIn", markup)
         self.assertIn("2026", markup)
 
     def test_high_signal_recommendations_are_featured_in_direct_manager_order(self) -> None:
         markup = recommendations_section()
-        featured = ("Claes Sandros", "Anna Börjesson Sandberg", "Kumara Datta", "Jim Edwards")
+        featured = ("Marco Autorino", "Claes Sandros", "Anna Börjesson Sandberg", "Kumara Datta")
         pos = [markup.index(f"<h3>{name}</h3>") for name in featured]
         self.assertEqual(pos, sorted(pos))
         self.assertIn("Read the complete recommendation", markup)
+        self.assertIn('class="about-rec-item-name">Jim Edwards</span>', markup)
 
     def test_no_new_network_dependency_or_user_tracking(self) -> None:
         source = (ROOT / "src" / "about_recommendations.py").read_text(encoding="utf-8")

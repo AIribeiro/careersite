@@ -47,7 +47,7 @@ class FourColumnPortfolioTests(unittest.TestCase):
         _lifetime_content_report.clear()
         try:
             with patch("page_public_portfolio_overview._fetch_rpc",
-                       return_value=payload) as rpc:
+                       return_value=payload) as rpc, patch("site_aggregate_traffic.monthly_content_rollup", return_value=([], [])):
                 data = _lifetime_content_report()
                 self.assertEqual(data["quality"]["site_views"], 2607)
                 rpc.assert_called_once_with(
@@ -87,13 +87,20 @@ class FourColumnPortfolioTests(unittest.TestCase):
     def test_analytics_displays_four_metrics_one_row_with_distinct_subsets(self):
         from streamlit.testing.v1 import AppTest
         with (
-            patch("page_public_portfolio_overview.fetch_intelligence", return_value=report()),
+            patch("page_public_portfolio_overview._fast_portfolio_overview", return_value=report()),
+            patch("page_analytics._fetch_traffic_quality", return_value=None),
+            patch("site_aggregate_traffic.render_basic_page_loads"),
+            patch("site_aggregate_traffic.render_monthly_optin_trend"),
+            patch("site_content_demand.render_content_demand"),
+            patch("portfolio_reader_kpi.reader_registration_totals", return_value=None),
+            patch("page_entry_domain_analytics.render_entry_domain_report"),
+            patch("page_public_legacy_insights.render_public_legacy_insights"),
             patch("page_public_portfolio_overview._lifetime_content_report",
                   return_value=report()),
             patch("page_public_portfolio_overview.fetch_published_articles",
                   return_value=[edition("weekly-ai-2026-10-19")]),
             patch("page_public_portfolio_overview.initialize_reporting_period",
-                  side_effect=lambda state, f: state.setdefault(
+                  side_effect=lambda state, f, **kwargs: state.setdefault(
                       "careersite_analytics_reporting_window", "7d")),
             patch("page_public_portfolio_overview.render_home_journey"),
             patch("page_public_portfolio_overview.portfolio_metric_grid",
@@ -107,9 +114,9 @@ class FourColumnPortfolioTests(unittest.TestCase):
         grid.assert_called_once()
         cards = grid.call_args.args[0]
         self.assertEqual([card["title"] for card in cards], [
-            "Portfolio visits", "Articles", "Weekly AI", "Executive Briefings"
+            "Portfolio visits", "Articles", "Weekly AI", "Executive Briefings", "Advisory"
         ])
-        self.assertEqual([card["views"] for card in cards], [16, 6, 4, 0])
+        self.assertEqual([card["views"] for card in cards], [16, 6, 4, 0, 0])
         self.assertEqual(cards[0]["measure"], "Site-wide views")
         self.assertEqual(cards[0]["sessions"], 12)
         self.assertEqual(cards[0]["sessions_label"], "site-wide browser sessions")
@@ -118,7 +125,7 @@ class FourColumnPortfolioTests(unittest.TestCase):
         self.assertTrue(all(card.get("available", True) for card in cards))
         self.assertEqual([card["rank_title"] for card in cards], [
             "Top portfolio pages", "Most-viewed articles",
-            "Most-viewed editions", "Most-viewed briefings",
+            "Most-viewed editions", "Most-viewed briefings", "Top advisory pages",
         ])
         self.assertTrue(any("Site-wide reach: 12 browser sessions generated "
                             "16 content views" in x.value for x in at.caption))
@@ -131,13 +138,20 @@ class FourColumnPortfolioTests(unittest.TestCase):
     def test_no_metadata_means_unknown_not_illusory_zero_editions(self):
         from streamlit.testing.v1 import AppTest
         with (
-            patch("page_public_portfolio_overview.fetch_intelligence", return_value=report()),
+            patch("page_public_portfolio_overview._fast_portfolio_overview", return_value=report()),
+            patch("page_analytics._fetch_traffic_quality", return_value=None),
+            patch("site_aggregate_traffic.render_basic_page_loads"),
+            patch("site_aggregate_traffic.render_monthly_optin_trend"),
+            patch("site_content_demand.render_content_demand"),
+            patch("portfolio_reader_kpi.reader_registration_totals", return_value=None),
+            patch("page_entry_domain_analytics.render_entry_domain_report"),
+            patch("page_public_legacy_insights.render_public_legacy_insights"),
             patch("page_public_portfolio_overview._lifetime_content_report",
                   return_value=report()),
             patch("page_public_portfolio_overview.fetch_published_articles",
                   side_effect=RuntimeError("catalogue unavailable")),
             patch("page_public_portfolio_overview.initialize_reporting_period",
-                  side_effect=lambda state, f: state.setdefault(
+                  side_effect=lambda state, f, **kwargs: state.setdefault(
                       "careersite_analytics_reporting_window", "7d")),
             patch("page_public_portfolio_overview.render_home_journey"),
             patch("page_public_portfolio_overview.portfolio_metric_grid",
@@ -151,8 +165,10 @@ class FourColumnPortfolioTests(unittest.TestCase):
         grid.assert_called_once()
         cards = grid.call_args.args[0]
         self.assertEqual(cards[0]["views"], 16)
-        self.assertEqual([card["available"] for card in cards[1:]],
+        self.assertEqual([card["available"] for card in cards[1:4]],
                          [False, False, False])
+        self.assertEqual(cards[4]["title"], "Advisory")
+        self.assertEqual(cards[4]["views"], 0)
 
 
 if __name__ == "__main__":

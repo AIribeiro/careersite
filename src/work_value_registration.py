@@ -54,21 +54,57 @@ def mark(stage,ident=None):
           "element_label":stage,"element_placement":"studio-funnel"},prefer="return=minimal",timeout=2)
     except (RuntimeError,ValueError,TimeoutError,OSError):LOG.debug("Studio milestone not recorded: %s",stage)
 
+def prepare_workspace_navigation(route, current):
+    """Prepare a local draft only, without sending inputs or saving anything online."""
+    if current.get("page") == "readers" and current.get("methodology") == "work-value-loop":
+        return
+    if st.session_state.get(PREFIX+"local"):
+        return
+    # Public drafts are local to the current session. Never stage a member's
+    # draft on a generic link or change an existing draft's email binding.
+    if not st.session_state.get("wvl_progress_member_identity"):
+        from page_work_value_progressive import DRAFT, KEY, has_personal_draft
+        draft = st.session_state.get(DRAFT)
+        if ready(draft):
+            try:
+                payload = validate_transfer(draft, bool(st.session_state.get(KEY+"detailed", st.session_state.get(KEY+"ui_compare", False))))
+            except (ValueError, TypeError, KeyError):
+                return
+            payload["journey"] = journey()
+            st.session_state[PREFIX+"local"] = payload
+            st.session_state.pop(PREFIX+"resumed", None)
+            st.session_state.pop(PREFIX+"start_new", None)
+            mark("join_clicked")
+            return
+        if has_personal_draft(draft):
+            # Incomplete inputs cannot be transferred via the existing RPC.
+            # Keep them local; the signup screen offers export and return.
+            st.session_state["wvl_member_view"] = "Guided assessment"
+            return
+    if (st.session_state.get("wvl_progress_member_identity") and current.get("page") == "work-value-demo"
+            and current.get("view") == "assess" and st.session_state.get("wvl_progress_draft")):
+        st.session_state["wvl_member_view"] = "Guided assessment"
+    else:
+        st.session_state["wvl_member_view"] = "Overview"
+
+
 def begin_join(d=None,detailed=False,*,returning=False):
-    st.session_state.pop(PREFIX+"resumed",None)
-    st.session_state.pop(PREFIX+"pending",None)
-    st.session_state.pop(PREFIX+"lookup_failed",None)
-    st.session_state.pop(PREFIX+"staged",None)
     if d is not None:
+        st.session_state.pop(PREFIX+"resumed",None)
+        st.session_state.pop(PREFIX+"pending",None)
+        st.session_state.pop(PREFIX+"lookup_failed",None)
+        st.session_state.pop(PREFIX+"staged",None)
         try:p=validate_transfer(d,detailed)
         except (ValueError,TypeError,KeyError):
-            st.warning("This assessment is not ready to transfer. Review the inputs or export a local copy.");return
+            st.warning("Your assessment is not ready to transfer yet. Review your answers, or export a copy to keep your work.");return
         p["journey"]=journey()
         st.session_state[PREFIX+"local"]=p
         st.session_state.pop(PREFIX+"start_new",None)
     else:
-        st.session_state.pop(PREFIX+"local",None)
-        st.session_state[PREFIX+"start_new"]=True
+        # Do not silently discard a personal assessment on a generic join CTA.
+        prepare_workspace_navigation({"page":"readers","methodology":"work-value-loop"}, dict(st.query_params))
+        if not st.session_state.get(PREFIX+"local"):
+            st.session_state[PREFIX+"start_new"]=True
     mark("join_clicked")
     route={"page":"readers","methodology":"work-value-loop"}
     if returning:route["signin"]="1"
@@ -103,6 +139,7 @@ def restore(payload,*,temporary=False):
     reset_progress()
     st.session_state[DRAFT]=deepcopy(p["draft"])
     st.session_state[KEY+"ui_compare"]=p["detailed"]
+    st.session_state[KEY+"detailed"]=p["detailed"]
     st.session_state[JOURNEY]=ident
     st.session_state.pop(PREFIX+"local",None)
     st.session_state.pop(PREFIX+"verified_now",None)
@@ -137,7 +174,7 @@ def resume_panel(token,user):
             st.session_state[PREFIX+"pending"]=[]
             st.session_state[PREFIX+"lookup_failed"]=True
     if st.session_state.get(PREFIX+"lookup_failed"):
-        st.caption("Temporary draft lookup was unavailable. You can still use the workspace.")
+        st.caption("We could not retrieve your temporary draft. You can still use the workspace or try again.")
         if st.button("Retry draft lookup",key=PREFIX+"retry"):
             st.session_state.pop(PREFIX+"lookup_failed",None)
             st.session_state.pop(PREFIX+"pending",None);st.rerun()
@@ -159,7 +196,7 @@ def resume_panel(token,user):
                                 if not isinstance(payload,dict):raise ValueError("Expired")
                                 restore(payload,temporary=True)
                             except (RuntimeError,ValueError,TimeoutError,KeyError,TypeError):
-                                st.warning("The temporary draft is unavailable or expired. You can import an exported draft or start again.")
+                                st.warning("Your temporary draft could not be retrieved or has expired. If you exported a copy, import it to continue; otherwise, start a new assessment.")
                             else:st.rerun()
                     with b:
                         if st.button("Discard temporary draft",key=PREFIX+"discard_"+ident):

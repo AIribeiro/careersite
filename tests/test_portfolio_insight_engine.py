@@ -112,12 +112,19 @@ class PublicPortfolioIntelligenceTests(unittest.TestCase):
     def test_selected_period_controls_dashboard_and_narratives(self):
         from streamlit.testing.v1 import AppTest
         with (
-            patch("page_public_portfolio_overview.fetch_intelligence",
+            patch("page_public_portfolio_overview._fast_portfolio_overview",
                   return_value=make_report()),
+            patch("page_analytics._fetch_traffic_quality", return_value=None),
+            patch("site_aggregate_traffic.render_basic_page_loads"),
+            patch("site_aggregate_traffic.render_monthly_optin_trend"),
+            patch("site_content_demand.render_content_demand"),
+            patch("portfolio_reader_kpi.reader_registration_totals", return_value=None),
+            patch("page_entry_domain_analytics.render_entry_domain_report"),
+            patch("page_public_legacy_insights.render_public_legacy_insights"),
             patch("page_public_portfolio_overview._lifetime_content_report",
                   return_value=make_report()),
             patch("page_public_portfolio_overview.initialize_reporting_period",
-                  side_effect=lambda state, f: state.setdefault(
+                  side_effect=lambda state, f, **kwargs: state.setdefault(
                       "careersite_analytics_reporting_window", "30d")),
             patch("page_public_portfolio_overview.portfolio_metric_grid",
                   return_value="<div>Dashboard cards</div>") as grid,
@@ -133,7 +140,7 @@ class PublicPortfolioIntelligenceTests(unittest.TestCase):
             grid.assert_called_once()
             cards = grid.call_args.args[0]
             self.assertEqual([x["title"] for x in cards], [
-                "Portfolio visits", "Articles", "Weekly AI", "Executive Briefings"
+                "Portfolio visits", "Articles", "Weekly AI", "Executive Briefings", "Advisory"
             ])
             self.assertEqual(cards[0]["views"], 1222)
             self.assertEqual(cards[0]["measure"], "Site-wide views")

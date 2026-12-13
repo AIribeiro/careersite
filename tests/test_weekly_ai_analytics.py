@@ -105,7 +105,7 @@ class WeeklyAiAnalyticsTests(unittest.TestCase):
     def test_existing_event_names_are_reused_not_new_unregistered_events(self):
         source = (ROOT / "src" / "site_analytics.py").read_text()
         self.assertIn("weekly-ai-source:", source)
-        self.assertIn("weekly_ai_archive_open", source)
+        self.assertIn("weekly_ai_archive_open", (ROOT / "src/thinking_weekly_brief.py").read_text())
         self.assertIn("data-hq-content-slug", source)
         self.assertIn("'article_card_click'", source)
         self.assertIn("'cta_click'", source)

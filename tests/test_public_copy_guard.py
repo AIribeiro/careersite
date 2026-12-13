@@ -50,7 +50,7 @@ class PublicCopyGuardTests(unittest.TestCase):
         from portfolio_operating_evidence import home_evidence, impact_evidence
         h, i, a = home(), impact(), about()
         evidence = impact_evidence()
-        self.assertIn("20+ years", h)
+        self.assertIn("over two decades in technology", h)
         self.assertIn("Customer Interview Analyzer", h)
         self.assertIn("80+ AI opportunities", h)
         self.assertIn("working multilingual GenAI prototype", h)

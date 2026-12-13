@@ -76,7 +76,8 @@ class BriefingsNavigationContract(unittest.TestCase):
         html = page.rsplit("</style>", 1)[-1]
         self.assertIn("Published full text, not a preview.", html)
         self.assertIn('data-analytics-section="briefings-capability-map"', html)
-        self.assertIn("Discuss your decision", html)
+        self.assertIn("The Leadership Decision", html)
+        self.assertIn("The full briefing", html)
         self.assertNotIn("broken-external-cover.jpg", html)
         self.assertNotIn("<details", html)
 
@@ -145,7 +146,7 @@ class BriefingsNavigationContract(unittest.TestCase):
         )
         self.assertEqual(
             article_url(article),
-            "https://jairribeiro-ai.streamlit.app/briefing/ai-governance-explained-to-executives",
+            "https://jairribeiro.com/briefing/ai-governance-explained-to-executives",
         )
         article.kind = "Article"
         self.assertIn("/thinking/", article_url(article))

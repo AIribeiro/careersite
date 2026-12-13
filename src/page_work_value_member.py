@@ -13,11 +13,15 @@ from methodology_reader_access import ASSETS, load_resource
 from work_value_handbook import download_handbook_pdf
 
 VIEW_KEY = "wvl_member_view"
-VIEWS = ("Overview", "Guided assessment", "My improvements", "Example assessment", "Workbench", "Assessment", "Workshop", "Guide", "Downloads")
+VIEWS = ("Overview", "Guided assessment", "My improvements", "Workbench", "Guide", "Downloads")
+WORKBENCH_ENTRIES = {"Example assessment", "Assessment", "Workshop", "Workbench"}
 METHOD = "work-value-loop"
 
 
 def _open(view="Overview"):
+    if view in WORKBENCH_ENTRIES:
+        st.session_state["wvl_member_workbench_entry"] = view
+        view = "Workbench"
     if view not in VIEWS:
         return
     st.session_state[VIEW_KEY] = view
@@ -170,10 +174,25 @@ def render_workspace(session: dict, user: dict):
         if user.get("email"):
             from work_value_registration import resume_panel
             resume_panel(token,user)
-        st.button("Workspace overview", key="wvl_workspace_home", on_click=_open, args=("Overview",))
+        # Migrate old outer editor tabs to one Workbench. All editor tabs live inside it.
+        old = st.session_state.get(VIEW_KEY)
+        if old in WORKBENCH_ENTRIES and old != "Workbench":
+            st.session_state["wvl_member_workbench_entry"] = old
+            st.session_state[VIEW_KEY] = "Workbench"
+        if st.query_params.get("view") == "home":
+            st.session_state[VIEW_KEY] = "Overview"
+            st.query_params.pop("view", None)
         if st.session_state.get(VIEW_KEY) not in VIEWS:
             st.session_state[VIEW_KEY] = "Overview"
-        view = st.radio("Workspace sections", VIEWS, horizontal=True, key=VIEW_KEY)
+        view = st.session_state[VIEW_KEY]
+        if view != "Workbench":
+            st.button("Workspace overview", key="wvl_workspace_home", on_click=_open, args=("Overview",))
+            # Buttons avoid widget-key cleanup when the embedded editor is mounted.
+            with st.container(border=True):
+                st.caption("Workspace navigation · " + view)
+                for col, target in zip(st.columns(len(VIEWS)), VIEWS):
+                    with col:
+                        st.button(target, key="wvl_member_nav_"+target.replace(" ","_"), disabled=target==view, width="stretch", on_click=_open, args=(target,))
         if view == "Overview":
             st.markdown("### Start with your decision")
             st.button("My assessments, plans and results",key="wvl_open_improvements",type="primary",width="stretch",on_click=_open,args=("My improvements",))
@@ -196,6 +215,7 @@ def render_workspace(session: dict, user: dict):
             def handoff(seed):
                 # Explicit personal draft transfer, never an approved or saved revision.
                 st.session_state["wvl_progress_enterprise_seed"] = {"user":str(user["id"]),"state":seed}
+                st.session_state.pop("wvl_member_return_plan", None)
                 _open("Assessment")
             from page_work_value_followthrough import save_guided_plan
             render_progressive(member=True,on_enterprise=handoff,on_plan=lambda d,detailed:save_guided_plan(token,d,detailed,_open))
@@ -203,9 +223,10 @@ def render_workspace(session: dict, user: dict):
             from page_work_value_followthrough import render_followthrough
             def open_saved(aid):
                 st.session_state["wvl_follow_formal_id"]={"user":str(user["id"]),"id":aid}
+                st.session_state["wvl_member_return_plan"]={"user":str(user["id"]),"id":aid}
                 _open("Assessment")
             render_followthrough(token,_open,open_saved)
-        elif view in ("Example assessment", "Workbench", "Assessment", "Workshop"):
+        elif view == "Workbench":
             from work_value_online_component import render_online_workspace
             with st.expander("Need help using the workbench?"):
                 st.write("Use this full Workbench for formal investment or release review. If you are still exploring, start with Guided assessment. Record evidence in the five instruments, compare work allocation and costs, then open Results. Save or export before switching views.")
@@ -215,13 +236,14 @@ def render_workspace(session: dict, user: dict):
             example = _resource(token, "example")
             if data:
                 try:
-                    render_online_workspace(session, user, data, example, view)
+                    with st.container(key="wvl_workbench_active"):
+                        render_online_workspace(session, user, data, example, "Workbench")
                 except (ValueError, UnicodeError, OSError):
                     st.error("The interactive workspace could not be prepared. Your saved online assessments have not been changed.")
-                if view == "Example assessment":
+                if example:
                     with st.expander("How the example was tested"):
                         st.write("The fictional vehicle turnaround case was processed against the live Decision Engine v1.1.1. It checks aggregate and cohort quality, urgent escalation, unresolved exceptions and separate investment economics. Use Example → Results → Process assessment to reproduce the baseline. Synthetic software validation does not establish real client outcomes.")
-                    st.button("Start my own blank assessment", key="wvl_start_own", type="primary", width="stretch", on_click=_open, args=("Assessment",))
+                    st.caption("Use Back to my assessment in the editor toolbar, then Reset only if you intend to start a new blank assessment.")
                 st.download_button("Download offline workbench (HTML)", data=_branded_offline(data), file_name="AI_Decision_Studio_Workbench.html",
                                    mime="text/html", key="wvl_native_workbench_download", on_click="ignore", width="stretch")
                 if example:
@@ -241,4 +263,27 @@ def render_workspace(session: dict, user: dict):
             render_feedback({"Overview":"workspace","Example assessment":"case","Downloads":"documents"}.get(view,"workbench"),member=True,key="member")
         st.divider()
         st.caption("Save online or export your assessment before leaving. You can reopen saved assessments in this workspace.")
-        st.button("Workspace overview", key="wvl_workspace_overview_end", on_click=_open, args=("Overview",), width="stretch")
+        if view == "Workbench":
+            st.subheader("Continue outside the Workbench")
+            st.write("Use Save online or Export in the editor above. Leaving closes this temporary editor; saved online assessments are not deleted.")
+            confirmed = st.checkbox("I have saved or exported my work, or I choose to leave without keeping unsaved changes.", key="wvl_member_leave_confirm")
+            def leave_editor(target):
+                from work_value_online_component import clear_workspace
+                clear_workspace()
+                origin = st.session_state.get("wvl_member_return_plan")
+                if target == "My improvements" and isinstance(origin,dict) and origin.get("user")==str(user["id"]):
+                    st.session_state["wvl_follow_open_id"] = origin["id"]
+                st.session_state.pop("wvl_member_return_plan", None)
+                st.session_state.pop("wvl_member_workbench_entry", None)
+                _open(target)
+            for col, target in zip(st.columns(3), ("Overview", "My improvements", "Guided assessment")):
+                with col:
+                    st.button("Return to my improvement plan" if target=="My improvements" and st.session_state.get("wvl_member_return_plan") else target,
+                              key="wvl_leave_"+target.replace(" ","_"), disabled=not confirmed,
+                              width="stretch", on_click=leave_editor, args=(target,))
+            for col, target in zip(st.columns(2), ("Guide", "Downloads")):
+                with col:
+                    st.button(target, key="wvl_leave_"+target, disabled=not confirmed, width="stretch", on_click=leave_editor, args=(target,))
+        else:
+            st.button("Workspace overview", key="wvl_workspace_overview_end", on_click=_open, args=("Overview",), width="stretch")
+            st.html('<p><a href="?page=readers" target="_self">Reader Library and profile</a> · <a href="?page=work-value-loop" target="_self">AI Decision Studio overview</a></p>')

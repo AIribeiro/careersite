@@ -34,6 +34,31 @@ class RegistrationTests(unittest.TestCase):
             p=a.session_state["wvl_progress_join_local"]
             self.assertEqual(p["draft"]["project"],"Customer support case triage")
             self.assertFalse(p["draft"]["example"])
+    def test_generic_workspace_link_prepares_draft_without_network_or_permanent_save(self):
+        from work_value_registration import prepare_workspace_navigation
+        draft={**EXAMPLES["report"],"example":False}
+        state={"wvl_progress_draft":draft,"wvl_progress_detailed":True}
+        with patch("work_value_registration.st.session_state",state), patch("work_value_registration.mark"), patch("work_value_registration._request_json") as req:
+            prepare_workspace_navigation({"page":"readers","methodology":"work-value-loop"},{"page":"work-value-demo","view":"assess"})
+            self.assertEqual(state["wvl_progress_join_local"]["draft"],draft)
+            self.assertTrue(state["wvl_progress_join_local"]["detailed"])
+            first=state["wvl_progress_join_local"]["journey"]
+            prepare_workspace_navigation({"page":"readers","methodology":"work-value-loop"},{"page":"work-value-loop"})
+            self.assertEqual(state["wvl_progress_join_local"]["journey"],first)
+            req.assert_not_called()
+        partial={**DEFAULT,"project":"Unfinished test"}
+        state={"wvl_progress_draft":partial}
+        with patch("work_value_registration.st.session_state",state), patch("work_value_registration.mark"), patch("work_value_registration._request_json") as req:
+            prepare_workspace_navigation({"page":"readers","methodology":"work-value-loop"},{"page":"work-value-demo","view":"assess"})
+            self.assertEqual(state["wvl_progress_draft"],partial)
+            self.assertNotIn("wvl_progress_join_local",state)
+            self.assertEqual(state["wvl_member_view"],"Guided assessment")
+            req.assert_not_called()
+        state={"wvl_progress_draft":draft,"wvl_progress_member_identity":"previous"}
+        with patch("work_value_registration.st.session_state",state), patch("work_value_registration.mark"):
+            prepare_workspace_navigation({"page":"readers","methodology":"work-value-loop"},{"page":"work-value-loop"})
+            self.assertNotIn("wvl_progress_join_local",state)
+
     def test_restore_exact_draft(self):
         with patch.dict(os.environ,{"CAREERSITE_STUDIO_FUNNEL_DISABLED":"1"}):
             a=AppTest.from_string("import streamlit as st\nfrom work_value_registration import restore\nfrom work_value_progressive import EXAMPLES\nrestore({'draft':{**EXAMPLES['report'],'example':False},'detailed':True,'journey':'a1111111-1111-4111-8111-111111111111'},temporary=True)").run()

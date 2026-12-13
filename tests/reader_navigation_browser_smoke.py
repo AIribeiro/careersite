@@ -38,6 +38,32 @@ def run():
                 now = page.get_by_text(re.compile(r"MEMBER SESSION: [0-9a-f-]{36}"))
                 expect(now).to_have_text("MEMBER SESSION: " + identity)
                 print(target_id, route, "session retained")
+            for width in (1280, 820, 390):
+                page.set_viewport_size({"width":width,"height":900})
+                for target, route, view in (
+                    ("studio","work-value-loop",""),("learn","work-value-loop","learn"),
+                    ("approach","work-value-loop","approach"),("assess","work-value-demo","assess"),
+                    ("handbook","work-value-demo","guide"),("case","work-value-demo",""),
+                    ("workspace","readers",""),("workspace-home","readers","home"),
+                ):
+                    page.locator("#smoke-"+target).click()
+                    expect(page.get_by_text("READER PAGE: "+route,exact=True)).to_be_visible(timeout=20000)
+                    expect(page.get_by_text("STUDIO VIEW: "+view,exact=False)).to_be_visible(timeout=20000)
+                    expect(page.get_by_text("MEMBER SESSION: "+identity,exact=True)).to_be_visible()
+                    if target=="workspace":
+                        expect(page.get_by_text("DRAFT: Synthetic round-trip",exact=True)).to_be_visible()
+                # Cancelling departure from an editor must retain its route.
+                page.once("dialog",lambda d:d.dismiss())
+                page.locator("#smoke-studio").click()
+                expect(page.get_by_text("Synthetic editor marker",exact=True)).to_be_visible()
+                page.once("dialog",lambda d:d.accept())
+                page.locator("#smoke-studio").click()
+                expect(page.get_by_text("READER PAGE: work-value-loop",exact=True)).to_be_visible(timeout=20000)
+                for target in ("newsletter","presence","cv"):
+                    page.locator("#smoke-"+target).click()
+                    expect(page.get_by_text("READER PAGE: "+target,exact=True)).to_be_visible(timeout=20000)
+                    expect(page.get_by_text("MEMBER SESSION: "+identity,exact=True)).to_be_visible()
+                print("Studio round trips retained session at width",width)
         finally:
             browser.close()
 

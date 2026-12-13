@@ -29,6 +29,19 @@ on:
       - 'static/work-value-loop/**'
       - 'tests/test_methodology_reader_access.py'
       - '.github/workflows/methodology-reader-regression.yml'
+  pull_request:
+    paths:
+      - 'app.py'
+      - 'main.py'
+      - 'src/*work_value*.py'
+      - 'src/site_reader*.py'
+      - 'src/page_reader_native.py'
+      - 'src/work_value_component/**'
+      - 'static/work-value-loop/**'
+      - 'tests/test_work_value*.py'
+      - 'tests/test_studio*.py'
+      - 'tests/test_advisory_session_navigation.py'
+      - '.github/workflows/methodology-reader-regression.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,4 +54,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: PYTHONPATH=src python -m unittest -v tests.test_methodology_reader_access tests.test_work_value_demo tests.test_work_value_member tests.test_work_value_online tests.test_work_value_handbook
+      - run: PYTHONPATH=src python -m unittest -v tests.test_methodology_reader_access tests.test_work_value_demo tests.test_work_value_member tests.test_work_value_online tests.test_work_value_handbook tests.test_studio_registration tests.test_work_value_progressive tests.test_work_value_followthrough tests.test_advisory_session_navigation

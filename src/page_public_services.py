@@ -313,8 +313,8 @@ def advisory() -> str:
     ready_count = sum(service_enabled(key, admin=is_admin) for key in ("decision", "rollout", "scorecard", "workshop", "renewal", "market-signals"))
     catalogue_count = ready_count + 1  # Studio has independent public access.
     ready_lede = (
-        "Start with AI Decision Studio, the featured public toolkit for assessing business processes and AI investment alternatives. "
-        "The other tools support specific executive decisions. Compare their outputs and access conditions before you begin."
+        "Start with AI Decision Studio to explore a business process and compare improvements with and without AI. "
+        "The other tools address specific management decisions. Each service explains what you can expect and whether registration or approval is required."
         if ready_count else
         "AI Decision Studio remains available for public assessment and free Reader access. "
         "The other Advisory tools are temporarily unavailable for new starts."
@@ -446,11 +446,11 @@ def advisory() -> str:
    <article class="advisory-ready-card advisory-ready-card--featured" id="work-value-loop" data-analytics-section="advisory-work-value-loop">
     <div class="advisory-ready-card-head"><span class="advisory-ready-category">Featured decision toolkit · Public access</span><span class="advisory-ready-number">01 / 06</span></div>
     <h3>AI Decision Studio</h3>
-    <p class="advisory-ready-question">Which process improvements make sense, and where might AI add value?</p>
-    <p class="advisory-ready-description">Assess a business problem, compare improvements with and without AI, and explore the expected costs, benefits and risks. Start with a simple assessment or investigate a more complex decision in your private workspace.</p>
+    <p class="advisory-ready-question">How could this process work better, and would AI make a useful difference?</p>
+    <p class="advisory-ready-description">Start with a business problem, compare improvements with and without AI, and explore possible costs, benefits and risks. Begin with a public assessment or use a private workspace for more detailed work.</p>
     <div class="advisory-ready-card-bottom">
-     <p class="advisory-ready-detail"><span>What you receive</span><strong>Guided assessment · Comparison of alternatives · Practical next steps</strong></p>
-     <p class="advisory-ready-detail"><span>Access</span><strong>Free public assessment, interactive case and handbook. Free Reader account to save your work; no Advisory approval required.</strong></p>
+     <p class="advisory-ready-detail"><span>What you receive</span><strong>Guided assessment · Comparison of options · Suggested next steps</strong></p>
+     <p class="advisory-ready-detail"><span>Access</span><strong>The assessment, case and handbook are free. Create a free Reader account to save your work. No Advisory approval required.</strong></p>
      <a class="advisory-ready-link" href="?page=work-value-loop" target="_self" data-hq-event="wvl_advisory_product">Explore AI Decision Studio <span aria-hidden="true">→</span></a>
     </div>
    </article>

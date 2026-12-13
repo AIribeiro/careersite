@@ -181,8 +181,12 @@ if PAGE == "advisory-market-signals" and st.query_params.get("edition"):
     if _market_publication and _market_perspective in _market_publication["perspectives"]:
         _market_audience = ("Jobseeker" if _market_perspective == "jobseeker"
                             else "Executive")
+        _reader_published_on = str(
+            _market_publication["perspectives"][_market_perspective].get("published_on")
+            or _market_publication["published_on"]
+        )
         PAGE_TITLE = (_market_audience + " Edition | Market Signals "
-                      + _market_publication["published_on"]
+                      + _reader_published_on
                       + " | Jair Ribeiro")
 # A real profile-photo favicon is retained through Streamlit's supported
 # page_icon API, including when the app is embedded in Spaceship's frame.

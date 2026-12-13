@@ -172,6 +172,18 @@ PAGE_TITLE = (
     if ARTICLE_META is not None
     else TITLES[PAGE]
 )
+if PAGE == "advisory-market-signals" and st.query_params.get("edition"):
+    # A dated release has its own meaningful browser/tab title. Do not
+    # advertise drafts, withdrawn records or unsupported perspectives.
+    from market_signals_publications import find_publication
+    _market_publication = find_publication(str(st.query_params.get("edition") or ""))
+    _market_perspective = str(st.query_params.get("perspective") or "executive")
+    if _market_publication and _market_perspective in _market_publication["perspectives"]:
+        _market_audience = ("Jobseeker" if _market_perspective == "jobseeker"
+                            else "Executive")
+        PAGE_TITLE = (_market_audience + " Edition | Market Signals "
+                      + _market_publication["published_on"]
+                      + " | Jair Ribeiro")
 # A real profile-photo favicon is retained through Streamlit's supported
 # page_icon API, including when the app is embedded in Spaceship's frame.
 PAGE_ICON = ROOT / "images" / "profile_red_bg.jpg.jpg"
@@ -415,7 +427,10 @@ else:
         render_page = advisory_renewal
     elif PAGE == "advisory-market-signals":
         from page_advisory_market_signals import advisory_market_signals
-        render_page = advisory_market_signals
+        render_page = lambda: advisory_market_signals(
+            edition=str(st.query_params.get("edition") or ""),
+            perspective=str(st.query_params.get("perspective") or "executive"),
+        )
     elif PAGE == "advisory-market-demo":
         from page_advisory_market_demo import public_market_demo_html
         render_page = public_market_demo_html

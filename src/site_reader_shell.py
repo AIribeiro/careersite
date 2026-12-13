@@ -429,7 +429,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
     """Portfolio-native executive library front door; account-aware copy."""
     import streamlit as st
 
-    top = nav("thinking")
+    top = nav("advisory" if methodology else "thinking")
     if staging:
         # Staging only hosts the reader page. Back-links go to the real portfolio.
         top = top.replace('href="?page=', 'href="' + BASE_URL.rstrip("/") + '/?page=')

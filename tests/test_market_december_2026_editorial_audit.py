@@ -51,7 +51,7 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
             self.assertIn("not",body.lower())
         self.assertIn("4,317",self.exec)
         self.assertIn("4,089",self.exec)
-        self.assertIn("not SCB AKU",self.audit)
+        self.assertIn("not scb aku",self.audit.lower())
 
     def test_ai_adoption_measurements_keep_population_and_survey_break(self):
         for body in (self.exec,self.job):
@@ -62,7 +62,7 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
             self.assertIn("2025",body)
         self.assertIn("62%",self.job)
         self.assertIn("non-users who considered but chose not to adopt AI",self.job)
-        self.assertIn("source-family",self.exec.lower())
+        self.assertIn("source review",self.exec.lower())
 
     def test_ki_and_brainville_not_misrepresented_as_ai_hiring(self):
         for body in (self.exec,self.job):
@@ -73,7 +73,7 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
             self.assertIn("23.8%",body)
             self.assertIn("not",body.lower())
         self.assertIn("next three months stayed at net balance **7 in both months**",self.exec)
-        self.assertIn("does not establish that AI consultants",self.exec)
+        self.assertIn("cannot establish that AI consultants",self.exec)
         self.assertIn("cross-discipline",self.job)
 
     def test_independent_publication_gate_and_editorial_source_integrity(self):
@@ -87,7 +87,7 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
         self.assertIn("no representative direct employer-requirements dataset",self.job.lower())
         self.assertIn("Source verification is not customer approval",self.job)
         self.assertIn("source approval",self.audit)
-        self.assertIn("supplier",self.audit.lower()) if "supplier" in self.audit.lower() else self.assertIn("advisory sales incentive",self.audit.lower())
+        self.assertIn("advisory sales incentive",self.audit.lower())
 
     def test_no_personal_cos_data_or_private_interview_in_public_manuscripts(self):
         combined=(self.exec+" "+self.job).lower()

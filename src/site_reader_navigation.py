@@ -21,6 +21,9 @@ _ALLOWED_PAGES = frozenset({
     "briefing",
     "about",
     "certifications",
+    "cv",
+    "presence",
+    "newsletter",
     "contact",
     "welcome",
     "advisory",
@@ -71,7 +74,7 @@ _ALLOWED_QUERY = frozenset({
 _JS = r"""
 export default function(component) {
   const { setTriggerValue } = component;
-  const allowedPages = new Set(["home","impact","thinking","briefings","briefing","about","certifications","contact","welcome","advisory","advisory-scorecard","advisory-rollout","advisory-decision","advisory-leadership","advisory-renewal","advisory-market-signals","advisory-market-demo","work-value-loop","work-value-demo","advisory-access","privacy","enterprise","transformation","governance","consulting","ai-data-governance","readers","analytics"]);
+  const allowedPages = new Set(["home","impact","thinking","briefings","briefing","about","certifications","cv","presence","newsletter","contact","welcome","advisory","advisory-scorecard","advisory-rollout","advisory-decision","advisory-leadership","advisory-renewal","advisory-market-signals","advisory-market-demo","work-value-loop","work-value-demo","advisory-access","privacy","enterprise","transformation","governance","consulting","ai-data-governance","readers","analytics"]);
   const allowedParams = new Set(["page","article","briefings_page","weekly_ai","access","pdf","worksheet","signin","download","utm_source","utm_medium","utm_campaign","utm_content","utm_term","source","role","go","view","request","workspace","methodology","section"]);
   const advisoryViews = new Set(["overview","requests","messages","scorecard","rollout","decision","renewal","workshop","market-signals","account"]);
   const brandedHosts = new Set(['jairribeiro.com', 'advisory.jairribeiro.com']);
@@ -116,6 +119,12 @@ export default function(component) {
     // Do not interfere with section anchors on the current page.
     if (sameAppPath && url.search === current.search && url.hash) return;
     if (!route.has('page')) route.set('page', page);
+    // The full Workbench holds unsaved inputs inside an isolated iframe.
+    if (document.querySelector('.st-key-wvl_workbench_active')) {
+      if (!window.confirm("Leave the Workbench? Save online or export any changes first. Select Cancel to stay here.")) {
+        event.preventDefault(); return;
+      }
+    }
     event.preventDefault();
     setTriggerValue('route', '?' + route.toString());
   };
@@ -182,5 +191,8 @@ def mount_reader_navigation() -> None:
         return
     if dict(st.query_params) == route:
         return
+    if route.get("page") == "readers" and route.get("methodology") == "work-value-loop":
+        from work_value_registration import prepare_workspace_navigation
+        prepare_workspace_navigation(route, dict(st.query_params))
     st.query_params.from_dict(route)
     st.rerun()

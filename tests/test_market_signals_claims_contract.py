@@ -53,7 +53,12 @@ class PublicationClaimsTests(unittest.TestCase):
         self.assertIn("<strong>7</strong>",self.html)
 
     def test_claimed_deliverables_are_implemented(self):
-        actual=advisory_market_signals()
+        # The old November marketing/detail page remains a dated historical
+        # overview; the default service route is now an evergreen library.
+        actual=advisory_market_signals(edition="2026-11-21",perspective="overview")
+        library=advisory_market_signals()
+        self.assertIn("Two editions. One evidence base.",library)
+        self.assertIn("PUBLICATION ARCHIVE",library)
         internal=(ROOT/"src/page_advisory_market_signals.py").read_text()
         observatory=(ROOT/"src/page_advisory_market_observatory.py").read_text()
         self.assertIn("Market Observatory",actual)

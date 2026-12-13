@@ -3,6 +3,10 @@
 **PRIVATE EDITORIAL DRAFT — NOT PUBLISHED**
 Cutoff: 12 December 2026, Europe/Stockholm. Target release: 18 December, after the 16–17 December official releases and full QA. New immutable edition; do not overwrite November Executive Edition 2.1 or its historical evidence. Audience: Swedish/international executive decision-makers, CEOs, CFOs, CHROs, CIOs/CDOs, AI/Data leaders, and operating executives. Research owner: Market Signals Advisory. COS has editorial quality review only.
 
+## Publication identity: Executive Edition 01 of 02
+
+This manuscript is the **Employers and business leaders / Executive Edition** of the December 2026 Market Signals research package. Its independent companion is [DECEMBER_2026_JOBSEEKER_DRAFT.md](DECEMBER_2026_JOBSEEKER_DRAFT.md), for people seeking work in Sweden. Both editions must cite the same approved December source codes and publication cutoff but provide different analysis, decision guidance and full downloadable PDFs, free after existing Advisory registration. This manuscript may not ship alone. The older Executive Edition 2.1 and Jobseeker Edition 1.2 remain unchanged.
+
 ## Sweden's Labour Market Is Recovering. Why Does Specialist Demand Remain Selective?
 
 ### Executive assessment
@@ -88,6 +92,9 @@ SCB's non-advertised vacancy category is a whole-economy figure and must not be 
 6. [JobTech Historical Ads API](https://historical.api.jobtechdev.se/search). User-defined headline classifier; v1 November/October extraction **requires recheck** before inclusion as a headline.
 
 ## Production HOLDs for 18 December
+
+- [ ] **Dual-edition parity:** candidate-specific December manuscript, separate complete Jobseeker PDF and reader view, independent editorial QA, shared source register and both public landing routes completed before either edition releases.
+
 - [x] Recheck original SCB, AF, KI, Brainville and TechSverige publisher pages for source and period.
 - [ ] Reconcile October/November frozen JobTech v1 29/22 full-month counts and earlier 24 November MTD count; repair October labels in December MTD metadata.
 - [ ] Read **16 December 06:00** Arbetsförmedlingen national and regional employment outlook (2026–2028); only use post-publication verified figures.

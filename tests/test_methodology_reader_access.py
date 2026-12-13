@@ -110,26 +110,46 @@ class MethodologyReaderTests(unittest.IsolatedAsyncioTestCase):
         from urllib.parse import parse_qs, urlsplit
         from starlette.applications import Starlette
         from starlette.routing import Route
-        from starlette.testclient import TestClient
         public = Starlette(routes=[
             Route("/methodology/work-value-loop", _work_value_loop, methods=["GET","HEAD"]),
             Route("/methodology/work-value-loop/{resource}", _work_value_loop, methods=["GET","HEAD"]),
         ])
-        with TestClient(public) as client:
-            base="/methodology/work-value-loop"
-            with patch("methodology_reader_access.load_resource") as protected:
-                guide=client.get(base+"/executive-guide.pdf")
-                self.assertEqual(guide.status_code,200)
-                self.assertEqual(guide.headers["content-type"],"application/pdf")
-                self.assertIn("attachment",guide.headers["content-disposition"])
-                self.assertEqual(hashlib.sha256(guide.content).hexdigest(),"58409c7b5d6ce9291d96e4af7b691573cf3c9113f2d3da38d79e23f6a26a0fc0")
-                self.assertEqual(client.head(base+"/executive-guide.pdf").status_code,200)
-                protected.assert_not_called()
-            for suffix,page in (("","work-value-loop"),("/demo","work-value-demo")):
-                response=client.get(base+suffix+"?source=pdf&utm_campaign=studio&token_hash=not-a-real-secret",follow_redirects=False)
-                self.assertEqual(response.status_code,307)
-                self.assertEqual(parse_qs(urlsplit(response.headers["location"]).query),{"page":[page],"source":["pdf"],"utm_campaign":["studio"]})
-            self.assertEqual(client.get(base+"/workbench",follow_redirects=False).status_code,303)
+
+        async def call(path, query="", method="GET"):
+            # Exercise the actual ASGI route without optional TestClient dependencies.
+            messages=[]
+            scope={"type":"http","asgi":{"version":"3.0","spec_version":"2.4"},
+                   "http_version":"1.1","method":method,"scheme":"https",
+                   "path":path,"raw_path":path.encode(),"root_path":"",
+                   "server":("jairribeiro.com",443),"client":("127.0.0.1",12345),
+                   "headers":[],"query_string":query.encode(),"extensions":{}}
+            async def receive():
+                return {"type":"http.request","body":b"","more_body":False}
+            async def send(message):
+                messages.append(message)
+            await public(scope,receive,send)
+            head=next(m for m in messages if m["type"]=="http.response.start")
+            headers={k.decode().lower():v.decode() for k,v in head["headers"]}
+            body=b"".join(m.get("body",b"") for m in messages if m["type"]=="http.response.body")
+            return head["status"],headers,body
+
+        base="/methodology/work-value-loop"
+        with patch("methodology_reader_access.load_resource") as protected:
+            status,headers,body=await call(base+"/executive-guide.pdf")
+            self.assertEqual(status,200)
+            self.assertEqual(headers["content-type"],"application/pdf")
+            self.assertIn("attachment",headers["content-disposition"])
+            self.assertEqual(hashlib.sha256(body).hexdigest(),"58409c7b5d6ce9291d96e4af7b691573cf3c9113f2d3da38d79e23f6a26a0fc0")
+            status,_,body=await call(base+"/executive-guide.pdf",method="HEAD")
+            self.assertEqual(status,200)
+            self.assertEqual(body,b"")
+            protected.assert_not_called()
+        for suffix,page in (("","work-value-loop"),("/demo","work-value-demo")):
+            status,headers,_=await call(base+suffix,"source=pdf&utm_campaign=studio&token_hash=not-a-real-secret")
+            self.assertEqual(status,307)
+            self.assertEqual(parse_qs(urlsplit(headers["location"]).query),{"page":[page],"source":["pdf"],"utm_campaign":["studio"]})
+        status,_,_=await call(base+"/workbench")
+        self.assertEqual(status,303)
 
     def test_public_branch_contains_only_overview_demo_and_preview(self):
         static = ROOT / "static" / "work-value-loop"

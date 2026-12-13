@@ -769,13 +769,30 @@ def render_market_signals_member_video() -> None:
     )
 
 
-def advisory_market_signals() -> str:
-    """Public two-audience Market Review landing; no privileged API reads."""
+def advisory_market_signals(edition: str = "", perspective: str = "executive") -> str:
+    """Evergreen research library or a stable dated edition landing.
+
+    Individual public edition pages use only owner-approved immutable release
+    metadata. Their PDFs remain behind the existing verified member account.
+    The original November overview has an archive route for permanent provenance.
+    """
+    from market_signals_publications import (
+        LIBRARY_CSS, edition_landing_html, service_library_html,
+    )
+    if not edition:
+        content = service_library_html()
+    elif edition == "2026-11-21" and perspective == "overview":
+        # Preserve the entire published original landing, video, dated figures
+        # and media instead of silently rewriting or discarding November.
+        content = MARKET_SIGNALS_LANDING_HTML
+    else:
+        content = edition_landing_html(edition, perspective)
     return (
         SERVICES_CSS
         + MARKET_SIGNALS_LANDING_CSS
+        + LIBRARY_CSS
         + nav("advisory")
-        + MARKET_SIGNALS_LANDING_HTML.replace(
+        + content.replace(
             "</main>",
             portfolio_next_navigation("advisory-market-signals") + "</main>",
         )

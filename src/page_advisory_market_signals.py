@@ -1186,6 +1186,25 @@ def render_private_market_signals(session: dict, user: dict) -> None:
                 st.session_state.get("market_signals_seen_current_slug")!=new_slug):
             st.session_state["market_signals_monthly_vintage"]=newest
             st.session_state["market_signals_seen_current_slug"]=new_slug
+        # A dated public landing may send a reader to one *specific published*
+        # edition. Match only a frozen archive slug supplied by the existing
+        # verified member endpoint; never fetch unpublished editions by URL.
+        requested_edition = str(st.query_params.get("edition") or "").strip()
+        if (requested_edition
+                and requested_edition != st.session_state.get("market_signals_last_linked_edition")):
+            requested_archive = next((
+                item for item in monthly_archives
+                if item.get("archive_kind") == "published_edition"
+                and str(item.get("edition_slug") or "") == requested_edition
+            ), None)
+            if requested_archive is not None:
+                st.session_state["market_signals_monthly_vintage"] = requested_archive
+                st.session_state["market_signals_last_linked_edition"] = requested_edition
+            else:
+                st.warning(
+                    "The requested edition is not in the verified published "
+                    "archive. Choose another dated research issue below."
+                )
         selected_month=st.selectbox(
             "Market observatory · Monthly editions",
             monthly_archives,

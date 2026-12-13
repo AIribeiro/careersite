@@ -39,6 +39,9 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
     links = []
     for key, (label, route, detail) in ROUTES.items():
         current = ' aria-current="page"' if key == active else ""
+        if active == "workspace" and key == "workspace":
+            route += "&view=home"
+            label = "Workspace home"
         links.append(
             f'<a class="wvl-journey-link" href="{escape(ORIGIN + "/" + route, quote=True)}" target="_self"'
             f' data-hq-event="wvl_journey_{active}_{key}"{current}>'

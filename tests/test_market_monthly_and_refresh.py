@@ -51,13 +51,19 @@ class MonthlyObservatoryTests(unittest.TestCase):
             "observations":[{"code":"approved"}]*43,
             "interpretations":[{"slug":"legacy"}]*4,
         }
-        latest=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2-0-2")
+        # The newer 21 November Unionen update is latest; 17 November
+        # 2.0.2 remains an approved original snapshot, not "latest".
+        latest=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-unionen-2-1",
+                    observations=[{"code":"approved"}]*53)
+        original=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2-0-2")
         corrected=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2-0-1")
         old=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2")
-        self.assertIn("2.0.2 (latest)",archive_option_label(latest))
+        self.assertIn("2.1.0 (Unionen research update, latest)",archive_option_label(latest))
+        self.assertIn("2.0.2 (original 17 November snapshot)",archive_option_label(original))
         self.assertIn("2.0.1 (superseded)",archive_option_label(corrected))
         self.assertIn("2.0 (superseded)",archive_option_label(old))
-        self.assertIn("JobTech, Brainville and SCB",archive_coverage(latest))
+        self.assertIn("Unionen autumn",archive_coverage(latest))
+        self.assertIn("JobTech, Brainville and SCB",archive_coverage(original))
         self.assertIn("comparability clarifications",archive_coverage(corrected))
         self.assertIn("superseded",archive_coverage(old).lower())
         source=(ROOT/"src/page_advisory_market_signals.py").read_text(encoding="utf-8")

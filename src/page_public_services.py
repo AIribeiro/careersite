@@ -15,7 +15,6 @@ import streamlit as st
 from site_assets import ADVISORY_EMAIL, EMAIL, PRIVACY_EMAIL, READERS_EMAIL
 from site_media import IMAGE_DIR
 from site_components import footer, nav
-from page_work_value_loop import work_value_feature
 from site_analytics import ANALYTICS_URL
 from site_analytics_public import public_analytics_rpc_headers
 from advisory_service_visibility import public_service_cta, service_enabled, viewer_is_admin
@@ -58,7 +57,7 @@ def _advisory_order_for_hour(utc_hour: str) -> tuple[str, ...]:
 
 
 def _ordered_advisory_cards(cards: dict[str, str]) -> str:
-    """Keep only enabled cards; update displayed numbers after ranking."""
+    """Pin the public Studio first; rank the remaining enabled services by popularity."""
     try:
         utc_hour = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
         ranked_pages = _advisory_order_for_hour(utc_hour)
@@ -66,7 +65,8 @@ def _ordered_advisory_cards(cards: dict[str, str]) -> str:
         # Analytics outages must not prevent public Advisory discovery.
         ranked_pages = _ADVISORY_DEFAULT_ORDER
 
-    visible = [cards[page] for page in ranked_pages if cards.get(page)]
+    visible = ([cards["work-value-loop"]] if cards.get("work-value-loop") else [])
+    visible.extend(cards[page] for page in ranked_pages if cards.get(page))
     total = len(visible)
     return "".join(
         re.sub(
@@ -257,6 +257,10 @@ SERVICES_CSS = """
 .site .advisory-ready-card{display:flex;min-width:0;flex-direction:column;padding:28px 26px 26px;background:#fffefa;border:1px solid #ddd6cd;border-top:3px solid #bd7953;box-shadow:0 13px 32px rgba(17,33,53,.045);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
 .site .advisory-ready-card:hover{border-color:#b5a38e;box-shadow:0 19px 42px rgba(17,33,53,.095);transform:translateY(-2px)}
 .site .advisory-ready-card--self{border-top-color:#1c3852}
+.site .advisory-ready-card--featured{grid-column:1/-1;border-top:4px solid #bd7953;border-left:3px solid #bd7953;background:#faf5eb;box-shadow:0 12px 30px rgba(17,33,53,.075)}
+.site .advisory-ready-card--featured .advisory-ready-category{color:#92532e}
+.site .advisory-ready-card--featured h3{min-height:0}
+.site .advisory-ready-card--featured .advisory-ready-link{background:#17324b}
 .site .advisory-ready-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .site .advisory-ready-category{font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#a05e3b;line-height:1.6}
 .site .advisory-ready-card--self .advisory-ready-category{color:#254a68}
@@ -307,12 +311,13 @@ def advisory() -> str:
     is_admin = viewer_is_admin()
     personal_available = service_enabled("requests", admin=is_admin)
     ready_count = sum(service_enabled(key, admin=is_admin) for key in ("decision", "rollout", "scorecard", "workshop", "renewal", "market-signals"))
+    catalogue_count = ready_count + 1  # Studio has independent public access.
     ready_lede = (
-        f"{ready_count} executive decision tools currently accepting new starts. "
-        "Compare their outputs and access conditions before you begin. AI Decision Studio is a separate self-guided product: start publicly with field-level help and examples, then use a free Reader workspace to develop and measure improvements without requesting Advisory approval."
+        "Start with AI Decision Studio, the featured public toolkit for assessing business processes and AI investment alternatives. "
+        "The other tools support specific executive decisions. Compare their outputs and access conditions before you begin."
         if ready_count else
-        "The decision tools are temporarily unavailable for new starts. "
-        "Their scope and methods remain visible for reference. AI Decision Studio remains a separate self-guided product with public assessment and free Reader access."
+        "AI Decision Studio remains available for public assessment and free Reader access. "
+        "The other Advisory tools are temporarily unavailable for new starts."
     )
     hero_discussion_cta = (
         '<a class="advisory-button advisory-button--outline" href="#advisory-contact" '
@@ -437,7 +442,21 @@ def advisory() -> str:
      </div>
    </article>
 ''' if service_enabled("market-signals", admin=is_admin) else ""
+    studio_card = '''
+   <article class="advisory-ready-card advisory-ready-card--featured" id="work-value-loop" data-analytics-section="advisory-work-value-loop">
+    <div class="advisory-ready-card-head"><span class="advisory-ready-category">Featured decision toolkit · Public access</span><span class="advisory-ready-number">01 / 06</span></div>
+    <h3>AI Decision Studio</h3>
+    <p class="advisory-ready-question">Which process improvements make sense, and where might AI add value?</p>
+    <p class="advisory-ready-description">Assess a business problem, compare improvements with and without AI, and explore the expected costs, benefits and risks. Start with a simple assessment or investigate a more complex decision in your private workspace.</p>
+    <div class="advisory-ready-card-bottom">
+     <p class="advisory-ready-detail"><span>What you receive</span><strong>Guided assessment · Comparison of alternatives · Practical next steps</strong></p>
+     <p class="advisory-ready-detail"><span>Access</span><strong>Free public assessment, interactive case and handbook. Free Reader account to save your work; no Advisory approval required.</strong></p>
+     <a class="advisory-ready-link" href="?page=work-value-loop" target="_self" data-hq-event="wvl_advisory_product">Explore AI Decision Studio <span aria-hidden="true">→</span></a>
+    </div>
+   </article>
+'''
     ready_cards = _ordered_advisory_cards({
+        "work-value-loop": studio_card,
         "advisory-decision": decision_card,
         "advisory-rollout": rollout_card,
         "advisory-scorecard": scorecard_card,
@@ -445,12 +464,8 @@ def advisory() -> str:
         "advisory-renewal": renewal_card,
         "advisory-market-signals": market_card,
     })
-    # A query-based deep link works with both masked-domain and same-session navigation.
-    focused_toolkit = str(st.query_params.get("section", "")) == "work-value-loop"
-    toolkit_feature = work_value_feature("advisory")
     return f'''{SERVICES_CSS}{nav("advisory")}
 <main class="advisory-page">
-{toolkit_feature if focused_toolkit else ""}
 <section class="advisory-hero" aria-labelledby="advisory-title">
  <div class="container advisory-hero-grid">
   <div>
@@ -483,14 +498,12 @@ def advisory() -> str:
     <h2 id="advisory-services-title">Choose the decision you need to make.</h2>
     <p class="advisory-ready-lede">{ready_lede}</p>
    </div>
-   <span class="advisory-ready-count">{ready_count:02d} / Available now</span>
+   <span class="advisory-ready-count">{catalogue_count:02d} / Available now</span>
   </div>
   <div class="advisory-ready-grid">{ready_cards}</div>
   {('<p class="advisory-ready-tail">Not sure which service fits? <a href="#advisory-contact" data-hq-event="advisory_services_ask">Describe the decision you are facing →</a></p>' if personal_available else '')}
  </div>
 </section>
-
-{toolkit_feature if not focused_toolkit else ""}
 
 <section class="service-section service-section--white" id="advisory-focus" data-analytics-section="advisory-focus">
  <div class="container">

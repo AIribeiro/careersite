@@ -62,7 +62,7 @@ def begin_join(d=None,detailed=False,*,returning=False):
     if d is not None:
         try:p=validate_transfer(d,detailed)
         except (ValueError,TypeError,KeyError):
-            st.warning("This assessment is not ready to transfer. Review the inputs or export a local copy.");return
+            st.warning("Your assessment is not ready to transfer yet. Review your answers, or export a copy to keep your work.");return
         p["journey"]=journey()
         st.session_state[PREFIX+"local"]=p
         st.session_state.pop(PREFIX+"start_new",None)
@@ -137,7 +137,7 @@ def resume_panel(token,user):
             st.session_state[PREFIX+"pending"]=[]
             st.session_state[PREFIX+"lookup_failed"]=True
     if st.session_state.get(PREFIX+"lookup_failed"):
-        st.caption("Temporary draft lookup was unavailable. You can still use the workspace.")
+        st.caption("We could not retrieve your temporary draft. You can still use the workspace or try again.")
         if st.button("Retry draft lookup",key=PREFIX+"retry"):
             st.session_state.pop(PREFIX+"lookup_failed",None)
             st.session_state.pop(PREFIX+"pending",None);st.rerun()
@@ -159,7 +159,7 @@ def resume_panel(token,user):
                                 if not isinstance(payload,dict):raise ValueError("Expired")
                                 restore(payload,temporary=True)
                             except (RuntimeError,ValueError,TimeoutError,KeyError,TypeError):
-                                st.warning("The temporary draft is unavailable or expired. You can import an exported draft or start again.")
+                                st.warning("Your temporary draft could not be retrieved or has expired. If you exported a copy, import it to continue; otherwise, start a new assessment.")
                             else:st.rerun()
                     with b:
                         if st.button("Discard temporary draft",key=PREFIX+"discard_"+ident):

@@ -7,7 +7,7 @@
   "issue_date": null,
   "as_of": "2026-12-12",
   "evidence_cutoff_timezone": "Europe/Stockholm",
-  "target_release_date": "2026-12-18",
+  "target_release_date": "2026-12-23",
   "research_owner": "Market Signals Advisory",
   "cos_role": "executive audience, independent evidence challenge, originality and premium editorial QA only",
   "specialist_plugin": "market-signal-intelligence",
@@ -117,6 +117,15 @@
       "planned_release": "2026-12-17T09:00:00+01:00",
       "scope": "Konjunkturläget economic forecast",
       "status": "not_yet_published"
+    },
+    {
+      "publisher": "Konjunkturinstitutet",
+      "source_key": "ki_konjunkturbarometern",
+      "planned_release": "2026-12-22T08:00:00+01:00",
+      "scope": "December 2026 Business Tendency Survey; barometer, business/service confidence, staffing intentions, branches and revisions",
+      "status": "not_yet_published",
+      "official_calendar_url": "https://www.konj.se/publikationer/kommande-publiceringar/kalenderhandelser/konjunkturbarometern-dec-2026/",
+      "final_scheduled_cutoff": true
     }
   ],
   "qa_gates": [
@@ -141,7 +150,9 @@
     "Quantified sector context from TechSverige requires source-family approval and explicit 2025-vs-2026 timing; no unsupported causal AI claims",
     "AF registered/unregistered and 2025-vs-2026 age-base caveat, SCB 2026 AI scope break, and positive and negative counterevidence are required in both reader texts",
     "Add validated actual employer requirements before promising current role qualification, sector/geography rankings or in-demand skill estimates",
-    "Both perspective manuscripts independently reviewed after the 16–17 December releases; no inherited market conclusion when sources change"
+    "Both perspective manuscripts independently reviewed after 16–17 and 22 December releases; include revised December KI business sentiment, staffing intentions and contradictory evidence, without inheriting prior conclusions",
+    "Do not freeze December approved evidence, generate publication-ready PDFs or release either edition until the actual KI 22 December 08:00 release has been retrieved and compared with November/October using consistent revised vintages",
+    "Both complete PDFs, individual release landing pages, archive entry, member RLS, source-linked claims and final owner release readback must pass before 23 December target"
   ],
   "current_release_blockers": [
     "future_16_dec_outlook",
@@ -155,7 +166,8 @@
     "december_edition_landing_and_real_pdf_previews_not_yet_published",
     "december_20261213_independent_editorial_audit_not_signed_off",
     "jobseeker_no_representative_current_employer_requirement_dataset",
-    "scb_2026_survey_break_and_af_denominator_must_be_verified_in_final_pdf"
+    "scb_2026_survey_break_and_af_denominator_must_be_verified_in_final_pdf",
+    "future_22_dec_ki_business_tendency"
   ],
   "revision_policy": "Never alter or withdraw previously published edition during draft; successor version only through owner workflow.",
   "social_distribution": {
@@ -259,5 +271,26 @@
     ],
     "publication_rule": "No confident market-direction headline without relevant directly measured demand; report mixed aggregate evidence with contradictory measures",
     "scope": "Sweden; nationally measured employment/vacancies do not establish national AI/Data role or personal recruitment outcomes"
+  },
+  "target_release_time": "09:00 Europe/Stockholm (CET), conditional on full approval and technical QA",
+  "planned_final_source_release": {
+    "source_key": "ki_konjunkturbarometern",
+    "publisher": "Konjunkturinstitutet",
+    "release_title": "Konjunkturbarometern December 2026 / Economic Tendency Survey",
+    "official_publication_time": "2026-12-22T08:00:00+01:00",
+    "official_calendar_url": "https://www.konj.se/publikationer/kommande-publiceringar/kalenderhandelser/konjunkturbarometern-dec-2026/",
+    "source_register_policy": "Check original December release and revised comparable November/October vintage; record release time, observation periods, measures, population, units, source URL and any revised series. Do not copy planned placeholders as observations.",
+    "verification_status": "future_unreleased_as_of_2026-12-13",
+    "mandatory_for_both_customer_editions": true
+  },
+  "planned_evidence_cutoff": "2026-12-22T18:00:00+01:00",
+  "release_hold_reason": "Final source is KI's 22 December 2026 08:00 CET Business Tendency Survey. Publish neither December edition before verification and all release gates.",
+  "schedule_decision": {
+    "approved_on": "2026-12-13",
+    "owner_intent": "Wait for the 22 December KI survey as the final scheduled data cutoff for the December dual-edition release",
+    "publication_target": "2026-12-23T09:00:00+01:00",
+    "status": "conditional_not_automatic",
+    "previous_target": "2026-12-18",
+    "preserve_earlier_releases": true
   }
 }

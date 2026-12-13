@@ -360,8 +360,8 @@ JOURNEY_CSS = """
 """
 
 
-def _compact_navigation() -> str:
-    return '<div class="wvl-compact-nav">' + studio_navigation("overview") + '</div>'
+def _compact_navigation(view="") -> str:
+    return '<div class="wvl-compact-nav">' + studio_navigation(view if view in LEARNING_VIEWS else "overview") + '</div>'
 
 
 def _workspace_offer() -> str:
@@ -403,7 +403,7 @@ def work_value_loop() -> str:
     from work_value_registration import mark
     mark("visit")
     view = str(st.query_params.get("view", ""))
-    opening = nav("advisory") + PRODUCT_CSS + JOURNEY_CSS + _compact_navigation()
+    opening = nav("advisory") + PRODUCT_CSS + JOURNEY_CSS + _compact_navigation(view)
     if view in LEARNING_VIEWS:
         title, detail = LEARNING_VIEWS[view]
         # Render only the selected topic: screenshot generation stays off the entry page.

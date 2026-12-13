@@ -251,7 +251,9 @@ def member_logout_toolbar(session: dict, user: dict, *, context: str) -> None:
         st.caption("SIGNED IN · " + str(user.get("email") or "Verified member"))
     with action:
         leaving_editor = (context == "reader" and st.query_params.get("methodology") == "work-value-loop"
-                          and st.session_state.get("wvl_member_view") == "Workbench")
+                          and (st.session_state.get("wvl_member_view") == "Workbench"
+                               or (st.session_state.get("wvl_member_view") == "Guided assessment"
+                                   and st.session_state.get("wvl_progress_draft"))))
         can_leave = not leaving_editor or st.checkbox(
             "I have saved or exported my work, or choose to discard unsaved changes.",
             key="wvl_member_signout_confirm")

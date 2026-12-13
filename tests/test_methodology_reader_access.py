@@ -105,11 +105,37 @@ class MethodologyReaderTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(response.status_code, 404)
             query.assert_not_called()
 
+    async def test_first_party_executive_guide_and_legacy_attribution(self):
+        from app import _work_value_loop
+        from urllib.parse import parse_qs, urlsplit
+        from starlette.applications import Starlette
+        from starlette.routing import Route
+        from starlette.testclient import TestClient
+        public = Starlette(routes=[
+            Route("/methodology/work-value-loop", _work_value_loop, methods=["GET","HEAD"]),
+            Route("/methodology/work-value-loop/{resource}", _work_value_loop, methods=["GET","HEAD"]),
+        ])
+        with TestClient(public) as client:
+            base="/methodology/work-value-loop"
+            with patch("methodology_reader_access.load_resource") as protected:
+                guide=client.get(base+"/executive-guide.pdf")
+                self.assertEqual(guide.status_code,200)
+                self.assertEqual(guide.headers["content-type"],"application/pdf")
+                self.assertIn("attachment",guide.headers["content-disposition"])
+                self.assertEqual(hashlib.sha256(guide.content).hexdigest(),"58409c7b5d6ce9291d96e4af7b691573cf3c9113f2d3da38d79e23f6a26a0fc0")
+                self.assertEqual(client.head(base+"/executive-guide.pdf").status_code,200)
+                protected.assert_not_called()
+            for suffix,page in (("","work-value-loop"),("/demo","work-value-demo")):
+                response=client.get(base+suffix+"?source=pdf&utm_campaign=studio&token_hash=not-a-real-secret",follow_redirects=False)
+                self.assertEqual(response.status_code,307)
+                self.assertEqual(parse_qs(urlsplit(response.headers["location"]).query),{"page":[page],"source":["pdf"],"utm_campaign":["studio"]})
+            self.assertEqual(client.get(base+"/workbench",follow_redirects=False).status_code,303)
+
     def test_public_branch_contains_only_overview_demo_and_preview(self):
         static = ROOT / "static" / "work-value-loop"
         for filename in ("workbench.html","guide.html","methodology-guide.pdf","decision-map.pdf"):
             self.assertFalse((static / filename).exists(), filename)
-        for filename in ("index.html","demo.html","decision-map.html"):
+        for filename in ("index.html","demo.html","decision-map.html","executive-guide.pdf"):
             self.assertTrue((static / filename).is_file(), filename)
 
 if __name__=="__main__":

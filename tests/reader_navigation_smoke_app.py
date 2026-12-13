@@ -23,7 +23,7 @@ page = str(st.query_params.get("page", "briefings"))
 st.write("MEMBER SESSION: " + st.session_state["reader_marker"])
 st.write("READER PAGE: " + page)
 st.write("WORKSHEET ROUTE: " + str(st.query_params.get("worksheet", "")))
-st.write("STUDIO VIEW: " + str(st.query_params.get("view", "")))
+st.write("STUDIO VIEW: " + str(st.query_params.get("view") or "(none)"))
 if page == "work-value-demo" and st.query_params.get("view") == "assess":
     from work_value_progressive import DEFAULT
     st.session_state["wvl_progress_draft"]={**DEFAULT,"project":"Synthetic round-trip","outcome":"Test draft continuity"}

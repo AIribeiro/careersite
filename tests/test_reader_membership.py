@@ -70,15 +70,15 @@ class ReaderMembershipContractTests(unittest.TestCase):
         shell = self.source("src/site_reader_shell.py")
         stage = self.source("reader_test.py")
         self.assertIn("from site_components import footer, nav", shell)
-        self.assertIn('nav("thinking")', shell)
+        self.assertIn('nav("advisory" if methodology else "thinking")', shell)
         self.assertIn('footer()', shell)
         self.assertIn("CSS + IMAGE_CSS + READER_SHELL_CSS", shell)
         self.assertIn("reader-hero", shell)
         self.assertIn("reader-shell-footer", shell)
         self.assertIn('layout="wide"', stage)
         self.assertIn('st.container(key="reader_flow")', native)
-        self.assertIn("st.html(reader_header(staging=staging))", native)
-        self.assertIn("st.html(reader_footer())", native)
+        self.assertIn("reader_header(staging=staging, methodology=True) if methodology else reader_header(staging=staging)", native)
+        self.assertIn("reader_footer(methodology=True) if methodology else reader_footer()", native)
         self.assertLess(
             native.index("    _consume_query_verification()", native.index("def render_reader_native")),
             native.index("    st.html(reader_header", native.index("def render_reader_native")),
@@ -119,7 +119,7 @@ class ReaderMembershipContractTests(unittest.TestCase):
         shell = self.source("src/site_reader_shell.py")
         native = self.source("src/page_reader_native.py")
         for phrase in (
-            "The analysis behind consequential AI decisions.",
+            "Register for free to read the full articles and briefings.",
             "Decision-focused briefings",
             "Deeper editorial analysis",
             "Original decision visuals",

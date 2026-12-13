@@ -48,7 +48,7 @@ def run():
                 ):
                     page.locator("#smoke-"+target).click()
                     expect(page.get_by_text("READER PAGE: "+route,exact=True)).to_be_visible(timeout=20000)
-                    expect(page.get_by_text("STUDIO VIEW: "+view,exact=False)).to_be_visible(timeout=20000)
+                    expect(page.get_by_text("STUDIO VIEW: "+(view or "(none)"),exact=True)).to_be_visible(timeout=20000)
                     expect(page.get_by_text("MEMBER SESSION: "+identity,exact=True)).to_be_visible()
                     if target=="workspace":
                         expect(page.get_by_text("DRAFT: Synthetic round-trip",exact=True)).to_be_visible()

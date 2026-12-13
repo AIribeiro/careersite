@@ -81,15 +81,19 @@ def prepare_workspace_navigation(route, current):
             # Keep them local; the signup screen offers export and return.
             st.session_state["wvl_member_view"] = "Guided assessment"
             return
-    st.session_state["wvl_member_view"] = "Overview"
+    if (st.session_state.get("wvl_progress_member_identity") and current.get("page") == "work-value-demo"
+            and current.get("view") == "assess" and st.session_state.get("wvl_progress_draft")):
+        st.session_state["wvl_member_view"] = "Guided assessment"
+    else:
+        st.session_state["wvl_member_view"] = "Overview"
 
 
 def begin_join(d=None,detailed=False,*,returning=False):
-    st.session_state.pop(PREFIX+"resumed",None)
-    st.session_state.pop(PREFIX+"pending",None)
-    st.session_state.pop(PREFIX+"lookup_failed",None)
-    st.session_state.pop(PREFIX+"staged",None)
     if d is not None:
+        st.session_state.pop(PREFIX+"resumed",None)
+        st.session_state.pop(PREFIX+"pending",None)
+        st.session_state.pop(PREFIX+"lookup_failed",None)
+        st.session_state.pop(PREFIX+"staged",None)
         try:p=validate_transfer(d,detailed)
         except (ValueError,TypeError,KeyError):
             st.warning("Your assessment is not ready to transfer yet. Review your answers, or export a copy to keep your work.");return

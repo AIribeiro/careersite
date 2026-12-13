@@ -1,7 +1,7 @@
 # Swedish AI & Data Market Signals | December 2026
 
 **PRIVATE EDITORIAL DRAFT — NOT PUBLISHED**
-Cutoff: 12 December 2026, Europe/Stockholm. Target release: 18 December, after the 16–17 December official releases and full QA. New immutable edition; do not overwrite November Executive Edition 2.1 or its historical evidence. Audience: Swedish/international executive decision-makers, CEOs, CFOs, CHROs, CIOs/CDOs, AI/Data leaders, and operating executives. Research owner: Market Signals Advisory. COS has editorial quality review only.
+Cutoff: 12 December 2026, Europe/Stockholm. Revised conditional target release: **23 December 2026, 09:00 CET**, only after the **22 December 08:00 CET KI Business Tendency Survey** is published, retrieved and assessed alongside the 16–18 December official releases. The manuscript remains a 12 December source-cutoff draft; planned final cutoff is 22 December after source/claim verification, not a claim that new figures have already been collected. New immutable edition; do not overwrite November Executive Edition 2.1 or its historical evidence. Audience: Swedish/international executive decision-makers, CEOs, CFOs, CHROs, CIOs/CDOs, AI/Data leaders, and operating executives. Research owner: Market Signals Advisory. COS has editorial quality review only.
 
 ## Publication identity: Executive Edition 01 of 02
 
@@ -99,7 +99,7 @@ SCB's non-advertised vacancy category applies to the whole economy and does not 
 5. [TechSverige, Svenska techbranschen 2026, 1 Dec 2026](https://techsverige.se/2026/12/svenska-techbranschen-2026/). Trade association measures across separate reference periods.
 6. [JobTech Historical Ads API](https://historical.api.jobtechdev.se/search). User-defined headline classifier; v1 November/October extraction **requires recheck** before inclusion as a headline.
 
-## Production HOLDs for 18 December
+## Publication HOLDs — KI 22 December is the final scheduled statistical release
 
 - [ ] **Dual-edition parity:** candidate-specific December manuscript, separate complete Jobseeker PDF and reader view, independent editorial QA, shared source register and both public landing routes completed before either edition releases.
 

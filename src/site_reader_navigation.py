@@ -104,7 +104,7 @@ export default function(component) {
     const article = route.get('article');
     if (article && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article)) return;
     const view = route.get('view');
-    if (view && !((page === 'advisory-access' && advisoryViews.has(view)) || (page === 'work-value-demo' && ['guide','assess'].includes(view)) || (page === 'work-value-loop' && ['approach','tools','example','questions'].includes(view)))) return;
+    if (view && !((page === 'advisory-access' && advisoryViews.has(view)) || (page === 'work-value-demo' && ['guide','assess'].includes(view)) || (page === 'work-value-loop' && ['approach','tools','example','questions'].includes(view)) || (page === 'readers' && route.get('methodology') === 'work-value-loop' && view === 'home'))) return;
     const request = route.get('request');
     if (request && (page !== 'advisory-access' || view !== 'messages' ||
         !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(request))) return;
@@ -128,8 +128,17 @@ export default function(component) {
     event.preventDefault();
     setTriggerValue('route', '?' + route.toString());
   };
+  const beforeUnload = (event) => {
+    if (document.querySelector('.st-key-wvl_workbench_active')) {
+      event.preventDefault(); event.returnValue = '';
+    }
+  };
   document.addEventListener('click', onPortfolioClick, true);
-  return () => document.removeEventListener('click', onPortfolioClick, true);
+  window.addEventListener('beforeunload', beforeUnload);
+  return () => {
+    document.removeEventListener('click', onPortfolioClick, true);
+    window.removeEventListener('beforeunload', beforeUnload);
+  };
 }
 """
 
@@ -158,6 +167,7 @@ def _parse_portfolio_route(query: object) -> dict[str, str] | None:
         (params["page"] == "advisory-access" and params["view"] in {"overview", "requests", "messages", "scorecard", "rollout", "decision", "renewal", "workshop", "market-signals", "account"})
         or (params["page"] == "work-value-demo" and params["view"] in {"guide","assess"})
         or (params["page"] == "work-value-loop" and params["view"] in {"approach", "tools", "example", "questions"})
+        or (params["page"] == "readers" and params.get("methodology") == "work-value-loop" and params["view"] == "home")
     ):
         return None
     if "request" in params and (
@@ -191,8 +201,17 @@ def mount_reader_navigation() -> None:
         return
     if dict(st.query_params) == route:
         return
-    if route.get("page") == "readers" and route.get("methodology") == "work-value-loop":
+    current = dict(st.query_params)
+    is_workspace = current.get("page") == "readers" and current.get("methodology") == "work-value-loop"
+    destination_workspace = route.get("page") == "readers" and route.get("methodology") == "work-value-loop"
+    if is_workspace and (not destination_workspace or route.get("view") == "home"):
+        from work_value_online_component import clear_workspace
+        clear_workspace()
+        st.session_state.pop("wvl_member_workbench_entry", None)
+        st.session_state.pop("wvl_member_return_plan", None)
+        st.session_state["wvl_member_view"] = "Overview"
+    if destination_workspace:
         from work_value_registration import prepare_workspace_navigation
-        prepare_workspace_navigation(route, dict(st.query_params))
+        prepare_workspace_navigation(route, current)
     st.query_params.from_dict(route)
     st.rerun()

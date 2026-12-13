@@ -110,6 +110,42 @@ def inject_metadata(page: str, title: str) -> None:
     description = DESCRIPTIONS.get(page, DESCRIPTIONS["home"])
     keywords = HOME_KEYWORDS if page == "home" else ""
     person = _person_schema()
+    edition_canonical = ""
+    edition_schema = None
+    if page == "advisory-market-signals":
+        # Public-safe, dated edition metadata; never trust query parameters
+        # without an exact match in the independently approved catalogue.
+        try:
+            import streamlit as st
+            from market_signals_publications import find_publication, edition_href
+            edition_key = str(st.query_params.get("edition") or "")
+            perspective = str(st.query_params.get("perspective") or "executive")
+            entry = find_publication(edition_key)
+            if entry is not None and perspective in entry["perspectives"]:
+                reader = entry["perspectives"][perspective]
+                description = (reader["lead"] + " Published " + entry["published_on"]
+                               + ". Free full research after verified registration.")
+                edition_canonical = "https://jairribeiro.com/" + edition_href(
+                    edition_key, perspective)
+                edition_schema = {
+                    "@context":"https://schema.org",
+                    "@type":"CreativeWork",
+                    "name":reader["title"],
+                    "description":description,
+                    "datePublished":entry["published_on"],
+                    "inLanguage":"en",
+                    "isAccessibleForFree":True,
+                    "audience":{"@type":"Audience","audienceType":reader["audience"]},
+                    "author":{"@type":"Person","name":"Jair Ribeiro",
+                              "url":"https://jairribeiro.com/"},
+                    "publisher":{"@type":"Person","name":"Jair Ribeiro"},
+                    "url":edition_canonical,
+                }
+        except (ValueError, KeyError, TypeError, OSError, RuntimeError):
+            # Unknown or draft editions have no indexed edition-specific
+            # canonical and cannot acquire publication metadata.
+            edition_canonical = ""
+            edition_schema = None
     script = rf"""
 <script>
 (() => {{
@@ -121,13 +157,15 @@ def inject_metadata(page: str, title: str) -> None:
   const socialImage = {json.dumps(SOCIAL_IMAGE)};
   const socialAlt = "Jair Ribeiro — Enterprise AI & Data Leader";
   const base = "https://jairribeiro.com/";
-  const canonical = page === 'home'
+  const editionCanonical = {json.dumps(edition_canonical)};
+  const editionSchema = {json.dumps(edition_schema)};
+  const canonical = editionCanonical || (page === 'home'
     ? base
     : page === 'ai-data-governance'
       ? base.replace(/\/$/, '') + '/ai-data-governance'
       : page === 'briefings'
         ? base.replace(/\/$/, '') + '/briefings'
-        : base + '?page=' + encodeURIComponent(page);
+        : base + '?page=' + encodeURIComponent(page));
   doc.title = title;
 
   const meta = (selector, attr, key, value) => {{
@@ -188,6 +226,21 @@ def inject_metadata(page: str, title: str) -> None:
   const person = {json.dumps(person)};
   person.url = base;
   schema.textContent = JSON.stringify(person);
+
+  // One CreativeWork identity per exact, approved, dated publication route.
+  const priorMarketSchema = doc.head.querySelector('script[data-jair-market-edition]');
+  if (editionSchema) {{
+    let marketSchema = priorMarketSchema;
+    if (!marketSchema) {{
+      marketSchema = doc.createElement('script');
+      marketSchema.type = 'application/ld+json';
+      marketSchema.setAttribute('data-jair-market-edition', 'true');
+      doc.head.appendChild(marketSchema);
+    }}
+    marketSchema.textContent = JSON.stringify(editionSchema);
+  }} else {{
+    priorMarketSchema?.remove();
+  }}
 }})();
 </script>
 """

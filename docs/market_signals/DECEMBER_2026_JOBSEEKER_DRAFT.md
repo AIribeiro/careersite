@@ -2,15 +2,15 @@
 
 **INTERNAL, UNPUBLISHED EDITORIAL DRAFT · 13 December 2026.**
 
-**Evidence basis:** the same dated, selected and separately approved Swedish observations as the December Executive Edition; no personal career records. **Cutoff:** 12 December 2026. **Publication:** held pending 16–17 December official releases, JobTech reconciliation, source approval and end-to-end member/PDF tests. **Audience:** people in Sweden looking for work involving AI and Data, from entry-level analysis and adjacent professional functions to experienced leaders. **Language:** English, with a concise Swedish signpost; not a Swedish-language report. **Purpose:** practical, non-personal guidance for evaluating job opportunities and presenting verifiable capabilities.
+**Evidence basis:** source-checked candidate observations intended for a shared December register with the Executive Edition; **none has yet been approved for this December customer release**. No personal career records. **Cutoff:** 12 December 2026. **Publication:** held pending 16–17 December official releases, JobTech reconciliation, source approval and end-to-end member/PDF tests. **Audience:** people in Sweden looking for work involving AI and Data, from entry-level analysis and adjacent professional functions to experienced leaders. **Language:** English, with a concise Swedish signpost; not a Swedish-language report. **Purpose:** practical, non-personal guidance for evaluating job opportunities and presenting verifiable capabilities.
 
-## A stronger Swedish labour market does not tell you where your next AI or Data job will be
+## National labour-market indicators are mixed. What does that mean for your AI or Data job search?
 
-Swedish labour-market conditions show signs of improvement, but that is not the same as a broad increase in suitable AI and Data vacancies. Registered unemployment fell to 6.3% in November, down from 6.7% a year earlier, according to Arbetsförmedlingen. SCB estimated 119,400 vacancies in the third quarter, about 9,500 more than a year earlier. Those are economy-wide measures.
+The Swedish data contain encouraging and difficult signals at the same time. Arbetsförmedlingen counted 337,491 registered unemployed people in November 2026, fewer than the 355,786 reported a year earlier. Its registered unemployment rate was 6.3% versus 6.7%, but the two rates use different upper-age limits (2026: 16–66, 2025: 16–65). Only 91 more registered jobseekers entered employment than a year earlier (27,658 versus 27,567), while 144,727 of those registered were long-term unemployed. SCB's Q3 vacancy survey produced a whole-economy point estimate of 119,400, about 9,500 more than Q3 2025; sampling uncertainty and occupation-level differences prevent using that difference as an AI/Data hiring forecast.
 
-At the same time, a narrowly selected group of publicly visible senior AI/Data leadership advertisements appeared weaker between October and November; the JobTech extraction is being reconciled and is not approved as a current headline. The consulting marketplace Brainville recorded more available consultants alongside slightly fewer listed assignments. No single indicator tells you whether a relevant employer has an actual opening, which experience it requires, what salary it offers or whether you will get an interview.
+The narrow senior AI/Data title-classified JobTech series is **excluded from the December directional assessment** until conflicting extraction vintages and month labels are reconciled. Brainville separately reports greater competition on its cross-discipline consultant marketplace, which is not an AI/Data vacancy survey. None of these measures establishes whether a specific employer has an opening, whether you meet its requirements or whether you will receive an interview.
 
-**What you can reasonably take from this:** Some employers may be hiring while others reorganise AI responsibilities inside existing teams. The useful question is not only 'Where are the AI jobs?' but 'Which organisations have work that my existing and developing skills could solve, under what job title and conditions?'
+**Practical interpretation, not a measured national trend:** Employers *could* hire specialists or distribute AI-related responsibilities across existing functions; these possibilities have not been quantified by the cited sources. The useful question is not only 'Where are the AI jobs?' but 'Which advertised responsibilities could I credibly perform now, and which would require further preparation?'
 
 **What could change our view:** Several complete comparable months showing more genuinely relevant roles across a broader, fixed occupational classification, plus actual employer hiring evidence. A narrow title-basket may miss work in operations, product, service, finance, engineering, governance or management.
 
@@ -20,7 +20,7 @@ This report is not a job board, placement service, salary study or prediction of
 
 ### 01 / Start with real vacancies, not a national market headline
 
-**Evidence:** The SCB Q3 2026 vacancies estimate is 119,400 across the whole economy: about 90,500 advertised positions and about 28,900 where employers sought candidates through other channels. These are survey estimates, not a count of AI positions, and do not establish which channel produces more successful applications.
+**Evidence:** SCB estimates 119,400 vacant positions in Q3 2026 across the whole economy, with about 90,500 advertised and 28,900 where employers used other recruitment methods. Those are survey point estimates across all occupations, not verified AI/Data openings, evidence of completed hiring or a statistic on the success of referrals.
 
 **What this means:** Advertisements remain useful evidence of immediate employer requirements. Some vacancies may be approached by referral, professional networks, internal mobility or search firms. It is not justified to assume 'hidden AI jobs' number 28,900 or that networking outperforms applying.
 
@@ -32,7 +32,7 @@ This report is not a job board, placement service, salary study or prediction of
 
 ### 02 / Look at the responsibilities, not only 'AI' in the job title
 
-**Evidence:** Employers can manage AI through analytics, data, product, operations, customer service, HR, risk, digital delivery, governance or management. The existing JobTech v1 series is headline-classified and deliberately narrow. Its latest November count must be reconciled before publication and cannot represent entry-level or adjacent career opportunities.
+**Evidence and limitation:** The available JobTech v1 research is a selective headline-only classification of senior titles, with unresolved November extraction differences. It cannot represent entry-level, adjacent or total AI/Data jobs. Work involving AI *may* appear under data, product, operations, customer service, HR, risk, digital delivery or governance roles; the current evidence does not quantify those openings.
 
 **What this means:** A broader search may reveal more realistic opportunities than looking only for 'AI Lead' or 'Data Director'. It can also reveal jobs beyond your qualifications, so a wider search does not mean indiscriminate applications.
 
@@ -44,9 +44,9 @@ This report is not a job board, placement service, salary study or prediction of
 
 ### 03 / Show credible proof of contribution rather than a list of tools
 
-**Evidence:** SCB's 2026 enterprise technology survey records substantial reported AI use. In the previous approved edition, 49% of enterprises with 10+ employees and 85% of large enterprises reported use, with 33% reporting internal analytics staff. Among the narrower group that considered but did not adopt AI, reported obstacles include expertise, privacy and data availability. Those measures are not AI job-vacancy statistics or proof of demand for any specific software.
+**Evidence:** SCB's 5 November 2026 enterprise technology release reports AI use at 49% among enterprises with at least ten employees and 85% among those with at least 250 employees; 33% of surveyed enterprises reported data analysis by their own personnel. Among the distinct subgroup of **non-users who considered but chose not to adopt AI**, 62% identified lack of relevant in-house expertise as an obstacle. These figures describe different populations and do **not** measure vacancies, salary, AI value or qualifications sought. SCB expanded survey industry coverage and changed classification in 2026; year-on-year adoption growth must be interpreted with that break visible.
 
-**What this means:** Employers may need people who can clarify a problem, work with data responsibly, improve a process, communicate a finding or operate new tools safely. A credible demonstration of those skills is more useful than repeating that 'AI is the future'.
+**What this means:** The survey cannot establish a national demand ranking for those skills. As general application practice, show how you clarify a problem, work responsibly with data, explain a result or improve a process **when those competencies appear in an actual job description**. A credible demonstration is more useful than unsupported tool claims.
 
 **Try this:** Prepare two accurate examples—professional, educational, volunteering or personal-project based. Write the problem; the role you actually played; the methods or tools; the constraints; the observable result or learning; and one thing you would do differently. Distinguish a study exercise from an employer deployment. Tailor the examples to actual vacancy requirements.
 
@@ -56,7 +56,7 @@ This report is not a job board, placement service, salary study or prediction of
 
 ### 04 / Compare location and language requirements job by job
 
-**Evidence:** National vacancies and business-confidence indicators do not establish an AI/Data hiring advantage for Stockholm, Västra Götaland or any other region. KI November confidence remained above its long-run reference, while softening from October; business expectations are not filled vacancies.
+**Evidence:** National vacancies and KI business confidence do not identify which regions or occupations have more suitable AI/Data vacancies. KI's November business confidence was 108.0, versus 109.6 in the revised October series, while planned staffing remained at net balance 7 in both months. These are company survey perceptions and expectations, not filled roles or local specialist vacancy counts.
 
 **What this means:** A national search can expand your set of possibilities, but a role's practical requirements still matter. The location, frequency of on-site work, Swedish-language expectations, legal eligibility, role seniority and working conditions should be verified before time is invested.
 
@@ -68,9 +68,9 @@ This report is not a job board, placement service, salary study or prediction of
 
 ### 05 / Compare permanent work, time-limited contracts and adjacent pathways
 
-**Evidence:** Brainville reports November Swedish consulting assignments down about 1% year-on-year and available consultants up about 23.8%. These are figures for its marketplace across consulting disciplines, not the national AI contractor market, rates or contract success probability. TechSverige's industry research shows distinct revenue and employment signals across different reference periods.
+**Evidence:** Brainville reports November Swedish marketplace assignments 1% below a year earlier and listed available consultants 23.8% higher. This is a platform-level cross-discipline comparison; it does not establish AI contractor availability, hiring success, rates or suitability. TechSverige's broader technology-sector research is **under publication source review** and is not presented as evidence of AI-specific job conditions.
 
-**What this means:** A contract can be suitable for an experienced practitioner with defined deliverables; a permanent or fixed-term role may offer more structured learning and security. More consultants listed online may increase competition, but a platform statistic cannot determine whether a specific contract exists or is a better choice for you.
+**What this means:** Permanent, fixed-term, contract and project work have different trade-offs; the suitable choice depends on individual needs and actual offers. A platform's listing growth does not prove that AI consulting is an easier entry route or that a permanent job is preferable.
 
 **Try this:** Compare offers or credible opportunities on fit, duration, skills to be learned, income stability, responsibilities, location, employment terms and risks. If considering independent contracting, check tax, insurance, invoicing, work authorisation and payment arrangements using current official guidance before committing.
 
@@ -80,10 +80,10 @@ This report is not a job board, placement service, salary study or prediction of
 
 ## What December's mixed evidence means
 
-- **National improvement:** The year-on-year decline in registered unemployment and higher Q3 vacancy estimate support a cautiously improving general market.
+- **Mixed national evidence:** AF registrations decreased year-on-year, but registered transitions into work were almost unchanged; the SCB Q3 vacancy point estimate rose, with sampling and occupation-scope limitations.
 - **No automatic AI boom:** Neither AI adoption nor above-normal confidence proves that suitable specialist positions have multiplied.
-- **Uneven recruitment:** Some organisations may redeploy skills and change work before creating roles; others still recruit into specialist positions. Both are plausible, not measured national causal explanations.
-- **Limited direct measurement:** The available high-signal title basket is small and awaits reconciliation. Do not use it as an unemployment forecast or personal competition score.
+- **Unmeasured distribution of AI work:** Redistribution of responsibility into existing jobs and new specialist recruitment are both plausible. Their scale is not established by this research.
+- **Direct-measurement gap:** The selective JobTech basket remains quarantined. No national AI/Data openings total, applicant-competition measure or personal likelihood of success can be inferred.
 - **Reasonable next step:** A focused search, grounded in verified vacancies and demonstrable capability, has more immediate decision value than trying to predict your own outcome from national statistics.
 
 ## Your four-week AI & Data career review
@@ -102,7 +102,7 @@ This report is not a job board, placement service, salary study or prediction of
 
 **If direct relevant vacancies improve across comparable complete months:** expand the range of genuinely suitable employers or sectors; do not relax essential eligibility and competence criteria.
 
-**If aggregate unemployment improves but relevant vacancies remain scarce:** widen adjacent role discovery and capability proof, while maintaining a realistic distinction between roles you can do now and roles that require development.
+**If registered unemployment falls but relevant verified vacancies remain scarce:** consider adjacent role discovery and a skills-evidence review, distinguishing roles you can perform today from those requiring learning. Do not assume a personal hiring prospect follows the national statistic.
 
 **If consulting assignment demand weakens further:** check specific client needs and contract terms rather than assuming freelance work is an easy alternative.
 
@@ -110,7 +110,18 @@ This report is not a job board, placement service, salary study or prediction of
 
 ## Evidence register and measurement boundary
 
-The Jobseeker Edition must reference the **same frozen approved December evidence manifest** as the Executive Edition, including original publisher links, reporting periods, populations, revision notes and source IDs. Only the interpretation, examples, practical decisions and figures selected for emphasis differ. Its report and complete PDF must not reuse November values as if they were new December observations.
+**Source verification is not customer approval.** This draft uses candidate observations also considered by the Executive Edition; a frozen, code-level December evidence manifest has **not yet been approved or issued**. Before either reader edition publishes, every displayed number and claim must carry the same validated source code, publisher, observation period, population, unit, vintage and limit; any earlier November 2026 observation reused as context must be identified as retained, not newly measured.
+
+Primary publisher links for the candidate evidence in this draft:
+- [Arbetsförmedlingen, November 2026 monthly registered unemployment, 10 December](https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0). AF register measure; 2025 and 2026 age-base differences.
+- [SCB, Q3 2026 vacancies and recruitment needs, 27 November](https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/efterfragan-pa-arbetskraft/lediga-jobb-och-rekryteringsbehov/pong/statistiknyhet/lediga-jobb-och-rekryteringsbehov-3e-kvartalet-2026/). Survey estimates, whole economy; advertised and other recruitment methods.
+- [Konjunkturinstitutet, November business tendency survey, 27 November](https://www.konj.se/publikationer/konjunkturbarometern/2026-11-27-ytterligare-forsamring-av-konsumentfortroendet/). Revised standardisation; confidence and staffing plans rather than realised hires.
+- [Brainville, November consulting marketplace, 1 December](https://www.brainville.com/sv/Blog/Post/1949). Cross-discipline platform listings, not national AI employment statistics.
+- [SCB, enterprise AI use in 2026, 5 November](https://www.scb.se/hitta-statistik/statistik-efter-amne/forskning-och-det-digitala-samhallet/det-digitala-samhallet/it-anvandning-i-foretag/pong/statistiknyhet/it-anvandning-i-foretag-2026/). Retained context from November edition; scope changed compared with 2025.
+- [TechSverige, technology-sector analysis, 1 December](https://techsverige.se/2026/12/svenska-techbranschen-2026/). Under source review; not cleared as a public December statistical claim.
+- [JobTech historical advertisements](https://historical.api.jobtechdev.se/search). User-defined title classifier; currently quarantined for inconsistencies.
+
+**No representative direct employer-requirements dataset has yet been incorporated.** The suggested CV, role-search, language and pathway activities below are general decision methods, not findings about which employers are currently recruiting. Do not promise a quantified list of demanded skills, actual employer requirements or a geography ranking without a separately verified dataset.
 
 Current draft source families, subject to owner approval and later official releases: Arbetsförmedlingen November registered unemployment (published 10 Dec), SCB Q3 Job Openings and Recruitment Needs (27 Nov), KI November business tendency (27 Nov), Brainville November consulting marketplace (1 Dec), TechSverige sector analysis (1 Dec), SCB enterprise AI usage (previous signed-off 2026 evidence; identify as retained context) and JobTech high-signal classification (currently HELD).
 

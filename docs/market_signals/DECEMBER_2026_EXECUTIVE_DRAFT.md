@@ -7,60 +7,68 @@ Cutoff: 12 December 2026, Europe/Stockholm. Target release: 18 December, after t
 
 This manuscript is the **Employers and business leaders / Executive Edition** of the December 2026 Market Signals research package. Its independent companion is [DECEMBER_2026_JOBSEEKER_DRAFT.md](DECEMBER_2026_JOBSEEKER_DRAFT.md), for people seeking work in Sweden. Both editions must cite the same approved December source codes and publication cutoff but provide different analysis, decision guidance and full downloadable PDFs, free after existing Advisory registration. This manuscript may not ship alone. The older Executive Edition 2.1 and Jobseeker Edition 1.2 remain unchanged.
 
-## Sweden's Labour Market Is Recovering. Why Does Specialist Demand Remain Selective?
+## Sweden's Labour Market Shows Mixed Signals. What Can We Actually Infer About AI Hiring?
 
 ### Executive assessment
-The evidence does not justify either a universal AI hiring collapse or a recruitment boom. General Swedish labour-market indicators show improvement: the registered unemployment rate declined year-on-year and the quarterly survey estimates more vacant jobs. Yet a small classified basket of AI/Data leadership advertisements fell between October and November; confidence readings softened while remaining above normal; a Swedish consulting marketplace showed more available consultants competing for slightly fewer assignments.
+The available evidence does not establish either a broad recovery in AI/Data recruitment or a collapse. In November 2026 Arbetsförmedlingen counted fewer *registered* unemployed people than a year earlier, while SCB's Q3 vacancy survey produced a higher whole-economy point estimate than in Q3 2025. Neither result directly measures AI hiring. KI's business confidence index softened but stayed above its reference average. Brainville's November marketplace comparison showed slightly fewer listed Swedish consulting assignments than a year earlier and considerably more available consultants. Direct specialist recruitment evidence is still too narrow and inconsistent to support a market-wide direction.
 
-These are different populations, periods and measurements. Registered unemployment is an aggregate administrative outcome; quarterly vacancies are whole-economy estimates including channels beyond advertisements; selected JobTech leadership titles are a narrow *visible* slice, not all AI mandates; and Brainville measures one marketplace. The usefulness lies in distinguishing decisions, not averaging incompatible series into a fictitious AI jobs index.
+**Contrary signals:** The AF count of registered people entering employment was almost unchanged year-on-year (27,658 against 27,567), redundancy notices covered more people (4,317 against 4,089), and 144,727 of those registered as unemployed had been without work for at least 12 months. These are AF administrative figures; they do not represent total hiring, total redundancies or the full population of unemployed people.
 
-**Provisional judgement:** General conditions have improved without a demonstrated broad rebound in dedicated AI/Data leadership recruitment. Enterprises should decide which accountabilities require a permanent role, which can be developed internally, where a bounded external mandate makes sense, and which investments should wait for operating evidence.
+These are different populations, periods and measurements. AF registered unemployment is not the official SCB Labour Force Survey unemployment rate, and the 2025/2026 AF percentage denominators use different upper-age boundaries (16–65 versus 16–66). Quarterly SCB vacancies are survey estimates across all occupations, with sampling uncertainty; 28,900 reported via other recruitment methods must not be re-labelled as a count of hidden AI jobs. Brainville represents its own consultancy marketplace. JobTech's custom title basket is quarantined pending reconciliation. None of these series can be combined into a national AI hiring index.
 
-**What could change that judgement:** Reproducible cross-platform evidence of sustained AI leadership demand across multiple complete comparable months, growth in actual appointments, and corroborating hiring intentions. The current title basket could undercount mandates hidden inside transformation, operations, product or general management. November seasonality, revised extraction and channel coverage remain alternative explanations.
+**Provisional judgement:** The aggregate labour-market indicators are mixed; a broad rebound in dedicated AI/Data recruitment is not established by the available specialist evidence. Enterprises should decide what work needs permanent ownership, what capability can be developed internally and when a bounded external mandate is suitable—based on company-specific operating evidence, not the general statistics alone.
 
-### Evidence to reproduce in the publication
+**What could change that judgement:** Reproducible, like-for-like AI/Data recruitment series over several complete months, evidence on *actual filled roles*, and independently measured employer intentions. The current title basket may omit roles advertised under transformation, operations, product or general management. November seasonality, a changed classifier, missing advertising channels and record revisions are credible competing explanations; none has been measured as the cause.
+
+### Candidate evidence — not yet a customer-approved register
+
+These are source-checked *candidate* observations as of 12 December, not an approved immutable December edition. They are **not cleared for public charts or PDFs** until each observation has a signed-off publication code, population, dated source and methods review.
 
 | Measure | Latest verified value | Comparator / boundary |
 |---|---|---|
-| AF registered unemployment | 6.3%, 337,491 people, November | 6.7%, 355,786 in November 2025. Administrative population, not SCB AKU. |
-| SCB whole-economy vacancies | 119,400, Q3 2026 | About 9,500 more than Q3 2025. 90,500 advertised and 28,900 other recruitment methods. |
+| AF registered unemployment | 6.3%, 337,491 people, November | 6.7%, 355,786 in November 2025; 2026 base ages 16–66 vs 2025 ages 16–65. AF registered statistic, not SCB AKU. |
+| SCB whole-economy vacancies | 119,400, Q3 2026 | Survey point estimate ~9,500 above Q3 2025; significance not established here. 90,500 advertised; 28,900 recruited through other methods, across all occupations. |
 | KI total barometer | 104.7, November | 107.4 in October after revised standardisation. Above reference average of 100. |
-| KI business confidence | 108.0, November | 109.6 in October; employment expectations net balance 7, not completed hires. |
-| JobTech narrow leadership-title basket | 22, November | 29 in October, under v1 classification. **HOLD** pending full-month cohort reconciliation; NOT all AI vacancies. |
+| KI business confidence | 108.0, November | 109.6 in comparable revised October series; future staffing net balance 7 (unchanged from October), not completed hires. |
 | Brainville Swedish consulting assignments | −1.0% year-on-year, November | −10.6% month-on-month; platform-specific assignment market. |
 | Brainville available consultants | +23.8% year-on-year, November | Platform-specific listing, not a census of consultants. |
-| TechSverige employment | −1.1% year-on-year in Q2 2026 | Revenue +7.2% in 2025; unlike time periods, no AI/causal inference. |
 
-## Perspective 1 | Whole-economy recovery is not specialist hiring
-Arbetsförmedlingen reports 337,491 registered unemployed in November versus 355,786 a year earlier, with the rate falling from 6.7% to 6.3%. SCB estimated 119,400 vacancies in Q3, around 9,500 more than a year earlier. Of those, 28,900 involved recruitment outside conventional advertising. These indicate improving broad demand, not a verified shortage or surplus of AI leaders.
+### Quarantined inputs — editorial reconciliation only
 
-**Counter-reading:** Survey uncertainty, industry differences, reporting age-range changes and changes in advertised channels can affect comparisons; the classified small JobTech count is not a nationwide market census.
+**JobTech v1, do not quote as an approved current hiring trend:** The upstream database currently contains November 22 and October 29 selected title-classified advertisements, but an earlier November *month-to-date* observation exceeded the later alleged full-month total, and December records published 10 December have indicator names mislabelled "October MTD". Until fixed cohort windows, timestamps, classifier, API pagination, record-level IDs and date labels are reproduced, the numerical change must stay OUT of the reader report, charts and leadership forecast. November seasonality and collection revisions are possible explanations, not verified adjustments.
+
+**TechSverige, context under owner review:** A trade association reports 2025 tech revenue growth of 7.2% and Q2 2026 sector employment 1.1% lower year-on-year. These are non-comparable periods, broad industry categories and not AI productivity/hiring measures. Do not promote the values into approved reader content until the source-family review is completed and the time/sector mismatch is explained.
+
+## Perspective 1 | Declining AF registrations do not prove a broad hiring rebound
+Arbetsförmedlingen reports 337,491 registered unemployed in November versus 355,786 a year earlier. The count declined, while the registered unemployment rate moved from 6.7% to 6.3% across *different upper-age denominators*. The corresponding AF figure for registered jobseekers entering employment barely changed year-on-year (27,658 versus 27,567); 144,727 had been registered unemployed for at least a year. SCB estimated 119,400 Q3 vacancies, a survey point estimate ~9,500 higher than Q3 2025, but this report has not independently established statistical significance. The 28,900 jobs recruited through other methods cover all occupations. A stronger, sustained AI leadership hiring market is **not demonstrated**.
+
+**Counter-reading:** A better national labour market may translate into recruitment later, and some employers may already be filling suitable specialist vacancies. The SCB point estimate is uncertain and cannot establish the situation for AI; the AF registered rate and SCB AKU do not measure the same population.
 **Decision:** CHRO and the functional sponsor should test real time-to-fill, shortlist, mandate, operating outcomes and compensation constraints before expanding hiring.
 **Reversal evidence:** Actual relevant appointment rates and comparably defined direct requisitions rise for two complete periods with corroborating intentions.
 
-## Perspective 2 | AI uptake does not guarantee new AI-titled headcount
-The previous edition documented increasing enterprise AI adoption. TechSverige reports 7.2% revenue growth in 2025 but 1.1% fewer tech-sector employees year-on-year in Q2 2026. These are distinct measures and periods. AI responsibility may be embedded in existing operational, technology, analytics, risk and business roles rather than new dedicated headcount.
+## Perspective 2 | Enterprise AI use does not establish AI-specific hiring
+SCB reports AI use at 49% of enterprises with at least ten employees in 2026, and 85% of enterprises with 250 or more employees. These are reported *use* figures, not AI hiring, productivity or business return. SCB expanded survey sector coverage and changed the industry classification in 2026, so comparisons with 2025 require special care. The possibility that AI responsibility sits in existing operational, technology, analytics, risk and business roles is a plausible organisational mechanism, **not an observed Swedish national headcount shift**. TechSverige's sector evidence is under source review and is not used to support a causal explanation here.
 
-**Counter-reading:** Recruitment and revenue can respond at different speeds; employer-specific adoption and value measures are missing.
+**Counter-reading:** New AI roles could emerge later or be advertised under other titles. The enterprise survey cannot resolve the size or direction of specialist recruitment, and no company-level causal adoption–workforce bridge is available.
 **Decision:** CIO/CDO and business owners should identify enduring accountability gaps in portfolio decisions, adoption, data quality, operational recovery and business-value ownership before writing a role specification.
 **Reversal evidence:** Sustained unfunded workloads, material delivery shortfalls or repeated external capacity costs justify dedicated owners.
 
-## Perspective 3 | External capacity may be easier to source, but quality still matters
-Brainville's November data describes Swedish consulting assignments down 1.0% year-on-year while available consultants rose 23.8%. Its marketplace therefore suggests stronger supplier competition. It does not measure AI advisory specialists or the entire consulting economy.
+## Perspective 3 | Brainville reports greater platform competition, not proven AI specialist supply
+Brainville reports November Swedish consulting assignments 1.0% below November 2025 while its listed available consultants increased 23.8% year-on-year. That suggests stronger **platform-level** competition; it cannot establish that AI consultants are more available, cheaper, suitably qualified or quicker to recruit. The November-versus-October fall in assignments is a different (month-on-month) comparison and should not be used as evidence of a year-on-year collapse.
 
 **Counter-reading:** Member mix, platform demand and supply listing definitions may move independently of specialist consulting conditions.
-**Decision:** CFO, procurement and AI sponsor should compare external 90-day mandates and permanent staffing against measurable deliverables, business ownership, handover quality and total delivered cost.
+**Decision:** CFO, procurement and AI sponsor should compare internal provision, defined external mandates of an appropriate duration and permanent staffing against real deliverables, delivery risk, knowledge transfer and total delivered cost—not against a cross-discipline platform percentage alone.
 **Reversal evidence:** Specialist assignment wins or utilisation improve consistently alongside direct demand and credible market-specific data.
 
-## Perspective 4 | Above-normal confidence with softer momentum supports staged commitments
-KI's total barometer slipped to 104.7 from 107.4 and business confidence to 108.0 from 109.6 in November. Business staffing expectations stayed at a net balance of 7. These are survey responses, not hires. KI revised the standardisation reference period in November; only comparable revised series should be plotted together.
+## Perspective 4 | Business confidence and staffing plans are not realised hires
+KI's total barometer changed to 104.7 from 107.4 and overall business confidence to 108.0 from 109.6 in November (October values in the same revised release). Expectations for employment over the next three months stayed at net balance **7 in both months**, while the reported past-three-month balance moved from 2 to 3. This combination is *not* evidence that hiring expectations were accelerating. KI's November standardisation revision requires comparable series vintages; confidence is a survey indicator, not a forecast or confirmed hiring.
 
 **Counter-reading:** The 17 December economic forecast and later business surveys could materially change the interpretation.
 **Decision:** CFO and functional executives should approve capability spending in phases, with business-case outcomes and evidence thresholds attached to each phase.
 **Reversal evidence:** Stronger comparable hiring surveys plus actual specialist demand and realised business need.
 
-## Perspective 5 | Geography and recruiting channels are constraints to review, not quality scores
-SCB's non-advertised vacancy category is a whole-economy figure and must not be used to inflate AI jobs. The small classified JobTech leadership basket has regional differences but cannot reliably estimate regional talent supply. Some appropriate AI operating-model mandates may have different titles altogether.
+## Perspective 5 | Geography and recruitment channels need role-specific evidence
+SCB's non-advertised vacancy category applies to the whole economy and does not provide an AI/Data denominator or estimate hidden executive vacancies. The quarantined JobTech title basket cannot reliably rank Swedish regions by specialist demand. Relevant responsibilities may appear under other occupational titles; that is a search-method hypothesis requiring verification against employer descriptions, not evidence that these jobs are numerous or currently open.
 
 **Counter-reading:** The visible decline may be partly a taxonomy or data-collection artifact, requiring fixed-title and deduplication verification.
 **Decision:** CHRO and sponsor should distinguish mandatory presence, language and security requirements from preferences, and compare internal mobility, search firms, direct advertising and specialist contractors.
@@ -77,11 +85,11 @@ SCB's non-advertised vacancy category is a whole-economy figure and must not be 
 | Executive team | What would change the current choice? | Assign a positive and negative review trigger. | Next official statistical release and internal baseline. |
 
 ## Conditional outlook (not numerical forecast)
-- **Base:** Selective specialist hiring alongside slow aggregate improvement. Retain investment discipline and role-mandate clarity.
-- **Upside trigger:** Two comparable months of direct relevant demand growth plus improved independent employer intentions and completed appointments. Consider earlier permanent recruitment.
-- **Downside trigger:** Sustained specialist demand contraction with weaker sector employment and more unused external capacity. Protect core ownership, stage investment and keep external mandates bounded.
+- **Base (working hypothesis):** Mixed aggregate signals and insufficient representative AI/Data recruitment evidence. Retain role-mandate clarity and verify employer-specific demand.
+- **Upside trigger:** Multiple like-for-like months showing rising directly relevant demand, supported by employer intentions and actual filled positions. Consider earlier permanent recruitment only when internal business need also supports it.
+- **Downside trigger:** A corroborated decline across several comparable *relevant* recruiting sources and completed hires, with weaker employer intentions. Reconsider additional positions and sequence investment against demonstrated need.
 
-**Abstain from numeric 2027 senior-AI hiring predictions until 2022–2026 comparable historical counts and rolling-origin backtests exist.** Do not treat 10 December partial-month JobTech counts as full December demand. Prior November month-to-date versus complete cohort and October-vs-December mislabeled records must be fixed in the research source before publication.
+**No quantified 2027 AI-specific hiring forecast is supported by this evidence.** Do not treat partial December JobTech observations as full-month counts; correct the November cohort and December mislabelled titles before using the basket even as a directional research signal. Avoid implying that statistical backtests alone would turn a selective classifier into a representative labour-market forecast.
 
 ## Sources; checked 12 December 2026
 1. [AF, November 2026 employment registry, published 10 Dec](https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0). Administrative registration measure; published age-range context.
@@ -95,12 +103,12 @@ SCB's non-advertised vacancy category is a whole-economy figure and must not be 
 
 - [ ] **Dual-edition parity:** candidate-specific December manuscript, separate complete Jobseeker PDF and reader view, independent editorial QA, shared source register and both public landing routes completed before either edition releases.
 
-- [x] Recheck original SCB, AF, KI, Brainville and TechSverige publisher pages for source and period.
-- [ ] Reconcile October/November frozen JobTech v1 29/22 full-month counts and earlier 24 November MTD count; repair October labels in December MTD metadata.
+- [x] Recheck publicly accessible AF, KI, SCB AI, SCB Q3, Brainville and TechSverige publisher material for source and period; publisher-page accessibility/coverage is recorded in the source audit, not an approval to publish new figures.
+- [ ] Reconcile October/November frozen JobTech v1 full-month counts, earlier November MTD extraction, and December 10 records mislabelled October; freeze typed, deduplicated record-level evidence and validate extraction windows before any customer use.
 - [ ] Read **16 December 06:00** Arbetsförmedlingen national and regional employment outlook (2026–2028); only use post-publication verified figures.
 - [ ] Read **17 December 09:00** Konjunkturinstitutet economic forecast; reconsider the base/upside/downside readings.
 - [ ] Check LO and Eurostat new insights for material independent value; avoid importing generic Europe aggregates into Swedish AI demand without a causal bridge.
-- [ ] Preserve independent positive/negative evidence; complete editorial and counterargument signoff.
+- [ ] Retain AF counter-signals (near-flat registered transitions into work, redundancy notices, long-term unemployment) and state 2025/2026 denominator and 2026 SCB AI survey series breaks; complete independent counterargument signoff.
 - [ ] Stage evidence with immutable source codes in existing Market Signals editorial workflow, without changing November 2.1 or current member access.
 - [ ] Generate identical claims across full PDF, all decision briefs, mobile reading and substantive public preview.
 - [ ] Pass link, measurement, author voice, responsive PDF and authenticated-member tests; execute real release only after evidence cutoff and QA.

@@ -6,6 +6,12 @@ on:
       - 'src/market_signals_publications.py'
       - 'data/market_signals_publication_history.json'
       - 'tests/test_market_publication_library.py'
+      - 'tests/test_market_december_2026_draft.py'
+      - 'tests/test_market_december_2026_editorial_audit.py'
+      - 'docs/market_signals/DECEMBER_2026_EXECUTIVE_DRAFT.md'
+      - 'docs/market_signals/DECEMBER_2026_JOBSEEKER_DRAFT.md'
+      - 'docs/market_signals/DECEMBER_2026_DRAFT_MANIFEST.json'
+      - 'docs/market_signals/DECEMBER_2026_EDITORIAL_AUDIT_20261213.md'
       - 'src/page_advisory_market_demo.py'
       - 'src/market_archive.py'
       - 'src/market_admin_refresh.py'
@@ -87,6 +93,8 @@ jobs:
             tests/test_market_review_premium.py \
             tests/test_market_signals_landing.py \
             tests/test_market_publication_library.py \
+            tests/test_market_december_2026_draft.py \
+            tests/test_market_december_2026_editorial_audit.py \
             tests/test_market_signals_claims_contract.py \
             tests/test_market_chart_labels.py \
             tests/test_market_observatory.py \
@@ -97,6 +105,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_market_intelligence_v2.py' -v
       - name: Verify release-history, every dated edition landing and member deep links
         run: python -m unittest discover -s tests -p 'test_market_publication_library.py' -v
+      - name: Verify both December drafts are unpublished and independent
+        run: python -m unittest discover -s tests -p 'test_market_december_2026_draft.py' -v
+      - name: Verify December source-population caveats, quarantined evidence and bias release gates
+        run: python -m unittest discover -s tests -p 'test_market_december_2026_editorial_audit.py' -v
       - name: Verify legacy November market overview remains reachable
         run: python -m unittest discover -s tests -p 'test_market_signals_landing.py' -v
       - name: Validate jobseeker source binding, career analysis and separate PDF

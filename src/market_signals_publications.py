@@ -290,6 +290,7 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
            '</div></div></section></main>'
         )
     reader=entry["perspectives"][perspective]
+    reader_issue=str(reader.get("published_on") or entry["published_on"])
     is_latest=publication_catalogue()[0]["key"]==edition_key
     historic=entry.get("jobseeker_version") is None
     subject=("Executive Edition "+entry["executive_version"] if perspective=="executive"
@@ -327,8 +328,8 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
       '<span class="msl-eyebrow">'+_h(status)+' / '+_h(subject)+'</span>'
       '<h1 id="msl-detail-title">'+_h(reader["title"])+'</h1>'
       '<p>'+_h(reader["lead"])+'</p>'
-      '<p class="msl-muted">'+_h(entry["issue_label"])+' · First published '+_h(entry["published_on"])+
-      ' · '+_h(reader["audience"])+'</p>'
+      '<p class="msl-muted">'+_h(entry["issue_label"])+' · '+_h(subject)+
+      ' issued '+_h(reader_issue)+' · '+_h(reader["audience"])+'</p>'
       '<div class="msl-actions">'+_link(member,secondary,"msl-action",
            "market_signals_edition_access_"+perspective)+
       _link("#msl-edition-contents","Explore this edition","msl-action msl-action--outline")+'</div>'

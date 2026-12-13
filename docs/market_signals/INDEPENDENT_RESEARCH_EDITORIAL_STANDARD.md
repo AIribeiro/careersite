@@ -1,6 +1,18 @@
 # Market Signals Advisory | Independent Executive Research Standard
 
-**Binding product/research policy for Market Signals releases.** Version 1.0, adopted 12 December 2026. Applies to any full executive edition, periodic update, public preview, five decision briefs and every downloadable PDF. Complements existing owner source controls, publication gate and PDF generation; does not supersede member access, immutable evidence or author release authority.
+**Binding product/research policy for Market Signals releases.** Version 1.0, adopted 12 December 2026. Applies equally to the Executive Edition, Jobseeker Edition, periodic updates, both public previews, executive decision briefs and both full downloadable PDFs. Complements existing owner source controls, publication gate and PDF generation; does not supersede member access, immutable evidence or author release authority.
+
+## Two customer editions — one approved evidence release
+
+This is a binding **two-perspective product contract**, confirmed from the published November 2026 edition and its live routing/PDF code. The earlier separation between Market Signals Advisory and COS remains a different, privacy-related boundary.
+
+- **01 / Employers and business leaders — Executive Edition.** For investment, capability, workforce, governance and external-support decisions. Five substantive decision analyses, three conditional scenarios, an accountable practical management agenda, a complete PDF and a full published source register.
+- **02 / People looking for work in Sweden — Jobseeker Edition.** For understanding advertised and unadvertised recruitment measures, adjacent AI/Data responsibilities from entry-level to senior work, employer requirements, capability proof, professional pathways, employment model options and a practical four-week plan. Five distinct career-market analyses, an independently useful complete PDF and the *same* approved underlying source register. Include a short Swedish-language signpost and disclose that the report is in English.
+- Both reader editions are **free after verified Advisory registration** under the existing customer permissions. The landing must offer equally clear routes, not relegate jobseekers to a footer, and both must retain complete PDF access. Independent analysis means no unsupported claims about personal job prospects or fabricated vacancy counts.
+- **One frozen set of evidence codes**, same publisher, value, unit, period, denominator, methodology and revision; two clearly different decision lenses. The jobseeker reading is not a consumer rewrite of the business edition. Its actions concern applying to realistically suitable roles and evaluating skills/conditions, not employer hiring investment choices.
+- Every release must pass source approval, editorial counterargument and content quality **separately for each perspective**. Approval of one reader edition is not approval of the other. The owner releases both together as one dated customer research package with two separate downloadable PDFs and preserved older editions.
+- Existing published November 2026 **Executive Edition 2.1 / Jobseeker Edition 1.2** remain available and immutable. Any December drafts, optional previews or future source observations cannot silently replace them.
+- Private COS career evidence must not enter *either* edition. Market Signal Intelligence and COS provide public-safe source interpretation/editorial quality support only, not client-research ownership or personal hiring predictions.
 
 ## Two audiences, two distinct outputs
 

@@ -1,6 +1,5 @@
 """Work–Value Loop product experience: public evaluation, Reader tools, optional Advisory."""
 from site_components import nav, footer
-from work_value_navigation import studio_navigation
 from work_value_photography import studio_photo
 from work_value_handbook_images import STYLE as HANDBOOK_IMAGE_STYLE, screenshot_html
 
@@ -168,55 +167,150 @@ def work_value_feature(origin: str = "home") -> str:
 </div></div></div></section>"""
 
 
-def work_value_loop() -> str:
+JOURNEY_CSS = """
+<style>
+.site .wvl-product.wvl-journey-product{background:#f6f3ed}
+.site .wvl-journey-product > section > .container{width:calc(100% - clamp(32px,6vw,88px));max-width:1120px;margin-inline:auto}
+.site .wvl-journey-product .wvl-hero{padding:clamp(28px,5vw,58px) 0}
+.site .wvl-journey-product .wvl-hero h1{max-width:800px;font-size:clamp(38px,5.1vw,64px)}
+.site .wvl-journey-product .wvl-hero .wvl-subtitle{max-width:820px;margin:12px 0 16px}
+.site .wvl-journey-product .wvl-hero .wvl-lede{max-width:720px;margin:0 0 16px;font-weight:400}
+.site .wvl-journey-product .wvl-hero .wvl-actions{margin:22px 0 12px}
+.site .wvl-journey-product .wvl-hero .wvl-micro{max-width:780px}
+.site .wvl-journey-product .wvl-hero a.wvl-inline{color:#e2b894!important;text-decoration:underline;text-underline-offset:3px}
+.site .wvl-entry-title{font:500 clamp(26px,3vw,36px)/1.2 Georgia,serif;color:#142b40;margin:0 0 6px}
+.site .wvl-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 0}
+.site .wvl-entry-card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #ddd7cb;border-top:3px solid #a36b48;background:#fffdf9;color:#142b40!important;text-decoration:none!important;transition:border-color .15s,background .15s}
+.site .wvl-entry-card:hover{border-color:#a36b48;background:#faf5eb}
+.site .wvl-entry-card:focus-visible,.site .wvl-resource-link:focus-visible,.site .wvl-crumb a:focus-visible{outline:3px solid #a36b48;outline-offset:3px}
+.site .wvl-entry-card small{color:#915c3a;font:750 11px/1.5 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.site .wvl-entry-card h3{font:500 24px/1.18 Georgia,serif;color:#142b40;margin:10px 0}
+.site .wvl-entry-card p{color:#536779;font-size:15px;line-height:1.55;margin:0 0 16px}
+.site .wvl-entry-card strong{font-size:13px;color:#193b50;margin-top:auto}
+.site .wvl-resource-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid #ddd7cb}
+.site .wvl-resource-row > span{font-size:12px;font-weight:750;color:#536779}
+.site .wvl-resource-link{font:650 13px/1.5 Arial,sans-serif;color:#193b50!important;text-decoration:underline!important;text-underline-offset:3px;overflow-wrap:anywhere;padding:8px 0}
+.site .wvl-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;color:#536779;font-size:13px;line-height:1.5}
+.site .wvl-crumb a{color:#193b50!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.site .wvl-crumb .wvl-crumb-current{overflow-wrap:anywhere}
+.site .wvl-journey-product .wvl-detail-hero{padding:clamp(25px,4vw,40px) 0;border-bottom:1px solid #ddd7cb}
+.site .wvl-detail-hero h1{font:500 clamp(32px,4.2vw,48px)/1.12 Georgia,serif;color:#142b40;margin:0 0 14px}
+.site .wvl-detail-hero p{font-size:17px;color:#536779;max-width:780px;margin:0}
+.site .wvl-journey-product .wvl-detail-next{padding:clamp(24px,4vw,38px) 0}
+.site .wvl-detail-next .wvl-registration{padding:clamp(20px,3vw,32px)}
+.site .wvl-detail-next h2{font-size:clamp(25px,3vw,34px)}
+.site .wvl-detail-next p{margin:0;color:#536779}
+.site .wvl-journey-product .wvl-components{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .wvl-journey-product .wvl-stages{grid-template-columns:repeat(5,minmax(0,1fr))}
+.site .wvl-journey-product .wvl-alternatives{grid-template-columns:repeat(3,minmax(0,1fr))}
+.site .wvl-journey-product .wvl-case-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.site .wvl-journey-product .wvl-detail-photo{max-width:680px;margin:20px 0 0}
+@media(max-width:900px),(max-device-width:900px){
+.site .wvl-entry-grid,.site .wvl-journey-product .wvl-case-grid,.site .wvl-journey-product .wvl-alternatives{grid-template-columns:1fr}
+.site .wvl-journey-product .wvl-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px),(max-device-width:600px){
+.site .wvl-journey-product > section > .container{width:calc(100% - 28px)}
+.site .wvl-journey-product .wvl-components,.site .wvl-journey-product .wvl-stages{grid-template-columns:1fr}
+.site .wvl-entry-card{padding:17px}
+.site .wvl-journey-product .wvl-hero .wvl-actions .wvl-link,.site .wvl-detail-next .wvl-link{width:100%;box-sizing:border-box}
+.site .wvl-resource-row{gap:4px 12px}
+}
+</style>
+"""
+EXECUTIVE_GUIDE = "https://1drv.ms/b/c/01986e4d6d9ffda8/IQCxFQEieXMGR5AxNWfkMCXcASwTLHG6130-SP9lSctP1yY"
+JOURNEY_VIEWS = {
+    "approach": ("Understand the approach", "Learn how the Studio compares process improvements before you decide where AI might help."),
+    "assessment": ("Choose an assessment", "Start with what you know. Choose more detail only when the decision requires it."),
+    "case-preview": ("Explore a business example", "Use a fictional case to understand the choices before bringing your own business problem."),
+    "tools": ("Explore the tools", "See which tools are public and what is included in your free workspace."),
+    "access": ("Access and questions", "Understand free membership, privacy, how to save work and the limitations of the method."),
+}
+def _journey_url(view: str) -> str:
+    return PRODUCT if not view else PRODUCT + "&amp;view=" + view
+
+def _entry_card(view: str, eyebrow: str, heading: str, description: str, action: str) -> str:
+    return f'<a class="wvl-entry-card" href="{_journey_url(view)}" target="_self" data-hq-event="wvl_entry_{view}"><small>{eyebrow}</small><h3>{heading}</h3><p>{description}</p><strong>{action} →</strong></a>'
+
+def _resource_links() -> str:
+    return f"""<div class="wvl-resource-row" aria-label="Studio resources"><span>Resources</span>
+<a class="wvl-resource-link" href="{EXECUTIVE_GUIDE}" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf">Download Executive Guide (PDF)</a>
+<a class="wvl-resource-link" href="{HANDBOOK}" target="_self" data-hq-event="wvl_entry_handbook">User handbook</a>
+<a class="wvl-resource-link" href="{_journey_url('tools')}" target="_self" data-hq-event="wvl_entry_tools">Explore all tools</a>
+<a class="wvl-resource-link" href="{_journey_url('access')}" target="_self" data-hq-event="wvl_entry_access">Access &amp; FAQs</a></div>"""
+
+def _journey_next(view: str) -> str:
+    next_views = {
+        "approach": ("case-preview", "See a practical example"),
+        "case-preview": ("assessment", "Choose an assessment"),
+        "assessment": ("tools", "Explore the workspace tools"),
+        "tools": ("access", "Understand access and privacy"),
+        "access": ("assessment", "Choose an assessment"),
+    }
+    destination, label = next_views[view]
+    return f"""<section class="wvl-section white wvl-detail-next" data-analytics-section="wvl-journey-next"><div class="container"><div class="wvl-registration">
+<h2>Continue with your own business problem</h2><p>Use a free verified Reader account to save an assessment, organize improvements and return to your work. You can also keep exploring without an account.</p>
+<div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-link secondary" href="{_journey_url(destination)}" target="_self" data-hq-event="wvl_continue_{destination}">{label}</a><a class="wvl-link secondary" href="{PRODUCT}" target="_self">Back to Studio</a></div>
+<p class="wvl-micro">Free Reader membership · No payment details · <a href="{LIBRARY}&amp;signin=1" target="_self">Already registered? Sign in</a></p></div></div></section>"""
+
+def _welcome_content() -> str:
+    return f"""
+<section class="wvl-hero wvl-editorial-hero" data-analytics-section="wvl-product-hero"><div class="container">
+<span class="wvl-kicker">Business improvement &amp; AI decisions</span>
+<h1>AI Decision Studio</h1>
+<p class="wvl-subtitle">Explore where AI could help your business.</p>
+<p class="wvl-lede">Have a process that takes too long, costs too much or produces inconsistent results? Compare ways to improve it, with and without AI, before committing resources. Start with what you know.</p>
+<div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Try a public assessment</a></div>
+<p class="wvl-micro">Free access · No technical background required · <a class="wvl-inline" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Already registered? Sign in</a></p>
+</div></section>
+<section class="wvl-section" data-analytics-section="wvl-journey-entry"><div class="container">
+<h2 class="wvl-entry-title">Where would you like to start?</h2>
+<p class="wvl-intro" style="margin-bottom:0">Explore at your own pace. No account is needed to learn or try the public tools.</p>
+<div class="wvl-entry-grid">
+{_entry_card("approach", "Understand", "How does it work?", "Learn why process design matters and how to compare alternatives.", "Explore the approach")}
+{_entry_card("case-preview", "Experiment", "See a business example", "Follow a fictional operation and explore how an investment decision changes.", "Explore the case")}
+{_entry_card("assessment", "Apply", "Assess your own process", "Find the right level of assessment for your problem.", "Choose an assessment")}
+</div>
+{_resource_links()}
+</div></section>
+"""
+
+def _detail_header(view: str) -> str:
+    title, description = JOURNEY_VIEWS[view]
+    return f"""<section class="wvl-detail-hero" data-analytics-section="wvl-journey-{view}"><div class="container">
+<nav class="wvl-crumb" aria-label="Studio journey"><a href="{PRODUCT}" target="_self" data-hq-event="wvl_back_overview">AI Decision Studio</a><span aria-hidden="true">/</span><span class="wvl-crumb-current" aria-current="page">{title}</span></nav>
+<h1>{title}</h1><p>{description}</p></div></section>"""
+
+def work_value_loop(view: str | None = None) -> str:
+    """A short entry point with separately rendered learning routes."""
     from work_value_registration import mark
     mark("visit")
-    stages = [
-        ("01", "Frame the outcome", "Define what must improve, who owns it and the baseline.", "Business Value Contract"),
-        ("02", "Diagnose the system", "Find what delays or weakens the work, using actual cases.", "Process Evidence Map"),
-        ("03", "Reconstruct the work", "Compare ways of doing it and decide where AI belongs.", "Future-State Work Architecture"),
-        ("04", "Prove the operation", "Test quality, exceptions, controls and recovery before release.", "Operational Assurance Case"),
-        ("05", "Realize the value", "Track the outcome and determine what benefit can be retained.", "Value Realization Ledger"),
-    ]
-    cards = "".join(
-        f'<article class="wvl-stage"><small>{number}</small><h3>{name}</h3><p>{question}</p><strong>{artifact}</strong></article>'
-        for number, name, question, artifact in stages
-    )
-    # Availability is owned by the existing Advisory catalogue, not this product page.
-    from advisory_service_visibility import service_enabled
-    available = service_enabled("requests")
-    advisory_cta = (
-        '<a class="wvl-link secondary" href="?page=advisory-access&amp;view=requests" target="_self" data-hq-event="wvl_advisory">Request an Executive Advisory review</a>'
-        if available else
-        '<a class="wvl-link secondary" href="?page=advisory" target="_self">View Advisory options</a>'
-    )
-    advisory_status = "Selective pro-bono review · Individual approval" if available else "New personal requests currently paused"
-    return nav("advisory") + PRODUCT_CSS + studio_navigation("overview") + f"""
-<main class="wvl-product">
-<section class="wvl-hero wvl-editorial-hero" data-analytics-section="wvl-product-hero"><div class="container wvl-hero-grid">
-<div><span class="wvl-kicker">Business improvement &amp; AI decisions · By Jair Ribeiro</span>
-<h1>AI Decision Studio</h1>
-<p class="wvl-subtitle">Improve how your business works. Know where AI is worth the investment.</p>
-<p class="wvl-lede">Have a process that takes too long, costs too much or produces inconsistent results? AI Decision Studio helps you understand what needs to change, compare your options and decide whether AI adds enough value to justify the effort, cost and risk.</p>
-<p class="wvl-lede">Start with a few questions and get practical next steps. You do not need all the answers: use the ? beside each field for guidance and a practical example. When you are ready, save your assessment as an improvement plan, develop a better workflow, prepare comparison tests and record what actually changes. For larger investments, use the full decision tools to prepare a case your colleagues can examine and challenge.</p>
-<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a><a class="wvl-link secondary" href="https://1drv.ms/b/c/01986e4d6d9ffda8/IQCxFQEieXMGR5AxNWfkMCXcASwTLHG6130-SP9lSctP1yY" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf" aria-label="Download the eight-page AI Decision Studio Executive Guide (PDF)">Download Executive Guide (PDF)</a></div>
-<p class="wvl-micro">Start free · No account or technical background required for the public assessment · A verified free Reader account is needed to save online.</p>
-</div>
-<aside class="wvl-hero-guide" aria-label="Who the Studio is for">
-<h2>From a business problem to a decision you can act on</h2>
-<p>For business owners, operational teams and AI leaders who need to improve a process, assess an existing initiative or decide what deserves investment. Start with the information you have; the Studio helps you identify what you still need to learn.</p>
-{studio_photo("methodology")}
-</aside>
-</div></section>
-
-<section class="wvl-section white" data-analytics-section="wvl-product-depth"><div class="container"><h2>Start simply. Go deeper only when needed.</h2><p class="wvl-intro">Choose the business problem and outcome you want to improve. The Studio recommends a level of assessment based on the scope, risk and decision ahead, so you do not have to work through unnecessary detail.</p><div class="wvl-alternatives"><article class="wvl-alternative"><small>01</small><h3>Quick assessment</h3><p>Identify what to investigate and get three practical next actions based on your answers. Ideal for an everyday problem or an early idea.</p></article><article class="wvl-alternative"><small>02</small><h3>Business assessment</h3><p>Compare process improvements with and without AI. Estimate time, costs and potential benefits, and identify what you need to test before committing resources.</p></article><article class="wvl-alternative"><small>03</small><h3>Enterprise assessment</h3><p>Prepare a defensible investment or release decision with structured evidence, financial estimates, operational controls and the full Decision Engine. Use this depth when the consequences warrant it.</p></article></div>{HANDBOOK_IMAGE_STYLE}{screenshot_html("quick", screen=True)}<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></div></div></section>
+    if view is None:
+        import streamlit as st
+        view = str(st.query_params.get("view", ""))
+    view = view if view in JOURNEY_VIEWS else ""
+    if not view:
+        content = _welcome_content()
+    elif view == "approach":
+        stages = [
+            ("01", "Frame the outcome", "Define what must improve, who owns it and the baseline.", "Business Value Contract"),
+            ("02", "Diagnose the system", "Find what delays or weakens the work, using actual cases.", "Process Evidence Map"),
+            ("03", "Reconstruct the work", "Compare ways of doing it and decide where AI belongs.", "Future-State Work Architecture"),
+            ("04", "Prove the operation", "Test quality, exceptions, controls and recovery before release.", "Operational Assurance Case"),
+            ("05", "Realize the value", "Track the outcome and determine what benefit can be retained.", "Value Realization Ledger"),
+        ]
+        cards = "".join(
+            f'<article class="wvl-stage"><small>{number}</small><h3>{name}</h3><p>{question}</p><strong>{artifact}</strong></article>'
+            for number, name, question, artifact in stages
+        )
+        content = f"""
+<section class="wvl-section white" data-analytics-section="wvl-product-context"><div class="container"><h2>From a business problem to a decision you can act on</h2><div class="wvl-prose"><p>For business owners, operational teams and AI leaders who need to improve a process, assess an existing initiative or decide what deserves investment. Start with the information you have; the Studio helps you identify what you still need to learn.</p></div><div class="wvl-detail-photo">{studio_photo("methodology")}</div></div></section>
 <section class="wvl-section white" data-analytics-section="wvl-product-fit"><div class="container">
 <h2>Why this approach matters</h2>
 <div class="wvl-prose"><p>Saving time on a task does not always improve the business. Waiting, rework and approval bottlenecks may remain, while AI introduces new costs and responsibilities.</p>
 <p>The Studio helps you avoid investing in the wrong solution. Find out what can be improved with the resources you already have, what AI could contribute beyond that, and how you would measure the benefit in practice.</p>
 <p>Use the findings to have a clearer conversation with process owners, finance, technology and governance teams before you commit time or money.</p></div>
 </div></section>
-
 <section class="wvl-section" data-analytics-section="wvl-product-alternatives"><div class="container">
 <h2>What you can do with AI Decision Studio</h2>
 <p class="wvl-intro">Compare three ways of doing the same work, rather than assuming AI is the answer. You can apply the comparison to a new idea or an initiative already under way.</p>
@@ -228,22 +322,17 @@ def work_value_loop() -> str:
 <div class="wvl-prose"><p>Leave with a clearer recommendation, practical actions and a record of the assumptions and evidence behind them. Create a private improvement plan to track responsibilities, tests and actual results.</p>
 <p>The Decision Engine helps you identify your next decision and unresolved conditions. It cannot independently verify your evidence or replace the judgment of those accountable for the business decision.</p></div>
 </div></section>
-
 <section class="wvl-section white" data-analytics-section="wvl-product-method"><div class="container"><span class="wvl-kicker">The Work–Value Loop methodology</span><h2>A practical method behind every decision</h2><p class="wvl-intro">The Studio is based on the Enterprise AI Work–Value Loop. Its five stages help you move from understanding the problem to testing an improvement and measuring the results. Use the complete instruments when the decision requires them, not for every everyday task.</p><div class="wvl-stages">{cards}</div>
 <p class="wvl-note"><strong>At every decision gate:</strong> proceed, redesign, hold or stop. Governance, data stewardship and workforce participation apply throughout. New evidence may reopen an earlier stage.</p>
 <div class="wvl-actions"><a class="wvl-link secondary" href="?page=thinking&amp;article=redesigning-work-before-investing-in-enterprise-ai" target="_self">Read the thinking behind the method</a><a class="wvl-link secondary" href="/methodology/work-value-loop/decision-map" target="_self">View the executive decision map</a></div></div></section>
-
-<section class="wvl-section" data-analytics-section="wvl-product-components"><div class="container"><h2>Tools to help you get the work done</h2><p class="wvl-intro">Choose the tool that matches where you are today. Start publicly, then use your free workspace to keep the work together as it develops.</p>
-<div class="wvl-components">
-<article class="wvl-component"><h3>Get practical next steps — Guided assessment</h3><p>Describe the process and the outcome you want. Get preliminary guidance, suggested actions and, when useful, a comparison of estimated costs and benefits. Every guided input has a ? tip with instructions and an example. Choose from 20 assessment currencies, including EUR, USD, GBP and SEK.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></article>
-<article class="wvl-component"><h3>Learn at your own pace — User Handbook</h3><p>Follow practical guidance for each step, understand what evidence to collect and learn how to interpret the recommendations. Use the illustrated handbook as a reference while you work, with field-by-field instructions, calculation examples and help interpreting results.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the handbook</a></article>
-<article class="wvl-component"><h3>Learn by experimenting — Interactive Case Lab</h3><p>Try a fictional business case before using your own information. Change assumptions about time, costs, quality and controls and see how the decision changes.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="{DEMO}" target="_self">Try the case</a></article>
-<article class="wvl-component"><h3>Keep your improvement work together — My workspace</h3><p>Save your own assessment and get guidance on your next activity. Investigate the work, prepare an editable redesign, develop comparison tests and record observed outcomes and economic capture. Return for due reviews and updated guidance based on saved records. Export calendar review dates and download decision documents when needed. The Studio does not independently verify observations or execute improvements.</p><span class="wvl-mode-access">Included with free Reader membership</span><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_component_workspace">Create or open my free workspace</a></article>
-<article class="wvl-component"><h3>Prepare for bigger decisions — Executive Workbench</h3><p>Build a more detailed case with financial assumptions, comparative tests, evidence and operational safeguards. Prepare material for a discussion with the people responsible for investment and release decisions.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
-<article class="wvl-component"><h3>Understand what is ready and what is missing — Decision Engine</h3><p>Review your inputs against the method’s decision rules. Find unresolved questions, conditions that need attention and a recommended next step before you proceed.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
-<article class="wvl-component"><h3>Get another perspective — Executive Advisory</h3><p>If you would benefit from an independent review of a business problem or an investment decision, explore the separate personal Advisory service.</p><span class="wvl-mode-access">Separate service · Subject to availability and individual approval</span><span class="wvl-mode-access">{advisory_status}</span>{advisory_cta}{studio_photo("accountability", variant="advisory")}</article>
-</div></div></section>
-
+"""
+    elif view == "assessment":
+        content = f"""
+<section class="wvl-section" data-analytics-section="wvl-assessment-context"><div class="container"><p class="wvl-intro">Start with a few questions and get practical next steps. You do not need all the answers: use the ? beside each field for guidance and a practical example. When you are ready, save your assessment as an improvement plan, develop a better workflow, prepare comparison tests and record what actually changes. For larger investments, use the full decision tools to prepare a case your colleagues can examine and challenge.</p><div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div><p class="wvl-micro">Start free · No account or technical background required for the public assessment · A verified free Reader account is needed to save online.</p></div></section>
+<section class="wvl-section white" data-analytics-section="wvl-product-depth"><div class="container"><h2>Start simply. Go deeper only when needed.</h2><p class="wvl-intro">Choose the business problem and outcome you want to improve. The Studio recommends a level of assessment based on the scope, risk and decision ahead, so you do not have to work through unnecessary detail.</p><div class="wvl-alternatives"><article class="wvl-alternative"><small>01</small><h3>Quick assessment</h3><p>Identify what to investigate and get three practical next actions based on your answers. Ideal for an everyday problem or an early idea.</p></article><article class="wvl-alternative"><small>02</small><h3>Business assessment</h3><p>Compare process improvements with and without AI. Estimate time, costs and potential benefits, and identify what you need to test before committing resources.</p></article><article class="wvl-alternative"><small>03</small><h3>Enterprise assessment</h3><p>Prepare a defensible investment or release decision with structured evidence, financial estimates, operational controls and the full Decision Engine. Use this depth when the consequences warrant it.</p></article></div>{HANDBOOK_IMAGE_STYLE}{screenshot_html("quick", screen=True)}<div class="wvl-actions"><a class="wvl-link" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></div></div></section>
+"""
+    elif view == "case-preview":
+        content = f"""
 <section class="wvl-section white" data-analytics-section="wvl-product-case"><div class="container wvl-case-grid">
 <div class="wvl-case-copy"><h2>Explore how an AI investment decision is made</h2>
 <p>Imagine a car rental operation that needs to prepare returned vehicles more quickly without compromising safety or service quality. Where should the business invest: better coordination, AI assistance or both?</p>
@@ -262,7 +351,31 @@ def work_value_loop() -> str:
 {screenshot_html("experiments", screen=True)}
 </div></aside>
 </div></section>
-
+"""
+    elif view == "tools":
+        # Availability is owned by the existing Advisory catalogue, not this product page.
+        from advisory_service_visibility import service_enabled
+        available = service_enabled("requests")
+        advisory_cta = (
+            '<a class="wvl-link secondary" href="?page=advisory-access&amp;view=requests" target="_self" data-hq-event="wvl_advisory">Request an Executive Advisory review</a>'
+            if available else
+            '<a class="wvl-link secondary" href="?page=advisory" target="_self">View Advisory options</a>'
+        )
+        advisory_status = "Selective pro-bono review · Individual approval" if available else "New personal requests currently paused"
+        content = f"""
+<section class="wvl-section" data-analytics-section="wvl-product-components"><div class="container"><h2>Tools to help you get the work done</h2><p class="wvl-intro">Choose the tool that matches where you are today. Start publicly, then use your free workspace to keep the work together as it develops.</p>
+<div class="wvl-components">
+<article class="wvl-component"><h3>Get practical next steps — Guided assessment</h3><p>Describe the process and the outcome you want. Get preliminary guidance, suggested actions and, when useful, a comparison of estimated costs and benefits. Every guided input has a ? tip with instructions and an example. Choose from 20 assessment currencies, including EUR, USD, GBP and SEK.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self">Start an assessment</a></article>
+<article class="wvl-component"><h3>Learn at your own pace — User Handbook</h3><p>Follow practical guidance for each step, understand what evidence to collect and learn how to interpret the recommendations. Use the illustrated handbook as a reference while you work, with field-by-field instructions, calculation examples and help interpreting results.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the handbook</a></article>
+<article class="wvl-component"><h3>Learn by experimenting — Interactive Case Lab</h3><p>Try a fictional business case before using your own information. Change assumptions about time, costs, quality and controls and see how the decision changes.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link secondary" href="{DEMO}" target="_self">Try the case</a></article>
+<article class="wvl-component"><h3>Keep your improvement work together — My workspace</h3><p>Save your own assessment and get guidance on your next activity. Investigate the work, prepare an editable redesign, develop comparison tests and record observed outcomes and economic capture. Return for due reviews and updated guidance based on saved records. Export calendar review dates and download decision documents when needed. The Studio does not independently verify observations or execute improvements.</p><span class="wvl-mode-access">Included with free Reader membership</span><a class="wvl-link secondary" href="{LIBRARY}" target="_self" data-hq-event="wvl_component_workspace">Create or open my free workspace</a></article>
+<article class="wvl-component"><h3>Prepare for bigger decisions — Executive Workbench</h3><p>Build a more detailed case with financial assumptions, comparative tests, evidence and operational safeguards. Prepare material for a discussion with the people responsible for investment and release decisions.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
+<article class="wvl-component"><h3>Understand what is ready and what is missing — Decision Engine</h3><p>Review your inputs against the method’s decision rules. Find unresolved questions, conditions that need attention and a recommended next step before you proceed.</p><span class="wvl-mode-access">Included with free Reader membership</span></article>
+<article class="wvl-component"><h3>Get another perspective — Executive Advisory</h3><p>If you would benefit from an independent review of a business problem or an investment decision, explore the separate personal Advisory service.</p><span class="wvl-mode-access">Separate service · Subject to availability and individual approval</span><span class="wvl-mode-access">{advisory_status}</span>{advisory_cta}{studio_photo("accountability", variant="advisory")}</article>
+</div></div></section>
+"""
+    else:  # access
+        content = f"""
 <section class="wvl-section" data-analytics-section="wvl-product-trust"><div class="container"><span class="wvl-kicker">Before you start</span><h2>Questions about access and use</h2><div class="wvl-faq">
 <details><summary>What if I do not know the answers?</summary><p>Select the ? beside each guided question for a definition, suggested source and example. Use the handbook for detailed instructions. Leave unknown figures blank, choose Not established for unresolved risk, and let the next-step guidance help you identify what to investigate.</p></details>
 <details><summary>Can I use my own currency?</summary><p>Yes. Personal assessments support 20 currencies, including EUR, USD, GBP and SEK. Choose before entering financial amounts. The currency follows your draft into your verified workspace and exports; saved assessments keep their currency. No automatic exchange-rate conversion is performed. Fictional examples use SEK.</p></details>
@@ -272,7 +385,6 @@ def work_value_loop() -> str:
 <details><summary>Do I need to share company data?</summary><p>No. Start with hypothetical or authorized de-identified information. You can work without a permanent save, export a copy or explicitly save an assessment to your verified account. Optional temporary transfer during registration expires after 24 hours. Do not enter confidential or personal information without authorization. See the <a href="?page=privacy" target="_self">privacy notice</a> for storage and deletion details.</p></details>
 <details><summary>Is the methodology validated?</summary><p>This is version 1.0 of a proposed methodology, not an empirically validated framework or a guarantee of savings. It draws on <a href="https://www.lean.org/explore-lean/what-is-lean/">Lean practice</a>, <a href="https://asq.org/quality-resources/dmaic">DMAIC</a> and <a href="https://airc.nist.gov/airmf-resources/airmf/">NIST AI risk-management guidance</a>. The method was shaped by recurring discussions with AI peers and business leaders about a practical question: how can organizations distinguish the value of better work design from the additional value AI may bring, and establish whether those benefits are actually realized? Developed with AI assistance for Jair Ribeiro.</p></details>
 </div></div></section>
-
 <section class="wvl-section white" data-analytics-section="wvl-product-offer"><div class="container"><div class="wvl-registration">
 <h2>Continue working on your business problem</h2>
 <div class="wvl-prose"><p>Turn your next decision into practical work. Create a free private workspace to save your assessment, organize actions, assign owners and milestones, record evidence and measure the results.</p>
@@ -281,4 +393,9 @@ def work_value_loop() -> str:
 <div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-link secondary" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Sign in to your workspace</a></div>
 <p class="wvl-micro">Online saving is optional. Advisory is separate; membership does not guarantee a personal session.</p>
 </div></div></section>
-</main>""" + studio_navigation("overview", closing=True) + footer()
+"""
+    header = _detail_header(view) if view else ""
+    following = _journey_next(view) if view and view != "access" else ""
+    return (nav("advisory") + PRODUCT_CSS + JOURNEY_CSS
+            + '<main class="wvl-product wvl-journey-product">'
+            + header + content + following + '</main>' + footer())

@@ -82,7 +82,7 @@ The jobseeker PDF must be generated from the same **newly approved December edit
 
 ## Publication history, dated landings and reader PDFs (13 December 2026)
 
-The Market Signals public service is now a permanent research homepage, not a single November report. Its release index and the separate landing pages for both reader perspectives are governed by [PUBLICATION_LIBRARY_AND_EDITION_PAGES.md](PUBLICATION_LIBRARY_AND_EDITION_PAGES.md).
+The Market Signals public service is now a permanent research homepage, not a single November report. Its release index and the separate landing pages for both reader perspectives are governed by [PUBLICATION_LIBRARY_AND_EDITION_PAGES.md](PUBLICATION_LIBRARY_AND_EDITION_PAGES.md). The original Executive 2.0.2 is dated 17 November; its companion Jobseeker 1.1 was issued 18 November using that same approved research snapshot. Keep the two reader-facing dates distinct while retaining the shared 17 November evidence archive route.
 
 Only **approved published** Supabase editions may be added to `data/market_signals_publication_history.json`. Every new dual-audience issue requires two independent editorial analyses, two complete PDFs, evidence-parity and member tests, versioned preview images from the real PDFs, dated landing URLs, and publication readback. The 16 November founding edition is an explicit legacy executive-only exception. Keep superseded 2.0 and 2.0.1 in the member archive but do not market them as current releases. The original November public overview and video remain at the dated `perspective=overview` route.
 

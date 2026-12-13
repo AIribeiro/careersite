@@ -297,7 +297,7 @@ class MarketSignalsLandingTests(unittest.TestCase):
 
     def test_public_research_page_does_not_open_private_member_data(self):
         source=(ROOT/"src/page_advisory_market_signals.py").read_text()
-        body=source.split("def advisory_market_signals() -> str:")[1].split("def _checked_url")[0]
+        body=source.split("def advisory_market_signals(",1)[1].split("def _checked_url",1)[0]
         self.assertNotIn("_load_curated(",body)
         self.assertNotIn("auth.users",MARKET_SIGNALS_LANDING_HTML)
         self.assertNotIn("jair.ribeiro@outlook.it",MARKET_SIGNALS_LANDING_HTML)

@@ -234,7 +234,7 @@ def _entry_card(view: str, eyebrow: str, heading: str, description: str, action:
 
 def _resource_links() -> str:
     return f"""<div class="wvl-resource-row" aria-label="Studio resources"><span>Resources</span>
-<a class="wvl-resource-link" href="{EXECUTIVE_GUIDE}" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf">Download Executive Guide (PDF)</a>
+<a class="wvl-link secondary wvl-download-guide" href="{EXECUTIVE_GUIDE}" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf">Download Executive Guide (PDF)</a>
 <a class="wvl-resource-link" href="{HANDBOOK}" target="_self" data-hq-event="wvl_entry_handbook">User handbook</a>
 <a class="wvl-resource-link" href="{_journey_url('tools')}" target="_self" data-hq-event="wvl_entry_tools">Explore all tools</a>
 <a class="wvl-resource-link" href="{_journey_url('access')}" target="_self" data-hq-event="wvl_entry_access">Access &amp; FAQs</a></div>"""
@@ -261,7 +261,7 @@ def _welcome_content() -> str:
 <p class="wvl-subtitle">Explore where AI could help your business.</p>
 <p class="wvl-lede">Have a process that takes too long, costs too much or produces inconsistent results? Compare ways to improve it, with and without AI, before committing resources. Start with what you know.</p>
 <div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_start_assessment">Try a public assessment</a></div>
-<p class="wvl-micro">Free access · No technical background required · <a class="wvl-inline" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Already registered? Sign in</a></p>
+<p class="wvl-micro">Free Reader membership lets you save assessments and return to your work. No payment details. <a class="wvl-inline" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Already registered? Sign in</a></p>
 </div></section>
 <section class="wvl-section" data-analytics-section="wvl-journey-entry"><div class="container">
 <h2 class="wvl-entry-title">Where would you like to start?</h2>

@@ -124,7 +124,7 @@
       "key": "2026-11-17",
       "edition_slug": "sweden-ai-data-market-review-2026-11-v2-0-2",
       "published_on": "2026-11-17",
-      "issue_label": "November 2026 · Original executive and career review",
+      "issue_label": "November 2026 · Executive research 17 November / Jobseeker issue 18 November",
       "title": "AI use is widespread. Specialist hiring and capability need separate evidence.",
       "subtitle": "The first complete November research review combines enterprise adoption, staffing, consulting and selected leadership advertisements.",
       "status": "published",
@@ -218,7 +218,9 @@
               "heading": "Turn the research into a simple four-week plan",
               "page": 11
             }
-          ]
+          ],
+          "published_on": "2026-11-18",
+          "first_issue_note": "Jobseeker Edition 1.1 was issued on 18 November using the 17 November approved Executive research evidence."
         }
       }
     },

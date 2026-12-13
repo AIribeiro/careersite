@@ -8,17 +8,17 @@
 
 | Surface | Permanent public route | Intended value |
 |---|---|---|
-| Advisory service homepage | \`?page=advisory-market-signals\` | Evergreen service proposition, current two reader perspectives, dated release history and research standard |
-| Latest November 2026 / Executive | \`?page=advisory-market-signals&edition=2026-11-21&perspective=executive\` | Distinct approved Executive 2.1 landing with source counts, decision scope, original PDF preview and verified member CTA |
-| Latest November 2026 / Jobseeker | \`?page=advisory-market-signals&edition=2026-11-21&perspective=jobseeker\` | Distinct Jobseeker 1.2 landing, original PDF preview, career perspective and verified member CTA |
-| Original November research / Executive | \`?page=advisory-market-signals&edition=2026-11-17&perspective=executive\` | Executive 2.0.2 preserved |
-| Original November research / Jobseeker | \`?page=advisory-market-signals&edition=2026-11-17&perspective=jobseeker\` | Jobseeker 1.1 preserved |
-| Founding research record | \`?page=advisory-market-signals&edition=2026-11-16&perspective=executive\` | Original 30-observation, 4-analysis executive-only publication—clearly a legacy exception |
-| Original 21 November public introduction and video | \`?page=advisory-market-signals&edition=2026-11-21&perspective=overview\` | Retains the complete earlier public site content and November workforce research video |
-| Historical narrow JobTech sample | \`?page=advisory-market-demo\` | Free, openly downloadable retrospective sample (not a contemporary June–August release) |
-| Verified member research reader | \`?page=advisory-access&view=market-signals&edition=<EXACT_PUBLISHED_SLUG>&perspective=executive\` or \`jobseeker\` | Existing registered-member path; exact frozen Supabase archive slug selects issue and perspective without bypassing account checks |
+| Advisory service homepage | `?page=advisory-market-signals` | Evergreen service proposition, current two reader perspectives, dated release history and research standard |
+| Latest November 2026 / Executive | `?page=advisory-market-signals&edition=2026-11-21&perspective=executive` | Distinct approved Executive 2.1 landing with source counts, decision scope, original PDF preview and verified member CTA |
+| Latest November 2026 / Jobseeker | `?page=advisory-market-signals&edition=2026-11-21&perspective=jobseeker` | Distinct Jobseeker 1.2 landing, original PDF preview, career perspective and verified member CTA |
+| Original November research / Executive | `?page=advisory-market-signals&edition=2026-11-17&perspective=executive` | Executive 2.0.2 preserved |
+| Original November research / Jobseeker | `?page=advisory-market-signals&edition=2026-11-17&perspective=jobseeker` | Jobseeker 1.1 preserved, **issued 18 November 2026** using the shared 17 November approved research evidence |
+| Founding research record | `?page=advisory-market-signals&edition=2026-11-16&perspective=executive` | Original 30-observation, 4-analysis executive-only publication—clearly a legacy exception |
+| Original 21 November public introduction and video | `?page=advisory-market-signals&edition=2026-11-21&perspective=overview` | Retains the complete earlier public site content and November workforce research video |
+| Historical narrow JobTech sample | `?page=advisory-market-demo` | Free, openly downloadable retrospective sample (not a contemporary June–August release) |
+| Verified member research reader | `?page=advisory-access&view=market-signals&edition=<EXACT_PUBLISHED_SLUG>&perspective=executive` or `jobseeker` | Existing registered-member path; exact frozen Supabase archive slug selects issue and perspective without bypassing account checks |
 
-Do not publish a public route for a future, withdrawn or draft edition. The catalogue is a **read-only public-safe publication index**, not a new source of truth for market data. The verified Supabase publication and monthly archive tables remain authoritative for signed-off release history. The public site only promotes entries included in \`data/market_signals_publication_history.json\` after source and owner checks.
+Do not publish a public route for a future, withdrawn or draft edition. The catalogue is a **read-only public-safe publication index**, not a new source of truth for market data. The verified Supabase publication and monthly archive tables remain authoritative for signed-off release history. The public site only promotes entries included in `data/market_signals_publication_history.json` after source and owner checks.
 
 ## One research release, two independently complete landings
 
@@ -57,8 +57,8 @@ December 2026 has an executive and jobseeker editorial draft in source control. 
 
 ## URL stability, SEO and privacy
 
-- Keep \`page=advisory-market-signals\` permanent for the service and issue-specific routes based on stable ISO publication date + reader perspective.
-- \`site_meta.py\` emits distinct browser title, canonical URL, summary description and CreativeWork JSON-LD only for exact published edition/perspective matches. Invalid or draft edition parameters never become indexed publication entities.
+- Keep `page=advisory-market-signals` permanent for the service and issue-specific routes based on stable ISO publication date + reader perspective.
+- `site_meta.py` emits distinct browser title, canonical URL, summary description and CreativeWork JSON-LD only for exact published edition/perspective matches. Invalid or draft edition parameters never become indexed publication entities.
 - No anonymous Supabase member query is introduced. Member links identify the exact immutable edition but depend on the existing verified Advisory account and protected Supabase monthly archive.
 - Cross-edition navigation never replaces the reader's audience choice with a default, nor does the user's private COS career information enter any publication.
 - The catalogue update is part of the future publication checklist. There is deliberately **no automatic public promotion** from the upstream job-market ingestion tables.

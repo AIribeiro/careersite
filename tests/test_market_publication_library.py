@@ -100,6 +100,19 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
             edition_landing_html("2026-11-21","jobseeker")
         )
 
+    def test_original_jobseeker_edition_has_its_real_18_november_issue_date(self):
+        original=find_publication("2026-11-17")
+        self.assertEqual(original["published_on"],"2026-11-17")
+        self.assertEqual(original["perspectives"]["jobseeker"]["published_on"],"2026-11-18")
+        self.assertEqual(original["jobseeker_version"],"1.1")
+        job=edition_landing_html("2026-11-17","jobseeker")
+        executive=edition_landing_html("2026-11-17","executive")
+        self.assertIn("Jobseeker Edition 1.1 issued 2026-11-18",job)
+        self.assertIn("Executive Edition 2.0.2 issued 2026-11-17",executive)
+        self.assertIn("edition=2026-11-17",edition_href("2026-11-17","jobseeker"))
+        metadata=(ROOT/"src/site_meta.py").read_text(encoding="utf-8")
+        self.assertIn('"datePublished":issue_date',metadata)
+
     def test_unknown_draft_or_nonexistent_perspective_fails_closed(self):
         for key,persona in [
             ("2026-12-18","executive"),

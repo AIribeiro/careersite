@@ -123,7 +123,8 @@ def inject_metadata(page: str, title: str) -> None:
             entry = find_publication(edition_key)
             if entry is not None and perspective in entry["perspectives"]:
                 reader = entry["perspectives"][perspective]
-                description = (reader["lead"] + " Published " + entry["published_on"]
+                issue_date = str(reader.get("published_on") or entry["published_on"])
+                description = (reader["lead"] + " Published " + issue_date
                                + ". Free full research after verified registration.")
                 edition_canonical = "https://jairribeiro.com/" + edition_href(
                     edition_key, perspective)
@@ -132,7 +133,7 @@ def inject_metadata(page: str, title: str) -> None:
                     "@type":"CreativeWork",
                     "name":reader["title"],
                     "description":description,
-                    "datePublished":entry["published_on"],
+                    "datePublished":issue_date,
                     "inLanguage":"en",
                     "isAccessibleForFree":True,
                     "audience":{"@type":"Audience","audienceType":reader["audience"]},

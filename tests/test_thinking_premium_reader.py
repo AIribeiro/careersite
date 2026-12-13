@@ -26,41 +26,28 @@ class ThinkingPremiumReaderTests(unittest.TestCase):
 
     def test_access_copy_leads_with_executive_value_not_access_timers(self):
         rendered = reader_invitation()
-        self.assertIn("Premium Reader Library · Free registration", rendered)
-        self.assertIn("Read the reasoning behind the decision.", rendered)
-        self.assertIn("Examine the decision criteria.", rendered)
-        self.assertIn("Assess what matters this week.", rendered)
-        self.assertIn("Review the assumptions and implications.", rendered)
-        for format_name in ("Executive AI Briefings", "Weekly AI", "Leadership articles"):
-            self.assertIn(format_name, rendered)
-        self.assertIn("decision frameworks and original infographics", rendered)
-        self.assertIn("the original reporting behind them", rendered)
-        self.assertIn("prioritization, accountability, governance", rendered)
-        self.assertIn("Save relevant briefings", rendered)
-        self.assertIn("Registration is free.", rendered)
-        self.assertIn("No payment details", rendered)
-        self.assertIn("editorial emails", rendered)
-        self.assertIn("Access at a glance", rendered)
-        self.assertIn("Premium Articles", rendered)
-        self.assertIn("Executive AI Briefings", rendered)
+        for phrase in ("Thinking · Your free Reader membership", "examine the reasoning behind enterprise AI decisions", "Executive AI Briefings", "leadership articles", "Weekly AI", "saved briefings", "infographic PDFs", "Thinking newsletter", "subscriber-only", "Newsletter emails are optional", "No payment details required"):
+            self.assertIn(phrase, rendered)
         self.assertNotIn("until another Article is published", rendered)
         self.assertNotIn("when a newer Article is published", rendered)
         self.assertNotIn("seven days", rendered.lower())
         self.assertNotIn("day 7", rendered.lower())
         self.assertNotIn("guaranteed", rendered.lower())
         # Make the content-value argument before access conditions appear.
-        self.assertLess(rendered.index("Examine the decision criteria."), rendered.index("Access at a glance"))
+        self.assertLess(rendered.index("examine the reasoning behind enterprise AI decisions"), rendered.index("One free account. Two ways to engage."))
 
     def test_registration_and_discovery_are_first_party_links(self):
         rendered = reader_invitation()
         self.assertIn('href="?page=readers"', rendered)
-        self.assertIn('href="?page=briefings"', rendered)
+        self.assertIn('href="?page=newsletter"', rendered)
+        self.assertIn('data-hq-event="thinking_newsletter_open"', rendered)
         self.assertIn('target="_self"', rendered)
         self.assertIn('data-hq-event="thinking_premium_reader_access"', rendered)
 
     def test_unified_reader_hero_recognizes_both_formats(self):
-        rendered = reader_header()
-        self.assertIn("Register free to read the complete editions.", rendered)
+        with patch("streamlit.session_state", {"reader_native_session": None}):
+            rendered = reader_header()
+        self.assertIn("Register for free to read the full articles and briefings.", rendered)
         self.assertIn("complete current articles", rendered)
         self.assertIn("Executive AI Briefings", rendered)
         self.assertIn("A4 briefing infographics", rendered)

@@ -28,7 +28,7 @@ class PublicServicePagesTests(unittest.TestCase):
         self.assertIn("readers@jairribeiro.com", privacy_html)
         self.assertIn("Supabase", privacy_html)
         self.assertIn("Streamlit", privacy_html)
-        self.assertIn("23 November 2026", privacy_html)
+        self.assertRegex(privacy_html, r"Last updated: \d{1,2} [A-Za-z]+ 20\d{2}")
         self.assertIn("data-jair-privacy-settings", privacy_html)
         self.assertNotIn("jair.ribeiro@outlook", advisory_html + privacy_html)
 

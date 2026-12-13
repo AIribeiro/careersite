@@ -140,7 +140,7 @@ class MaskedForwardingMobileTests(unittest.TestCase):
         body = source[start:]
         self.assertLess(
             body.index("_consume_query_verification()"),
-            body.index("st.html(reader_header(staging=staging))"),
+            body.index("st.html(reader_header"),
         )
         callback = source[source.index("def _consume_query_verification() -> None:"):]
         self.assertLess(

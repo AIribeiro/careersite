@@ -69,7 +69,7 @@ class NativePortfolioIntegrationTests(unittest.TestCase):
         source = self.source("src/page_advisory_portal.py")
         renderer = source.split('def render_advisory_portal() -> None:', 1)[1]
         self.assertLess(renderer.index('_consume_query_verification()'),
-                        renderer.index('st.html(native_header("advisory-access"))'))
+                        renderer.index('st.html(native_header("advisory-access",'))
         self.assertIn('with st.container(key="native_advisory_content"):', renderer)
         self.assertIn('st.html(native_footer("advisory-access"))', renderer)
         self.assertLess(renderer.index('if not _password_authenticated(session):') if
@@ -103,8 +103,8 @@ class NativePortfolioIntegrationTests(unittest.TestCase):
         self.assertIn('st.html(native_header("analytics"))', main)
         self.assertIn('st.html(native_footer("analytics"))', main)
         reader = self.source("src/page_reader_native.py")
-        self.assertIn('st.html(reader_header(staging=staging))', reader)
-        self.assertIn('st.html(reader_footer())', reader)
+        self.assertIn('st.html(reader_header(staging=staging, methodology=True) if methodology else reader_header(staging=staging))', reader)
+        self.assertIn('st.html(reader_footer(methodology=True) if methodology else reader_footer())', reader)
 
     def test_advisory_registration_form_renders_with_portfolio_shell(self):
         from streamlit.testing.v1 import AppTest
@@ -117,7 +117,7 @@ class NativePortfolioIntegrationTests(unittest.TestCase):
         self.assertIn("First name *", labels)
         self.assertNotIn("Last name *", labels)
         self.assertNotIn("Organization *", labels)
-        self.assertIn("Professional email *", labels)
+        self.assertIn("Email address *", labels)
         self.assertTrue(any("Advisory account" == x.label for x in app.radio))
 
 

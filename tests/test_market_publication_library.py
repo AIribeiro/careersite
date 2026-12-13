@@ -48,7 +48,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         self.assertEqual(len(manifest["revisions"]),2)
         self.assertTrue(all(x["status"]=="withdrawn" for x in manifest["revisions"]))
         self.assertNotIn("2026-12",str([x["published_on"] for x in self.catalogue]))
-        self.assertIn("No December edition is published yet",self.library)
+        self.assertIn("No December issue, PDF or reader edition is published yet",self.library)
         self.assertNotIn("December Executive Edition</h3>",self.library)
         self.assertIn("Initial executive-only research record",self.library)
 
@@ -144,7 +144,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
             self.assertIn('id="msl-detail-title"',full)
             self.assertTrue(all(x.get("alt") for x in parser.images))
             self.assertIn("Browse other releases",full)
-        self.assertIn(".msl-grid {grid-template-columns:minmax(0,1fr)",LIBRARY_CSS)
+        self.assertIn(".site.ms-library .msl-grid,.site.ms-library .msl-preview-list {grid-template-columns:minmax(0,1fr)",LIBRARY_CSS)
         self.assertIn(":focus-visible",LIBRARY_CSS)
 
     def test_future_release_policy_and_draft_never_publicly_advertised_as_live(self):

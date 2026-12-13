@@ -34,6 +34,10 @@ def inject_article_analytics(
 (() => {{
   const win = window.parent;
   const doc = win.document;
+  const statisticsAllowed = () => {{
+    try {{ return win.localStorage.getItem('jair_statistics_choice_v1') === 'yes'; }} catch (_) {{ return false; }}
+  }};
+  if (!statisticsAllowed()) return;
   const endpoint = {json.dumps(endpoint)};
   const apiKey = {json.dumps(ANALYTICS_PUBLISHABLE_KEY)};
   const source = {json.dumps(source)};
@@ -61,6 +65,7 @@ def inject_article_analytics(
   let startedAt = 0;
 
   const ensureArticleSession = () => {{
+    if (!statisticsAllowed()) return;
     const previousSessionId = sessionId;
     if (win.__jairAnalyticsEnsureFreshSession) {{
       win.__jairAnalyticsEnsureFreshSession();
@@ -155,6 +160,7 @@ def inject_article_analytics(
 
   const articleStorageKey = (sid, slug) => `jair_hq_article_engaged_v2:${{sid}}:${{slug}}`;
   const syncArticleState = () => {{
+    if (!statisticsAllowed()) return;
     ensureArticleSession();
     const article = win.__jairArticleContext;
     const slug = article && article.slug ? String(article.slug) : null;
@@ -168,6 +174,7 @@ def inject_article_analytics(
   }};
 
   const updateArticleEngagement = () => {{
+    if (!statisticsAllowed()) return;
     syncArticleState();
     if (!state.slug) return;
     const nowPerf = win.performance ? win.performance.now() : Date.now();
@@ -181,6 +188,7 @@ def inject_article_analytics(
   }};
 
   const send = (eventName, {{ slug = null, action = null, target = null }} = {{}}) => {{
+    if (!statisticsAllowed()) return;
     // Preserve tagged test events in the raw event stream for diagnostics.
     // Ignore stale background timer emissions that would fabricate new
     // article sessions in a long-hidden browser tab.
@@ -233,6 +241,7 @@ def inject_article_analytics(
   }};
 
   const scheduleFirstArticleHeartbeat = () => {{
+    if (!statisticsAllowed()) return;
     const article = win.__jairArticleContext;
     if (!article || !article.slug) return;
     ensureArticleSession();
@@ -243,6 +252,7 @@ def inject_article_analytics(
       const current = win.__jairArticleContext;
       const ensure = win.__jairArticleEnsureSession;
       if (ensure) ensure();
+      if (!statisticsAllowed()) return;
       const currentSessionId = win.sessionStorage.getItem(sessionKey) || '';
       if (
         current && current.slug === article.slug &&
@@ -256,6 +266,7 @@ def inject_article_analytics(
   }};
 
   const recordArticleView = () => {{
+    if (!statisticsAllowed()) return;
     const article = win.__jairArticleContext;
     if (!article || !article.slug) return;
     ensureArticleSession();

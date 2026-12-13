@@ -15,6 +15,10 @@ def inject_weekly_audio_telemetry() -> None:
 (() => {
   const win = window.parent;
   const doc = win.document;
+  const statisticsAllowed = () => {
+    try { return win.localStorage.getItem('jair_statistics_choice_v1') === 'yes'; } catch (_) { return false; }
+  };
+  if (!statisticsAllowed()) return;
   if (win.__jairWeeklyAudioTelemetryBound) return;
   win.__jairWeeklyAudioTelemetryBound = true;
 
@@ -28,12 +32,14 @@ def inject_weekly_audio_telemetry() -> None:
   const retryAfter = new Map();
   const validSlug = /^weekly-ai-\d{4}-\d{2}-\d{2}$/;
   const mediaFor = (event) => {
+    if (!statisticsAllowed()) return null;
     const audio = event.target;
     if (!audio || audio.tagName !== 'AUDIO') return null;
     const slug = String(audio.getAttribute('data-weekly-ai-audio') || '');
     return validSlug.test(slug) ? { audio, slug } : null;
   };
   const getStore = () => {
+    if (!statisticsAllowed()) return {session:"",editions:{}};
     const session = win.sessionStorage.getItem(SESSION_KEY) || '';
     let data = null;
     try { data = JSON.parse(win.sessionStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) {}
@@ -41,10 +47,11 @@ def inject_weekly_audio_telemetry() -> None:
     return data;
   };
   const persist = (store) => {
+    if (!statisticsAllowed()) return;
     try { win.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
   };
   const record = (slug, name, milestone, listenedMs) => {
-    if (typeof win.__jairAnalyticsSend !== 'function') return Promise.resolve(false);
+    if (!statisticsAllowed() || typeof win.__jairAnalyticsSend !== 'function') return Promise.resolve(false);
     return Promise.resolve(win.__jairAnalyticsSend(name, {
       element_key: milestone || null,
       element_placement: 'thinking:weekly-ai-audio',
@@ -57,6 +64,7 @@ def inject_weekly_audio_telemetry() -> None:
     started: false, listenedMs: 0, milestones: {}, completed: false
   });
   const recordOnce = (slug, marker, name, milestone, listenedMs) => {
+    if (!statisticsAllowed()) return;
     const key = slug + ':' + marker;
     if (pending.has(key) || now() < (retryAfter.get(key) || 0)) return;
     if (typeof win.__jairAnalyticsSend !== 'function') {

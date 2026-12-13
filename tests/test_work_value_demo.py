@@ -200,10 +200,24 @@ class WorkValueDemoTests(unittest.TestCase):
                 rendered = advisory()
             self.assertEqual(rendered.count('id="work-value-loop"'), 1)
             self.assertIn('data-analytics-section="advisory-work-value-loop"', rendered)
-            if params:
-                self.assertLess(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-title"'))
-            else:
-                self.assertGreater(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-services"'))
+            self.assertGreater(rendered.index('id="work-value-loop"'), rendered.index('id="advisory-services"'))
+            self.assertIn('advisory-ready-card advisory-ready-card--featured', rendered)
+            self.assertIn('01 / 01', rendered)
+            self.assertIn('No Advisory approval required.', rendered)
+        from page_public_services import _ordered_advisory_cards, _ADVISORY_DEFAULT_ORDER
+        card = '<article><span class="advisory-ready-number">01 / 06</span>{}</article>'
+        services = {page: card.format(page) for page in _ADVISORY_DEFAULT_ORDER}
+        services["work-value-loop"] = card.format("studio-first")
+        for ranking in (_ADVISORY_DEFAULT_ORDER, tuple(reversed(_ADVISORY_DEFAULT_ORDER))):
+            with patch("page_public_services._advisory_order_for_hour", return_value=ranking):
+                catalogue = _ordered_advisory_cards(services)
+            self.assertEqual(catalogue.count("studio-first"), 1)
+            self.assertIn("01 / 07</span>studio-first", catalogue)
+            for position, page in enumerate(ranking, 2):
+                self.assertIn(f"{position:02d} / 07</span>{page}", catalogue)
+        with patch("page_public_services._advisory_order_for_hour", side_effect=OSError("offline")):
+            fallback = _ordered_advisory_cards(services)
+        self.assertIn("01 / 07</span>studio-first", fallback)
 
     def test_product_journey_routes_and_legacy_alias(self):
         from html.parser import HTMLParser

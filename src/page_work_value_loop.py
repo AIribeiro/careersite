@@ -159,12 +159,12 @@ def work_value_feature(origin: str = "home") -> str:
 <div class="wvl-feature-shell"><div>
 <span class="wvl-kicker">Featured decision toolkit · By Jair Ribeiro</span>
 <h2>AI Decision Studio</h2>
-<p class="wvl-feature-copy">Have a business process that needs to work better? Start with a public assessment and get practical next steps, with help and examples beside each question. Compare process redesign with and without AI in your chosen currency. Create a free private workspace to investigate the work, develop and test improvements, record evidence and review results. Use the full Workbench only when the decision requires formal review.</p>
+<p class="wvl-feature-copy">Have a business process that needs to work better? Use a free guided assessment to explore the problem, compare improvements with and without AI, and identify what to investigate next. Try the interactive example or read the handbook before starting. Create a free Reader workspace when you want to save and continue your work.</p>
 <div class="wvl-actions"><a class="wvl-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_{origin}_product">Explore AI Decision Studio</a><a class="wvl-link secondary" href="?page=work-value-demo&amp;view=assess" target="_self" data-hq-event="wvl_{origin}_assess">Assess my business problem</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_{origin}_demo">Explore the interactive case</a><a class="wvl-link secondary" href="{HANDBOOK}" target="_self">Read the user handbook</a></div>
 <p class="wvl-micro">Public assessment, examples and handbook · Private workspace included with free Reader membership</p>
 </div><div class="wvl-feature-outcome">
-<span>Designed for process owners and AI leaders</span><strong>One process. Three alternatives. A clearer next decision.</strong>
-<p>Compare the current operation, redesign without AI and the same redesigned process with AI. No Advisory approval is needed to use the Studio. Optional personal Advisory is separate and subject to availability.</p>
+<span>Designed for process owners and AI leaders</span><strong>Compare three ways of doing the same work.</strong>
+<p>Examine the current process, a redesign without AI, and that same redesign with AI. You can use the Studio without Advisory approval. Personal Advisory is a separate service, subject to availability.</p>
 </div></div></div></section>"""
 
 

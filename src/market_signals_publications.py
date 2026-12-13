@@ -89,6 +89,10 @@ LIBRARY_CSS = """
  .site.ms-library .msl-actions .msl-action {width:100%}
  .site.ms-library .msl-preview img {max-height:450px}
 }
+@media(max-width:520px),(max-device-width:520px){
+ .site.ms-library .msl-facts {grid-template-columns:minmax(0,1fr);gap:8px}
+ .site.ms-library .msl-fact {padding:15px 16px}
+}
 </style>
 """
 

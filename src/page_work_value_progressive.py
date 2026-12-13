@@ -63,8 +63,8 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
     from work_value_registration import ready,preview,begin_join,mark,PREFIX as JOIN_PREFIX
     if not member: mark("visit")
     with st.container(key="wvl_progress_panel"):
-        st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Answer a few questions. Use the ? beside each field for help and an example. Leave unknown values blank. The Studio suggests a proportionate next step; more detailed tools appear when needed.</p></section>')
-        st.caption("Use fictional or de-identified information. Guidance is calculated in this app session. Temporary transfer during registration is optional; permanent saving requires your explicit confirmation in the verified workspace.")
+        st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Tell us about the process you want to improve. Use the ? beside each question for guidance and an example, and leave unknown values blank. Your answers help the Studio suggest next actions and the assessment depth that fits your decision.</p></section>')
+        st.caption("Use fictional information or authorized information with identifying details removed. Your assessment stays in this session unless you choose to transfer a temporary draft during registration or save it in your verified workspace.")
         st.caption("Loading a learning example or starting over replaces this temporary guided draft. Export your work first if you need it.")
         cols=st.columns(3)
         for col,label,example in zip(cols,("Try weekly reporting","Try invoice reconciliation","Start my own assessment"),("report","invoice",None)):
@@ -125,14 +125,14 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
             if d["intent"] in INTENTS[2:]: field("materiality","What investment or commitment is involved?",MATERIALITY)
         depth=recommended_depth(d)
         st.subheader(depth)
-        st.caption("Suggested depth reflects your intended commitment, scope and consequences. A simple task with material risk still requires accountable review.")
+        st.caption("The suggested assessment level reflects the scope, commitment and possible consequences of your decision. Even a simple task needs review by the responsible people if it involves significant risk.")
         detailed=depth!=QUICK
         if not detailed:
             detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare",help=field_help("compare"))
         if detailed:
             with st.container(border=True,key="wvl_progress_comparison"):
                 st.subheader("2. Compare the alternatives")
-                st.caption("Choose relevant evidence and alternatives from the lists. Selections are self-reported, not verified evidence. Use the ? beside any field for guidance.")
+                st.caption("Choose relevant evidence and alternatives from the lists. Your selections describe what you know; the Studio does not verify them. Use the ? beside any field for guidance.")
                 field("owner","Who owns the process or decision?")
                 field("evidence","What evidence do you have? (optional)")
                 field("alternatives","What could change without AI, and what could AI add? (optional)")
@@ -207,11 +207,11 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                         st.write("**"+task["title"]+"** — "+task["owner"])
                     st.write("**Start here:** "+plan["tasks"][0]["action"])
                     st.caption("Success measure: "+plan["context"]["measure"])
-                    st.caption("Your plan carries forward your objective, proposed actions, measures and unresolved conditions. Set owners and milestones after saving.")
+                    st.caption("Your plan keeps your objective, suggested actions, success measures and unresolved questions together. After saving, you can assign owners and set milestones.")
                 st.write("Save your work, follow the suggested next activity, develop an editable workflow, prepare comparison tests and record actual outcomes. Keep your selected currency and download decision documents. Use formal review only when needed.")
                 st.button("Create my free workspace and continue",type="primary",width="stretch",key=KEY+"join",on_click=begin_join,args=(d,detailed))
                 st.button("I already have an account — continue",width="stretch",key=KEY+"join_existing",on_click=begin_join,args=(d,detailed),kwargs={"returning":True})
-                st.caption("Free access · Email verification · No payment details. Temporary transfer is optional; permanent saving is separate.")
+                st.caption("Free Reader account · Email verification · No payment details. You can choose to transfer your temporary draft; saving it permanently requires a separate confirmation.")
         elif not member and d["example"]:
             with st.container(border=True,key="wvl_progress_example_join_card"):
                 st.subheader("Apply this approach to your own work")

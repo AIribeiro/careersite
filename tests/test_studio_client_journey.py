@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from page_work_value_loop import work_value_loop, JOURNEY_VIEWS
 from site_reader_navigation import _parse_portfolio_route
+from site_portfolio_continuation import inject_portfolio_continuation
 
 
 class StudioClientJourneyTests(unittest.TestCase):
@@ -11,7 +12,9 @@ class StudioClientJourneyTests(unittest.TestCase):
         with patch("work_value_registration.mark"), patch(
             "advisory_service_visibility.service_enabled", return_value=False
         ):
-            return work_value_loop(view=view).split("<main", 1)[1].split("</main>", 1)[0]
+            document = work_value_loop(view=view)
+            self.assertEqual(inject_portfolio_continuation(document, "work-value-loop"), document)
+            return document.split("<main", 1)[1].split("</main>", 1)[0]
 
     def test_welcome_is_short_and_all_choices_are_reachable(self):
         html = self.render("")

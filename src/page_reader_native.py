@@ -250,10 +250,15 @@ def member_logout_toolbar(session: dict, user: dict, *, context: str) -> None:
     with identity:
         st.caption("SIGNED IN · " + str(user.get("email") or "Verified member"))
     with action:
+        leaving_editor = (context == "reader" and st.query_params.get("methodology") == "work-value-loop"
+                          and st.session_state.get("wvl_member_view") == "Workbench")
+        can_leave = not leaving_editor or st.checkbox(
+            "I have saved or exported my work, or choose to discard unsaved changes.",
+            key="wvl_member_signout_confirm")
         if st.button(
             "Sign out", key=context + "_member_signout",
             icon=":material/logout:", type="secondary", width="stretch",
-            help="Signs out of both Reader Library and Advisory on this browser.",
+            help="Signs out of both Reader Library and Advisory on this browser.", disabled=not can_leave,
         ):
             _logout_member_session(session)
             st.rerun()
@@ -395,6 +400,13 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         <h2>Create your free Studio workspace</h2>
         <p>Create a free Reader account to save your assessments and improvement plans in a private workspace. You can organize actions, record evidence and test results, review actual outcomes and download decision documents. Use the full Workbench for formal investment or release reviews.</p></div>""")
         local=st.session_state.get(JOIN_PREFIX+"local")
+        if not local and not st.session_state.get("wvl_progress_member_identity"):
+            from page_work_value_progressive import DRAFT, has_personal_draft
+            partial = st.session_state.get(DRAFT)
+            if has_personal_draft(partial):
+                st.info("Your unfinished assessment is still in this session. Complete it before requesting draft transfer, or download a backup to keep it if verification opens another tab.")
+                st.download_button("Download unfinished assessment (JSON)",json.dumps(partial,ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_partial_backup",on_click="ignore")
+                st.html('<a href="?page=work-value-demo&amp;view=assess" target="_self">Return to my unfinished assessment →</a>')
         if local:
             st.caption("YOUR CURRENT ASSESSMENT")
             st.text(local["draft"]["project"])

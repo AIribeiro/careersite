@@ -63,11 +63,11 @@ def prepare_workspace_navigation(route, current):
     # Public drafts are local to the current session. Never stage a member's
     # draft on a generic link or change an existing draft's email binding.
     if not st.session_state.get("wvl_progress_member_identity"):
-        from page_work_value_progressive import DRAFT, KEY
+        from page_work_value_progressive import DRAFT, KEY, has_personal_draft
         draft = st.session_state.get(DRAFT)
         if ready(draft):
             try:
-                payload = validate_transfer(draft, bool(st.session_state.get(KEY+"ui_compare", False)))
+                payload = validate_transfer(draft, bool(st.session_state.get(KEY+"detailed", st.session_state.get(KEY+"ui_compare", False))))
             except (ValueError, TypeError, KeyError):
                 return
             payload["journey"] = journey()
@@ -75,6 +75,11 @@ def prepare_workspace_navigation(route, current):
             st.session_state.pop(PREFIX+"resumed", None)
             st.session_state.pop(PREFIX+"start_new", None)
             mark("join_clicked")
+            return
+        if has_personal_draft(draft):
+            # Incomplete inputs cannot be transferred via the existing RPC.
+            # Keep them local; the signup screen offers export and return.
+            st.session_state["wvl_member_view"] = "Guided assessment"
             return
     st.session_state["wvl_member_view"] = "Overview"
 
@@ -130,6 +135,7 @@ def restore(payload,*,temporary=False):
     reset_progress()
     st.session_state[DRAFT]=deepcopy(p["draft"])
     st.session_state[KEY+"ui_compare"]=p["detailed"]
+    st.session_state[KEY+"detailed"]=p["detailed"]
     st.session_state[JOURNEY]=ident
     st.session_state.pop(PREFIX+"local",None)
     st.session_state.pop(PREFIX+"verified_now",None)

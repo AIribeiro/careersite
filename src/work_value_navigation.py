@@ -11,8 +11,8 @@ ORIGIN = "https://jairribeiro.com"
 ROUTES = {
     "overview": ("Overview", "?page=work-value-loop", "Discover what the Studio offers"),
     "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Explore your own process and get suggested actions"),
-    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Find step-by-step guidance"),
     "case": ("Interactive case", "?page=work-value-demo", "Experiment with a fictional business case"),
+    "learn": ("Learn", "?page=work-value-loop&view=learn", "Method, tools, examples and user handbook"),
     "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Save your assessment and track progress"),
 }
 CSS = """<style>
@@ -23,7 +23,7 @@ CSS = """<style>
 .wvl-journey-link{display:block;min-width:0;min-height:60px;padding:12px 14px;border:1px solid #ddd7cb;background:#fffdf9;text-decoration:none!important;color:#173149!important;overflow-wrap:anywhere}
 .wvl-journey-link strong{display:block;font-size:14px;color:inherit}
 .wvl-journey-link small{display:block;color:#536779;font-size:12px;margin-top:3px}
-.wvl-journey-link[aria-current="page"]{border:2px solid #2d6d73;background:#e8eeed;padding:11px 13px}
+.wvl-journey-link[aria-current="page"],.wvl-journey-link[aria-current="location"]{border:2px solid #2d6d73;background:#e8eeed;padding:11px 13px}
 .wvl-journey-link:hover{border-color:#a36b48}
 .wvl-journey-link:focus-visible{outline:3px solid #a36b48;outline-offset:3px}
 .wvl-journey-end{border-top:1px solid #ddd7cb;border-bottom:0}
@@ -34,11 +34,13 @@ CSS = """<style>
 
 
 def studio_navigation(active: str, *, closing: bool = False) -> str:
-    if active not in ROUTES and active not in {"approach", "tools", "example", "questions"}:
+    if active not in ROUTES and active not in {"approach", "tools", "example", "questions", "handbook"}:
         raise ValueError("Unknown Decision Studio navigation context")
     links = []
     for key, (label, route, detail) in ROUTES.items():
         current = ' aria-current="page"' if key == active else ""
+        if key == "learn" and active in {"approach", "tools", "example", "questions", "handbook"}:
+            current = ' aria-current="location"'
         if active == "workspace" and key == "workspace":
             route += "&view=home"
             label = "Workspace home"
@@ -48,7 +50,7 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
             f'<strong>{escape(label)}</strong><small>{escape(detail)}</small></a>'
         )
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
-    if active in {"approach", "tools", "example", "questions"}:
+    if active in {"approach", "tools", "example", "questions", "handbook"}:
         heading += " / Learn"
     note = ("Save or export unsaved work before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else

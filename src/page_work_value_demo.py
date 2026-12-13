@@ -66,6 +66,7 @@ def render_article_demo_action() -> None:
         st.button("Try the public demonstration", key="wvl_article_demo_open",
                   on_click=open_public_demo, use_container_width=True)
         st.caption("Interactive automotive rental fleet assessment · Public access · No registration required")
+        st.html('<a href="?page=work-value-loop" target="_self">Explore AI Decision Studio overview →</a>')
 
 
 def capacity_result(volume: int, baseline: float, redesign: float, ai: float) -> dict:

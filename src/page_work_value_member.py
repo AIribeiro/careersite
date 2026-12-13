@@ -165,13 +165,13 @@ def render_workspace(session: dict, user: dict):
     previous=st.session_state.get("wvl_progress_member_identity")
     if previous and previous!=str(user["id"]):
         for key in list(st.session_state):
-            if str(key).startswith(("wvl_progress_","wvl_follow_")):
+            if str(key).startswith(("wvl_progress_","wvl_follow_","wvl_member_","wvl_online_")):
                 del st.session_state[key]
     st.session_state["wvl_progress_member_identity"]=str(user["id"])
     # The canonical Reader shell already supplies the product header and footer.
     _header(show_hero=False)
     with st.container(key="wvl_member_controls"):
-        if user.get("email"):
+        if user.get("email") and st.session_state.get(VIEW_KEY) not in WORKBENCH_ENTRIES:
             from work_value_registration import resume_panel
             resume_panel(token,user)
         # Migrate old outer editor tabs to one Workbench. All editor tabs live inside it.
@@ -190,16 +190,17 @@ def render_workspace(session: dict, user: dict):
             # Buttons avoid widget-key cleanup when the embedded editor is mounted.
             with st.container(border=True):
                 st.caption("Workspace navigation · " + view)
-                for col, target in zip(st.columns(len(VIEWS)), VIEWS):
-                    with col:
-                        st.button(target, key="wvl_member_nav_"+target.replace(" ","_"), disabled=target==view, width="stretch", on_click=_open, args=(target,))
+                for targets in (VIEWS[:3], VIEWS[3:]):
+                    for col, target in zip(st.columns(3), targets):
+                        with col:
+                            st.button("User handbook" if target=="Guide" else target, key="wvl_member_nav_"+target.replace(" ","_"), disabled=target==view, width="stretch", on_click=_open, args=(target,))
         if view == "Overview":
             st.markdown("### Start with your decision")
             st.button("My assessments, plans and results",key="wvl_open_improvements",type="primary",width="stretch",on_click=_open,args=("My improvements",))
             st.caption("Reopen saved work, track actions, record evidence, compare actual outcomes and download decision documents.")
             st.button("Start guided assessment", key="wvl_open_guided", type="primary", width="stretch", on_click=_open, args=("Guided assessment",))
             st.caption("Start simply. Save your plan in My improvements; use the full Workbench only when formal review is needed.")
-            st.info("Choose Guided assessment for a new problem (use the ? beside each field for help). My improvements holds saved plans, suggested next steps, workflow design, tests, observed value and reviews. Example assessment is fictional learning material; Workbench, Assessment and Workshop are for formal review.")
+            st.info("Choose Guided assessment for a new problem (use the ? beside each field for help). My improvements holds saved plans, suggested next steps, workflow design, tests, observed value and reviews. The Workbench includes a fictional example, formal assessment, workshop and results tools.")
             st.button("Explore the example assessment", type="secondary", width="stretch", key="wvl_open_example", on_click=_open, args=("Example assessment",))
             left, right = st.columns(2)
             with left:
@@ -258,7 +259,7 @@ def render_workspace(session: dict, user: dict):
             st.markdown("### Your printable resources")
             download_handbook_pdf("wvl_handbook_offline")
             _download(token, "decision-map-pdf", "Download executive decision map (A4 PDF)")
-        if view in ("Overview","Example assessment","Workbench","Assessment","Workshop","Downloads"):
+        if view in ("Overview","Workbench","Downloads"):
             from studio_feedback import render_feedback
             render_feedback({"Overview":"workspace","Example assessment":"case","Downloads":"documents"}.get(view,"workbench"),member=True,key="member")
         st.divider()

@@ -286,7 +286,7 @@ LEARNING_VIEWS = {
     "example": ("Example results", "See how a fictional rental operation compares time, costs, quality and safeguards."),
     "questions": ("Questions and limitations", "Find answers about cost, registration, data privacy, currencies and the limits of the method."),
 }
-GUIDE_PDF = "https://1drv.ms/b/c/01986e4d6d9ffda8/IQCxFQEieXMGR5AxNWfkMCXcASwTLHG6130-SP9lSctP1yY"
+GUIDE_PDF = "https://jairribeiro.com/methodology/work-value-loop/executive-guide.pdf"
 ASSESS = "?page=work-value-demo&amp;view=assess"
 JOURNEY_CSS = """
 <style>
@@ -361,7 +361,7 @@ JOURNEY_CSS = """
 
 
 def _compact_navigation(view="") -> str:
-    return '<div class="wvl-compact-nav">' + studio_navigation(view if view in LEARNING_VIEWS else "overview") + '</div>'
+    return '<div class="wvl-compact-nav">' + studio_navigation(view if view in LEARNING_VIEWS or view == "learn" else "overview") + '</div>'
 
 
 def _workspace_offer() -> str:
@@ -404,13 +404,21 @@ def work_value_loop() -> str:
     mark("visit")
     view = str(st.query_params.get("view", ""))
     opening = nav("advisory") + PRODUCT_CSS + JOURNEY_CSS + _compact_navigation(view)
+    if view == "learn":
+        return opening + f"""
+<main class="wvl-product">
+<section class="wvl-learn-head"><div class="container"><a class="wvl-text-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_learn_back">← AI Decision Studio overview</a>
+<h1>Learn about the Studio</h1><p>Choose the topic that helps you understand the method, the tools or your next step.</p></div></section>
+<section class="wvl-section white"><div class="container"><div class="wvl-resource-grid">{_resource_links()}</div>
+<div class="wvl-actions"><a class="wvl-link" href="{ASSESS}" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a></div></div></section>
+</main>""" + footer()
     if view in LEARNING_VIEWS:
         title, detail = LEARNING_VIEWS[view]
         # Render only the selected topic: screenshot generation stays off the entry page.
         return opening + f"""
 <main class="wvl-product">
 <section class="wvl-learn-head"><div class="container"><a class="wvl-text-link" href="{PRODUCT}" target="_self" data-hq-event="wvl_learn_back">← AI Decision Studio overview</a>
-<h1>{title}</h1><p>{detail}</p></div></section>
+<h1>{title}</h1><p>{detail}</p><p><a class="wvl-text-link" href="?page=work-value-loop&amp;view=learn" target="_self">All learning resources</a></p></div></section>
 {_learning_content(view)}
 <section class="wvl-learn-next"><div class="container"><div class="wvl-actions">
 <a class="wvl-link" href="{ASSESS}" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a>

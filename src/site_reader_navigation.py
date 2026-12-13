@@ -104,7 +104,7 @@ export default function(component) {
     const article = route.get('article');
     if (article && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article)) return;
     const view = route.get('view');
-    if (view && !((page === 'advisory-access' && advisoryViews.has(view)) || (page === 'work-value-demo' && ['guide','assess'].includes(view)) || (page === 'work-value-loop' && ['approach','tools','example','questions'].includes(view)) || (page === 'readers' && route.get('methodology') === 'work-value-loop' && view === 'home'))) return;
+    if (view && !((page === 'advisory-access' && advisoryViews.has(view)) || (page === 'work-value-demo' && ['guide','assess'].includes(view)) || (page === 'work-value-loop' && ['learn','approach','tools','example','questions'].includes(view)) || (page === 'readers' && route.get('methodology') === 'work-value-loop' && view === 'home'))) return;
     const request = route.get('request');
     if (request && (page !== 'advisory-access' || view !== 'messages' ||
         !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(request))) return;
@@ -129,7 +129,7 @@ export default function(component) {
     setTriggerValue('route', '?' + route.toString());
   };
   const beforeUnload = (event) => {
-    if (document.querySelector('.st-key-wvl_workbench_active')) {
+    if (document.querySelector('.st-key-wvl_workbench_active,.st-key-wvl_progress_panel')) {
       event.preventDefault(); event.returnValue = '';
     }
   };
@@ -166,7 +166,7 @@ def _parse_portfolio_route(query: object) -> dict[str, str] | None:
     if "view" in params and not (
         (params["page"] == "advisory-access" and params["view"] in {"overview", "requests", "messages", "scorecard", "rollout", "decision", "renewal", "workshop", "market-signals", "account"})
         or (params["page"] == "work-value-demo" and params["view"] in {"guide","assess"})
-        or (params["page"] == "work-value-loop" and params["view"] in {"approach", "tools", "example", "questions"})
+        or (params["page"] == "work-value-loop" and params["view"] in {"learn", "approach", "tools", "example", "questions"})
         or (params["page"] == "readers" and params.get("methodology") == "work-value-loop" and params["view"] == "home")
     ):
         return None

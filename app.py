@@ -591,6 +591,15 @@ async def _work_value_loop(request):
         return RedirectResponse("/?" + urlencode({"page": "work-value-demo", **attribution}), status_code=307, headers={"Cache-Control": "no-store"})
     if resource in {"", "index.html"}:
         return RedirectResponse("/?" + urlencode({"page": "work-value-loop", **attribution}), status_code=307, headers={"Cache-Control": "no-store"})
+    if resource == "executive-guide.pdf":
+        # Public introduction only; protected resources retain their existing checks.
+        guide = ROOT / "static" / "work-value-loop" / "executive-guide.pdf"
+        if not guide.is_file():
+            return PlainTextResponse("Executive Guide temporarily unavailable", status_code=404)
+        return FileResponse(guide, media_type="application/pdf", filename="AI_Decision_Studio_Executive_Guide.pdf", headers={
+            "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+        })
     resources = {"decision-map": "decision-map.html"}
     name = resources.get(resource)
     if name is None:

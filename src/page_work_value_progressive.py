@@ -9,8 +9,13 @@ from work_value_progressive import DEFAULT, EXAMPLES, SCOPES, INTENTS, RISKS, CO
 
 DRAFT="wvl_progress_draft"
 KEY="wvl_progress_"
+def has_personal_draft(d):
+    return isinstance(d, dict) and d.get("example") is False and any(d.get(k)!=v for k,v in DEFAULT.items() if k!="example")
+
+
 def reset_progress(example=None):
     st.session_state[DRAFT]=deepcopy(EXAMPLES[example] if example else DEFAULT)
+    st.session_state.pop(KEY+"detailed",None)
     for k in list(st.session_state):
         if str(k).startswith(KEY+"field_") or str(k).startswith(KEY+"ui_"):
             del st.session_state[k]
@@ -66,13 +71,15 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
         st.html('<section class="wvl-progress-head"><h2>Start with your business problem</h2><p>Tell us about the process you want to improve. Use the ? beside each question for guidance and an example, and leave unknown values blank. Your answers help the Studio suggest next actions and the assessment depth that fits your decision.</p></section>')
         st.caption("Use fictional information or authorized information with identifying details removed. Your assessment stays in this session unless you choose to transfer a temporary draft during registration or save it in your verified workspace.")
         st.caption("Loading a learning example or starting over replaces this temporary guided draft. Export your work first if you need it.")
+        replacing = has_personal_draft(st.session_state.get(DRAFT))
+        replace_ok = not replacing or st.checkbox("Replace my current temporary assessment (export it first if you need it).", key=KEY+"ui_replace_confirm")
         cols=st.columns(3)
         for col,label,example in zip(cols,("Try weekly reporting","Try invoice reconciliation","Start my own assessment"),("report","invoice",None)):
             with col:
-                st.button(label,key=KEY+"preset_"+str(example),on_click=reset_progress,args=(example,),width="stretch")
+                st.button(label,key=KEY+"preset_"+str(example),on_click=reset_progress,args=(example,),width="stretch",disabled=not replace_ok)
         with st.expander("Resume a portable guided draft"):
             incoming=st.file_uploader("Guided draft JSON (replaces this temporary draft)",type=["json"],key=KEY+"import_guided",help=field_help("import"))
-            if incoming is not None and st.button("Import guided draft",key=KEY+"confirm_import"):
+            if incoming is not None and st.button("Import guided draft",key=KEY+"confirm_import",disabled=not replace_ok):
                 from work_value_followthrough import validate_guided
                 try:
                     if incoming.size>120000:raise ValueError("File too large")
@@ -128,6 +135,8 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
         st.caption("The suggested assessment level reflects the scope, commitment and possible consequences of your decision. Even a simple task needs review by the responsible people if it involves significant risk.")
         detailed=depth!=QUICK
         if not detailed:
+            if KEY+"ui_compare" not in st.session_state:
+                st.session_state[KEY+"ui_compare"] = bool(st.session_state.get(KEY+"detailed",False))
             detailed=st.checkbox("Compare estimated time and costs (optional)",key=KEY+"ui_compare",help=field_help("compare"))
         if detailed:
             with st.container(border=True,key="wvl_progress_comparison"):
@@ -163,6 +172,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                         if key not in st.session_state: st.session_state[key]=float(d[k]) if d[k] is not None else None
                         d[k]=st.number_input(label.replace("SEK",d["currency"]),min_value=0.,max_value=float(maxval),step=1.,key=key,value=None,help=field_help(k))
         st.session_state[DRAFT]=deepcopy(d)
+        st.session_state[KEY+"detailed"]=bool(detailed)
         r=preliminary(d,include_estimates=detailed)
         if not member and not d["example"] and d["project"].strip():mark("assessment_started")
         if not member and ready(d):mark("assessment_completed")
@@ -227,7 +237,7 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                 consent=st.checkbox("I understand my assessment and plan will be stored in my Reader account and I am authorized to save this information.",key=KEY+"plan_consent",help=field_help("consent"))
                 if st.button("Save assessment and create improvement plan",type="primary",width="stretch",disabled=not consent,key=KEY+"create_plan"):
                     on_plan(d,detailed)
-        if d["project"].strip() and not d["example"]:
+        if has_personal_draft(d):
             with st.expander("Download or export your assessment"):
                 lines=["AI Decision Studio — Preliminary decision",d["project"],d["outcome"],"Assessment currency: "+d["currency"],"Assessment depth: "+r["depth"],"Recommendation: "+r["title"],"Basis: "+r["basis"],"Measure success: "+r["measure"],"Next decision: "+r["decision"],"",*(f"{i}. {action} (Suggested owner: {owner})" for i,(owner,action) in enumerate(r["actions"],1)),"",r["economics"],r["scope"]]
                 for k,v in r["estimate"].items():
@@ -235,9 +245,10 @@ def render_progressive(*, member=False, on_enterprise=None, on_plan=None):
                     lines.append(estimate_label(k,d["currency"])+": "+("Not established" if v is None else f"{v:,.1f}"))
                 st.download_button("Download decision and next actions", "\n".join(lines),file_name="AI_Decision_Studio_preliminary.txt",mime="text/plain",key=KEY+"report",on_click="ignore")
                 st.download_button("Export guided draft (JSON)",json.dumps(d,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_Guided_Draft.json",mime="application/json",key=KEY+"guided_export",on_click="ignore")
-                seed=to_enterprise(d)
-                st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
-            if member and on_enterprise:
+                if ready(d):
+                    seed=to_enterprise(d)
+                    st.download_button("Export draft for the full Workbench (JSON)",json.dumps(seed,ensure_ascii=False,indent=2),file_name="AI_Decision_Studio_assessment.json",mime="application/json",key=KEY+"export_draft",on_click="ignore")
+            if member and on_enterprise and ready(d):
                 st.caption("This starts a new unsaved full Workbench draft. Save or export any previous unsaved Workbench first.")
                 if st.button("Continue this draft in the full Workbench",type="primary",key=KEY+"handoff"):
                     on_enterprise(seed)

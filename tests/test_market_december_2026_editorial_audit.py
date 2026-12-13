@@ -78,11 +78,12 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
 
     def test_independent_publication_gate_and_editorial_source_integrity(self):
         m=self.manifest
-        self.assertEqual(m["target_release_date"],"2026-12-18")
+        self.assertEqual(m["target_release_date"],"2026-12-23")
         self.assertTrue(all(x["status"]=="not_yet_published" for x in m["required_future_releases"]))
         self.assertIn("16 December",self.exec)
         self.assertIn("17 December",self.exec)
-        self.assertIn("16–17 December",self.job)
+        self.assertIn("22 December",self.exec)
+        self.assertIn("22 December",self.job)
         self.assertIn("source-checked candidate",self.job.lower())
         self.assertIn("no representative direct employer-requirements dataset",self.job.lower())
         self.assertIn("Source verification is not customer approval",self.job)

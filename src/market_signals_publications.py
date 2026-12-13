@@ -1,0 +1,360 @@
+"""Public-safe, edition-specific Market Signals research landing pages.
+
+This is a read-only publication catalogue. It never queries customer data or
+publishes a draft. The approved JSON catalogue is versioned alongside the
+site; the protected member reader uses the real frozen Supabase edition slug.
+"""
+from __future__ import annotations
+
+from datetime import date
+from functools import lru_cache
+from html import escape
+import json
+from pathlib import Path
+from urllib.parse import urlencode
+
+CATALOG_PATH = Path(__file__).resolve().parents[1] / "data" / "market_signals_publication_history.json"
+PUBLIC_ROUTE = "advisory-market-signals"
+MEMBER_ROUTE = "advisory-access"
+CDN = "https://cdn.jsdelivr.net/gh/AIribeiro/careersite@e60b44bdb055d703960043b7b7c00f0408ef54fa/"
+
+# Explicitly scoped, accessible, no overflow, no branded download buttons
+# that falsely imply the private PDF is available to anonymous visitors.
+LIBRARY_CSS = """
+<style>
+.site.ms-library {overflow-x:clip;max-width:100%;background:#f8f6f1}
+.site.ms-library * {box-sizing:border-box}
+.site.ms-library .msl-hero {background:#12283b;color:#f5f4f0;padding:clamp(48px,7vw,98px) 0}
+.site.ms-library .msl-hero--detail {padding:clamp(41px,5vw,75px) 0}
+.site.ms-library .msl-eyebrow {color:#b87954;font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;line-height:1.55}
+.site.ms-library .msl-hero .msl-eyebrow {color:#e6b48f}
+.site.ms-library h1 {font:500 clamp(39px,5vw,65px)/1.08 Georgia,serif;letter-spacing:-.03em;color:#fff;max-width:990px;margin:17px 0}
+.site.ms-library .msl-hero p {color:#d6e0e8;font-size:clamp(15px,1.35vw,19px);line-height:1.65;max-width:900px;margin:12px 0}
+.site.ms-library .msl-hero .msl-muted {font-size:12px;color:#b9c9d4}
+.site.ms-library .msl-intro {max-width:900px;font-size:15px;line-height:1.82;color:#435b6c;margin:12px 0 0}
+.site.ms-library .msl-section {padding:clamp(43px,6vw,80px) 0;border-bottom:1px solid #e6dfd5}
+.site.ms-library .msl-section--white {background:#fffdfa}
+.site.ms-library .msl-section--paper {background:#f3efe9}
+.site.ms-library .msl-section h2 {font:500 clamp(28px,3.8vw,48px)/1.15 Georgia,serif;color:#1c3448;letter-spacing:-.026em;margin:10px 0 16px}
+.site.ms-library .msl-section h3 {color:#1a364b;line-height:1.27;margin:11px 0 13px;font:500 clamp(20px,2.1vw,28px)/1.25 Georgia,serif}
+.site.ms-library .msl-action {display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#d9a681;color:#132b3d!important;padding:12px 18px;font-size:12px;font-weight:850;text-align:center;text-decoration:none!important;line-height:1.45;max-width:100%;border:1px solid #d9a681}
+.site.ms-library .msl-action--outline {background:transparent;color:#f5f3ed!important;border-color:#94a3b2}
+.site.ms-library .msl-action--ink {background:#193448;color:#fff!important;border-color:#193448}
+.site.ms-library .msl-action:focus-visible {outline:3px solid #b47955;outline-offset:3px}
+.site.ms-library .msl-actions {display:flex;flex-wrap:wrap;gap:12px;margin:25px 0 0}
+.site.ms-library .msl-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.site.ms-library .msl-grid > * {min-width:0}
+.site.ms-library .msl-audience {display:flex;flex-direction:column;background:#fffefa;border:1px solid #dcd5cc;border-top:3px solid #b67f5a;padding:clamp(22px,3vw,34px);min-height:320px}
+.site.ms-library .msl-audience p {font-size:14px;line-height:1.75;color:#4f6473}
+.site.ms-library .msl-audience .msl-actions {margin-top:auto;padding-top:21px}
+.site.ms-library .msl-release {padding:24px 0;border-top:1px solid #cfc7bc}
+.site.ms-library .msl-release-head {display:flex;justify-content:space-between;align-items:start;gap:15px}
+.site.ms-library .msl-release p {font-size:13px;line-height:1.76;color:#4c6071;max-width:850px;margin:10px 0 12px}
+.site.ms-library .msl-release h3 {margin:8px 0 7px;font:500 clamp(21px,2.6vw,30px)/1.2 Georgia,serif}
+.site.ms-library .msl-release h3 a {color:#19374d!important;text-decoration:none}
+.site.ms-library .msl-release h3 a:hover {text-decoration:underline}
+.site.ms-library .msl-date {display:inline-block;font-size:11px;font-weight:850;letter-spacing:.1em;color:#9c6545;text-transform:uppercase}
+.site.ms-library .msl-status {background:#e8e4dc;color:#445667;font-size:11px;font-weight:700;padding:5px 10px;white-space:nowrap}
+.site.ms-library .msl-status--latest {background:#19374b;color:#fff}
+.site.ms-library .msl-links {display:flex;gap:13px 20px;flex-wrap:wrap;font-size:12px;font-weight:800}
+.site.ms-library .msl-links a {color:#225677!important;text-decoration:underline;text-underline-offset:3px}
+.site.ms-library .msl-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:27px}
+.site.ms-library .msl-fact {padding:16px 15px;border-top:2px solid #b57a54;background:#fffefb}
+.site.ms-library .msl-fact strong {display:block;font:500 clamp(25px,2.8vw,38px)/1.1 Georgia,serif;color:#19374b}
+.site.ms-library .msl-fact span {display:block;font-size:11px;color:#526777;line-height:1.6;margin-top:8px}
+.site.ms-library .msl-breadcrumb {font-size:12px;color:#bed0de;margin:0 0 21px}
+.site.ms-library .msl-breadcrumb a {color:#f2c4a4!important;text-decoration:underline}
+.site.ms-library .msl-focus {background:#fffdfa;padding:22px;border-top:2px solid #b67f5a}
+.site.ms-library .msl-focus .msl-number {font-size:10px;font-weight:850;letter-spacing:.14em;color:#a67553}
+.site.ms-library .msl-focus p {font-size:13px;line-height:1.72;color:#536879;margin:0}
+.site.ms-library .msl-focus h3 {font-size:22px}
+.site.ms-library .msl-preview-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.site.ms-library .msl-preview {margin:0;min-width:0;background:#fff;padding:12px;border:1px solid #e0d9ce}
+.site.ms-library .msl-preview img {display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:top;background:#fff}
+.site.ms-library .msl-preview figcaption {color:#586c7a;font-size:12px;line-height:1.55;padding:13px 5px 4px}
+.site.ms-library .msl-note {border-left:3px solid #b47a56;background:#eeeae2;padding:19px 22px;color:#435869;font-size:13px;line-height:1.82;margin:20px 0}
+.site.ms-library .msl-note strong {color:#17394e}
+.site.ms-library .msl-final {background:#172f43;padding:31px;color:#f0f3f5}
+.site.ms-library .msl-final h3 {color:#fff;margin:7px 0 12px}
+.site.ms-library .msl-final p {color:#dae2e8;line-height:1.75}
+.site.ms-library details {padding:14px 0;border-bottom:1px solid #d9d3cb;font-size:13px;color:#506372;line-height:1.72}
+.site.ms-library summary {color:#24435a;cursor:pointer;font-weight:800}
+.site.ms-library .msl-quiet {font-size:12px;line-height:1.65;color:#607384}
+@media(max-width:720px),(max-device-width:720px){
+ .site.ms-library .msl-grid,.site.ms-library .msl-preview-list {grid-template-columns:minmax(0,1fr)}
+ .site.ms-library .msl-facts {gap:6px}
+ .site.ms-library .msl-fact {padding:12px 9px}
+ .site.ms-library .msl-fact strong {font-size:25px}
+ .site.ms-library .msl-release-head {flex-wrap:wrap}
+ .site.ms-library .msl-actions .msl-action {width:100%}
+ .site.ms-library .msl-preview img {max-height:450px}
+}
+</style>
+"""
+
+
+def _h(value: object) -> str:
+    return escape(str(value if value is not None else ""), quote=True)
+
+
+@lru_cache(maxsize=1)
+def publication_catalogue() -> tuple[dict, ...]:
+    """Only records independently listed as published may be shown publicly."""
+    source = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    if source.get("schema_version") != "1.0":
+        raise ValueError("Unknown Market Signals publication catalogue version.")
+    editions = source.get("editions")
+    if not isinstance(editions, list) or not editions:
+        raise ValueError("Publication history is missing.")
+    seen=set()
+    validated=[]
+    for entry in editions:
+        key=str(entry.get("key") or "")
+        if key in seen or not key or date.fromisoformat(key).isoformat()!=key:
+            raise ValueError("Duplicate or invalid publication date.")
+        seen.add(key)
+        if entry.get("status") != "published" or not entry.get("edition_slug"):
+            raise ValueError("A draft or withdrawn release cannot enter the public catalogue.")
+        if entry.get("published_on") != key:
+            raise ValueError("Publication date and stable route identifier disagree.")
+        perspectives=entry.get("perspectives")
+        if not isinstance(perspectives,dict) or "executive" not in perspectives:
+            raise ValueError("No signed-off executive page for the public release.")
+        if bool(entry.get("jobseeker_version")) != ("jobseeker" in perspectives):
+            raise ValueError("An unapproved Jobseeker perspective cannot be advertised.")
+        for persona,content in perspectives.items():
+            if persona not in ("executive","jobseeker") or not content.get("title"):
+                raise ValueError("Unsupported or incomplete published perspective.")
+            for preview in content.get("preview_files",[]):
+                path=Path(str(preview.get("path") or ""))
+                if not str(path).startswith("static/market-signals/previews/") or ".." in path.parts:
+                    raise ValueError("Unapproved PDF preview location.")
+        validated.append(entry)
+    validated.sort(key=lambda e:e["published_on"],reverse=True)
+    return tuple(validated)
+
+
+def find_publication(edition_key: str) -> dict | None:
+    return next((e for e in publication_catalogue() if e["key"]==edition_key),None)
+
+
+def edition_href(key: str,perspective: str="executive") -> str:
+    return "?"+urlencode({"page":PUBLIC_ROUTE,"edition":key,"perspective":perspective})
+
+
+def member_href(entry: dict,perspective: str="executive") -> str:
+    return "?"+urlencode({
+        "page":MEMBER_ROUTE,"view":"market-signals",
+        "edition":entry["edition_slug"],"perspective":perspective,
+    })
+
+
+def _link(url: str,text: str,style="msl-action",event="") -> str:
+    attr = ' data-hq-event="'+_h(event)+'"' if event else ""
+    return '<a class="'+_h(style)+'" href="'+_h(url)+'" target="_self"'+attr+'>'+_h(text)+'</a>'
+
+
+def _release_links(entry: dict) -> str:
+    out=[]
+    for persona,name in (("executive","Executive Edition"),("jobseeker","Jobseeker Edition")):
+        if persona in entry["perspectives"]:
+            out.append('<a href="'+_h(edition_href(entry["key"],persona))+
+                 '" target="_self">'+_h("Read "+name+" overview")+'</a>')
+    return '<div class="msl-links">'+''.join(out)+'</div>'
+
+
+def _release_index(entry: dict,is_latest: bool) -> str:
+    label="Latest published research" if is_latest else "Previous published research"
+    return (
+       '<article class="msl-release">'
+       '<div class="msl-release-head"><div>'
+       '<span class="msl-date">'+_h(entry["published_on"])+' / '+_h(entry["label"])+'</span>'
+       '<h3><a href="'+_h(edition_href(entry["key"]))+
+       '" target="_self">'+_h(entry["title"])+'</a></h3></div>'
+       '<span class="msl-status'+(" msl-status--latest" if is_latest else "")+'">'+label+'</span></div>'
+       '<p>'+_h(entry["description"])+'</p>'
+       '<p class="msl-quiet">'+str(entry["observations"])+' approved observations · '+
+       str(entry["evidence_series"])+' evidence series · '+
+       (("Executive "+_h(entry["executive_version"])+" and Jobseeker "+_h(entry["jobseeker_version"]))
+       if entry.get("jobseeker_version") else "Initial executive-only research record")+'</p>'
+       +_release_links(entry)+'</article>'
+    )
+
+
+def service_library_html() -> str:
+    """Evergreen homepage; issue-specific facts belong to issue-specific URLs."""
+    editions=publication_catalogue()
+    latest=editions[0]
+    executive=latest["perspectives"]["executive"]
+    jobseeker=latest["perspectives"].get("jobseeker")
+    if not jobseeker:
+        raise ValueError("Latest release lacks the required two-audience publication.")
+    archive="".join(_release_index(e,i==0) for i,e in enumerate(editions))
+    dual_cards=""
+    for i,(persona,reading,label) in enumerate((
+        ("executive",executive,"Employers and business leaders"),
+        ("jobseeker",jobseeker,"People looking for work in Sweden"),
+    ),1):
+        dual_cards+=(
+          '<article class="msl-audience">'
+          '<span class="msl-eyebrow">0'+str(i)+' / '+_h(label)+'</span>'
+          '<h3>'+_h(reading["title"])+'</h3>'
+          '<p>'+_h(reading["lead"])+'</p>'
+          '<p><strong>Your report:</strong> '+_h(reading["deliverable"])+'</p>'
+          '<div class="msl-actions">'+_link(edition_href(latest["key"],persona),
+             "Explore the "+("Executive" if persona=="executive" else "Jobseeker")+" Edition",
+             "msl-action msl-action--ink","market_signals_library_"+persona)+'</div>'
+          '</article>'
+        )
+    return (
+      '<main class="site advisory-page ms-landing ms-library">'
+      '<section class="msl-hero" aria-labelledby="market-research-library-title"><div class="container">'
+      '<p class="msl-eyebrow">SWEDEN / AI &amp; DATA MARKET RESEARCH</p>'
+      '<h1 id="market-research-library-title">Swedish AI &amp; Data Market Review</h1>'
+      '<p>Independent market evidence, interpreted for business decisions and professional careers.</p>'
+      '<p class="msl-muted">Two complete reader editions for each approved research release. '
+      'Both free after Advisory registration, with separate PDF downloads and one checked evidence base.</p>'
+      '<div class="msl-actions">'+_link("#msl-current","Explore the latest research")+
+      _link("#msl-archive","Browse release history","msl-action msl-action--outline")+'</div>'
+      '</div></section>'
+      '<section class="msl-section msl-section--white" id="msl-current" aria-labelledby="msl-current-title"><div class="container">'
+      '<span class="msl-eyebrow">LATEST VERIFIED RESEARCH / '+_h(latest["published_on"])+'</span>'
+      '<h2 id="msl-current-title">Two editions. One evidence base.</h2>'
+      '<p class="msl-intro">Choose the perspective that answers your question. '
+      'Both editions are original analyses of the same approved November evidence; '
+      'their recommendations and PDFs are independently written for different readers.</p>'
+      '<div class="msl-grid" style="margin-top:27px">'+dual_cards+'</div>'
+      '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: rapporten är på engelska och gratis efter registrering. '
+      'Det är inte en lista över lediga jobb eller en prognos för dina personliga chanser att få anställning.</p>'
+      '</div></section>'
+      '<section class="msl-section msl-section--paper" id="msl-archive" aria-labelledby="msl-archive-title"><div class="container">'
+      '<span class="msl-eyebrow">PUBLICATION ARCHIVE / VERIFIED RELEASE HISTORY</span>'
+      '<h2 id="msl-archive-title">Every release keeps its own date and evidence.</h2>'
+      '<p class="msl-intro">Read the November original and the later workforce update in their original context. '
+      'New source observations do not rewrite older publications; archived analysis may be superseded without losing its provenance.</p>'
+      +archive+
+      '<details><summary>Superseded technical revisions · 17 November 2026</summary>'
+      '<p>Executive versions 2.0 and 2.0.1 were withdrawn in favour of the reviewed 2.0.2. '
+      'Their original evidence is retained in the verified member archive; they are not current research or separate Jobseeker releases.</p></details>'
+      '<div class="msl-note"><strong>Next research release:</strong> December 2026 is being prepared and source-checked. '
+      'No December issue, PDF or reader edition is published yet. Both reader editions will be added to this archive '
+      'only after the common evidence register and both publication formats pass owner approval.</div>'
+      '</div></section>'
+      '<section class="msl-section msl-section--white" aria-labelledby="msl-standard-title"><div class="container">'
+      '<span class="msl-eyebrow">RESEARCH METHOD / READER TRUST</span>'
+      '<h2 id="msl-standard-title">Independent analysis, with visible limitations.</h2>'
+      '<div class="msl-grid">'
+      '<div><h3>Evidence before conclusions.</h3><p class="msl-intro">We identify the publisher, the period, '
+      'the population measured and the question each observation can actually answer. '
+      'Vacancies, advertisements, survey intentions, AI adoption and consulting listings are not the same measure.</p></div>'
+      '<div><h3>Practical decisions, not personal forecasts.</h3><p class="msl-intro">Executive reports examine investment, '
+      'staffing and capability choices. Jobseeker reports examine suitable roles, employer requirements and how to '
+      'demonstrate relevant work. Neither is live job listings, a salary study or proof of a hiring outcome.</p></div></div>'
+      '<div class="msl-actions">'+_link("?page=advisory-market-demo","Explore the free historical research sample","msl-action msl-action--ink")+'</div>'
+      '</div></section>'
+      '<section class="msl-section msl-section--paper" aria-labelledby="msl-access-title"><div class="container">'
+      '<div class="msl-final"><span class="msl-eyebrow">FREE READER ACCESS</span>'
+      '<h3 id="msl-access-title">Read the complete report for your decision.</h3>'
+      '<p>Register or sign in to Advisory to read the full approved editions, select historical research and '
+      'download the appropriate source-backed PDF. Access to published member research is unchanged.</p>'
+      '<div class="msl-actions">'+_link(member_href(latest,"executive"),"Read latest Executive Edition")+
+      _link(member_href(latest,"jobseeker"),"Read latest Jobseeker Edition","msl-action msl-action--outline")+'</div>'
+      '</div></div></section>'
+      '</main>'
+    )
+
+
+def edition_landing_html(edition_key: str,perspective: str) -> str:
+    """One stable public landing per dated release and genuinely published POV."""
+    entry=find_publication(edition_key)
+    if entry is None or perspective not in entry["perspectives"]:
+        return (
+           '<main class="site advisory-page ms-library"><section class="msl-hero">'
+           '<div class="container"><p class="msl-eyebrow">MARKET SIGNALS / NOT AVAILABLE</p>'
+           '<h1>This edition is not published.</h1><p>Choose an approved release from the research archive. '
+           'Unreleased and withdrawn material is not offered as a current publication.</p>'
+           '<div class="msl-actions">'+_link("?page=advisory-market-signals","Browse published research")+
+           '</div></div></section></main>'
+        )
+    reader=entry["perspectives"][perspective]
+    is_latest=publication_catalogue()[0]["key"]==edition_key
+    historic=entry.get("jobseeker_version") is None
+    subject=("Executive Edition "+entry["executive_version"] if perspective=="executive"
+        else "Jobseeker Edition "+entry["jobseeker_version"])
+    status="LATEST PUBLISHED EDITION" if is_latest else ("ORIGINAL ARCHIVE" if historic else "PREVIOUS PUBLISHED EDITION")
+    other=("jobseeker" if perspective=="executive" else "executive")
+    sibling=(
+       '<a href="'+_h(edition_href(edition_key,other))+'" target="_self">'+
+       _h("Explore the "+("Jobseeker" if other=="jobseeker" else "Executive")+" Edition from this release")+'</a>'
+       if other in entry["perspectives"] else
+       '<span>This initial archive preceded the standalone Jobseeker Edition.</span>'
+    )
+    focus=""
+    for i,(headline,copy) in enumerate(reader["focus"],1):
+        focus+=(
+          '<article class="msl-focus"><span class="msl-number">'+f"{i:02d} / READER QUESTION"+'</span>'
+          '<h3>'+_h(headline)+'</h3><p>'+_h(copy)+'</p></article>'
+        )
+    previews=""
+    for p in reader.get("preview_files",[]):
+        src=CDN+str(p["path"])
+        caption="Original published "+subject+" · Page "+str(p["page"])+": "+p["heading"]+"."
+        previews+=(
+          '<figure class="msl-preview"><img src="'+_h(src)+'" width="1102" height="1558" loading="lazy" decoding="async" '
+          'alt="'+_h(caption)+'"><figcaption>'+_h(caption)+'</figcaption></figure>'
+        )
+    member=member_href(entry,perspective)
+    secondary=("Read this archived research" if historic else "Read full edition and download PDF")
+    limits=entry["limitations"]
+    return (
+      '<main class="site advisory-page ms-landing ms-library">'
+      '<section class="msl-hero msl-hero--detail" aria-labelledby="msl-detail-title"><div class="container">'
+      '<p class="msl-breadcrumb"><a href="?page=advisory-market-signals" target="_self">Market Signals / Release history</a>'
+      ' / '+_h(entry["published_on"])+'</p>'
+      '<span class="msl-eyebrow">'+_h(status)+' / '+_h(subject)+'</span>'
+      '<h1 id="msl-detail-title">'+_h(reader["title"])+'</h1>'
+      '<p>'+_h(reader["lead"])+'</p>'
+      '<p class="msl-muted">'+_h(entry["issue_label"])+' · First published '+_h(entry["published_on"])+
+      ' · '+_h(reader["audience"])+'</p>'
+      '<div class="msl-actions">'+_link(member,secondary,"msl-action",
+           "market_signals_edition_access_"+perspective)+
+      _link("#msl-edition-contents","Explore this edition","msl-action msl-action--outline")+'</div>'
+      '</div></section>'
+      '<section class="msl-section msl-section--white" aria-labelledby="msl-edition-brief-title"><div class="container">'
+      '<span class="msl-eyebrow">SOURCE-BOUND RESEARCH / '+_h(entry["published_on"])+'</span>'
+      '<h2 id="msl-edition-brief-title">Why this edition matters.</h2>'
+      '<p class="msl-intro">'+_h(reader["value"])+'</p>'
+      '<div class="msl-facts">'
+      '<div class="msl-fact"><strong>'+str(entry["observations"])+'</strong><span>approved source observations in this dated release</span></div>'
+      '<div class="msl-fact"><strong>'+str(entry["evidence_series"])+'</strong><span>evidence series; different populations and methods</span></div>'
+      '<div class="msl-fact"><strong>'+str(entry["lens_count"])+'</strong><span>'+("archived interpretations" if historic else "distinct reader analyses")+'</span></div>'
+      '</div><div class="msl-note"><strong>Publication boundary:</strong> '+_h(entry["description"])+'</div>'
+      '</div></section>'
+      '<section class="msl-section msl-section--paper" id="msl-edition-contents" aria-labelledby="msl-edition-contents-title"><div class="container">'
+      '<span class="msl-eyebrow">WHAT YOU WILL LEARN / '+_h(subject).upper()+'</span>'
+      '<h2 id="msl-edition-contents-title">The questions this edition helps answer.</h2>'
+      '<div class="msl-grid">'+focus+'</div>'
+      '<div class="msl-note"><strong>What the complete edition includes:</strong> '+_h(reader["deliverable"])+'</div>'
+      '</div></section>'
+      +(('<section class="msl-section msl-section--white" aria-labelledby="msl-edition-preview-title"><div class="container">'
+      '<span class="msl-eyebrow">PAGES FROM THE PUBLISHED PDF / NO RECONSTRUCTED GRAPHICS</span>'
+      '<h2 id="msl-edition-preview-title">Read two complete original pages.</h2>'
+      '<p class="msl-intro">These preview images were rendered from the specific November edition shown above. '
+      'The downloadable report remains available through the verified Advisory member account.</p>'
+      '<div class="msl-preview-list">'+previews+'</div></div></section>') if previews else "")
+      '<section class="msl-section msl-section--white" aria-labelledby="msl-edition-access-title"><div class="container">'
+      '<div class="msl-final">'
+      '<span class="msl-eyebrow">ORIGINAL RESEARCH / PROTECTED FULL ACCESS</span>'
+      '<h3 id="msl-edition-access-title">Read the research in its original context.</h3>'
+      '<p>'+_h(limits)+'</p>'
+      '<p>Membership is free. The dated issue is selected in the verified member research archive; '
+      +('this early release is primarily a historical record.' if historic else
+        'the complete '+subject+' PDF is supplied through the member reading interface.')+'</p>'
+      '<div class="msl-actions">'+_link(member,secondary)+
+      _link("?page=advisory-market-signals#msl-archive","Browse other releases","msl-action msl-action--outline")+'</div>'
+      '</div>'
+      '<div class="msl-note"><strong>Other reading perspective:</strong> '+sibling+'</div>'
+      '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: rapporten är på engelska och gratis efter registrering. '
+      'Den är inte en lista över aktuella jobb eller en prognos för din anställning.</p>'
+      '</div></section></main>'
+    )

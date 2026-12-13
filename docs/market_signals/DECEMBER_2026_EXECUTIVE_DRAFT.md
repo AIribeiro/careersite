@@ -107,6 +107,9 @@ SCB's non-advertised vacancy category applies to the whole economy and does not 
 - [ ] Reconcile October/November frozen JobTech v1 full-month counts, earlier November MTD extraction, and December 10 records mislabelled October; freeze typed, deduplicated record-level evidence and validate extraction windows before any customer use.
 - [ ] Read **16 December 06:00** Arbetsförmedlingen national and regional employment outlook (2026–2028); only use post-publication verified figures.
 - [ ] Read **17 December 09:00** Konjunkturinstitutet economic forecast; reconsider the base/upside/downside readings.
+- [ ] Verify **18 December** SCB November Labour Force Survey separately from the AF administrative unemployment series; check survey denominator and quality notes.
+- [ ] **Final scheduled source:** on **22 December at 08:00 CET**, retrieve the KI December Business Tendency Survey (Konjunkturbarometern); verify business/sector confidence, staffing intentions, changes to comparable November/October revised vintages and any contradictory readings. Do not copy planned values as results.
+- [ ] Freeze one approved evidence cutoff for both reader editions after the KI release; conditional publication target **23 December, 09:00 CET** only after both PDFs, two public landing pages, source links, permission controls and independent editorial checks pass. Postpone rather than publish an unverified edition.
 - [ ] Check LO and Eurostat new insights for material independent value; avoid importing generic Europe aggregates into Swedish AI demand without a causal bridge.
 - [ ] Retain AF counter-signals (near-flat registered transitions into work, redundancy notices, long-term unemployment) and state 2025/2026 denominator and 2026 SCB AI survey series breaks; complete independent counterargument signoff.
 - [ ] Stage evidence with immutable source codes in existing Market Signals editorial workflow, without changing November 2.1 or current member access.

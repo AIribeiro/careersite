@@ -9,11 +9,11 @@ from html import escape
 
 ORIGIN = "https://jairribeiro.com"
 ROUTES = {
-    "overview": ("Overview", "?page=work-value-loop", "Understand the approach"),
-    "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Assess a problem and get next steps"),
-    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Understand the method and how to use it"),
-    "case": ("Interactive case", "?page=work-value-demo", "Explore a fictional process"),
-    "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Save, plan and review your work"),
+    "overview": ("Overview", "?page=work-value-loop", "Discover what the Studio offers"),
+    "assess": ("Start assessment", "?page=work-value-demo&view=assess", "Explore your own process and get suggested actions"),
+    "handbook": ("User handbook", "?page=work-value-demo&view=guide", "Find step-by-step guidance"),
+    "case": ("Interactive case", "?page=work-value-demo", "Experiment with a fictional business case"),
+    "workspace": ("My workspace", "?page=readers&methodology=work-value-loop", "Save your assessment and track progress"),
 }
 CSS = """<style>
 .wvl-journey{background:#fffdf9;border-bottom:1px solid #ddd7cb;color:#173149;font:14px/1.45 system-ui,sans-serif}
@@ -47,7 +47,7 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
     note = ("Save or export unsaved work before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else
-            "Start with a public assessment, handbook or case. Create a free verified Reader account to save your work explicitly, manage an improvement plan in My improvements and use the full Workbench for formal review.")
+            "Try the assessment, handbook or case without an account. Create a free Reader account and verify your email when you want to save your work, manage an improvement plan or use the full Workbench.")
     return (CSS + '<nav class="wvl-journey' + (' wvl-journey-end' if closing else '') +
             '" aria-label="AI Decision Studio navigation"><div class="wvl-journey-inner">'
             '<span class="wvl-journey-title">' + heading + '</span><div class="wvl-journey-links">'

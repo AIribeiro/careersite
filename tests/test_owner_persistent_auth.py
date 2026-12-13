@@ -282,7 +282,7 @@ class PersistentAuthTests(unittest.TestCase):
         req=FakeRequest(action="login",destination="https://outside.example")
         response=asyncio.run(httpauth.owner_auth_route(req))
         self.assertNotIn("outside.example",response.body.decode())
-        self.assertIn("action=\"/owner-auth/login?next=analytics\"",response.body.decode())
+        self.assertIn("action=\"/~/+/owner-auth/login?next=analytics\"",response.body.decode())
 
 
 if __name__=="__main__":

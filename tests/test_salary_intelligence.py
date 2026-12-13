@@ -26,7 +26,7 @@ def role(**extra):
         role_title="AI Strategy and Transformation Lead",
         current_process_outcome="in_progress",
         assessment_id=101, benchmark_id=201, benchmark_source_count=2,
-        employment_model="permanent", comparability_group="employee_base_gross",
+        employment_model="permanent", market_country="Sweden", comparability_group="employee_base_gross",
         comparison_basis="employee_base_gross",
         minimum_sek=85000, expected_sek=95000, ideal_sek=110000,
         market_low_sek=80000, market_central_sek=97000, market_high_sek=115000,
@@ -58,6 +58,8 @@ class SalaryIntelligenceTests(TestCase):
         self.assertTrue(_direct(permanent))
         self.assertFalse(_direct(contract))
         self.assertFalse(_direct(uncertain))
+        self.assertFalse(_direct(role(market_country="Denmark")))
+        self.assertFalse(_direct(role(market_country=None)))
         self.assertEqual(_pct(contract), "N/A")
         self.assertEqual(_pct(uncertain), "N/A")
         self.assertEqual(_position(contract), "Not comparable")

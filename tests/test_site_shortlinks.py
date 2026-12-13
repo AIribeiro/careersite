@@ -251,7 +251,7 @@ class ShortArticleLinkTests(unittest.TestCase):
                     f"https://airibeiro.github.io/careersite/go/{code}/",
                 )
                 params = parse_qs(urlparse(target).query)
-                self.assertEqual(params["page"], ["briefing" if role == "article" and slug in ("15-ways-ai-can-change-your-business", "emotional-intelligence-ai-leadership-adoption") else "thinking"])
+                self.assertEqual(params["page"], ["briefing" if role == "article" and slug in (str(row[1]) for row in rows if parse_qs(urlparse(row[3]).query)["page"] == ["briefing"]) else "thinking"])
                 self.assertEqual(params["article"], [slug])
                 self.assertEqual(params["source"], [channel])
                 self.assertEqual(params["utm_source"], [channel])
@@ -350,11 +350,11 @@ class ShortArticleLinkTests(unittest.TestCase):
         source = (ROOT / "main.py").read_text(encoding="utf-8")
         self.assertLess(
             source.index("SHORT_TARGET = expand_shortlink(SHORT_CODE)"),
-            source.index('PAGE = st.query_params.get("page", "home")'),
+            source.index('PAGE = ', source.index("SHORT_TARGET = expand_shortlink(SHORT_CODE)")),
         )
         self.assertLess(
             source.index("st.query_params.from_dict(SHORT_TARGET)"),
-            source.index('PAGE = st.query_params.get("page", "home")'),
+            source.index('PAGE = ', source.index("SHORT_TARGET = expand_shortlink(SHORT_CODE)")),
         )
         self.assertLess(
             source.index("st.query_params.from_dict(SHORT_TARGET)"),

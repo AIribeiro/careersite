@@ -585,10 +585,12 @@ async def _work_value_loop(request):
     resource = str(request.path_params.get("resource", "") or "")
     if resource in ASSETS or resource in ALIASES:
         return await registered_resource(request, resource)
+    # Keep only recognized campaign fields; never forward authentication secrets.
+    attribution = {k: v for k, v in request.query_params.items() if k in {"source", "role", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"} and len(v) <= 400}
     if resource in {"demo", "demo.html"}:
-        return RedirectResponse("/?page=work-value-demo", status_code=307, headers={"Cache-Control": "no-store"})
+        return RedirectResponse("/?" + urlencode({"page": "work-value-demo", **attribution}), status_code=307, headers={"Cache-Control": "no-store"})
     if resource in {"", "index.html"}:
-        return RedirectResponse("/?page=work-value-loop", status_code=307, headers={"Cache-Control": "no-store"})
+        return RedirectResponse("/?" + urlencode({"page": "work-value-loop", **attribution}), status_code=307, headers={"Cache-Control": "no-store"})
     resources = {"decision-map": "decision-map.html"}
     name = resources.get(resource)
     if name is None:

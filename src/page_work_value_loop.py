@@ -300,6 +300,21 @@ JOURNEY_CSS = """
 .site .wvl-journey-overview .wvl-hero h1{font-size:clamp(40px,5vw,62px)}
 .site .wvl-journey-overview .wvl-hero .wvl-subtitle{margin:12px 0 16px}
 .site .wvl-journey-overview .wvl-hero .wvl-lede{max-width:780px}
+.site .wvl-welcome-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,42px);align-items:center;margin-top:8px}
+.site .wvl-welcome-copy .wvl-lede{margin:0 0 14px;max-width:none}
+.site .wvl-welcome-copy .wvl-micro{margin-top:16px}
+.site .wvl-welcome-visual{min-width:0}
+.site .wvl-journey-overview .wvl-welcome-visual .wvl-editorial-photo{margin:0}
+.site .wvl-journey-overview .wvl-welcome-visual .wvl-editorial-photo img{width:100%;height:auto;max-height:none;aspect-ratio:2/1;object-fit:cover}
+.site .wvl-hero-guide-download{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;border-top:1px solid #536779;padding-top:18px;margin-top:22px}
+.site .wvl-hero-guide-download>div{flex:1 1 300px;min-width:0}
+.site .wvl-hero-guide-download strong{color:#f8f6f0;font-size:15px}
+.site .wvl-hero-guide-download p{margin:5px 0 0;color:#c7d4df;font-size:14px;line-height:1.55}
+.site .wvl-next-card--primary{border-top:3px solid #bd7953}
+.site .wvl-journey-overview .wvl-next-card .wvl-kicker{margin-bottom:5px}
+@media(max-width:900px),(max-device-width:900px){.site .wvl-welcome-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:600px),(max-device-width:600px){.site .wvl-hero-guide-download .wvl-link{width:100%}}
+
 .site .wvl-journey-overview .wvl-actions{margin:18px 0 8px}
 .site .wvl-journey-overview .wvl-section{padding:clamp(24px,3vw,40px) 0}
 .site .wvl-journey-overview .wvl-section h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:10px}
@@ -355,7 +370,7 @@ def _workspace_offer() -> str:
 <div class="wvl-join-compact">
 <span class="wvl-kicker">Continue when you are ready</span>
 <h2>Keep working in your free workspace.</h2>
-<p>Save your assessment, organize next actions, compare tests and record what changes. Return to your work whenever you need to.</p>
+<p>Once you have explored a problem, a free private workspace lets you keep the work together. Save your assessment, organize actions, compare tests and record actual results. Return to your findings as your understanding of the problem develops.</p><p>If you are ready to start now, create your account directly. You can also try the public assessment first and choose to register later.</p>
 <div class="wvl-actions"><a class="wvl-link" href="{LIBRARY}" target="_self" data-hq-event="wvl_offer_apply">Create my free workspace</a><a class="wvl-text-link" href="{LIBRARY}&amp;signin=1" target="_self" data-hq-event="wvl_footer_library">Already registered? Sign in</a></div>
 <p class="wvl-micro">Free verified Reader account · No payment details · No separate subscription · Saving is optional.</p>
 </div></div></section>"""
@@ -368,8 +383,9 @@ def _resource_links(exclude: str = "") -> str:
     ]
     entries += [
         (HANDBOOK, "User handbook", "Field-by-field guidance and calculation examples.", "wvl_learn_handbook"),
-        (GUIDE_PDF, "Executive Guide (PDF)", "An eight-page introduction to share or read offline.", "wvl_executive_guide_pdf"),
     ]
+    if exclude != "pdf":
+        entries.append((GUIDE_PDF, "Executive Guide (PDF)", "An eight-page introduction to share or read offline.", "wvl_executive_guide_pdf"))
     links = []
     for url, title, detail, event in entries:
         target = "_blank" if url == GUIDE_PDF else "_self"
@@ -406,24 +422,28 @@ def work_value_loop() -> str:
 <section class="wvl-hero wvl-editorial-hero" data-analytics-section="wvl-product-hero"><div class="container">
 <span class="wvl-kicker">Business improvement &amp; AI decisions</span>
 <h1>AI Decision Studio</h1>
-<p class="wvl-subtitle">Improve a process. Explore whether AI adds value.</p>
-<p class="wvl-lede">Start with a business problem: work that takes too long, costs too much or produces inconsistent results. Compare ways to improve it, with or without AI, before committing resources.</p>
-<div class="wvl-actions"><a class="wvl-link" href="{ASSESS}" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Try an example</a></div>
-<p class="wvl-micro">Free to explore · No account or technical background required.</p>
-<p><a class="wvl-text-link" href="{GUIDE_PDF}" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf">Download Executive Guide (PDF)</a></p>
+<p class="wvl-subtitle">Improve how your business works. Explore where AI could help.</p>
+<div class="wvl-welcome-grid"><div class="wvl-welcome-copy">
+<p class="wvl-lede">Perhaps your team spends too much time preparing reports, dealing with customer requests or correcting errors. You may already have an idea for using AI, but it is not always clear whether technology is the best place to start.</p>
+<p class="wvl-lede">AI Decision Studio is a developing toolkit for business owners, managers and teams who want to explore these questions. It helps you understand the work as it happens today, compare improvements with and without AI, and consider the costs, benefits and risks of each option.</p>
+<p class="wvl-lede">You can start with what you know. The Studio offers guidance and examples as you work through a problem, and you can explore a more detailed assessment when the decision requires it.</p>
+<p class="wvl-micro">Free to explore · No account or technical background required to get started.</p>
+</div><div class="wvl-welcome-visual">{studio_photo("methodology")}</div></div>
+<div class="wvl-hero-guide-download"><div><strong>Prefer a short introduction you can read or share?</strong><p>Our eight-page Executive Guide explains the approach, the tools and what you can expect from an assessment.</p></div><a class="wvl-link secondary" href="{GUIDE_PDF}" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf">Download Executive Guide (PDF)</a></div>
 </div></section>
 <section class="wvl-section white" data-analytics-section="wvl-product-journey"><div class="container">
-<h2>From a question to a next step.</h2>
-<ol class="wvl-journey-steps">
-<li><span>01</span><div><strong>Understand the problem</strong><p>Choose your own process or learn from a fictional case.</p></div></li>
-<li><span>02</span><div><strong>Compare your options</strong><p>Get preliminary guidance. Go deeper only when needed.</p></div></li>
-<li><span>03</span><div><strong>Save and continue</strong><p>Use a free workspace to keep track of your improvement work.</p></div></li>
-</ol></div></section>
+<span class="wvl-kicker">Choose your starting point</span>
+<h2>How would you like to begin?</h2>
+<p class="wvl-intro">You do not need to study the entire methodology first. Choose the option that suits your situation; you can return and explore the others at any time.</p>
+<div class="wvl-next-grid">
+<article class="wvl-next-card wvl-next-card--primary"><span class="wvl-kicker">01 · Bring your own problem</span><h3>Assess a business process</h3><p>Describe a process that needs attention and what you would like to improve. Answer a few guided questions to receive preliminary direction and three suggested actions. Explore costs, benefits and alternative ways of doing the work if needed.</p><span class="wvl-mode-access">Free public assessment · No registration required</span><a class="wvl-link" href="{ASSESS}" target="_self" data-hq-event="wvl_start_assessment">Assess my business problem</a></article>
+<article class="wvl-next-card"><span class="wvl-kicker">02 · Learn by experimenting</span><h3>Try a realistic example</h3><p>Explore a fictional vehicle rental operation. Change assumptions about time, costs, quality and risk to see why a process redesign or AI-assisted alternative might be worth investigating further.</p><span class="wvl-mode-access">Interactive case · No company data needed</span><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_product_demo">Explore the interactive case</a></article>
+</div></div></section>
 {_workspace_offer()}
 <section class="wvl-section" data-analytics-section="wvl-product-resources"><div class="container">
-<span class="wvl-kicker">Learn at your own pace</span><h2>Explore the Studio in more detail.</h2>
-<p class="wvl-intro">Choose the information you need. The full method, tools, examples and access guidance are available whenever you want them.</p>
-<details class="wvl-resource-disclosure"><summary>Browse methodology, tools, examples and frequently asked questions</summary><div class="wvl-resource-grid">{_resource_links()}</div></details>
-<p class="wvl-micro">The Studio provides decision support, not investment approval or guaranteed results. It is a developing project; your feedback is welcome.</p>
+<span class="wvl-kicker">Understand the product</span><h2>Learn more at your own pace.</h2>
+<p class="wvl-intro">If you would like to understand how the Studio works before starting, these short introductions lead to the detailed methodology, tools and practical guidance.</p>
+<div class="wvl-resource-grid">{_resource_links("pdf")}</div>
+<p class="wvl-micro">AI Decision Studio is a developing personal project. Its guidance supports your decisions; it does not verify your evidence, authorize investment or guarantee results. Feedback is welcome.</p>
 </div></section>
 </main>""" + footer()

@@ -215,8 +215,8 @@ def service_library_html() -> str:
       '<p class="msl-eyebrow">SWEDEN / AI &amp; DATA MARKET RESEARCH</p>'
       '<h1 id="market-research-library-title">Swedish AI &amp; Data Market Review</h1>'
       '<p>Independent market evidence, interpreted for business decisions and professional careers.</p>'
-      '<p class="msl-muted">Two complete reader editions for each approved research release. '
-      'Both free after Advisory registration, with separate PDF downloads and one checked evidence base.</p>'
+      '<p class="msl-muted">Two distinct reader editions for each new dual-audience research release. '
+      'Both free after Advisory registration, with separate PDF downloads and one checked evidence base. The initial 16 November archive predates this model.</p>'
       '<div class="msl-actions">'+_link("#msl-current","Explore the latest research")+
       _link("#msl-archive","Browse release history","msl-action msl-action--outline")+'</div>'
       '</div></section>'

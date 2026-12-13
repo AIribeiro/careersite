@@ -62,7 +62,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         self.assertIn("id=\"msl-archive\"",self.library)
         self.assertIn("msl-section",self.library)
         self.assertIn("MARKET_SIGNALS_LANDING_CSS", (ROOT/"src/page_advisory_market_signals.py").read_text(encoding="utf-8"))
-        self.assertIn("LIBRARY_CSS", self.page)
+        self.assertIn(".site.ms-library .msl-hero {background:", self.page)
         self.assertIn("id=\"msl-current\"",self.page)
         self.assertEqual(self.page.count('<footer class="footer">'),1)
 
@@ -155,7 +155,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         for entry in self.catalogue:
             self.assertNotIn("2026-12",entry["key"])
             self.assertNotEqual(entry["edition_slug"],policy["edition_slug"])
-        self.assertEqual(set((ROOT/"static/market-signals/previews").glob("unionen-2026-11/*.png")).__len__(),4)
+        self.assertEqual(len(list((ROOT/"static/market-signals/previews").glob("unionen-2026-11/*.png"))),4)
 
 if __name__=="__main__":
     unittest.main()

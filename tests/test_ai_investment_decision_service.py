@@ -114,12 +114,15 @@ class ExecutiveDecisionAdvisorTests(unittest.TestCase):
                             for x in app.button))
 
     def test_advisory_cards_are_present_in_expected_order(self):
-        page = (ROOT / "src/page_public_services.py").read_text(encoding="utf-8")
-        a = page.index('data-analytics-section="advisory-scorecard"')
-        b = page.index('data-analytics-section="advisory-rollout"')
-        c = page.index('data-analytics-section="advisory-decision"')
-        self.assertLess(a, b)
-        self.assertLess(b, c)
+        from unittest.mock import patch
+        from page_public_services import advisory
+        with patch("page_public_services.service_enabled", return_value=True):
+            page = advisory()
+        sections = ("advisory-work-value-loop", "advisory-decision", "advisory-rollout", "advisory-scorecard")
+        for section in sections:
+            self.assertEqual(page.count(f'data-analytics-section="{section}"'), 1)
+        self.assertLess(page.index('data-analytics-section="advisory-work-value-loop"'),
+                        min(page.index(f'data-analytics-section="{section}"') for section in sections[1:]))
         self.assertIn('href="?page=advisory-decision"', page)
         self.assertIn("no individual service approval required", page.lower())
 

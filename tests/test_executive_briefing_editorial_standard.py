@@ -56,7 +56,9 @@ class ExecutiveBriefingEditorialStandardTests(unittest.TestCase):
         ready = namespace["briefing_release_ready"]
         self.assertFalse(ready("Executive Briefing", False))
         self.assertFalse(ready(" executive briefing ", False))
-        self.assertTrue(ready("Executive Briefing", True))
+        self.assertFalse(ready("Executive Briefing", True))
+        self.assertFalse(ready("Executive Briefing", False, True))
+        self.assertTrue(ready("Executive Briefing", True, True))
         self.assertTrue(ready("Article", False))
         self.assertTrue(ready("Weekly Brief", False))
 
@@ -64,7 +66,7 @@ class ExecutiveBriefingEditorialStandardTests(unittest.TestCase):
         source = EDITOR.read_text(encoding="utf-8")
         self.assertIn('"Review to publish"', source)
         self.assertIn("cms_edit_id", source)
-        self.assertIn("disabled=not briefing_release_ready(draft.kind, review_acknowledged)", source)
+        self.assertIn("disabled=(not briefing_release_ready(draft.kind, review_acknowledged, infographic_ready)", source)
         self.assertIn('if article.kind.strip().casefold() == "executive briefing":', source)
 
 

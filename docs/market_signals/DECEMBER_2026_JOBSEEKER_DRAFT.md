@@ -2,7 +2,7 @@
 
 **INTERNAL, UNPUBLISHED EDITORIAL DRAFT · 13 December 2026.**
 
-**Evidence basis:** source-checked candidate observations intended for a shared December register with the Executive Edition; **none has yet been approved for this December customer release**. No personal career records. **Cutoff:** 12 December 2026. **Publication:** held pending 16–17 December official releases, JobTech reconciliation, source approval and end-to-end member/PDF tests. **Audience:** people in Sweden looking for work involving AI and Data, from entry-level analysis and adjacent professional functions to experienced leaders. **Language:** English, with a concise Swedish signpost; not a Swedish-language report. **Purpose:** practical, non-personal guidance for evaluating job opportunities and presenting verifiable capabilities.
+**Evidence basis:** source-checked candidate observations intended for a shared December register with the Executive Edition; **none has yet been approved for this December customer release**. No personal career records. **Cutoff:** 12 December 2026. **Publication:** held pending the **22 December 08:00 CET KI Business Tendency Survey**, the 16–18 December AF/SCB/KI releases, JobTech reconciliation or explicit omission, source approval and end-to-end member/PDF tests. Revised joint publication target for both editions: **23 December 2026, 09:00 CET**, conditional; manuscript findings currently end at 12 December. **Audience:** people in Sweden looking for work involving AI and Data, from entry-level analysis and adjacent professional functions to experienced leaders. **Language:** English, with a concise Swedish signpost; not a Swedish-language report. **Purpose:** practical, non-personal guidance for evaluating job opportunities and presenting verifiable capabilities.
 
 ## National labour-market indicators are mixed. What does that mean for your AI or Data job search?
 
@@ -106,7 +106,7 @@ This report is not a job board, placement service, salary study or prediction of
 
 **If consulting assignment demand weakens further:** check specific client needs and contract terms rather than assuming freelance work is an easy alternative.
 
-**If the 16–17 December releases change the reading materially:** revise the source-backed market context in *both* editions before publication, without inventing role counts.
+**If the 16–18 or 22 December official releases change the reading materially:** revise the source-backed market context in *both* editions before publication, without inventing role counts. The KI 22 December survey is the last planned source review, not evidence that employment has improved or deteriorated before it actually appears.
 
 ## Evidence register and measurement boundary
 

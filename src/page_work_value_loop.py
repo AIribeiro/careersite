@@ -397,5 +397,5 @@ def work_value_loop(view: str | None = None) -> str:
     header = _detail_header(view) if view else ""
     following = _journey_next(view) if view and view != "access" else ""
     return (nav("advisory") + PRODUCT_CSS + JOURNEY_CSS
-            + '<main class="wvl-product wvl-journey-product">'
+            + '<main class="wvl-product wvl-journey-product" data-analytics-section="work-value-loop-next-destinations">'
             + header + content + following + '</main>' + footer())

@@ -34,7 +34,7 @@ CSS = """<style>
 
 
 def studio_navigation(active: str, *, closing: bool = False) -> str:
-    if active not in ROUTES:
+    if active not in ROUTES and active not in {"approach", "tools", "example", "questions"}:
         raise ValueError("Unknown Decision Studio navigation context")
     links = []
     for key, (label, route, detail) in ROUTES.items():
@@ -45,6 +45,8 @@ def studio_navigation(active: str, *, closing: bool = False) -> str:
             f'<strong>{escape(label)}</strong><small>{escape(detail)}</small></a>'
         )
     heading = "Continue in AI Decision Studio" if closing else "AI Decision Studio · Navigation"
+    if active in {"approach", "tools", "example", "questions"}:
+        heading += " / Learn"
     note = ("Save or export unsaved work before leaving the workspace. "
             "Return here when you are ready to continue." if active == "workspace" else
             "Try the assessment, handbook or case without an account. Create a free Reader account and verify your email when you want to save your work, manage an improvement plan or use the full Workbench.")

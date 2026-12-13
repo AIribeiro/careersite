@@ -392,8 +392,8 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         from work_value_registration import PREFIX as JOIN_PREFIX, stage_for_email, bind_local_email, mark
         mark("join_viewed")
         st.html("""<div class="reader-join-heading"><span class="reader-join-eyebrow">AI DECISION STUDIO · YOUR WORKSPACE</span>
-        <h2>Continue working on your business problem.</h2>
-        <p>Create a free private workspace to save assessments and improvement plans, organize actions, record evidence and test results, review actual outcomes and download decision documents. Open the full Workbench when your decision requires formal review.</p></div>""")
+        <h2>Create your free Studio workspace</h2>
+        <p>Create a free Reader account to save your assessments and improvement plans in a private workspace. You can organize actions, record evidence and test results, review actual outcomes and download decision documents. Use the full Workbench for formal investment or release reviews.</p></div>""")
         local=st.session_state.get(JOIN_PREFIX+"local")
         if local:
             st.caption("YOUR CURRENT ASSESSMENT")
@@ -401,8 +401,8 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.text(local["draft"]["outcome"])
             from work_value_currency import currency_of
             st.caption("Assessment currency: "+currency_of(local["draft"]))
-            st.caption("After verification, resume these inputs in the same session or choose optional temporary transfer below to recover them in a new tab. No permanent assessment is saved during registration.")
-            st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
+            st.caption("After verifying your email, you can resume your assessment in this session. If you want to recover it in a new tab, select the optional temporary transfer below. Registration does not save your assessment permanently.")
+            st.download_button("Download a backup of my assessment (optional)",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
@@ -486,10 +486,10 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
         )
         keep_draft = False
         if studio and local:
-            keep_draft = st.checkbox("Temporarily hold my de-identified assessment for this email address so I can resume after verification (expires after 24 hours). I am authorized to transfer these inputs.",value=False,key="wvl_progress_join_consent")
-            st.caption("If you decline, you can still register or sign in. Keep this tab open or export a backup before leaving; opening the verification link in a new tab may lose the draft.")
+            keep_draft = st.checkbox("Temporarily transfer my assessment without identifying details so I can resume it after email verification. The draft expires after 24 hours. I am authorized to transfer these inputs.",value=False,key="wvl_progress_join_consent")
+            st.caption("You can register or sign in without transferring your draft. Keep this tab open or download a backup first, as opening the verification link in a new tab may lose your draft.")
         sent = st.form_submit_button(
-            ("Send verification link · Continue my work" if studio else "Send verification link · Continue reading") if not returning else "Email me a sign-in link",
+            ("Email me a verification link" if studio else "Send verification link · Continue reading") if not returning else "Email me a sign-in link",
             type="primary",
         )
     st.caption("We will email a verification link. No newsletter subscription is required.")
@@ -509,7 +509,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
                 _request_email(first, email, bool(subscribe), returning)
                 st.success("Check your inbox for a verification email.")
             except (RuntimeError, ValueError, TimeoutError):
-                st.error("We could not confirm the requested draft transfer or email. Try again, or continue without temporary transfer and keep a portable backup." if studio else "We couldn't send the verification email. Try again or contact reader support.")
+                st.error("We could not confirm the draft transfer or verification email. Try again, or download a backup and continue without transferring your draft." if studio else "We couldn't send the verification email. Try again or contact reader support.")
     if st.session_state.get("reader_native_sent_email"):
         st.success("Open the secure link in your email. No code to type.")
         with st.expander("Having trouble with the link? Enter the email code."):

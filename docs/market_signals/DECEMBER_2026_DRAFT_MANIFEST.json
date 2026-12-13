@@ -161,7 +161,7 @@
   },
   "shared_evidence_contract": {
     "evidence_key": "sweden-ai-data-market-signals-2026-12-approved-source-manifest",
-    "mode": "one frozen approved edition manifest, separate reader interpretations and PDFs",
+    "mode": "one frozen approved edition manifest, two independently authored reader interpretations and two full downloadable PDFs",
     "identical_across_editions": [
       "source code",
       "publisher URL",

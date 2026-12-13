@@ -197,6 +197,8 @@ def _learning_content(view: str) -> str:
 <div class="wvl-prose"><p>Saving time on a task does not always improve the business. Waiting, rework and approval bottlenecks may remain, while AI introduces new costs and responsibilities.</p>
 <p>The Studio helps you avoid investing in the wrong solution. Find out what can be improved with the resources you already have, what AI could contribute beyond that, and how you would measure the benefit in practice.</p>
 <p>Use the findings to have a clearer conversation with process owners, finance, technology and governance teams before you commit time or money.</p></div>
+<div class="wvl-prose"><p>For business owners, operational teams and AI leaders assessing a process or an existing initiative: start with the information you have, and identify what you still need to learn.</p></div>
+{studio_photo("methodology")}
 </div></section>
 
 <section class="wvl-section" data-analytics-section="wvl-product-alternatives"><div class="container">
@@ -301,6 +303,14 @@ JOURNEY_CSS = """
 .site .wvl-journey-overview .wvl-actions{margin:18px 0 8px}
 .site .wvl-journey-overview .wvl-section{padding:clamp(24px,3vw,40px) 0}
 .site .wvl-journey-overview .wvl-section h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:10px}
+.site .wvl-journey-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none}
+.site .wvl-journey-steps li{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:2px solid #bd7953;min-width:0}
+.site .wvl-journey-steps li>span{font-size:13px;font-weight:800;color:#a36b48}
+.site .wvl-journey-steps strong{font-size:16px;color:#142b40}
+.site .wvl-journey-steps p{color:#536779;font-size:14px;margin:5px 0 0}
+.site .wvl-resource-disclosure{border:1px solid #ddd7cb;padding:14px 18px;background:#fffdf9}
+.site .wvl-resource-disclosure summary{cursor:pointer;font-size:16px;font-weight:750;color:#173b50;padding:4px 0}
+@media(max-width:700px),(max-device-width:700px){.site .wvl-journey-steps{grid-template-columns:minmax(0,1fr);gap:4px}.site .wvl-journey-steps li{padding:10px 0;border-top:1px solid #ddd7cb}}
 .site .wvl-next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .site .wvl-next-card{min-width:0;background:#fffdf9;border:1px solid #ddd7cb;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;align-items:flex-start}
 .site .wvl-next-card h3{font:500 24px/1.2 Georgia,serif;color:#142b40;margin:6px 0 10px}
@@ -360,12 +370,15 @@ def _resource_links(exclude: str = "") -> str:
         (HANDBOOK, "User handbook", "Field-by-field guidance and calculation examples.", "wvl_learn_handbook"),
         (GUIDE_PDF, "Executive Guide (PDF)", "An eight-page introduction to share or read offline.", "wvl_executive_guide_pdf"),
     ]
-    return "".join(
-        f'<a class="wvl-resource-link" href="{url}" target="{("_blank" if url == GUIDE_PDF else "_self")}"'
-        f'{(" rel=\x22noopener noreferrer\x22" if url == GUIDE_PDF else "")} data-hq-event="{event}">'
-        f'<strong>{title} <span aria-hidden="true">→</span></strong><small>{detail}</small></a>'
-        for url, title, detail, event in entries
-    )
+    links = []
+    for url, title, detail, event in entries:
+        target = "_blank" if url == GUIDE_PDF else "_self"
+        rel = ' rel="noopener noreferrer"' if url == GUIDE_PDF else ""
+        links.append(
+            f'<a class="wvl-resource-link" href="{url}" target="{target}"{rel} data-hq-event="{event}">'
+            f'<strong>{title} <span aria-hidden="true">→</span></strong><small>{detail}</small></a>'
+        )
+    return "".join(links)
 
 
 def work_value_loop() -> str:
@@ -400,17 +413,17 @@ def work_value_loop() -> str:
 <p><a class="wvl-text-link" href="{GUIDE_PDF}" target="_blank" rel="noopener noreferrer" data-hq-event="wvl_executive_guide_pdf">Download Executive Guide (PDF)</a></p>
 </div></section>
 <section class="wvl-section white" data-analytics-section="wvl-product-journey"><div class="container">
-<span class="wvl-kicker">Your next step</span><h2>Start where you are.</h2>
-<p class="wvl-intro">You do not need to understand the entire methodology before you begin.</p>
-<div class="wvl-next-grid">
-<article class="wvl-next-card"><span class="wvl-kicker">I have a business problem</span><h3>Explore your own process</h3><p>Answer a few guided questions to receive preliminary direction and three suggested actions. Go deeper only if your decision needs it.</p><span class="wvl-mode-access">Public access · No account required</span><a class="wvl-link" href="{ASSESS}" target="_self" data-hq-event="wvl_journey_start_own">Start an assessment</a></article>
-<article class="wvl-next-card"><span class="wvl-kicker">I want to understand the tool</span><h3>Learn through a fictional case</h3><p>Change the assumptions in a vehicle turnaround example and see how costs, quality and risk affect the decision.</p><span class="wvl-mode-access">Public access · No company data needed</span><a class="wvl-link secondary" href="{DEMO}" target="_self" data-hq-event="wvl_journey_try_case">Explore the interactive case</a></article>
-</div></div></section>
+<h2>From a question to a next step.</h2>
+<ol class="wvl-journey-steps">
+<li><span>01</span><div><strong>Understand the problem</strong><p>Choose your own process or learn from a fictional case.</p></div></li>
+<li><span>02</span><div><strong>Compare your options</strong><p>Get preliminary guidance. Go deeper only when needed.</p></div></li>
+<li><span>03</span><div><strong>Save and continue</strong><p>Use a free workspace to keep track of your improvement work.</p></div></li>
+</ol></div></section>
 {_workspace_offer()}
 <section class="wvl-section" data-analytics-section="wvl-product-resources"><div class="container">
 <span class="wvl-kicker">Learn at your own pace</span><h2>Explore the Studio in more detail.</h2>
 <p class="wvl-intro">Choose the information you need. The full method, tools, examples and access guidance are available whenever you want them.</p>
-<div class="wvl-resource-grid">{_resource_links()}</div>
+<details class="wvl-resource-disclosure"><summary>Browse methodology, tools, examples and frequently asked questions</summary><div class="wvl-resource-grid">{_resource_links()}</div></details>
 <p class="wvl-micro">The Studio provides decision support, not investment approval or guaranteed results. It is a developing project; your feedback is welcome.</p>
 </div></section>
 </main>""" + footer()

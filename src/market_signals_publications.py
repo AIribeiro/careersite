@@ -122,6 +122,11 @@ def publication_catalogue() -> tuple[dict, ...]:
             raise ValueError("No signed-off executive page for the public release.")
         if bool(entry.get("jobseeker_version")) != ("jobseeker" in perspectives):
             raise ValueError("An unapproved Jobseeker perspective cannot be advertised.")
+        # 16 November was an executive-only founding research record. Every
+        # subsequent full Market Signals publication MUST offer both complete
+        # independent customer perspectives, never an executive-only release.
+        if key != "2026-11-16" and set(perspectives) != {"executive","jobseeker"}:
+            raise ValueError("New full publications require two approved reader editions.")
         for persona,content in perspectives.items():
             if persona not in ("executive","jobseeker") or not content.get("title"):
                 raise ValueError("Unsupported or incomplete published perspective.")

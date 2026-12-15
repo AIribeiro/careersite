@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from html import escape
 
-from career_facts import PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_LEARNING_SESSIONS
+from career_facts import MSX_PUBLIC_DATES, PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_LEARNING_SESSIONS
 from home_employer_strip import home_employer_strip
 from home_pathways import home_pathways
 from page_home_featured import home_featured_article
@@ -141,5 +141,5 @@ def home() -> str:
 
 {home_featured_article(instant=True)}
 
-<section class="cta"><div class="container ctain"><div><h2>Discuss an enterprise AI or Data leadership role.</h2><p>For hiring managers and recruiters: explore my experience, download my CV or contact me directly.</p></div><div class="actions"><a class="btn ghost" href="?page=contact" target="_self" data-hq-event="contact_home_final">Contact →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_home_final">LinkedIn ↗</a></div></div></section>
+<section class="cta"><div class="container ctain"><div><h2>Discuss an enterprise AI or Data leadership role.</h2><p>Explore my <a href="?page=ai-data-governance" target="_self" data-hq-event="governance_home">AI &amp; Data Governance</a> work or get in touch about a role.</p></div><div class="actions"><a class="btn ghost" href="?page=cv" target="_self" data-hq-event="cv_choices_home">Contact &amp; download CV →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_home_final">LinkedIn ↗</a></div></div></section>
 </main>{footer()}'''

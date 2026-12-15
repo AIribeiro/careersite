@@ -433,6 +433,12 @@ The Job Search Analytics page includes a **Trends & signals** tab before the exi
 
 The time series use the existing canonical-event deduplication method. They are not forecasts, do not imply that missing evidence means rejection, and preserve the existing owner-only Supabase authentication and RLS.
 
+## Recruitment-first change control
+
+The main portfolio is a leadership evidence and recruitment entry point. Keep the homepage focused on selected operating work, career context, and direct access to Contact & CV. Professional-network detail belongs on About; editorial updates and advisory services retain their own entry points. Advisory remains reachable from the footer and its own routes; keep existing account, reader, and service paths intact.
+
+Prioritize reliability, accessibility, accurate career evidence, and recruitment-path usability. Defer discretionary redesigns, additional product features, and new promotional homepage sections unless the owner explicitly approves a specific need. This is a scope guardrail, not a shutdown of existing services, publishing, or maintenance.
+
 ## Final content filter
 
 Before adding or expanding a section, ask:

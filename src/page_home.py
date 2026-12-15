@@ -46,7 +46,22 @@ _HOME_STYLE = """
   mask-image:linear-gradient(to right,transparent,#000 18%)
 }
 .site .home-scope{background:#101b2c;color:white}
-.site .home-scope .scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(89%,1450px);margin:auto;padding:clamp(22px,2vw,34px) 0}
+.site .home-scope .scope-inner{width:min(89%,1450px);margin:auto}
+.site .home-scope .scope-intro{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:4px 20px;padding:14px 0 11px;border-bottom:1px solid #39465a
+}
+.site .home-scope .scope-intro h2{
+  color:#fffaf4;font:500 clamp(20px,1.8vw,28px)/1.22 Georgia,serif;
+  letter-spacing:-.02em;text-wrap:balance;margin:0;padding:0
+}
+.site .home-scope .scope-intro a{
+  display:inline-flex;align-items:center;gap:8px;min-height:36px;
+  color:#ffcca3;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none
+}
+.site .home-scope .scope-intro a:hover{text-decoration:underline;text-underline-offset:4px}
+.site .home-scope .scope-intro a:focus-visible{outline:2px solid #ffcca3;outline-offset:3px}
+.site .home-scope .scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(18px,1.5vw,26px) 0}
 .site .home-scope .scope-item{padding-right:16px}
 .site .home-scope .scope-item+.scope-item{padding-left:clamp(18px,2.8vw,46px);border-left:1px solid #495569}
 .site .home-scope .scope-item:last-child{padding-right:0}
@@ -59,7 +74,7 @@ _HOME_STYLE = """
   .site .hero.home-hero .heroin>div:first-child{padding:34px 0 34px 6%}
   .site .home-hero .actions{gap:9px}
   .site .home-hero .btn{gap:8px;font-size:13px;padding:12px}
-  .site .home-scope .scope-grid{width:93%}
+  .site .home-scope .scope-inner{width:93%}
 }
 @media(max-width:820px){
   .site .nav .navin>.links{flex-basis:490px!important}
@@ -83,7 +98,10 @@ _HOME_STYLE = """
   .site .hero.home-hero .deck{font-size:16px;line-height:1.45;margin-top:15px;max-width:100%}
   .site .home-hero .actions{margin-top:19px}
   .site .hero.home-hero .btn{flex:1 1 205px;font-size:15px;gap:12px;padding:12px}
-  .site .home-scope .scope-grid{grid-template-columns:1fr;padding:4px 0;width:88%}
+  .site .home-scope .scope-inner{width:88%}
+  .site .home-scope .scope-intro{padding:18px 0 6px}
+  .site .home-scope .scope-intro a{font-size:14px;min-height:44px}
+  .site .home-scope .scope-grid{grid-template-columns:1fr;padding:4px 0}
   .site .home-scope .scope-item,.site .home-scope .scope-item+.scope-item{
     display:grid;grid-template-columns:29% 1fr;align-items:center;gap:14px;padding:16px 0;border-left:0
   }
@@ -108,9 +126,13 @@ def _leadership_scope() -> str:
         for value, label, detail in figures
     )
     return (
-        '<section class="home-scope" aria-label="Leadership experience in numbers" '
+        '<section class="home-scope" aria-labelledby="home-scope-title" '
         'data-analytics-section="home-leadership-scope">'
-        f'<div class="scope-grid">{items}</div></section>'
+        '<div class="scope-inner"><div class="scope-intro">'
+        '<h2 id="home-scope-title">Three examples of what I’ve led in AI and data</h2>'
+        '<a href="?page=impact#leadership-scope" target="_self" data-hq-event="home_leadership_scope">'
+        'Explore more of my portfolio <span aria-hidden="true">→</span></a></div>'
+        f'<div class="scope-grid">{items}</div></div></section>'
     )
 
 

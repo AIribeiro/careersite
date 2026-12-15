@@ -1065,6 +1065,9 @@ def reader_header_image_src(article: CmsArticle) -> str:
     unavailable on Cloud. Only the single article reader embeds the image;
     catalogue pages never inflate their HTML with multiple base64 covers.
     """
+    from sweden_article_media import SLUG as SWEDEN_ARTICLE_SLUG, image_src as sweden_image_src
+    if article.slug == SWEDEN_ARTICLE_SLUG:
+        return sweden_image_src("header.webp")
     if article.header_image_url:
         return article.header_image_url
     from thinking_weekly_brief import is_weekly_brief, weekly_edition_cover_url
@@ -1565,7 +1568,9 @@ def _render_cms_article(article: CmsArticle) -> str:
             available = ()
         return insert_related_navigation(reader, article, available)
 
-    return f'''{THINKING_CSS}{CMS_FALLBACK_CSS}{css}{questions_styles}{nav("thinking")}<main><section class="{hero_class}"><div class="container"><a class="article-back" href="{briefing_back_href}" target="_self">{briefing_back_text}</a><div class="article-meta">{escape(article.kind_topic)}</div><h1{heading_class}>{escape(article.title)}</h1><p class="{deck_class}">{escape(article.subtitle or article.excerpt)}</p><div class="article-date">{read_metadata}</div>{image}</div></section>{render_article_video(article)}<section class="section paper"><div class="container article-layout"><article class="article-body">{article.content_html}{tags}{source}{_safe_share_footer(article)}</article><aside class="article-aside">{aside}</aside></div></section>{journey_next("article")}{opportunity()}</main>{footer()}'''
+    from sweden_article_media import inline_reader_images
+    body_html = inline_reader_images(article.slug, article.content_html)
+    return f'''{THINKING_CSS}{CMS_FALLBACK_CSS}{css}{questions_styles}{nav("thinking")}<main><section class="{hero_class}"><div class="container"><a class="article-back" href="{briefing_back_href}" target="_self">{briefing_back_text}</a><div class="article-meta">{escape(article.kind_topic)}</div><h1{heading_class}>{escape(article.title)}</h1><p class="{deck_class}">{escape(article.subtitle or article.excerpt)}</p><div class="article-date">{read_metadata}</div>{image}</div></section>{render_article_video(article)}<section class="section paper"><div class="container article-layout"><article class="article-body">{body_html}{tags}{source}{_safe_share_footer(article)}</article><aside class="article-aside">{aside}</aside></div></section>{journey_next("article")}{opportunity()}</main>{footer()}'''
 
 
 def select_auto_featured_article(

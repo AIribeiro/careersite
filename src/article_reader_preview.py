@@ -15,6 +15,7 @@ from site_components import footer, nav
 from reader_access_invitation import reader_access_invitation
 from article_reader_video import render_article_video
 from thinking_core import THINKING_CSS
+from sweden_article_media import public_figures
 
 
 def _methodology_public_highlight(article) -> str:
@@ -156,6 +157,7 @@ def render_public_article_preview(article, read_metadata: str = "") -> str:
         '<strong>Inside the full article</strong>' + inside
         + '<p>Register for free to read the full article.</p>'
         '</aside></div>'
+        + public_figures(str(article.slug or ""))
         + _methodology_public_highlight(article)
         + reader_access_invitation("article", destination,
             section="article-reader-free-access",

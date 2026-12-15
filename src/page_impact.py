@@ -82,7 +82,8 @@ def _hero(title: str, eyebrow: str) -> str:
 def impact() -> str:
     chapter = query().get("chapter")
     if chapter == "career":
-        body = _hero("My career in AI and data", "Career guide · 01 / 05") + _career()
+        body = (_hero("My career in AI and data", "Career guide · 01 / 05")
+                + '<div class="container">' + related("about") + '</div>' + _career())
     elif chapter == "people":
         body = (_hero("How I lead", "Career guide · 03 / 05") + _people()
                 + '<div class="container">' + related("ai-data-governance", "recommendations") + '</div>')

@@ -134,6 +134,11 @@ def _about_feature_photo(filename: str, alt: str, width: int, height: int, max_w
 
 
 def about() -> str:
+    from site_journey import query
+    if query().get("chapter") == "recommendations":
+        return (nav("about") + '<main><section class="pagehero"><div class="container">'
+                '<p class="eyebrow">Career guide · 04 / 05</p><h1>Recommendations</h1></div></section>'
+                + recommendations_section() + about_next_navigation() + '</main>' + footer())
     family_gallery = _family_gallery()
     conversation_photo = _about_feature_photo(
         "about-professional-conversation.webp", "Jair Ribeiro in conversation at a professional event",

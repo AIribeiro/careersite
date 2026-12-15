@@ -403,6 +403,16 @@ _PAGE_COPY.update({
 
 
 def portfolio_next_navigation(page: str) -> str:
+    if page == "analytics":
+        return _owner_next_navigation(page)
+    from site_journey import closing, query
+    q = query()
+    if page == "thinking" and q.get("page") == "newsletter":
+        page = "newsletter"
+    return closing(page, q)
+
+
+def _owner_next_navigation(page: str) -> str:
     """Render the same three-card closing design, tailored to the current page."""
     if page not in _PAGE_COPY:
         raise ValueError(f"Unsupported portfolio navigation page: {page}")

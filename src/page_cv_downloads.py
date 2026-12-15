@@ -17,13 +17,13 @@ EDITORIAL_FRAGMENT = STATIC / "Jair_Ribeiro_CV_Leadership_Perspective_Fragment.h
 LEADERSHIP_PDF = "Jair_Ribeiro_CV_Leadership_Perspective.pdf"
 
 _FORMATS = (
+    ("executive", CV_DOWNLOAD_NAME, "Executive assessment", "Executive CV",
+     "A concise, structured record of career progression, leadership mandates, professional achievements and qualifications.",
+     "Executive search, hiring managers and direct assessment for senior leadership roles."),
     ("leadership_perspective", LEADERSHIP_PDF, "Leadership proposition",
      "Leadership Perspective CV",
      "An editorial account of my leadership philosophy, enterprise AI experience and signature work. The downloadable counterpart of this profile.",
      "Executive introductions, consulting, advisory and senior stakeholder conversations."),
-    ("executive", CV_DOWNLOAD_NAME, "Executive assessment", "Executive CV",
-     "A concise, structured record of career progression, leadership mandates, professional achievements and qualifications.",
-     "Executive search, hiring managers and direct assessment for senior leadership roles."),
     ("ats", "Jair_Ribeiro_CV_ATS.pdf", "Formal recruitment", "Recruitment-ready CV",
      "A machine-readable record of employment, qualifications, skills and languages, designed to reduce parsing issues in recruitment software.",
      "Online applications, Workday and other applicant tracking systems that accept PDFs."),
@@ -327,7 +327,7 @@ _EDITORIAL_CONTACT_CSS = """
 def _download_section() -> str:
     cards = []
     for key, filename, audience, title, description, purpose in _FORMATS:
-        featured = key == "leadership_perspective"
+        featured = key == "executive"
         href = CV_URI if filename == CV_DOWNLOAD_NAME else f"app/static/{filename}"
         event = f"cv_download_{key}_contact"
         action = "btn primary profile-action" if featured else "btn dark profile-action"
@@ -412,12 +412,7 @@ def _contact_close() -> str:
         f'<a href="{linkedin}" target="_blank" rel="noopener" data-hq-event="linkedin_contact">Connect on LinkedIn ↗</a>'
         '<a href="tel:+46767612158" data-hq-event="contact_phone">+46 76 761 21 58</a>'
         '<span>Gothenburg, Sweden</span></div>'
-        '<nav class="profile-explore" aria-label="Continue exploring the portfolio">'
-        '<a href="?page=impact" target="_self" data-hq-event="contact_next_impact">AI Leadership →</a>'
-        '<a href="?page=ai-data-governance" target="_self" data-hq-event="contact_next_ai_data_governance">AI &amp; Data Governance →</a>'
-        '<a href="?page=thinking" target="_self" data-hq-event="contact_next_thinking">Thinking →</a>'
-        '<a href="?page=about" target="_self" data-hq-event="contact_next_about">About →</a>'
-        '</nav></div></section>'
+        '</div></section>'
     )
 
 

@@ -16,6 +16,9 @@ import streamlit as st
 _ALLOWED_PAGES = frozenset({
     "home",
     "impact",
+    "presence",
+    "newsletter",
+    "cv",
     "thinking",
     "briefings",
     "briefing",
@@ -66,13 +69,16 @@ _ALLOWED_QUERY = frozenset({
     "workspace",
     "methodology",
     "section",
+    "chapter",
+    "edition",
+    "perspective",
 })
 
 _JS = r"""
 export default function(component) {
   const { setTriggerValue } = component;
-  const allowedPages = new Set(["home","impact","thinking","briefings","briefing","about","certifications","contact","welcome","advisory","advisory-scorecard","advisory-rollout","advisory-decision","advisory-leadership","advisory-renewal","advisory-market-signals","advisory-market-demo","work-value-loop","work-value-demo","advisory-access","privacy","enterprise","transformation","governance","consulting","ai-data-governance","readers","analytics"]);
-  const allowedParams = new Set(["page","article","briefings_page","weekly_ai","access","pdf","worksheet","signin","download","utm_source","utm_medium","utm_campaign","utm_content","utm_term","source","role","go","view","request","workspace","methodology","section"]);
+  const allowedPages = new Set(["home","impact","presence","newsletter","cv","thinking","briefings","briefing","about","certifications","contact","welcome","advisory","advisory-scorecard","advisory-rollout","advisory-decision","advisory-leadership","advisory-renewal","advisory-market-signals","advisory-market-demo","work-value-loop","work-value-demo","advisory-access","privacy","enterprise","transformation","governance","consulting","ai-data-governance","readers","analytics"]);
+  const allowedParams = new Set(["page","article","briefings_page","weekly_ai","access","pdf","worksheet","signin","download","utm_source","utm_medium","utm_campaign","utm_content","utm_term","source","role","go","view","request","workspace","methodology","section","chapter","edition","perspective"]);
   const advisoryViews = new Set(["overview","requests","messages","scorecard","rollout","decision","renewal","workshop","market-signals","account"]);
   const brandedHosts = new Set(['jairribeiro.com', 'advisory.jairribeiro.com']);
   const onPortfolioClick = (event) => {
@@ -156,6 +162,18 @@ def _parse_portfolio_route(query: object) -> dict[str, str] | None:
         not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", params["request"])
     ):
         return None
+    if "chapter" in params:
+        from site_journey import CHAPTERS
+        if params["chapter"] not in CHAPTERS.get(params["page"], ()):
+            return None
+    if "edition" in params or "perspective" in params:
+        if params["page"] != "advisory-market-signals" and not (
+                params["page"] == "advisory-access" and params.get("view") == "market-signals"):
+            return None
+        if "edition" in params and not re.fullmatch(r"[a-z0-9_-]{1,80}", params["edition"]):
+            return None
+        if params.get("perspective", "executive") not in {"executive", "jobseeker", "overview"}:
+            return None
     if "section" in params and (params["page"] != "advisory" or params["section"] != "work-value-loop"):
         return None
     if "methodology" in params and (params["page"] != "readers" or params["methodology"] != "work-value-loop"):

@@ -120,7 +120,7 @@ def _quote(item: dict[str, object]) -> str:
 
 def _featured(item: dict[str, object]) -> str:
     return (
-        '<article class="about-rec-card">'
+        '<article class="about-rec-card"' + (' id="volvo-manager"' if item["name"] == "Claes Sandros" else '') + '>'
         '<div class="about-rec-top"><span class="about-rec-type">Professional recommendation</span>'
         f'<time class="about-rec-date" datetime="{_h(item["date"])}">{_h(_date(str(item["date"])))}</time></div>'
         f'<h3>{_h(item["name"])}</h3>'

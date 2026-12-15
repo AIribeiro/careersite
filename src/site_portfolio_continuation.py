@@ -1,34 +1,22 @@
-"""Attach the common contextual navigation to every public portfolio route.
-
-Individual articles retain their editorial related-reading sections. The shared
-three-card navigator follows those sections and precedes the site-wide footer.
-Explicit renderers using the same component are left intact.
-"""
+"""Place one contextual next step after editorial reading and before the footer."""
 from __future__ import annotations
 
-from about_next_navigation import _PAGE_COPY, portfolio_next_navigation
+from site_journey import LABEL, closing, query
 
-LANDING_PAGES = frozenset(_PAGE_COPY)
+LANDING_PAGES = frozenset(LABEL)
 
 
 def inject_portfolio_continuation(
     document: str, page: str, *, article_slug: str = "", weekly_archive: bool = False
 ) -> str:
-    """Insert exactly one relevant closing navigator before the document footer.
-
-    Article slugs and archive flags are accepted for backwards compatibility.
-    All rendered article, briefing, archive and service pages now participate.
-    """
-    # The unified editorial Contact & CV page includes its own integrated
-    # closing navigation in the imported design language.
-    if 'data-unified-profile="contact-cv"' in document:
-        return document
     if page not in LANDING_PAGES or "<main" not in document or "</main>" not in document:
         return document
-    if (
-        'class="about-next portfolio-next"' in document
-        or f'data-analytics-section="{page}-next-destinations"' in document
-    ):
+    if 'class="about-next portfolio-next"' in document:
         return document
+    q = query()
+    if article_slug:
+        q["article"] = article_slug
+    if weekly_archive:
+        q["weekly_ai"] = "archive"
     index = document.rfind("</main>")
-    return document[:index] + portfolio_next_navigation(page) + document[index:]
+    return document[:index] + closing(page, q) + document[index:]

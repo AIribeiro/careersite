@@ -52,6 +52,20 @@ MOBILE_NAV_CSS = """
 
 
 def nav(active: str) -> str:
+    if active == "analytics":
+        return _owner_nav(active)
+    from site_journey import header
+    try:
+        import streamlit as st
+        signed_in = isinstance(st.session_state.get("reader_native_session"), dict)
+        member = signed_in and st.session_state.get("advisory_member") is True
+    except (ImportError, RuntimeError, AttributeError, KeyError):
+        signed_in = member = False
+    icon = f'<img src="{BRAND_ICON_URI}" alt="" aria-hidden="true">' if BRAND_ICON_URI else ""
+    return header(active, icon, signed_in, member)
+
+
+def _owner_nav(active: str) -> str:
     # Give signed-in readers a persistent account destination. No secrets or
     # email addresses are placed into HTML; unverified visitors see no link.
     try:

@@ -4,7 +4,7 @@ from html import escape
 
 from career_facts import MSX_PUBLIC_DATES, PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_LEARNING_SESSIONS
 from home_employer_strip import home_employer_strip
-from home_pathways import home_pathways
+from site_journey import CASES, URL, guide as home_pathways
 from page_home_featured import home_featured_article
 from portfolio_operating_evidence import home_evidence
 from site_assets import CV_URI, HERO_URI, LINKEDIN
@@ -121,16 +121,16 @@ def _leadership_scope() -> str:
         (VOLVO_AI_LEARNING_SESSIONS, "Practical AI sessions delivered", "Hands-on learning for teams at Volvo"),
     )
     items = "".join(
-        f'<div class="scope-item"><span class="scope-value">{value}</span>'
-        f'<div><strong>{label}</strong><p>{detail}</p></div></div>'
-        for value, label, detail in figures
+        f'<a class="scope-item" target="_self" href="{escape(URL[key])}" data-hq-event="home_case_{key}"><span class="scope-value">{value}</span>'
+        f'<div><strong>{label}</strong><p>{detail}</p></div></a>'
+        for key, (value, label, detail) in zip(CASES, figures)
     )
     return (
         '<section class="home-scope" aria-labelledby="home-scope-title" '
         'data-analytics-section="home-leadership-scope">'
         '<div class="scope-inner"><div class="scope-intro">'
         '<h2 id="home-scope-title">Three examples of what I’ve led in AI and data</h2>'
-        '<a href="?page=impact#leadership-scope" target="_self" data-hq-event="home_leadership_scope">'
+        '<a href="?page=impact&amp;chapter=people" target="_self" data-hq-event="home_leadership_scope">'
         'Explore more of my portfolio <span aria-hidden="true">→</span></a></div>'
         f'<div class="scope-grid">{items}</div></div></section>'
     )
@@ -157,9 +157,9 @@ def home() -> str:
 {_leadership_scope()}
 {home_employer_strip()}
 
-{home_evidence()}
-
 {home_pathways()}
+
+{home_evidence()}
 
 {home_featured_article(instant=True)}
 

@@ -28,7 +28,7 @@ def welcome() -> str:
 <h1>Good to connect.<span>Enterprise AI, in practice.</span></h1>
 <p class="deck">Thank you for taking the time to visit. This portfolio brings together the work I’ve led across enterprise AI and Data, from strategy and investment decisions to product development, governance and adoption.</p>
 <p class="deck">You’ll also find articles, executive briefings and practical resources on the decisions organizations face when putting AI to work.</p>
-<div class="actions"><a class="btn primary" href="?page=impact" target="_self" data-hq-event="welcome_hero_impact">Explore AI leadership →</a><a class="btn text" href="?page=home" target="_self" data-hq-event="welcome_hero_home">Portfolio home →</a></div></div>
+<div class="actions"><a class="btn primary" href="?page=impact&amp;chapter=career" target="_self" data-hq-event="welcome_hero_career">Explore my career →</a><a class="btn ghost" href="?page=contact#cv-downloads" target="_self" data-hq-event="welcome_hero_cv">Choose a CV →</a><a class="btn text" href="?page=home" target="_self" data-hq-event="welcome_hero_home">Portfolio home →</a></div></div>
 <div class="portrait"><img src="{HERO_URI}" alt="Jair Ribeiro contributing to an executive AI panel" loading="eager" fetchpriority="high" decoding="async"><div class="note"><span>Operating perspective</span><strong>Working AI needs a business owner, a useful workflow and a team ready to operate it.</strong></div></div>
 </div></section>
 <section class="section paper" data-analytics-section="welcome-portfolio-guide"><div class="container">

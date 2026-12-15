@@ -72,6 +72,14 @@ import site_media  # noqa: F401
 import site_cv_runtime  # noqa: F401
 
 from page_home_featured import inject_writing_footer
+# Refresh any pre-guide page modules retained during a warm deployment.
+import site_components
+if not hasattr(site_components, "_owner_nav"):
+    for _module in ("site_components", "about_next_navigation", "site_portfolio_continuation",
+                    "portfolio_operating_evidence", "about_recommendations", "page_impact",
+                    "page_about", "page_welcome", "site_reader_navigation"):
+        if _module in sys.modules:
+            _startup_importlib.reload(sys.modules[_module])
 from site_portfolio_continuation import inject_portfolio_continuation
 
 # Expand registered first-party short links before page selection and analytics.
@@ -188,6 +196,11 @@ PAGE_TITLE = (
     if ARTICLE_META is not None
     else TITLES[PAGE]
 )
+from site_journey import CHAPTERS, LABEL
+chapter = st.query_params.get("chapter", "")
+if chapter in CHAPTERS.get(PAGE, ()):
+    PAGE_TITLE = LABEL[chapter] + " | Jair Ribeiro"
+
 if PAGE == "advisory-market-signals" and st.query_params.get("edition"):
     # A dated release has its own meaningful browser/tab title. Do not
     # advertise drafts, withdrawn records or unsupported perspectives.
@@ -236,6 +249,8 @@ if not st.query_params.get("token_hash"):
 WVL_ARTICLE = PAGE == "thinking" and str(ARTICLE_QUERY) == "redesigning-work-before-investing-in-enterprise-ai"
 if not st.query_params.get("token_hash") and (
     isinstance(st.session_state.get("reader_native_session"), dict)
+    or "wvl_progress_draft" in st.session_state
+    or "wvl_public_case_version" in st.session_state
     or WVL_ARTICLE
     or PAGE in {"work-value-loop", "work-value-demo"}
     or (PAGE == "readers" and st.query_params.get("methodology") == "work-value-loop")
@@ -624,6 +639,10 @@ else:
 if PAGE in {"readers", "advisory-access"} and not st.query_params.get("token_hash"):
     inject_analytics(PAGE, source="streamlit")
 
+
+if PAGE in PUBLIC_VALID and not st.query_params.get("token_hash"):
+    from site_journey_runtime import mount_journey
+    mount_journey()
 
 # Slow-only, privacy-preserving diagnostics. No article content or visitors.
 # Reader Library and Analytics render through native Streamlit widgets, not

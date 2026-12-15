@@ -16,7 +16,23 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from site_styles import CSS
+# Streamlit can remove a watched module from sys.modules while Python is
+# importing it during a deployment (Streamlit issue #6404). Retry only the
+# matching import-cache race, preserving normal errors and the real CSS.
+import importlib as _startup_importlib
+from time import sleep as _startup_sleep
+
+for _startup_attempt in range(4):
+    try:
+        from site_styles import CSS
+        break
+    except KeyError as _startup_error:
+        if _startup_error.args != ("site_styles",) or _startup_attempt == 3:
+            raise
+        logging.warning("Transient site_styles import race; retry %d", _startup_attempt + 1)
+        _startup_importlib.invalidate_caches()
+        _startup_sleep(0.15 * (2 ** _startup_attempt))
+
 from site_embedded_mobile import mount_masked_mobile_fix, support_masked_mobile_media
 from site_image_styles import IMAGE_CSS
 # Social/SEO metadata must not prevent the public portfolio from rendering.

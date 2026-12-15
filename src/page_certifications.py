@@ -509,6 +509,24 @@ def _pathway(title: str, copy: str, items: list[str]) -> str:
     )
 
 
+def _future_preparation() -> str:
+    """Personal learning priorities supported by the credential record below."""
+    return '''<section class="section white" id="preparing-for-the-future" aria-labelledby="future-preparation-title" data-analytics-section="certifications-future-preparation"><div class="container">
+<div class="head"><div><p class="eyebrow">Continuous learning · Future skills</p><h2 id="future-preparation-title">How I’m preparing for the future.</h2></div><p>Keeping my experience relevant means developing the skills that help companies and their people adapt, make better decisions and perform in changing environments.</p></div>
+<div class="twocol" style="margin-bottom:2rem"><div><p>Over two decades in technology have taught me that tools change faster than the responsibilities of leadership. From IBM Watson to enterprise AI and Data work at Volvo and MSX, I have had to keep learning while helping others make sense of new capabilities and apply them to real business problems.</p></div><div><p>My recent learning combines AI and technical fluency with business judgment, collaboration and the ability to lead through uncertainty. The aim is not to collect certificates, but to bring better questions, sounder decisions and more useful practices into the teams I work with.</p></div></div>
+<div class="grid3 cert-signal-grid">
+<article class="card"><span class="org">01 · AI literacy, automation &amp; data application</span><h3>Understand what the technology can do.</h3><p>I continue to study AI agents, generative AI and data platforms so I can work with technical teams, assess feasibility and help business teams use AI responsibly.</p><p class="muted"><strong>Learning:</strong> IBM AI agents, EITCA/AI and Databricks.</p></article>
+<article class="card"><span class="org">02 · Analytical, systems &amp; creative thinking</span><h3>Work on the right problem.</h3><p>I want to get better at questioning assumptions, seeing dependencies and testing alternative approaches. My portfolio and prototype work has shown me why the problem and its operating context matter as much as the solution.</p><p class="muted"><strong>Learning:</strong> Executive Data Science, design thinking and AI product management.</p></article>
+<article class="card"><span class="org">03 · Economic &amp; financial literacy</span><h3>Connect technology to business performance.</h3><p>I am deepening my understanding of financial trade-offs, investment choices and execution so AI decisions can be assessed against business priorities, costs and expected value.</p><p class="muted"><strong>Learning:</strong> Harvard Business Review — Strengthen Your Business Savvy.</p></article>
+<article class="card"><span class="org">04 · Leadership, collaboration &amp; mentoring</span><h3>Help people work better together.</h3><p>I am developing how I listen, give feedback and lead through influence. My experience with AI literacy and Champions programmes informs my approach to helping colleagues build confidence and exercise their own judgment.</p><p class="muted"><strong>Learning:</strong> Microsoft Leadership and Innovation; International Leadership and Organizational Behavior at Bocconi.</p></article>
+<article class="card"><span class="org">05 · Agility, resilience &amp; lifelong learning</span><h3>Keep learning as conditions change.</h3><p>New tools, unfamiliar industries and changing business needs require me to revisit what I know, experiment within clear boundaries and learn from feedback. I want to help teams develop that same ability rather than rely on a fixed playbook.</p><p class="muted"><strong>Learning:</strong> Ongoing technical study, practical experimentation and leadership development.</p></article>
+<article class="card"><span class="org">06 · Business ethics, governance &amp; risk</span><h3>Protect trust as capability grows.</h3><p>I continue to develop my understanding of responsible AI, explainability, privacy and risk. My goal is to help organizations make progress while keeping ownership, quality and human accountability clear.</p><p class="muted"><strong>Learning:</strong> Responsible Generative AI, Explainable AI and Data Privacy Fundamentals.</p></article>
+</div>
+<p class="muted" style="margin-top:1.75rem">These are personal development priorities, not claims of certified mastery in every skill. They are informed by the World Economic Forum’s <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook" target="_blank" rel="noopener" data-hq-event="future_skills_wef_source">Future of Jobs Report 2027 — Skills outlook ↗</a>, which describes employer expectations for 2027–2032 rather than guaranteed outcomes. The credentials below show the formal learning behind this direction.</p>
+<div class="actions"><a class="btn dark" href="?page=impact#operating-evidence" target="_self" data-hq-event="future_skills_operating_evidence">Explore my practical work →</a></div>
+</div></section>'''
+
+
 def certifications() -> str:
     leadership_credential = next(item for item in FLAGSHIP if item.get("featured"))
     flagship = "".join(_credential_card(item) for item in FLAGSHIP if not item.get("featured"))
@@ -523,6 +541,8 @@ def certifications() -> str:
 
     return f'''{nav("certifications")}<main>
 <section class="pagehero"><div class="container"><p class="eyebrow">About · Credentials</p><h1>Selected AI, data and leadership credentials.</h1><p>Formal learning across AI strategy, governance, adoption, agentic AI, data platforms and technical foundations, with direct links for verification.</p><div class="actions"><a class="btn ghost" href="{LINKEDIN_CERTIFICATIONS}" target="_blank" rel="noopener" data-hq-event="linkedin_certifications">View full LinkedIn credential record ↗</a></div></div></section>
+
+{_future_preparation()}
 
 {_latest_hbr_achievement()}
 

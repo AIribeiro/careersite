@@ -395,8 +395,11 @@ else:
     # Do not import the entire site on every page visit. The governance page
     # especially does not need the Thinking, CMS reader or briefing engines.
     if PAGE == "home":
-        from page_home import home
-        render_page = home
+        # Like Contact & CV, refresh the small page renderer on Streamlit reruns.
+        # Its imported dependencies (media, rankings and articles) stay cached.
+        import importlib
+        import page_home
+        render_page = importlib.reload(page_home).home
     elif PAGE == "impact":
         from page_impact import impact
         render_page = impact

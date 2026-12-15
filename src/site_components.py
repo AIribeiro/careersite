@@ -90,6 +90,7 @@ def nav(active: str) -> str:
         else ""
     )
 
+    advisory_context = active.startswith("advisory") or active in {"work-value-loop", "work-value-demo"}
     menu_links = (
         f'{link("home", "Home")}'
         f'{link("analytics", "Analytics") if active == "analytics" else ""}'
@@ -97,7 +98,7 @@ def nav(active: str) -> str:
         f'{link("ai-data-governance", "AI & Data Governance")}'
         f'{link("thinking", "Thinking")}'
         f'{member_link}'
-        f'{link("advisory", "Advisory")}'
+        f'{link("advisory", "Advisory") if advisory_context else ""}'
         f'{advisory_account_link}'
         f'{link("about", "About")}'
         f'<a class="link contactlink{" on" if active == "contact" else ""}" '

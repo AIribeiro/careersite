@@ -3,7 +3,7 @@ from __future__ import annotations
 from html import escape
 
 from site_assets import CV_URI, ABOUT_BW_URI
-from site_media import _uri as portfolio_photo_uri
+from site_media import _uri as portfolio_photo_uri, portrait as about_original_portrait
 from site_components import nav, footer, CV_DOWNLOAD_NAME
 from about_recommendations import recommendations_section
 from about_next_navigation import about_next_navigation
@@ -138,7 +138,11 @@ def about() -> str:
     if query().get("chapter") == "recommendations":
         return (nav("about") + '<main><section class="pagehero"><div class="container">'
                 '<p class="eyebrow">Career guide · 04 / 05</p><h1>Recommendations</h1></div></section>'
-                + recommendations_section() + about_next_navigation() + '</main>' + footer())
+                + recommendations_section() + '<section class="section soft"><div class="container">'
+                '<p class="eyebrow">The person behind the work</p><h2>Get to know me beyond my roles.</h2>'
+                '<p>My short biography, international background, languages and personal story.</p>'
+                '<div class="actions"><a class="btn dark" href="?page=about" target="_self" data-hq-event="recommendations_to_about">About Jair →</a></div>'
+                '</div></section>' + about_next_navigation() + '</main>' + footer())
     family_gallery = _family_gallery()
     conversation_photo = _about_feature_photo(
         "about-professional-conversation.webp", "Jair Ribeiro in conversation at a professional event",
@@ -150,15 +154,18 @@ def about() -> str:
     )
     cv = f'<a class="btn dark" href="?page=cv" target="_self" data-hq-event="cv_choices_about">View &amp; download my CV →</a>' if CV_URI else ""
     return f'''{nav("about")}<main>
-<section class="pagehero"><div class="container">
-<p class="eyebrow">About</p>
+<section class="pagehero" id="about-bio"><div class="container" style="{feature_grid}">
+<div><p class="eyebrow">About · The person behind the work</p>
 <h1>A life across countries. A career shaped by curiosity.</h1>
 <p>I'm Brazilian and have spent most of my adult life living abroad. Along the way, my career moved from enterprise technology into AI and data leadership. The work matters to me, but so do the places I've lived, the people around me and the life I've built outside it.</p>
+<div class="actions"><a class="btn ghost" href="?page=about#career-journey" target="_self">My journey ↓</a><a class="btn ghost" href="?page=about#languages-leadership" target="_self">Languages ↓</a><a class="btn ghost" href="?page=about#beyond-work" target="_self">Beyond the work ↓</a></div></div>
+<figure class="about-arc-photo" style="margin:0;float:none;width:100%;max-width:320px;justify-self:center"><img src="{escape(about_original_portrait or ABOUT_BW_URI, quote=True)}" alt="Black-and-white portrait of Jair Ribeiro" loading="eager" decoding="async" style="display:block;width:100%;height:auto;filter:grayscale(100%);border-radius:8px"></figure>
 </div></section>
+
+{_languages_section()}
 
 <section class="section white" id="career-journey"><div class="container about-professional-arc">
 <p class="eyebrow">My journey</p><h2>How I got here.</h2>
-<figure class="about-arc-photo"><img src="{ABOUT_BW_URI}" alt="Portrait of Jair Ribeiro" loading="lazy" decoding="async"></figure>
 <p class="muted">I built my technical foundations in Italy, working with enterprise systems, infrastructure, cloud and consulting, including at HPE in Milano. Those roles brought me close to clients and the people using the technology. It was a practical education. I learned that even a well-designed solution can fall short if it does not fit the people and the organization around it.</p>
 <p class="muted">My AI experience began with IBM Watson in Wrocław, Poland, in 2016. I moved into business-facing AI at Volvo Group and later into EMEA AI strategy at Kimberly-Clark in Kraków. Moving to Sweden in 2022 brought me to Gothenburg, where I took on broader AI and analytics responsibilities at Volvo Trucks and later led AI and Data strategy and governance at MSX International, working through business and engineering leaders in both organizations. Across those countries and organizations, the most interesting work remained the same: understanding what people were trying to achieve and finding a realistic way forward.</p>
 <p class="muted">I've seen promising ideas struggle because the original problem wasn't clear, the people affected weren't involved early enough, or nobody had really thought through what would happen after the project ended. Experiences like those have shaped how I work. I pay as much attention to the conversations around a change as I do to the technology behind it.</p>
@@ -191,8 +198,6 @@ def about() -> str:
 <p style="margin-top:1.25rem"><a class="btn text" href="?page=home" target="_self" data-hq-event="network_about_to_home">Back to the portfolio overview →</a></p>
 </div></section>
 
-{_languages_section()}
-
 {recommendations_section()}
 
 <section class="section paper" id="speaking-publications"><div class="container">
@@ -208,7 +213,7 @@ def about() -> str:
 
 
 <section class="section soft" id="beyond-work"><div class="container">
-<div class="head"><div><p class="eyebrow">Beyond work</p><h2>More than a job title.</h2></div>
+<div class="head"><div><p class="eyebrow">Beyond the work</p><h2>More than a job title.</h2></div>
 <div><p>Since 1998, I've lived in Italy, Poland and now Sweden. Living in different countries has given me a chance to experience other cultures and ways of seeing the world. Brazil is where I come from, but the places I've called home since then have become part of my story too.</p>
 <p>I'm also the proud father of three amazing girls. Family is a big part of my life, and away from work I enjoy music, writing and travelling. I like the chance to discover new places, spend time with the people I love and follow interests that have nothing to do with a job description.</p></div>
 </div>

@@ -19,7 +19,7 @@ class HomeGridLayoutTests(unittest.TestCase):
         self.assertNotIn('evidence-featured-case', section)
         cases = {
             "customer-interview-analyzer": "Customer Interview Analyzer",
-            "ai-portfolio-decisions": "80+ AI opportunities",
+            "ai-portfolio-decisions": "Dozens of AI opportunities",
             "ai-adoption-learning": "Practical AI learning",
             "operational-governance": "Analytics capacity governance",
         }
@@ -29,7 +29,7 @@ class HomeGridLayoutTests(unittest.TestCase):
             self.assertIn(title, section)
             self.assertIn(f'id="{anchor}"', impact_section)
         self.assertIn("working multilingual GenAI prototype", section)
-        self.assertIn("100+ practical AI learning sessions", section)
+        self.assertIn("over a hundred practical AI learning sessions", section)
         self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", styles)
         self.assertIn("min-height:148px", styles)
         self.assertIn(".site #leadership-in-practice .home-evidence-grid", styles)

@@ -1,61 +1,145 @@
 from __future__ import annotations
 
-from site_assets import CV_URI, HERO_URI, LINKEDIN
-from site_media import HOME_STUDIO_URI
-from site_components import nav, footer, CV_DOWNLOAD_NAME
-from page_home_featured import home_featured_article
+from html import escape
+
+from career_facts import PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_LEARNING_SESSIONS
 from home_employer_strip import home_employer_strip
 from home_pathways import home_pathways
+from page_home_featured import home_featured_article
 from portfolio_operating_evidence import home_evidence
-from career_facts import PROFILE_TECH_YEARS, MSX_PUBLIC_DATES
+from site_assets import CV_URI, HERO_URI, LINKEDIN
+from site_components import CV_DOWNLOAD_NAME, footer, nav
+from site_media import HOME_STUDIO_URI
 
 
-# The portrait contains real dark-grey studio pixels, not pure black.
-# Fade only its adjoining edge into the black hero, without changing the
-# photograph, crop, text, dimensions or foreground note.
-_HOME_HERO_BLEND = """
+# Included only in the Home document. Retain the shared navigation and its
+# account links, mobile disclosure and keyboard behaviour.
+_HOME_STYLE = """
 <style>
-.site .hero.home-hero,
-.site .hero.home-hero>.heroin,
-.site .hero.home-hero .home-studio-portrait {
-    background:#000;
+.site .nav .brand img,.site .nav .brand span{display:none}
+.site .nav .brand strong{font:500 clamp(23px,2.1vw,32px)/1.15 Georgia,serif;letter-spacing:-.035em;color:#fff}
+.site .nav .navin{width:min(89%,1450px)}
+.site .nav .links .link{font-size:clamp(13px,1.08vw,17px);font-weight:550}
+.site .nav .links .link.on{color:#ffcca3!important;background:transparent;box-shadow:inset 0 -2px #e08c51}
+.site .hero.home-hero,.site .home-hero .home-studio-portrait{background:#000;box-shadow:none}
+.site .hero.home-hero>.heroin{
+  max-width:1630px;margin:auto;min-height:clamp(435px,35vw,565px);
+  grid-template-columns:minmax(0,55fr) minmax(0,45fr)
 }
-.site .hero.home-hero .home-studio-portrait img {
-    background:transparent;
-    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%);
-    mask-image:linear-gradient(to right,transparent 0%,#000 16%);
-    -webkit-mask-repeat:no-repeat;
-    mask-repeat:no-repeat;
-    -webkit-mask-size:100% 100%;
-    mask-size:100% 100%;
+.site .hero.home-hero .heroin>div:first-child{padding:38px 3% 40px 10%}
+.site .home-hero .eyebrow{font-size:clamp(11px,1vw,15px);line-height:1.55;letter-spacing:.13em;color:#ffc18d;margin:0 0 16px}
+.site .hero.home-hero h1{font-size:clamp(54px,6.45vw,103px);line-height:1.02;padding:0}
+.site .home-hero h1 span{margin-top:7px;font-size:.52em;letter-spacing:-.03em;color:#ffcea5;line-height:1.12}
+.site .home-hero .deck{font-size:clamp(17px,1.57vw,25px);line-height:1.45;color:#e3e7ed;margin:22px 0 0;max-width:29em}
+.site .home-hero .actions{gap:14px;margin-top:28px;width:100%}
+.site .home-hero .btn{font-size:clamp(14px,1.16vw,18px);font-weight:650;line-height:1.3;gap:14px;min-height:48px;padding:14px clamp(14px,1.55vw,24px)}
+.site .home-hero .primary{background:#ad491a}
+.site .home-hero .primary:hover{background:#903911}
+.site .home-hero .ghost{border-color:#919baa}
+.site .home-hero .ghost:hover{background:#1b263b}
+.site .home-hero .btn:focus-visible{outline:3px solid #ffcea5;outline-offset:4px}
+.site .hero.home-hero .home-studio-portrait{min-height:0;height:auto;position:relative;align-self:stretch}
+.site .hero.home-hero .home-studio-portrait img{
+  position:absolute;inset:0;min-height:0;width:100%;height:100%;background:transparent;
+  object-fit:cover;object-position:50% 18%;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 18%);
+  mask-image:linear-gradient(to right,transparent,#000 18%)
 }
-@media(max-width:700px),(max-device-width:700px){
-    .site .hero.home-hero .home-studio-portrait img {
-        -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%);
-        mask-image:linear-gradient(to bottom,transparent 0%,#000 12%);
-    }
+.site .home-scope{background:#101b2c;color:white}
+.site .home-scope .scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(89%,1450px);margin:auto;padding:clamp(22px,2vw,34px) 0}
+.site .home-scope .scope-item{padding-right:16px}
+.site .home-scope .scope-item+.scope-item{padding-left:clamp(18px,2.8vw,46px);border-left:1px solid #495569}
+.site .home-scope .scope-item:last-child{padding-right:0}
+.site .home-scope .scope-value{display:block;color:#ffcca3;font:500 clamp(40px,3.8vw,62px)/1 Georgia,serif;letter-spacing:-.035em}
+.site .home-scope strong{display:block;font-size:clamp(16px,1.35vw,22px);line-height:1.3;margin:10px 0 5px}
+.site .home-scope p{font-size:clamp(14px,1.1vw,18px);line-height:1.42;margin:0;color:#ced6e2}
+@media(max-width:1050px){
+  .site .nav .navin{width:calc(100% - 38px)}
+  .site .nav .links .link{padding:9px 6px}
+  .site .hero.home-hero .heroin>div:first-child{padding:34px 0 34px 6%}
+  .site .home-hero .actions{gap:9px}
+  .site .home-hero .btn{gap:8px;font-size:13px;padding:12px}
+  .site .home-scope .scope-grid{width:93%}
+}
+@media(max-width:820px){
+  .site .nav .navin>.links{flex-basis:490px!important}
+  .site .nav .links .link{font-size:12px;padding:8px 4px}
+  .site .home-hero .btn{font-size:12px;padding:10px;gap:6px}
+}
+@media(max-width:700px){
+  .site .home-hero,.site .home-scope{container-type:inline-size}
+  .site .hero.home-hero>.heroin{grid-template-columns:minmax(0,1fr);min-height:0}
+  .site .hero.home-hero .home-studio-portrait{grid-row:1;height:clamp(188px,58vw,270px);height:clamp(188px,58cqi,270px);width:84%;max-width:392px;justify-self:center}
+  .site .hero.home-hero .home-studio-portrait img{
+    object-position:center 12%;
+    -webkit-mask-image:linear-gradient(#000 78%,transparent);
+    mask-image:linear-gradient(#000 78%,transparent)
+  }
+  .site .hero.home-hero .home-studio-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,transparent 16%,transparent 84%,#000);pointer-events:none}
+  .site .hero.home-hero .heroin>div:first-child{padding:10px 6% 26px}
+  .site .home-hero .eyebrow{font-size:10px;letter-spacing:.07em;margin-bottom:9px;text-wrap:balance}
+  .site .hero.home-hero h1{font-size:clamp(41px,12.4vw,60px);font-size:clamp(41px,12.4cqi,60px)}
+  .site .home-hero h1 span{font-size:clamp(22px,6.4vw,32px);font-size:clamp(22px,6.4cqi,32px)}
+  .site .hero.home-hero .deck{font-size:16px;line-height:1.45;margin-top:15px;max-width:100%}
+  .site .home-hero .actions{margin-top:19px}
+  .site .hero.home-hero .btn{flex:1 1 205px;font-size:15px;gap:12px;padding:12px}
+  .site .home-scope .scope-grid{grid-template-columns:1fr;padding:4px 0;width:88%}
+  .site .home-scope .scope-item,.site .home-scope .scope-item+.scope-item{
+    display:grid;grid-template-columns:29% 1fr;align-items:center;gap:14px;padding:16px 0;border-left:0
+  }
+  .site .home-scope .scope-item+.scope-item{border-top:1px solid #495569}
+  .site .home-scope .scope-value{font-size:28px;font-size:clamp(26px,8cqi,39px)}
+  .site .home-scope strong{margin:0 0 4px;font-size:15px}
+  .site .home-scope p{font-size:13px}
 }
 </style>
 """
 
 
+def _leadership_scope() -> str:
+    figures = (
+        ("80+", "AI opportunities consolidated", "One portfolio for investment reviews at MSX"),
+        ("4,000+", "Analytics users supported", "Power BI capacity I owned at Volvo Trucks"),
+        (VOLVO_AI_LEARNING_SESSIONS, "Practical AI sessions delivered", "Hands-on learning for teams at Volvo"),
+    )
+    items = "".join(
+        f'<div class="scope-item"><span class="scope-value">{value}</span>'
+        f'<div><strong>{label}</strong><p>{detail}</p></div></div>'
+        for value, label, detail in figures
+    )
+    return (
+        '<section class="home-scope" aria-label="Leadership experience in numbers" '
+        'data-analytics-section="home-leadership-scope">'
+        f'<div class="scope-grid">{items}</div></section>'
+    )
+
+
 def home() -> str:
-    return f'''{nav("home")}{_HOME_HERO_BLEND}<main>
-<section class="hero home-hero" style="background:#000" data-portfolio-release="operating-evidence-2.0"><div class="container heroin"><div><p class="eyebrow">Enterprise AI · Data · Analytics</p><h1>Jair Ribeiro<span>Enterprise AI &amp; Data Leader</span></h1><p class="deck">I lead enterprise AI and Data work with business and technical teams, from deciding what to invest in to shaping requirements and overseeing delivery. I have led the development and testing of AI prototypes, consolidated dozens of AI opportunities into a common assessment process, and owned shared analytics capacity serving more than 4,000 users. My 20+ years in technology include day-to-day decisions about resources, ownership and support.</p><p class="context">Based in Gothenburg, Sweden · International leadership experience</p><div class="actions"><a class="btn primary" href="?page=impact" target="_self" data-hq-event="impact_home">Explore selected work →</a><a class="btn text" href="?page=ai-data-governance" target="_self" data-hq-event="governance_home">AI &amp; Data Governance →</a><a class="btn text" href="?page=cv" target="_self" data-hq-event="cv_choices_home">Contact &amp; download CV →</a></div></div><div class="portrait home-studio-portrait"><img src="{HOME_STUDIO_URI or HERO_URI}" alt="Jair Ribeiro in a navy suit, studio portrait" loading="eager" fetchpriority="high" decoding="async"><div class="note"><span>Operating perspective</span><strong>AI creates lasting value when business teams can use it, operate it and own the outcome.</strong></div></div></div></section>
-
-
+    return f'''{nav("home")}{_HOME_STYLE}<main>
+<section class="hero home-hero" data-portfolio-release="operating-evidence-2.0">
+  <div class="container heroin">
+    <div>
+      <p class="eyebrow">{PUBLIC_LOCATION} · {PROFILE_TECH_YEARS} years in technology</p>
+      <h1>Jair Ribeiro<span>Enterprise AI &amp; Data Leader</span></h1>
+      <p class="deck">I’ve led enterprise AI investment reviews, worked with engineering teams to test new products and run analytics services for thousands of users.</p>
+      <div class="actions">
+        <a class="btn primary" href="{escape(CV_URI, quote=True)}" download="{CV_DOWNLOAD_NAME}" data-hq-event="cv_download_executive_home" aria-label="Download Executive CV (PDF)">Download Executive CV <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="?page=impact" target="_self" data-hq-event="impact_home">See leadership cases <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="portrait home-studio-portrait">
+      <img src="{HOME_STUDIO_URI or HERO_URI}" alt="Jair Ribeiro in a navy suit, studio portrait" width="1440" height="1440" loading="eager" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+</section>
+{_leadership_scope()}
 {home_employer_strip()}
-
 
 {home_evidence()}
 
 {home_pathways()}
 
-
-
-
 {home_featured_article(instant=True)}
-
 
 <section class="cta"><div class="container ctain"><div><h2>Discuss an enterprise AI or Data leadership role.</h2><p>For hiring managers and recruiters: explore my experience, download my CV or contact me directly.</p></div><div class="actions"><a class="btn ghost" href="?page=contact" target="_self" data-hq-event="contact_home_final">Contact →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_home_final">LinkedIn ↗</a></div></div></section>
 </main>{footer()}'''

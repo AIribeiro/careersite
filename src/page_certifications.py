@@ -524,7 +524,6 @@ def _future_preparation() -> str:
 <article class="card"><span class="org">05 · Agility, resilience &amp; lifelong learning</span><h3>Keep learning as conditions change.</h3><p>New tools, unfamiliar industries and changing business needs require me to revisit what I know, experiment within clear boundaries and learn from feedback. I want to help teams develop that same ability rather than rely on a fixed playbook.</p><p class="muted"><strong>Learning:</strong> Ongoing technical study, practical experimentation and leadership development.</p></article>
 <article class="card"><span class="org">06 · Business ethics, governance &amp; risk</span><h3>Protect trust as capability grows.</h3><p>I continue to develop my understanding of responsible AI, explainability, privacy and risk. My goal is to help organizations make progress while keeping ownership, quality and human accountability clear.</p><p class="muted"><strong>Learning:</strong> Responsible Generative AI, Explainable AI and Data Privacy Fundamentals.</p></article>
 </div>
-<p class="muted" style="margin-top:1.75rem">My learning priorities also reflect the World Economic Forum’s <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook" target="_blank" rel="noopener" data-hq-event="future_skills_wef_source">Future of Jobs Report 2027 — Skills outlook ↗</a>.</p>
 <div class="actions"><a class="btn dark" href="?page=impact#operating-evidence" target="_self" data-hq-event="future_skills_operating_evidence">Explore my practical work →</a></div>
 </div></section>'''
 

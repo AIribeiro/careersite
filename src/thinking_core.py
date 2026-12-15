@@ -23,7 +23,16 @@ THINKING_CSS = r'''<style>
 .article-hero{padding:76px 0 58px;background:var(--navy);color:#fff}.article-back{display:inline-block;margin-bottom:30px;color:#c5ced9!important;text-decoration:none!important;font-size:11px;font-weight:800}.article-meta{color:#e5aa7c}.article-hero h1{max-width:920px;margin:16px 0 22px;font:500 clamp(48px,6.4vw,78px)/.99 Georgia,serif;letter-spacing:-.035em}.article-hero .standfirst{max-width:820px;margin:0;color:#c1cbd7;font-size:20px;line-height:1.65}.article-date{margin-top:22px;color:#8996a7;font-size:11px}
 
 /* Shared editorial reader layout: never let intrinsic media width expand the grid. */
-.site .article-layout{min-width:0;max-width:100%}
+/* Article readers use the complete responsive content width. Supporting metadata
+   follows the article instead of reserving a right-hand column on tablets and desktops. */
+.site .article-layout{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,42px)}
+.site .article-layout > .article-body{width:100%;max-width:none;min-width:0;box-sizing:border-box}
+.site .article-layout > .article-aside{position:static;width:100%;max-width:none;min-width:0;box-sizing:border-box}
+/* Apply the same reading width to the account-gated Article preview only.
+   Executive Briefing previews retain their independent layouts. */
+.site .article-early-preview .briefing-preview-grid{grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,42px)}
+.site .article-early-preview .briefing-preview-copy{width:100%;max-width:none;min-width:0;box-sizing:border-box}
+.site .article-early-preview .briefing-preview-aside{width:100%;max-width:none;min-width:0;box-sizing:border-box}
 .site .article-layout > *{min-width:0}
 .site .article-body{width:100%;min-width:0;overflow-wrap:anywhere}
 .site .article-body figure{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:28px 0}

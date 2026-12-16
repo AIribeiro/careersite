@@ -35,13 +35,31 @@ class CareerJourneyTests(unittest.TestCase):
                 self.assertEqual(markup.count('href="' + url + '"'), int(key != other))
             self.assertEqual(markup.count(">Previous</small>"), int(index > 0))
             self.assertEqual(markup.count(">Next</small>"), int(index < len(journey.GUIDE)-1))
-        self.assertEqual(journey.closing("home", {}), "")
+        home = journey.closing("home", {})
+        self.assertEqual(home.count('aria-label="Career guide"'), 1)
+        self.assertIn(">Recommended next</small>", home)
+
+    def test_all_public_routes_have_one_navigation_footer(self):
+        for key in journey.LABEL:
+            q = dict(parse_qsl(urlsplit(journey.URL[key]).query))
+            page = q.get("page", key)
+            with self.subTest(key=key):
+                markup = journey.closing(page, q)
+                self.assertEqual(markup.count('aria-label="Career guide"'), 1)
+                self.assertNotIn('class="jr-back"', markup)
+                for step in journey.GUIDE:
+                    href = journey.URL[step].replace("&", "&amp;")
+                    self.assertLessEqual(markup.count('href="' + href + '"'), 1)
+        with patch("site_portfolio_continuation.query", return_value={}):
+            doc = inject_portfolio_continuation("<main>Home</main>", "home")
+            self.assertEqual(doc.count('aria-label="Career guide"'), 1)
+            self.assertEqual(doc, inject_portfolio_continuation(doc, "home"))
 
     def test_case_continuation_does_not_repeat_related_links(self):
         from portfolio_operating_evidence import case_cards
         for key, card in case_cards(standalone=True).items():
             closing = journey.closing("impact", {"chapter": key})
-            self.assertNotIn('aria-label="Career guide"', closing)
+            self.assertEqual(closing.count('aria-label="Career guide"'), 1)
             for destination in (journey.PARENT[key], journey.recommendation(key)):
                 url = journey.URL[destination].replace("&", "&amp;")
                 self.assertEqual((card + closing).count('href="' + url + '"'), 1)

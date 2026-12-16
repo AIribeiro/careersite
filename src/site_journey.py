@@ -87,7 +87,7 @@ def link(key, label="", *, cls="", event="", current=False, fragment=""):
             f'data-hq-event="{event or "guide_" + key.replace("-", "_")}">{escape(label or LABEL[key])}</a>')
 
 
-def guide(current="", *, closing=False):
+def guide(current="", *, closing=False, recommended=""):
     steps = []
     current_index = GUIDE.index(current) if current in GUIDE else -1
     for i, key in enumerate(GUIDE, 1):
@@ -96,6 +96,8 @@ def guide(current="", *, closing=False):
             hint = "Previous" if i - 1 == current_index - 1 else "Next" if i - 1 == current_index + 1 else ""
             if hint:
                 content += f'<small class="jr-step-hint">{hint}</small>'
+        elif closing and recommended == key:
+            content += '<small class="jr-step-hint">Recommended next</small>'
         if current == key:
             steps.append(f'<strong aria-current="step">{content}</strong>')
         else:
@@ -189,27 +191,23 @@ def recommendation(key, slug=""):
 
 
 def closing(page, q):
-    """One continuation per page: a career guide OR contextual links."""
+    """The same five-step footer on every public route; no repeated destinations."""
     key = destination(page, q)
     opening = (f'<section class="about-next portfolio-next" id="{page}-continue" '
                f'data-analytics-section="{page}-next-destinations">')
     if key in GUIDE:
         return opening + guide(key, closing=True) + '</section>'
-    # Home already contains the career guide immediately after the employer strip.
-    if key == "home":
-        return ""
     nxt = recommendation(key, q.get("article", ""))
     prev = PARENT.get(key)
     left = ""
-    if prev and prev not in (nxt, key):
+    if prev and prev not in (*GUIDE, nxt, key):
         left = f'<div><small>Explore</small>{link(prev, "← " + LABEL[prev])}</div>'
     right = ""
-    if nxt and nxt != key:
+    if nxt and nxt not in (*GUIDE, key):
         right = f'<div class="jr-next"><small>Recommended next</small>{link(nxt, LABEL[nxt] + " →", event="guide_next_" + nxt.replace("-", "_"))}</div>'
-    if not left and not right:
-        return ""
-    return (opening + '<nav class="jr-end" aria-label="Continue exploring"><div class="jr-wrap">'
-            + left + right + '</div></nav></section>')
+    extra = ('<nav class="jr-end" aria-label="Continue exploring"><div class="jr-wrap">'
+             + left + right + '</div></nav>') if left or right else ""
+    return opening + extra + guide(closing=True, recommended=nxt) + '</section>'
 
 
 def related(*destinations):

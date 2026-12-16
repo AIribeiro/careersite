@@ -93,11 +93,11 @@ def impact_evidence() -> str:
 
 
 def case_cards(*, standalone=False) -> dict[str, str]:
-    from site_journey import PARENT, recommendation, related
+    from site_journey import GUIDE, PARENT, recommendation, related
 
     def case_related(key, *destinations):
         if standalone:
-            destinations = tuple(d for d in destinations if d not in (PARENT.get(key), recommendation(key)))
+            destinations = tuple(d for d in destinations if d not in (*GUIDE, PARENT.get(key), recommendation(key)))
         return related(*destinations) if destinations else ""
     return {
         'customer-interview-analyzer': f'''<article class="card evidence-featured-case" id="customer-interview-analyzer" style="margin-bottom:18px"><span class="org">01 · GenAI product development · Global industrial enterprise</span><h3>Turning customer interviews into product insight.</h3>

@@ -313,7 +313,6 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
     if page == "thinking":
         from site_assets import READERS_EMAIL
         note = (
-            '<a href="?page=thinking" target="_self">Return to Thinking</a> · '
             '<a href="?page=readers" target="_self">Reader Library</a> · '
             f'<a href="mailto:{READERS_EMAIL}">Reader support</a>'
         )
@@ -332,6 +331,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
         )
     else:
         raise ValueError("Unknown native portfolio page")
+    from site_journey import CSS as journey_css
     site_footer = footer()
     next_navigation = '' if page == 'work-value-demo' else portfolio_next_navigation(page)
     if navigation_locked:
@@ -340,7 +340,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
         site_footer = _inert_links(site_footer)
     return (
         _shared_portfolio_next_css()
-        + support_masked_mobile_media("<style>" + __import__("site_journey").CSS + "</style>")
+        + support_masked_mobile_media("<style>" + journey_css + "</style>")
         + '<div class="site native-shell native-shell-footer">'
         + next_navigation
         + '<div class="native-support" role="note">' + note + '</div>'

@@ -72,14 +72,11 @@ import site_media  # noqa: F401
 import site_cv_runtime  # noqa: F401
 
 from page_home_featured import inject_writing_footer
-# Refresh any pre-guide page modules retained during a warm deployment.
+# Refresh the route registry and dependent renderers together after a release.
+# A warm Streamlit process can otherwise retain an older related() route table.
+from site_journey_release import refresh_journey_release
+refresh_journey_release()
 import site_components
-if not hasattr(site_components, "_owner_nav"):
-    for _module in ("site_components", "about_next_navigation", "site_portfolio_continuation",
-                    "portfolio_operating_evidence", "about_recommendations", "page_impact",
-                    "page_about", "page_welcome", "site_reader_navigation"):
-        if _module in sys.modules:
-            _startup_importlib.reload(sys.modules[_module])
 from site_portfolio_continuation import inject_portfolio_continuation
 
 # Expand registered first-party short links before page selection and analytics.

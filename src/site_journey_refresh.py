@@ -1,0 +1,45 @@
+"""Keep the public career renderers and route registry on one deployed revision."""
+from __future__ import annotations
+
+import importlib
+from pathlib import Path
+import sys
+from threading import RLock
+
+# Dependencies precede consumers that import their symbols directly.
+_MODULES = (
+    "site_journey", "site_components", "about_next_navigation",
+    "site_portfolio_continuation", "portfolio_operating_evidence",
+    "about_recommendations", "page_impact", "page_about", "page_welcome",
+    "site_reader_navigation", "page_home", "page_cv_downloads",
+)
+_ROOT = Path(__file__).resolve().parent
+_LOCK = RLock()
+_revision = None
+
+
+def _source_revision():
+    paths = [_ROOT / (name + ".py") for name in _MODULES]
+    paths.append(_ROOT / "site_journey.css")
+    return tuple((stat.st_mtime_ns, stat.st_size) for stat in
+                 (path.stat() for path in paths))
+
+
+def refresh_journey_modules():
+    """Refresh cached route definitions before their renderers on a warm deploy.
+
+    Streamlit can retain imported modules across script reruns. A new renderer
+    must never be paired with an older LABEL/URL/CHAPTERS registry.
+    """
+    global _revision
+    with _LOCK:
+        current = _source_revision()
+        if current == _revision:
+            return False
+        importlib.invalidate_caches()
+        for name in _MODULES:
+            module = sys.modules.get(name)
+            if module is not None:
+                importlib.reload(module)
+        _revision = current
+        return True

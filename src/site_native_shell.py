@@ -324,7 +324,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
             f'<a href="mailto:{PRIVACY_EMAIL}">Privacy contact</a>'
         )
     elif page == "work-value-demo":
-        note = '<a href="https://jairribeiro.com/?page=work-value-loop" target="_self">AI Decision Studio overview</a>'
+        note = ''
     elif page == "analytics":
         note = (
             '<a href="?page=home" target="_self">Return to portfolio</a>'
@@ -333,7 +333,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
         raise ValueError("Unknown native portfolio page")
     from site_journey import CSS as journey_css
     site_footer = footer()
-    next_navigation = '' if page == 'work-value-demo' else portfolio_next_navigation(page)
+    next_navigation = portfolio_next_navigation(page)
     if navigation_locked:
         note = _inert_links(note)
         next_navigation = _inert_links(next_navigation)
@@ -343,6 +343,6 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
         + support_masked_mobile_media("<style>" + journey_css + "</style>")
         + '<div class="site native-shell native-shell-footer">'
         + next_navigation
-        + '<div class="native-support" role="note">' + note + '</div>'
+        + ('<div class="native-support" role="note">' + note + '</div>' if note else '')
         + site_footer + '</div>'
     )

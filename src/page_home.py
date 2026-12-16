@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from html import escape
 
-from career_facts import MSX_PUBLIC_DATES, PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_LEARNING_SESSIONS
+from career_facts import MSX_PUBLIC_DATES, PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_INITIATIVES, VOLVO_AI_LEARNING_SESSIONS
 from home_employer_strip import home_employer_strip
-from site_journey import CASES, URL
+from site_journey import URL
 from page_home_featured import home_featured_article
 from portfolio_operating_evidence import home_evidence
 from site_assets import CV_URI, HERO_URI, LINKEDIN
@@ -61,9 +61,9 @@ _HOME_STYLE = """
 }
 .site .home-scope .scope-intro a:hover{text-decoration:underline;text-underline-offset:4px}
 .site .home-scope .scope-intro a:focus-visible{outline:2px solid #ffcca3;outline-offset:3px}
-.site .home-scope .scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(18px,1.5vw,26px) 0}
+.site .home-scope .scope-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(18px,1.5vw,26px) 0}
 .site .home-scope .scope-item{padding-right:16px}
-.site .home-scope .scope-item+.scope-item{padding-left:clamp(18px,2.8vw,46px);border-left:1px solid #495569}
+.site .home-scope .scope-item+.scope-item{padding-left:clamp(14px,1.7vw,28px);border-left:1px solid #495569}
 .site .home-scope .scope-item:last-child{padding-right:0}
 .site .home-scope .scope-value{display:block;color:#ffcca3;font:500 clamp(40px,3.8vw,62px)/1 Georgia,serif;letter-spacing:-.035em}
 .site .home-scope strong{display:block;font-size:clamp(16px,1.35vw,22px);line-height:1.3;margin:10px 0 5px}
@@ -75,6 +75,12 @@ _HOME_STYLE = """
   .site .home-hero .actions{gap:9px}
   .site .home-hero .btn{gap:8px;font-size:13px;padding:12px}
   .site .home-scope .scope-inner{width:93%}
+}
+@media(min-width:701px) and (max-width:1050px){
+  .site .home-scope .scope-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0}
+  .site .home-scope .scope-item,.site .home-scope .scope-item+.scope-item{padding:18px 20px}
+  .site .home-scope .scope-item:nth-child(odd){border-left:0;padding-left:0}
+  .site .home-scope .scope-item:nth-child(n+3){border-top:1px solid #495569}
 }
 @media(max-width:820px){
   .site .nav .navin>.links{flex-basis:490px!important}
@@ -116,20 +122,21 @@ _HOME_STYLE = """
 
 def _leadership_scope() -> str:
     figures = (
-        ("80+", "AI opportunities consolidated", "One portfolio for investment reviews at MSX"),
-        ("4,000+", "Analytics users supported", "Power BI capacity I owned at Volvo Trucks"),
-        (VOLVO_AI_LEARNING_SESSIONS, "Practical AI sessions delivered", "Hands-on learning for teams at Volvo"),
+        ("ai-portfolio-decisions", URL["ai-portfolio-decisions"], "80+", "AI opportunities consolidated", "One portfolio for investment reviews at MSX"),
+        ("ai-initiatives", URL["career"] + "#role-volvo-group", VOLVO_AI_INITIATIVES, "AI initiatives shaped", "Initiatives, PoCs and projects across my two Volvo AI roles"),
+        ("operational-governance", URL["operational-governance"], "4,000+", "Analytics users supported", "Power BI capacity I owned at Volvo Trucks"),
+        ("ai-adoption-learning", URL["ai-adoption-learning"], VOLVO_AI_LEARNING_SESSIONS, "Practical AI sessions delivered", "Hands-on learning for teams at Volvo"),
     )
     items = "".join(
-        f'<a class="scope-item" target="_self" href="{escape(URL[key])}" data-hq-event="home_case_{key}"><span class="scope-value">{value}</span>'
+        f'<a class="scope-item" target="_self" href="{escape(href, quote=True)}" data-hq-event="home_case_{key}"><span class="scope-value">{value}</span>'
         f'<div><strong>{label}</strong><p>{detail}</p></div></a>'
-        for key, (value, label, detail) in zip(CASES, figures)
+        for key, href, value, label, detail in figures
     )
     return (
         '<section class="home-scope" aria-labelledby="home-scope-title" '
         'data-analytics-section="home-leadership-scope">'
         '<div class="scope-inner"><div class="scope-intro">'
-        '<h2 id="home-scope-title">Three examples of what I’ve led in AI and data</h2>'
+        '<h2 id="home-scope-title">Four examples of what I’ve led in AI and data</h2>'
         '<a href="?page=impact&amp;chapter=people" target="_self" data-hq-event="home_leadership_scope">'
         'Explore more of my portfolio <span aria-hidden="true">→</span></a></div>'
         f'<div class="scope-grid">{items}</div></div></section>'

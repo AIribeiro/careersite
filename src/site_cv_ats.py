@@ -52,17 +52,17 @@ def paragraphs():
                     add("bullet", bullet)
                 # Additional evidence from earlier career records; scoped to the recruitment format.
                 if company == "MSX International":
-                    add("bullet", "Connected executive sponsorship, resource requirements, risks and delivery readiness with portfolio investment decisions and distributed ownership.")
+                    add("bullet", "Set portfolio investment and delivery criteria covering resource requirements, risks and readiness with executive sponsors and distributed business teams.")
                 elif company == "Volvo Group / Volvo Trucks":
                     add("bullet", "Balanced business demand, analytics capacity, support responsibilities and cost considerations with Digital & IT specialists.")
                 elif company == "Kimberly-Clark":
-                    add("bullet", "Applied value engineering and acted as a trusted business advisor on AI value discovery, realization and adoption across EMEA.")
+                    add("bullet", "Advised business leaders across EMEA on AI value discovery, realization and adoption, using value engineering to assess opportunities.")
                 elif company == "Volvo Group":
-                    add("bullet", "Coordinated cross-regional business stakeholders, product scope, technical specialists, resource considerations and delivery planning.")
+                    add("bullet", "Led product scope and delivery planning with regional business stakeholders and technical specialists, including resource requirements.")
                 elif company == "IBM":
                     add("bullet", "Led AI and Cloud teams; maintained RAID logs and allocated resources as a data-center migration wave manager.")
             elif company == "IBM" and title.startswith("Project Manager"):
-                add("bullet", "Led client-facing project teams against contractual commitments; managed scope, cost, schedule, deliverables, resources including subcontractors, risks, change controls and regular client communication.")
+                add("bullet", "Led client-facing project teams with accountability for scope, cost, schedule, contractual deliverables and resources including subcontractors; managed risks, change controls and direct client communication.")
             elif company == "IBM" and title == "Infrastructure Services Solution Manager":
                 add("bullet", "Developed customer-facing infrastructure solutions and cost cases.")
             elif company == "Hewlett Packard Enterprise":

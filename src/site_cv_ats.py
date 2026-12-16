@@ -19,7 +19,7 @@ def paragraphs():
     result = [
         ("name", "Jair Ribeiro"),
         ("title", "Enterprise AI & Data Leader"),
-        ("normal", "Strategy, Matrix Leadership, Engineering Leadership, Governance, Adoption, Business Value"),
+        ("normal", "Strategy, Client Engagement, Commercial Accountability, Multidisciplinary Delivery, Governance, Adoption, Business Value"),
         ("normal", "Gothenburg, Sweden | jair@jairribeiro.com | +46 76 761 21 58"),
         ("normal", "Sweden / Nordic scope | Open to immediate collaboration and relevant mandates"),
         ("normal", "LinkedIn: " + LINKEDIN_URL),
@@ -50,6 +50,21 @@ def paragraphs():
                     add("normal", " ".join(x for x in (context, "Mandate: " + mandate if mandate else None) if x))
                 for bullet in bullets:
                     add("bullet", bullet)
+                # Additional evidence from earlier career records; scoped to the recruitment format.
+                if company == "MSX International":
+                    add("bullet", "Connected executive sponsorship, resource requirements, risks and delivery readiness with portfolio investment decisions and distributed ownership.")
+                elif company == "Volvo Group / Volvo Trucks":
+                    add("bullet", "Balanced business demand, analytics capacity, support responsibilities and cost considerations with Digital & IT specialists.")
+                elif company == "Kimberly-Clark":
+                    add("bullet", "Applied value engineering and acted as a trusted business advisor on AI value discovery, realization and adoption across EMEA.")
+                elif company == "Volvo Group":
+                    add("bullet", "Coordinated cross-regional business stakeholders, product scope, technical specialists, resource considerations and delivery planning.")
+                elif company == "IBM":
+                    add("bullet", "Led AI and Cloud teams; maintained RAID logs and allocated resources as a data-center migration wave manager.")
+            elif company == "IBM" and title.startswith("Project Manager"):
+                add("bullet", "Led client-facing project teams against contractual commitments; managed scope, cost, schedule, deliverables, resources including subcontractors, risks, change controls and regular client communication.")
+            elif company == "IBM" and title == "Infrastructure Services Solution Manager":
+                add("bullet", "Developed customer-facing infrastructure solutions and cost cases.")
             elif company == "Hewlett Packard Enterprise":
                 add("meta", "Milano, Italy")
         elif kind == "body":

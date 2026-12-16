@@ -510,6 +510,5 @@ def cv_downloads() -> str:
     )
     editorial = editorial.replace("<!-- THESIS -->", _download_section() + "\n<!-- THESIS -->", 1)
     editorial = editorial.split("<!-- CLOSE -->", 1)[0] + _career_fit() + _contact_close() + "</div>"
-    # The shared footer's CV link stays in this document instead of reopening it.
-    contact_footer = footer().replace('href="?page=cv"', 'href="#cv-downloads"', 1)
+    contact_footer = footer()
     return nav("contact") + _EDITORIAL_CONTACT_CSS + '<main data-unified-profile="contact-cv">' + editorial + "</main>" + contact_footer

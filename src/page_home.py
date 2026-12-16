@@ -4,7 +4,7 @@ from html import escape
 
 from career_facts import MSX_PUBLIC_DATES, PROFILE_TECH_YEARS, PUBLIC_LOCATION, VOLVO_AI_LEARNING_SESSIONS
 from home_employer_strip import home_employer_strip
-from site_journey import CASES, URL, guide as home_pathways
+from site_journey import CASES, URL
 from page_home_featured import home_featured_article
 from portfolio_operating_evidence import home_evidence
 from site_assets import CV_URI, HERO_URI, LINKEDIN
@@ -156,8 +156,6 @@ def home() -> str:
 </section>
 {_leadership_scope()}
 {home_employer_strip()}
-
-{home_pathways()}
 
 {home_evidence()}
 

@@ -98,3 +98,28 @@ html[data-jr-masked-mobile] .site .jr-panel{max-height:var(--jr-panel-height,55v
 .site .jr-nav .jr-contact[aria-current]{background:#80320d}
 .site .jr-groups a{overflow-wrap:anywhere}
 @media(max-width:760px){.site.native-shell .jr-nav .brand span,.site.native-shell .jr-nav .brand img{display:none!important}}
+
+/* Single closing guide and compact shared utility footer. */
+.site section.about-next.portfolio-next:has(.jr-guide-closing){padding:0!important;margin:0!important;border:none}
+.site .jr-guide-closing{padding:24px 0 18px}
+.site .jr-guide-closing h2{font-size:25px;margin-bottom:12px}
+.site .jr-guide-closing nav>*{min-height:62px;padding:12px 0;position:relative}
+.site .jr-guide-closing .jr-step-hint{display:block;color:#963707;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+.site .jr-guide-closing strong[aria-current]{background:#eee9df;padding-inline:8px}
+.site .jr-end .jr-wrap{padding:18px 0}
+.site footer.portfolio-utility-footer{display:block!important;padding:25px 0 18px;background:#080d16;color:#b4becb}
+.site .portfolio-utility-footer .footertop{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px}
+.site .portfolio-utility-footer strong{font:500 22px/1.2 Georgia,serif;color:#fff}
+.site .portfolio-utility-footer p{margin:5px 0 0;font-size:12px;line-height:1.55}
+.site .portfolio-utility-footer .footerlinks{gap:4px 20px;align-items:center}
+.site .portfolio-utility-footer .footerlinks a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:650;color:#d4dce6!important}
+.site .portfolio-utility-footer .footerlinks a:hover,.site .portfolio-utility-footer .footerlinks a:focus-visible{text-decoration:underline!important;text-underline-offset:4px}
+.site .portfolio-utility-footer .copy{margin-top:12px;padding-top:12px;border-top:1px solid #293443;color:#aab5c3;font-size:11px}
+@media(max-width:760px),(max-device-width:760px){
+.site .jr-guide-closing{padding:18px 0 10px}
+.site .jr-guide-closing nav>*{min-height:44px;padding:10px 0}
+.site .jr-guide-closing .jr-step-hint{display:inline;margin-left:10px}
+.site .portfolio-utility-footer .footertop{grid-template-columns:1fr;gap:8px}
+.site .portfolio-utility-footer .footerlinks{justify-content:flex-start;gap:0 18px}
+.site footer.portfolio-utility-footer{padding:22px 0 16px}
+}

@@ -555,9 +555,8 @@ def reader_footer(*, methodology: bool = False) -> str:
     support = (
         '<div class="reader-account-help" role="note">'
         'Need help with your reader account or available downloads? '
-        f'<a href="mailto:{READERS_EMAIL}">{READERS_EMAIL}</a> · '
-        '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
+        f'<a href="mailto:{READERS_EMAIL}">{READERS_EMAIL}</a>'
         '</div>'
     )
-    return ('<div class="site reader-shell-footer">' + (studio_navigation("workspace", closing=True) if methodology else portfolio_next_navigation("readers"))
+    return ('<div class="site reader-shell-footer">' + portfolio_next_navigation("readers")
             + support + footer() + '</div>')

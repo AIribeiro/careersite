@@ -143,7 +143,7 @@ def home() -> str:
     <div>
       <p class="eyebrow">{PUBLIC_LOCATION} · {PROFILE_TECH_YEARS} years in technology</p>
       <h1>Jair Ribeiro<span>Enterprise AI &amp; Data Leader</span></h1>
-      <p class="deck">I bring enterprise AI and Data leadership together with client engagement, commercial accountability and multidisciplinary delivery — from investment decisions and solution development to adoption and operational ownership.</p>
+      <p class="deck">I lead enterprise AI and data work from investment decisions through solution delivery, adoption and operations. My background in client engagements and commercial accountability shapes how I lead business and technical teams.</p>
       <div class="actions">
         <a class="btn primary" href="{escape(CV_URI, quote=True)}" download="{CV_DOWNLOAD_NAME}" data-hq-event="cv_download_executive_home" aria-label="Download Executive CV (PDF)">Download Executive CV <span aria-hidden="true">↓</span></a>
         <a class="btn ghost" href="?page=impact" target="_self" data-hq-event="impact_home">See leadership cases <span aria-hidden="true">→</span></a>

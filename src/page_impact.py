@@ -86,7 +86,7 @@ def impact() -> str:
                 + '<div class="container">' + related("about") + '</div>' + _career())
     elif chapter == "people":
         body = (_hero("How I lead", "Career guide · 03 / 05") + _people()
-                + '<div class="container">' + related("ai-data-governance", "recommendations") + '</div>')
+                + '<div class="container">' + related("ai-data-governance") + '</div>')
     elif chapter in CASES:
         card = case_cards()[chapter].replace('<details ', '<details open ', 1)
         body = (_hero(LABEL[chapter], "Leadership cases")

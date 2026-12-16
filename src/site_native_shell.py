@@ -313,9 +313,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
     if page == "thinking":
         from site_assets import READERS_EMAIL
         note = (
-            '<a href="?page=thinking" target="_self">Return to Thinking</a> · '
             '<a href="?page=readers" target="_self">Reader Library</a> · '
-            '<a href="?page=privacy" target="_self">Privacy &amp; data</a> · '
             f'<a href="mailto:{READERS_EMAIL}">Reader support</a>'
         )
     elif page == "advisory-access":
@@ -323,18 +321,17 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
         note = (
             'Need help with your advisory account? '
             f'<a href="mailto:{ADVISORY_EMAIL}">{ADVISORY_EMAIL}</a> · '
-            f'<a href="mailto:{PRIVACY_EMAIL}">Privacy contact</a> · '
-            '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
+            f'<a href="mailto:{PRIVACY_EMAIL}">Privacy contact</a>'
         )
     elif page == "work-value-demo":
-        note = '<a href="https://jairribeiro.com/?page=work-value-loop" target="_self">AI Decision Studio overview</a> · <a href="?page=privacy" target="_self">Privacy &amp; data</a>'
+        note = '<a href="https://jairribeiro.com/?page=work-value-loop" target="_self">AI Decision Studio overview</a>'
     elif page == "analytics":
         note = (
-            '<a href="?page=home" target="_self">Return to portfolio</a> · '
-            '<a href="?page=privacy" target="_self">Privacy &amp; data</a>'
+            '<a href="?page=home" target="_self">Return to portfolio</a>'
         )
     else:
         raise ValueError("Unknown native portfolio page")
+    from site_journey import CSS as journey_css
     site_footer = footer()
     next_navigation = '' if page == 'work-value-demo' else portfolio_next_navigation(page)
     if navigation_locked:
@@ -343,6 +340,7 @@ def native_footer(page: str, *, navigation_locked: bool = False) -> str:
         site_footer = _inert_links(site_footer)
     return (
         _shared_portfolio_next_css()
+        + support_masked_mobile_media("<style>" + journey_css + "</style>")
         + '<div class="site native-shell native-shell-footer">'
         + next_navigation
         + '<div class="native-support" role="note">' + note + '</div>'

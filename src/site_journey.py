@@ -87,15 +87,21 @@ def link(key, label="", *, cls="", event="", current=False, fragment=""):
             f'data-hq-event="{event or "guide_" + key.replace("-", "_")}">{escape(label or LABEL[key])}</a>')
 
 
-def guide(current=""):
+def guide(current="", *, closing=False):
     steps = []
+    current_index = GUIDE.index(current) if current in GUIDE else -1
     for i, key in enumerate(GUIDE, 1):
         content = f'<span>0{i}</span> {escape(LABEL[key])}'
+        if closing and current_index >= 0:
+            hint = "Previous" if i - 1 == current_index - 1 else "Next" if i - 1 == current_index + 1 else ""
+            if hint:
+                content += f'<small class="jr-step-hint">{hint}</small>'
         if current == key:
             steps.append(f'<strong aria-current="step">{content}</strong>')
         else:
             steps.append(f'<a href="{escape(URL[key])}" target="_self" data-hq-event="career_step_{i}">{content}</a>')
-    return ('<div class="jr-guide"><div class="jr-wrap"><h2>Explore my career</h2>'
+    css_class = "jr-guide jr-guide-closing" if closing else "jr-guide"
+    return (f'<div class="{css_class}"><div class="jr-wrap"><h2>Explore my career</h2>'
             '<nav aria-label="Career guide">' + "".join(steps) + '</nav></div></div>')
 
 
@@ -183,23 +189,27 @@ def recommendation(key, slug=""):
 
 
 def closing(page, q):
+    """One continuation per page: a career guide OR contextual links."""
     key = destination(page, q)
+    opening = (f'<section class="about-next portfolio-next" id="{page}-continue" '
+               f'data-analytics-section="{page}-next-destinations">')
+    if key in GUIDE:
+        return opening + guide(key, closing=True) + '</section>'
+    # Home already contains the career guide immediately after the employer strip.
+    if key == "home":
+        return ""
     nxt = recommendation(key, q.get("article", ""))
-    prev = GUIDE[GUIDE.index(key)-1] if key in GUIDE[1:] else PARENT.get(key)
+    prev = PARENT.get(key)
     left = ""
-    if prev and prev != nxt:
-        label = "Previous in guide" if key in GUIDE else "Up to"
-        left = f'<div><small>{label}</small>{link(prev, "← " + LABEL[prev])}</div>'
+    if prev and prev not in (nxt, key):
+        left = f'<div><small>Explore</small>{link(prev, "← " + LABEL[prev])}</div>'
     right = ""
-    if nxt:
-        label = "Next in guide" if key in GUIDE else "Recommended next"
-        right = f'<div class="jr-next"><small>{label}</small>{link(nxt, LABEL[nxt] + " →", event="guide_next_" + nxt.replace("-", "_"))}</div>'
-    if not nxt:
-        right = '<div class="jr-next"><small>Get in touch</small>' + link("email", "Contact details →") + '</div>'
-    trail = guide(key) if key in GUIDE or key in CASES or key in ("impact", "about", "ai-data-governance") else ""
-    return (f'<section class="about-next portfolio-next" id="{page}-continue" data-analytics-section="{page}-next-destinations">'
-            + trail + '<div class="jr-end"><div class="jr-wrap"><button type="button" class="jr-back" hidden>Back</button>'
-            + left + right + '</div></div></section>')
+    if nxt and nxt != key:
+        right = f'<div class="jr-next"><small>Recommended next</small>{link(nxt, LABEL[nxt] + " →", event="guide_next_" + nxt.replace("-", "_"))}</div>'
+    if not left and not right:
+        return ""
+    return (opening + '<nav class="jr-end" aria-label="Continue exploring"><div class="jr-wrap">'
+            + left + right + '</div></nav></section>')
 
 
 def related(*destinations):

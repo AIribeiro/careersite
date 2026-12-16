@@ -92,8 +92,13 @@ def impact_evidence() -> str:
 </div></section>'''
 
 
-def case_cards() -> dict[str, str]:
-    from site_journey import related
+def case_cards(*, standalone=False) -> dict[str, str]:
+    from site_journey import PARENT, recommendation, related
+
+    def case_related(key, *destinations):
+        if standalone:
+            destinations = tuple(d for d in destinations if d not in (PARENT.get(key), recommendation(key)))
+        return related(*destinations) if destinations else ""
     return {
         'customer-interview-analyzer': f'''<article class="card evidence-featured-case" id="customer-interview-analyzer" style="margin-bottom:18px"><span class="org">01 · GenAI product development · Global industrial enterprise</span><h3>Turning customer interviews into product insight.</h3>
 <p><strong>Problem.</strong> Product teams ran hundreds of customer interviews, sometimes lasting two hours, with comparable time needed to review each recording manually.</p>
@@ -103,24 +108,24 @@ def case_cards() -> dict[str, str]:
 <p><strong>Workflow.</strong> Recorded interview → transcription and translation → generated summary and themes → structured feedback for product owners to review. Human review remained necessary; generated text was not treated as a verified customer finding on its own.</p>
 <p><strong>My leadership role.</strong> I led the work from requirements to a tested prototype, setting direction with engineering leaders, developers and IT colleagues. Together we addressed architecture, multilingual output quality, technical dependencies and product-owner expectations. I also assessed the ownership and support needed for a wider rollout.</p>
 <p><strong>What the work clarified.</strong> The prototype established technical feasibility. It also clarified the operating conditions for wider use: a product owner, a review process and a place in daily team routines.</p>
-</div></details>{related('people', 'ai-data-governance')}</article>''',
+</div></details>{case_related('customer-interview-analyzer', 'people', 'ai-data-governance')}</article>''',
         'ai-portfolio-decisions': f'''<article class="card" id="ai-portfolio-decisions"><span class="org">02 · AI portfolio management</span><h3>Making investment choices comparable.</h3><p>At MSX, I consolidated 80+ AI opportunities into a portfolio view, led the assessment, design, requirements and implementation work for leadership-sponsored opportunities, and developed Keep / Kill / Scale criteria, lifecycle stages and ownership guidance. Working through business managers, engineering leaders and initiative owners, I established common criteria for value, feasibility and readiness—giving leaders a basis for deciding where to invest, test or pause.</p>
 <details class="evidence-deep-dive" data-evidence-case="ai-portfolio-decisions"><summary data-hq-event="impact_case_portfolio_toggle">The decision behind the portfolio approach</summary><div class="evidence-deep-dive-body">
 <p><strong>My decision.</strong> I chose to consolidate 80+ AI opportunities into one portfolio and assess them on common terms, rather than let individually compelling ideas compete without a consistent basis for comparison. The approach brought expected value, feasibility, data readiness, risk, reuse potential, required resources, delivery dependencies and accountable ownership into the same leadership discussion.</p>
 <p><strong>The trade-off.</strong> An opportunity could look promising but still lack the data ownership, resources or receiving-team readiness required for the next stage. Making those gaps visible was more useful than presenting a list of attractive projects without a clear route to delivery.</p>
 <p><strong>My accountability and the result.</strong> I owned the portfolio assessment and led the design and development of dozens of leadership-sponsored opportunities. I established common criteria and decision responsibilities for prioritization, with delivery ownership assigned to the distributed business teams.</p>
-</div></details>{related('msx', 'ai-data-governance')}</article>''',
+</div></details>{case_related('ai-portfolio-decisions', 'msx', 'ai-data-governance')}</article>''',
         'ai-adoption-learning': f'''<article class="card" id="ai-adoption-learning"><span class="org">03 · AI literacy and adoption</span><h3>Teaching AI through everyday work.</h3><p>I delivered 100+ practical AI learning sessions at Volvo and developed prompt-engineering materials. At MSX, I developed AI literacy and Champions foundations to build local skills and ownership. The sessions helped make AI understandable and usable in the context of real business tasks, with an emphasis on sound judgment as well as capability.</p>
 <details class="evidence-deep-dive" data-evidence-case="ai-adoption-learning"><summary data-hq-event="impact_case_learning_toggle">What delivery demonstrated</summary><div class="evidence-deep-dive-body">
 <p><strong>Mechanism.</strong> I coordinated learning delivery and stakeholder expectations across international teams. The sessions used practical examples and exercises to connect AI capabilities and limitations with everyday work.</p>
 <p><strong>What changed.</strong> Through the learning sessions, people developed a shared vocabulary and practiced assessing where AI could assist their work. Session delivery was the tracked measure; longer-term behavior change is a separate measure.</p>
-</div></details>{related('volvo-group', 'people')}</article>''',
+</div></details>{case_related('ai-adoption-learning', 'volvo-group', 'people')}</article>''',
         'operational-governance': f'''<article class="card" id="operational-governance"><span class="org">04 · Operational data-platform governance</span><h3>Managing shared analytics capacity in practice.</h3><p>At Volvo Trucks, I owned technical and business-side responsibilities for Power BI Premium capacity serving more than 4,000 users, including recurring workspace-request reviews, capacity monitoring and coordination with central Digital &amp; IT specialists. The work brought business purpose, resource demand and support responsibility into day-to-day platform decisions.</p>
 <details class="evidence-deep-dive" data-evidence-case="operational-governance"><summary data-hq-event="impact_case_operations_toggle">What the operating controls involved</summary><div class="evidence-deep-dive-body">
 <p><strong>Operating mechanism.</strong> Review a workspace's business purpose, capacity implications and support ownership; monitor shared use; coordinate decisions or escalations with the technical specialists responsible for the platform.</p>
 <p><strong>My leadership role.</strong> I owned the technical and business responsibilities for shared analytics capacity, making governance decisions with engineering leaders and platform specialists on resource demand, capacity allocation, costs and operational trade-offs.</p>
 <p class="evidence-illustration"><strong>Illustrative request example:</strong> Before approving a new workspace, check its purpose, available headroom and who will support it over time.</p>
-</div></details>{related('volvo', 'volvo-manager', 'ai-data-governance')}</article>''',
+</div></details>{case_related('operational-governance', 'volvo', 'volvo-manager', 'ai-data-governance')}</article>''',
         'client-engagement-delivery': f'''<article class="card evidence-featured-case" id="client-engagement-delivery" style="margin-top:18px"><span class="org">05 · Client engagement &amp; delivery accountability · IBM</span><h3>Taking responsibility for complex technology engagements.</h3>
 <p><strong>The engagement.</strong> At IBM, I led client-facing technology projects against agreed business objectives, project charters and contractual commitments. I was accountable for project performance, scope, costs, schedules and contractual deliverables.</p>
 <p><strong>My contribution.</strong> I directed technical teams, managed project resources and subcontractors, and kept clients informed through regular progress reporting. I managed delivery through planning, tracking, change control and risk management. As a data-center migration wave manager, I allocated resources and maintained RAID logs.</p>
@@ -128,5 +133,5 @@ def case_cards() -> dict[str, str]:
 <details class="evidence-deep-dive" data-evidence-case="client-engagement-delivery"><summary data-hq-event="impact_case_client_delivery_toggle">How I managed delivery</summary><div class="evidence-deep-dive-body">
 <p><strong>Commercial accountability.</strong> I managed project costs and resources against contractual deliverables and schedules. In infrastructure solution management, I developed cost cases for customer-facing solutions.</p>
 <p><strong>Delivery controls and client relationships.</strong> I maintained direct client communication and day-to-day team direction, using risk, issue, dependency and change management to keep delivery focused on agreed commitments.</p>
-</div></details>{related('ibm', 'people')}</article>''',
+</div></details>{case_related('client-engagement-delivery', 'ibm', 'people')}</article>''',
     }

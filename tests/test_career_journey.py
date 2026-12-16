@@ -22,6 +22,30 @@ class CareerJourneyTests(unittest.TestCase):
         for case in journey.CASES:
             self.assertIn(case, journey.CHAPTERS["impact"])
 
+    def test_closing_guide_has_each_destination_once(self):
+        for index, key in enumerate(journey.GUIDE):
+            q = dict(parse_qsl(urlsplit(journey.URL[key]).query))
+            markup = journey.closing(q["page"], q)
+            self.assertEqual(markup.count('aria-label="Career guide"'), 1)
+            self.assertEqual(markup.count('aria-current="step"'), 1)
+            self.assertNotIn('class="jr-back"', markup)
+            self.assertNotIn('class="jr-end"', markup)
+            for other in journey.GUIDE:
+                url = journey.URL[other].replace("&", "&amp;")
+                self.assertEqual(markup.count('href="' + url + '"'), int(key != other))
+            self.assertEqual(markup.count(">Previous</small>"), int(index > 0))
+            self.assertEqual(markup.count(">Next</small>"), int(index < len(journey.GUIDE)-1))
+        self.assertEqual(journey.closing("home", {}), "")
+
+    def test_case_continuation_does_not_repeat_related_links(self):
+        from portfolio_operating_evidence import case_cards
+        for key, card in case_cards(standalone=True).items():
+            closing = journey.closing("impact", {"chapter": key})
+            self.assertNotIn('aria-label="Career guide"', closing)
+            for destination in (journey.PARENT[key], journey.recommendation(key)):
+                url = journey.URL[destination].replace("&", "&amp;")
+                self.assertEqual((card + closing).count('href="' + url + '"'), 1)
+
     def test_client_delivery_case_is_discoverable(self):
         from portfolio_operating_evidence import case_cards, impact_evidence
         key = "client-engagement-delivery"

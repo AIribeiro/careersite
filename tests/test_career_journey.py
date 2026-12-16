@@ -22,6 +22,17 @@ class CareerJourneyTests(unittest.TestCase):
         for case in journey.CASES:
             self.assertIn(case, journey.CHAPTERS["impact"])
 
+    def test_client_delivery_case_is_discoverable(self):
+        from portfolio_operating_evidence import case_cards, impact_evidence
+        key = "client-engagement-delivery"
+        self.assertIn(key, journey.CASES)
+        self.assertEqual(journey.destination("impact", {"chapter": key}), key)
+        self.assertEqual(set(journey.CASES), set(case_cards()))
+        self.assertIn('id="client-engagement-delivery"', impact_evidence())
+        self.assertIn("contractual deliverables", case_cards()[key])
+        self.assertIn("#role-ibm", case_cards()[key])
+        self.assertIn("Client engagement &amp; delivery", journey.header("impact", ""))
+
     def test_article_and_archive_context(self):
         for article, key in (("sweden-is-adopting-ai-where-it-matters", "ai-adoption-learning"),
                              ("ai-investment", "ai-portfolio-decisions"),

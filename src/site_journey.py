@@ -7,7 +7,7 @@ import re
 
 CSS = Path(__file__).with_name("site_journey.css").read_text(encoding="utf-8")
 GUIDE = ("career", "cases", "people", "recommendations", "contact")
-CASES = ("ai-portfolio-decisions", "operational-governance", "ai-adoption-learning", "customer-interview-analyzer")
+CASES = ("ai-portfolio-decisions", "operational-governance", "ai-adoption-learning", "customer-interview-analyzer", "client-engagement-delivery")
 CHAPTERS = {"impact": ("career", "cases", "people", *CASES), "about": ("recommendations",)}
 LABEL = {
     "home": "Home", "welcome": "Introduction", "career": "Career", "cases": "Leadership cases",
@@ -16,6 +16,7 @@ LABEL = {
     "contact": "Contact & CV", "downloads": "CV downloads", "email": "Get in touch", "privacy": "Privacy & data",
     "ai-portfolio-decisions": "AI portfolio decisions", "operational-governance": "Analytics operations",
     "ai-adoption-learning": "Practical AI learning", "customer-interview-analyzer": "GenAI product development",
+    "client-engagement-delivery": "Client engagement & delivery",
     "ai-data-governance": "AI & Data Governance", "more": "More AI & data projects",
     "thinking": "Thinking", "article": "Article", "weekly": "Weekly AI archive", "issue": "Weekly AI",
     "briefings": "Executive AI Briefings", "briefing": "Briefing", "newsletter": "Newsletter",
@@ -207,6 +208,7 @@ def related(*destinations):
         "msx": ("career", "MSX International", "#role-msx"),
         "volvo": ("career", "Volvo Trucks", "#role-volvo-trucks"),
         "volvo-group": ("career", "Volvo Group", "#role-volvo-group"),
+        "ibm": ("career", "IBM", "#role-ibm"),
     }
     links = []
     for key in destinations:

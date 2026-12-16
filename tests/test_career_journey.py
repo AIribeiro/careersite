@@ -33,6 +33,33 @@ class CareerJourneyTests(unittest.TestCase):
         self.assertIn("#role-ibm", case_cards()[key])
         self.assertIn("Client engagement &amp; delivery", journey.header("impact", ""))
 
+    def test_career_renders_with_new_client_delivery_link(self):
+        import page_impact
+        with patch("page_impact.query", return_value={"chapter": "career"}), \
+             patch("page_impact.nav", return_value=""), \
+             patch("page_impact.footer", return_value=""), \
+             patch("page_impact.portfolio_next_navigation", return_value=""):
+            doc = page_impact.impact()
+        self.assertIn('id="role-ibm"', doc)
+        self.assertIn("?page=impact&amp;chapter=client-engagement-delivery", doc)
+
+    def test_warm_deploy_refreshes_registry_before_consumers(self):
+        import site_journey_refresh as refresh
+        from types import ModuleType
+        from unittest.mock import call
+        registry = ModuleType("site_journey")
+        renderer = ModuleType("page_impact")
+        with patch.dict(sys.modules, {"site_journey": registry, "page_impact": renderer}), \
+             patch.object(refresh, "_MODULES", ("site_journey", "page_impact")), \
+             patch.object(refresh, "_source_revision", return_value=((1, 2),)), \
+             patch.object(refresh, "_revision", None), \
+             patch.object(refresh.importlib, "invalidate_caches"), \
+             patch.object(refresh.importlib, "reload") as reload:
+            self.assertTrue(refresh.refresh_journey_modules())
+            self.assertEqual(reload.call_args_list, [call(registry), call(renderer)])
+            self.assertFalse(refresh.refresh_journey_modules())
+            self.assertEqual(reload.call_count, 2)
+
     def test_article_and_archive_context(self):
         for article, key in (("sweden-is-adopting-ai-where-it-matters", "ai-adoption-learning"),
                              ("ai-investment", "ai-portfolio-decisions"),

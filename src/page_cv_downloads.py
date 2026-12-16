@@ -371,7 +371,7 @@ def _career_fit() -> str:
         '<div class="eyebrow">Where my experience fits</div>'
         '<h2 id="career-fit-title" class="sec-title">Start with the <em>business problem.</em></h2>'
         '<p>The best conversations begin with what needs to improve, what is slowing progress and what results matter. '
-        'My work connects AI and data strategy with client engagement, commercial accountability, technical delivery, adoption and accountable business ownership.</p>'
+        'I lead AI and data work from investment decisions and client commitments to technical delivery, adoption and business ownership.</p>'
         '<div class="tags">'
         '<span class="tag">Enterprise AI &amp; Data leadership</span>'
         '<span class="tag">AI adoption, coaching &amp; workflow change</span>'
@@ -482,7 +482,7 @@ def cv_downloads() -> str:
     # Website-only evidence additions; preserve the approved standalone PDFs.
     editorial = editorial.replace(
         'Wrocław. Advised sales teams and shaped cognitive and AI solutions for enterprise customers — the presales side of AI, before most enterprises had an AI strategy.',
-        'Wrocław. Led client-facing technology engagements and AI &amp; Cloud teams, with responsibility for project performance, scope, cost, schedules, contractual deliverables and resources. Also advised sales teams on cognitive and AI solutions for enterprise customers.',
+        'Wrocław. Led client-facing technology engagements and AI &amp; Cloud teams. Accountable for project performance, scope, cost, schedules, contractual deliverables and resources; advised sales teams on cognitive and AI solutions for enterprise customers.',
         1,
     )
     editorial = editorial.replace(

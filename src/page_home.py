@@ -122,10 +122,10 @@ _HOME_STYLE = """
 
 def _leadership_scope() -> str:
     figures = (
-        ("ai-portfolio-decisions", URL["ai-portfolio-decisions"], "80+", "AI opportunities consolidated", "One portfolio for investment reviews at MSX"),
-        ("ai-initiatives", URL["career"] + "#role-volvo-group", VOLVO_AI_INITIATIVES, "AI initiatives shaped", "Initiatives, PoCs and projects across my two Volvo AI roles"),
-        ("operational-governance", URL["operational-governance"], "4,000+", "Analytics users supported", "Power BI capacity I owned at Volvo Trucks"),
-        ("ai-adoption-learning", URL["ai-adoption-learning"], VOLVO_AI_LEARNING_SESSIONS, "Practical AI sessions delivered", "Hands-on learning for teams at Volvo"),
+        ("ai-portfolio-decisions", URL["ai-portfolio-decisions"], "80+", "Portfolio discipline", "AI opportunities consolidated into enterprise portfolios, ranked on value, feasibility, readiness, reusability and risk"),
+        ("ai-initiatives", URL["career"] + "#role-volvo-group", VOLVO_AI_INITIATIVES, "Initiatives shaped", "AI initiatives, PoCs and projects shaped across enterprise AI roles"),
+        ("operational-governance", URL["operational-governance"], "4,000+", "Trusted data at scale", "Users served by the Premium analytics capacity owned end to end"),
+        ("ai-adoption-learning", URL["ai-adoption-learning"], VOLVO_AI_LEARNING_SESSIONS, "Adoption, not just tech", "Hands-on AI learning sessions, workshops and hackathons delivered to international teams"),
     )
     items = "".join(
         f'<a class="scope-item" target="_self" href="{escape(href, quote=True)}" data-hq-event="home_case_{key}"><span class="scope-value">{value}</span>'

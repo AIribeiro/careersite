@@ -371,14 +371,14 @@ def _career_fit() -> str:
         '<div class="eyebrow">Where my experience fits</div>'
         '<h2 id="career-fit-title" class="sec-title">Start with the <em>business problem.</em></h2>'
         '<p>The best conversations begin with what needs to improve, what is slowing progress and what results matter. '
-        'My work connects AI and data strategy with technical delivery, adoption and accountable business ownership.</p>'
+        'My work connects AI and data strategy with client engagement, commercial accountability, technical delivery, adoption and accountable business ownership.</p>'
         '<div class="tags">'
         '<span class="tag">Enterprise AI &amp; Data leadership</span>'
         '<span class="tag">AI adoption, coaching &amp; workflow change</span>'
         '<span class="tag">Operating models &amp; Centers of Excellence</span>'
         '<span class="tag">AI governance &amp; Responsible AI</span>'
         '<span class="tag">Portfolio prioritization, value &amp; cross-functional delivery</span>'
-        '<span class="tag">Selected advisory &amp; interim leadership</span>'
+        '<span class="tag">Client engagement &amp; delivery leadership</span><span class="tag">Selected advisory &amp; interim leadership</span>'
         '</div><p>Based in Gothenburg · Leadership opportunities across Sweden, including Stockholm · '
         'Hybrid, remote and travel arrangements considered.</p></div>' + picture + '</div></section>'
     )
@@ -479,6 +479,17 @@ def cv_downloads() -> str:
          "AI portfolio &amp; value realization</span><span class=\"tag\">AI literacy, adoption &amp; workflow change"),
     ):
         editorial = editorial.replace(previous, revised, 1)
+    # Website-only evidence additions; preserve the approved standalone PDFs.
+    editorial = editorial.replace(
+        'Wrocław. Advised sales teams and shaped cognitive and AI solutions for enterprise customers — the presales side of AI, before most enterprises had an AI strategy.',
+        'Wrocław. Led client-facing technology engagements and AI &amp; Cloud teams, with responsibility for project performance, scope, cost, schedules, contractual deliverables and resources. Also advised sales teams on cognitive and AI solutions for enterprise customers.',
+        1,
+    )
+    editorial = editorial.replace(
+        '<li><span class="xp-val neutral">Presales</span>',
+        '<li><span class="xp-val neutral">Delivery</span><p>Managed client communication, risks, change controls and resource allocation, including subcontractors; maintained RAID logs for data-center migration waves. Developed customer-facing infrastructure cost cases. <a href="?page=impact&amp;chapter=client-engagement-delivery" target="_self">Read the delivery case →</a></p></li><li><span class="xp-val neutral">Presales</span>',
+        1,
+    )
     quick = (
         '<div class="profile-quick-actions" data-analytics-section="profile-quick-actions">'
         '<a class="btn primary profile-action" href="#cv-downloads" target="_self" '

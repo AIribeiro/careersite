@@ -637,7 +637,8 @@ class _SocialMetadataMiddleware:
         ):
             request = Request(scope)
             page = str(request.query_params.get("page") or "").strip().lower()
-            if page == "welcome" or (not page and request.query_params.get("source") == "outreach"):
+            # Keep the homepage preview for legacy source-only outreach URLs.
+            if page == "welcome":
                 if is_social_crawler(request.headers.get("user-agent", "")):
                     await welcome_preview()(scope, receive, send)
                     return

@@ -14,7 +14,7 @@ LABEL = {
     "impact": "AI Leadership", "people": "How I lead", "recommendations": "Recommendations",
     "about": "About Jair", "presence": "Speaking & publications", "certifications": "Credentials",
     "contact": "Contact & CV", "downloads": "CV downloads", "email": "Get in touch", "privacy": "Privacy & data",
-    "ai-portfolio-decisions": "AI portfolio decisions", "operational-governance": "Analytics operations",
+    "ai-portfolio-decisions": "AI portfolio decisions", "operational-governance": "Analytics leadership",
     "ai-adoption-learning": "Practical AI learning", "customer-interview-analyzer": "GenAI product development",
     "client-engagement-delivery": "Client engagement & delivery",
     "ai-data-governance": "AI & Data Governance", "more": "More AI & data projects",

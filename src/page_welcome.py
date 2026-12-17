@@ -15,13 +15,13 @@ _CAPABILITIES = (
     ("AI delivery and adoption",
      "I bring business teams and engineers together to test an idea against real work and help people learn to use it."),
     ("Data and analytics leadership",
-     "I take responsibility for shared analytics services, balancing demand, cost and reliability as more teams come on board."),
+     "I lead analytics initiatives from the business question through delivery, balancing new priorities with the needs of teams who rely on the service every day."),
 )
 
 _SCOPE = (
     ("80+", "AI opportunities brought into one portfolio at MSX"),
     (VOLVO_AI_INITIATIVES, "AI initiatives, prototypes and projects I helped shape"),
-    ("4,000+", "Users served by the analytics capacity I managed"),
+    ("4,000+", "Users served by the Power BI Premium capacity I owned"),
     (VOLVO_AI_LEARNING_SESSIONS, "Practical AI learning sessions I delivered"),
 )
 
@@ -29,9 +29,9 @@ _CASES = (
     ("ai-portfolio-decisions", "MSX International", "Deciding where to invest",
      "I introduced common criteria for comparing AI proposals. Business leaders could weigh expected value against data readiness, delivery risks and the resources each team could commit.",
      "How I prioritised proposals"),
-    ("operational-governance", "Volvo Trucks", "Running a shared analytics service",
-     "I reviewed requests for new Power BI workspaces, monitored capacity and worked with IT to resolve competing demands. Each review covered who would support the workspace after launch.",
-     "How I managed capacity"),
+    ("operational-governance", "Volvo Trucks", "Leading analytics across the business",
+     "I led analytics initiatives using Databricks and Power BI Premium across warranty, sales and aftermarket. I also owned the Premium capacity serving more than 4,000 users.",
+     "How I led the work"),
     ("customer-interview-analyzer", "Product development", "Learning from customer interviews",
      "I led development of an AI prototype that translated and summarised customer interviews. We tested its accuracy across languages and assessed what a wider rollout would take.",
      "What we tested"),

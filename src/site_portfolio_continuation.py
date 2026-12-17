@@ -9,6 +9,9 @@ LANDING_PAGES = frozenset(LABEL)
 def inject_portfolio_continuation(
     document: str, page: str, *, article_slug: str = "", weekly_archive: bool = False
 ) -> str:
+    # Welcome ends with a personal contact invitation and the shared footer.
+    if page == "welcome":
+        return document
     if page not in LANDING_PAGES or "<main" not in document or "</main>" not in document:
         return document
     if 'class="about-next portfolio-next"' in document:

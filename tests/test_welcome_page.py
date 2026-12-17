@@ -1,22 +1,53 @@
-"""Source contract for the dedicated professional welcome route."""
+"""Contracts for the unlisted, hiring-focused professional introduction."""
+from html import unescape
+from html.parser import HTMLParser
+import json
 from pathlib import Path
+import re
+import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from page_welcome import welcome
+from site_components import CV_DOWNLOAD_NAME
+from site_journey import URL
+from site_portfolio_continuation import inject_portfolio_continuation
+
+
+class Actions(HTMLParser):
+    def __init__(self, body):
+        super().__init__()
+        self.links = {}
+        self.sections = []
+        self.feed(body)
+
+    def handle_starttag(self, tag, attrs):
+        info = dict(attrs)
+        if tag == "a":
+            self.links[info["data-hq-event"]] = info
+        if tag == "section":
+            self.sections.append(info["data-analytics-section"])
+
 
 class WelcomePageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with patch("site_journey.query", return_value={"page": "welcome"}):
+            cls.html = welcome()
+        cls.body = cls.html.split('<main class="welcome-page">')[1].split('</main>')[0]
+        cls.actions = Actions(cls.body)
+
     def test_route_and_shared_design(self):
-        page = (ROOT / "src/page_welcome.py").read_text()
         main = (ROOT / "main.py").read_text()
         self.assertIn('elif PAGE == "welcome":', main)
-        self.assertIn('render_page = welcome', main)
-        self.assertIn('nav("welcome")', page)
-        self.assertIn('footer()', page)
-        for route in ("impact", "ai-data-governance", "thinking", "briefings", "advisory", "about", "cv", "readers", "contact"):
-            self.assertIn(route, page)
-        self.assertIn('data-analytics-section="welcome-portfolio-guide"', page)
-        self.assertIn('data-hq-event="welcome_', page)
-        compile(page, "page_welcome.py", "exec")
+        self.assertIn("render_page = welcome", main)
+        self.assertIn('data-journey="welcome"', self.html)
+        self.assertIn("<footer", self.html)
+        self.assertNotIn('href="?page=welcome', self.html)
+        self.assertEqual(inject_portfolio_continuation(self.html, "welcome"), self.html)
+        self.assertIn("Career guide", inject_portfolio_continuation("<main></main>", "home"))
 
     def test_analytics_route_and_privacy(self):
         aggregate = (ROOT / "src/site_aggregate_traffic.py").read_text()
@@ -24,80 +55,35 @@ class WelcomePageTests(unittest.TestCase):
         self.assertIn('"welcome"', aggregate)
         self.assertIn("page === 'welcome' ? 'noindex,follow'", meta)
 
-    def test_quick_access_has_four_distinct_cards(self):
-        page = (ROOT / "src/page_welcome.py").read_text()
-        quick = page.split('data-analytics-section="welcome-quick-links"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(quick.count('<article class="card welcome-card welcome-card--'), 4)
-        for route in ("cv", "readers", "contact", "presence"):
-            self.assertEqual(quick.count(f'href="?page={route}"'), 1)
-        self.assertIn('data-hq-event="welcome_presence"', quick)
-        self.assertIn("welcome-quick-grid", quick)
-        self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", page)
-        self.assertIn("grid-template-columns:1fr", page)
+    def test_five_sections_focus_on_employment(self):
+        self.assertEqual(self.actions.sections, [
+            "welcome-introduction", "welcome-capabilities", "welcome-examples",
+            "welcome-recommendations", "welcome-connect",
+        ])
+        self.assertNotIn("welcome-directory", self.body)
+        self.assertNotIn("?page=readers", self.body)
+        self.assertNotIn("advisory", self.body.split('data-analytics-section="welcome-connect"')[0])
+        self.assertIn("No sponsorship required", self.body)
+        self.assertEqual(re.findall(r"<dd>(.*?)</dd>", self.body), ["80+", "100+", "4,000+", "100+"])
 
-    def test_approved_icon_collection_and_page_render(self):
-        import base64
-        import re
-        import sys
-        import types
-        from unittest.mock import patch
-        from xml.etree import ElementTree
-        from html.parser import HTMLParser
+    def test_executive_cv_and_direct_contact(self):
+        links = self.actions.links
+        for position in ("intro", "closing"):
+            item = links["cv_download_executive_welcome_" + position]
+            self.assertEqual(item["href"], "app/static/Jair_Ribeiro_CV.pdf")
+            self.assertEqual(item["download"], CV_DOWNLOAD_NAME)
+        for key in ("email_welcome_intro", "email_welcome"):
+            self.assertEqual(links[key]["href"], "mailto:jair@jairribeiro.com")
+        self.assertEqual(links["linkedin_welcome"]["href"], "https://www.linkedin.com/in/jairribeiro")
 
-        class CardParser(HTMLParser):
-            def __init__(self):
-                super().__init__()
-                self.cards = []
-                self.links = []
-                self.icons = 0
-            def handle_starttag(self, tag, attrs):
-                a = dict(attrs)
-                if tag == "article" and "welcome-card" in a.get("class", "").split():
-                    self.cards.append(a["class"].split()[-1].removeprefix("welcome-card--"))
-                if tag == "span" and a.get("class") == "welcome-card-icon":
-                    self.assert_hidden(a)
-                    self.icons += 1
-                if tag == "a" and a.get("data-hq-event", "").startswith("welcome_"):
-                    self.links.append((a.get("href"), a["data-hq-event"]))
-            @staticmethod
-            def assert_hidden(attrs):
-                assert attrs.get("aria-hidden") == "true"
-
-        assets = types.SimpleNamespace(HERO_URI="portrait", EMAIL="email", LINKEDIN="linkedin")
-        components = types.SimpleNamespace(nav=lambda page: "", footer=lambda: "")
-        sys.path.insert(0, str(ROOT / "src"))
-        try:
-            import welcome_card_style as style
-            with patch.dict(sys.modules, {"site_assets": assets, "site_components": components}):
-                namespace = {}
-                exec(compile((ROOT / "src/page_welcome.py").read_text(), "page_welcome.py", "exec"), namespace)
-                html = namespace["welcome"]()
-            expected = ["impact", "ai-data-governance", "thinking", "briefings", "advisory", "about", "cv", "readers", "contact", "presence"]
-            parser = CardParser()
-            parser.feed(html)
-            self.assertEqual(parser.cards, expected)
-            self.assertEqual(parser.icons, 10)
-            self.assertEqual(set(style.CARD_ART), set(expected))
-            for route in expected:
-                self.assertIn(("?page=" + route, "welcome_" + route.replace("-", "_")), parser.links)
-            vectors = re.findall(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', html)
-            self.assertEqual(len(vectors), 10)
-            self.assertEqual(len(set(vectors)), 10)
-            for vector in vectors:
-                root = ElementTree.fromstring(base64.b64decode(vector))
-                self.assertEqual(root.attrib["viewBox"], "0 0 48 48")
-                self.assertEqual(root.attrib["stroke"], "#293e56")
-                self.assertIn("#b86134", base64.b64decode(vector).decode())
-            self.assertNotIn("<svg", html)
-        finally:
-            sys.path.pop(0)
-
-    def test_compact_card_design_remains_scoped(self):
-        style = (ROOT / "src/welcome_card_style.py").read_text()
-        self.assertIn('grid-template-areas:"icon label" "icon title" "description description" "action action"', style)
-        self.assertIn(".site .welcome-card-header{display:contents}", style)
-        self.assertIn("width:48px;height:48px;", style)
-        self.assertIn("padding:clamp(18px,2vw,24px)", style)
-        self.assertIn("width:44px;height:44px;", style)
-        self.assertIn(".site .welcome-card a.btn.text{min-height:44px}", style)
-        self.assertIn("grid-template-rows:auto auto 1fr auto", style)
+    def test_evidence_and_recommendations_match_sources(self):
+        links = self.actions.links
+        for chapter in ("ai-portfolio-decisions", "operational-governance", "customer-interview-analyzer"):
+            self.assertEqual(links["welcome_case_" + chapter.replace("-", "_")]["href"], URL[chapter])
+        self.assertEqual(links["welcome_recommendations"]["href"], URL["recommendations"])
+        archive = json.loads((ROOT / "data/linkedin_recommendations.json").read_text(encoding="utf-8"))
+        quotes = {item["name"]: item["quote"] for item in archive["reviews"]}
+        excerpts = re.findall(r'<blockquote>“(.*?)”</blockquote>\s*<figcaption><strong>(.*?)</strong>', self.body)
+        self.assertEqual([name for _, name in excerpts], ["Marco Autorino", "Claes Sandros"])
+        for excerpt, name in excerpts:
+            self.assertIn(unescape(excerpt), quotes[name])

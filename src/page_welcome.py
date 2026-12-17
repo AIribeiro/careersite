@@ -162,7 +162,7 @@ def welcome() -> str:
 <div class="welcome-photo"><img src="{escape(HOME_STUDIO_URI or HERO_URI)}" alt="Jair Ribeiro" width="1440" height="1440" loading="eager" fetchpriority="high"></div>
 </div></section>
 <section class="welcome-band paper" data-analytics-section="welcome-capabilities"><div class="jr-wrap">
-<h2>What I could bring to your organisation</h2>
+<h2>What I bring to AI and data leadership</h2>
 <div class="welcome-columns">{capabilities}</div>
 </div></section>
 <section class="welcome-band welcome-examples" data-analytics-section="welcome-examples"><div class="jr-wrap">

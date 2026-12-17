@@ -26,6 +26,7 @@ from thinking_social import ensure_article_share_page, ensure_article_social_ima
 from site_cms import bundled_header_bytes, cms_share_document, cms_sitemap_entries, fetch_public_article, fetch_published_articles, render_cms_social_image
 from site_social_preview import PUBLIC_URL as SITE_SOCIAL_IMAGE
 from site_social_http import homepage_social_html, is_social_crawler
+from welcome_route import welcome_entry, welcome_preview
 from site_owner_http_auth import owner_auth_route
 from site_member_http_auth import member_auth_route
 from reader_membership import (reader_route, reader_download, ROI_SLUG, AUTHORITY_SLUG)
@@ -635,8 +636,21 @@ class _SocialMetadataMiddleware:
             and scope.get("method") in ("GET", "HEAD")
         ):
             request = Request(scope)
+            page = str(request.query_params.get("page") or "").strip().lower()
+            if page == "welcome" or (not page and request.query_params.get("source") == "outreach"):
+                if is_social_crawler(request.headers.get("user-agent", "")):
+                    await welcome_preview()(scope, receive, send)
+                    return
+
+                async def unlisted_send(message):
+                    if message["type"] == "http.response.start":
+                        message.setdefault("headers", []).append((b"x-robots-tag", b"noindex, follow"))
+                    await send(message)
+
+                await self.app(scope, receive, unlisted_send)
+                return
             if is_social_crawler(request.headers.get("user-agent", "")):
-                page = str(request.query_params.get("page") or "home").strip().lower()
+                page = page or "home"
                 slug = str(request.query_params.get("article") or "").strip().lower()
                 if page in ("thinking", "briefing") and slug:
                     if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,149}", slug):
@@ -693,6 +707,8 @@ app = App(
         Route("/briefing/{slug}", _briefing_article, methods=["GET", "HEAD"]),
         Route("/weekly-ai-audio/{slug}.mp3", _weekly_ai_audio_file, methods=["GET", "HEAD"]),
         Route("/ai-data-governance", _ai_data_governance_share, methods=["GET", "HEAD"]),
+        Route("/welcome", welcome_entry, methods=["GET", "HEAD"]),
+        Route("/welcome/", welcome_entry, methods=["GET", "HEAD"]),
         Route("/briefings", _briefings_share, methods=["GET", "HEAD"]),
         Route("/social/{slug}.png", _thinking_social_image, methods=["GET", "HEAD"]),
         Route("/executive-ai-briefings.svg", _executive_briefing_image, methods=["GET", "HEAD"]),

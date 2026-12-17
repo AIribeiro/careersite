@@ -10,7 +10,7 @@ GUIDE = ("career", "cases", "people", "recommendations", "contact")
 CASES = ("ai-portfolio-decisions", "operational-governance", "ai-adoption-learning", "customer-interview-analyzer", "client-engagement-delivery")
 CHAPTERS = {"impact": ("career", "cases", "people", *CASES), "about": ("recommendations",)}
 LABEL = {
-    "home": "Home", "welcome": "Introduction", "career": "Career", "cases": "Leadership cases",
+    "home": "Home", "welcome": "Welcome", "career": "Career", "cases": "Leadership cases",
     "impact": "AI Leadership", "people": "How I lead", "recommendations": "Recommendations",
     "about": "About Jair", "presence": "Speaking & publications", "certifications": "Credentials",
     "contact": "Contact & CV", "downloads": "CV downloads", "email": "Get in touch", "privacy": "Privacy & data",
@@ -128,7 +128,7 @@ def header(active, icon, signed_in=False, member=False):
             pass
     services.append("advisory-access")
     groups = (
-        ("Career", ("home", "career", "recommendations", "about", "certifications", "presence", "welcome")),
+        ("Career", ("home", "career", "recommendations", "about", "certifications", "presence")),
         ("AI Leadership", ("cases", *CASES, "more", "people", "ai-data-governance")),
         ("Thinking", ("thinking", "briefings", "weekly", "newsletter", "readers")),
         ("Advisory", services), ("Contact & CV", ("contact", "downloads", "email", "privacy")),

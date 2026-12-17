@@ -21,6 +21,8 @@ HOME_DESCRIPTION = (
 # verification tokens or other sensitive query parameters in share metadata.
 PAGE_META = {
     "home": (HOME_TITLE, HOME_DESCRIPTION),
+    "welcome": ("Meet Jair Ribeiro | Enterprise AI & Data Leader",
+                "A personal introduction from Gothenburg, Sweden. Explore my leadership work, CV and ways to get in touch."),
     "thinking": ("Thinking | Jair Ribeiro", "Practical perspectives on enterprise AI leadership, governance, adoption and business value."),
     "briefings": ("Executive AI Briefings | Jair Ribeiro", "Executive briefings on AI investment, governance, organizational readiness and decision-making."),
     "about": ("About Jair Ribeiro | Enterprise AI & Data Leadership", "The professional experience and leadership perspective behind Jair Ribeiro's enterprise AI and data work."),
@@ -56,12 +58,16 @@ def homepage_social_html(page: str = "home") -> str | None:
     title = escape(title, quote=True)
     description = escape(description, quote=True)
     url = SITE_URL if page == "home" else f"{SITE_URL}?page={escape(page, quote=True)}"
+    robots = ""
+    if page == "welcome":
+        url = SITE_URL + "welcome"
+        robots = '<meta name="robots" content="noindex,follow">'
     image = escape(SITE_IMAGE, quote=True)
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title>
+<title>{title}</title>{robots}
 <meta name="description" content="{description}">
 <link rel="canonical" href="{url}">
 <link rel="image_src" href="{image}">

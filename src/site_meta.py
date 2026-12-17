@@ -162,6 +162,7 @@ def inject_metadata(page: str, title: str) -> None:
   const editionSchema = {json.dumps(edition_schema)};
   const canonical = editionCanonical || (page === 'home'
     ? base
+    : page === 'welcome' ? base + 'welcome'
     : page === 'ai-data-governance'
       ? base.replace(/\/$/, '') + '/ai-data-governance'
       : page === 'briefings'

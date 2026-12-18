@@ -117,3 +117,18 @@ SCB's non-advertised vacancy category applies to the whole economy and does not 
 - [ ] Pass link, measurement, author voice, responsive PDF and authenticated-member tests; execute real release only after evidence cutoff and QA.
 
 **Research independence:** Market Signals may use COS style, originality and publishing discipline. COS personal job-search evidence, salary requirements, interviews, estimated offer chances and recruitment priorities are excluded from customer research and its conclusions. All reader-facing interpretations must stand on independently verifiable external evidence. Draft 0.1; no customer publication.
+
+
+## 18 December source refresh — new official forecasts, pending editorial sign-off
+
+**This is an evidence-intake note, not a revision of the approved December reader edition.** The 12 December narrative above remains provisional; the common December manifest and source approval are not yet frozen. Original publisher verification and 15 upstream source records are documented in [DECEMBER_2026_SOURCE_REFRESH_20261218.md](DECEMBER_2026_SOURCE_REFRESH_20261218.md).
+
+- **AF Labour Market Outlook, published 16 December:** annual-average *registered* unemployment projected at **6.0% / 322,000 people for 2027** and **5.7% / 309,000 for 2028**. AF also reports long-term registered unemployment forecasts of 141,000 and 137,000, and a rise in 24+ month unemployment in six counties. These observations challenge a simplistic national-recovery narrative and do not represent AI/Data recruitment.
+- **KI December Economic Outlook, published 17 December:** market-price GDP growth forecast **2.9% in 2027**, with **8.1% AKU/LFS unemployment** in 2027 (7.4% in 2028). GDP recovery does not itself establish a commensurate recovery in hiring. KI's AKU/LFS percentage cannot be compared directly with AF's registered-unemployment forecast; their populations and methods differ.
+- **SCB AKU November (18 December):** officially scheduled and secondary reports are available, but an original November statistical release/series extraction has not yet been verified; exclude the numerical claim pending original-source retrieval.
+- **AF December Yrkesbarometer:** source workbook and JSON are listed, but the occupation-level dataset, 2026-2 taxonomy updates and comparability have not been independently parsed. Do not rank AI/Data careers or claim occupational shortages from the file's mere existence.
+- **Final input remains KI's December Business Tendency Survey, due 22 December at 08:00 CET.** Its actual December confidence and employment-intention numbers are unknown as of this source checkpoint. Reconcile them against the KI macro outlook before any final judgement.
+
+**Research assessment to test, not yet approve:** stronger macroeconomic growth can coexist with persistent recruitment matching problems and delayed labour-market recovery. A firm-specific AI investment decision still requires measured operational demand, not aggregate GDP growth.
+
+All new records are *upstream source-verified candidates only*, not approved `portfolio_market_signal_points`, not live customer copy, and not a reason to bypass the two-PDF release gate.

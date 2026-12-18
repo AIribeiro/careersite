@@ -135,14 +135,17 @@ class MonthlyObservatoryTests(unittest.TestCase):
         self.assertIn("Scope and observations",first)
         self.assertIn('href="#market-demo-pdf"',first)
         self.assertNotIn("Where to next?",first)
-        self.assertNotIn('<footer class="footer">',first)
+        self.assertNotIn('<footer class="footer portfolio-utility-footer"',first)
         self.assertTrue(first.rstrip().endswith("</main>"))
         self.assertTrue(last.startswith('<main class="site">'))
-        self.assertIn("Where to next?",last)
-        self.assertIn('aria-label="Continue exploring the portfolio"',last)
-        self.assertIn('<footer class="footer">',last)
-        self.assertEqual(last.count('<footer class="footer">'),1)
-        self.assertLess(last.index("Where to next?"),last.index('<footer class="footer">'))
+        # The public demo now closes with the shared guided career navigation
+        # and compact utility footer, not the retired three-card "Where to next?".
+        self.assertIn('id="advisory-market-demo-continue"',last)
+        self.assertIn('class="jr-guide jr-guide-closing"',last)
+        self.assertIn('aria-label="Career guide"',last)
+        self.assertIn('<footer class="footer portfolio-utility-footer"',last)
+        self.assertEqual(last.count('<footer class="footer portfolio-utility-footer"'),1)
+        self.assertLess(last.index('class="jr-guide jr-guide-closing"'),last.index('<footer class="footer portfolio-utility-footer"'))
         self.assertNotIn("market-demo-end",last)
         with patch("page_advisory_market_demo.st") as streamlit:
             with patch("page_advisory_market_demo.public_historical_demo_pdf",
@@ -160,7 +163,7 @@ class MonthlyObservatoryTests(unittest.TestCase):
             self.assertIn("No registration is required",before_pdf)
             after_pdf=streamlit.html.call_args_list[-1].args[0]
             self.assertIn('href="?page=advisory-access&amp;view=market-signals"',after_pdf)
-            self.assertNotIn('<footer class="footer">',after_pdf)
+            self.assertNotIn('<footer class="footer portfolio-utility-footer"',after_pdf)
 
     def test_public_pdf_split_fails_closed_if_navigation_is_not_injected(self):
         from page_advisory_market_demo import split_public_market_demo_at_download

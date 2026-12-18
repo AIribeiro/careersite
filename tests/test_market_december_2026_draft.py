@@ -1,7 +1,7 @@
 """Independent Market Signals December 2026 editorial gate (draft-only).
 
-The future 16–17 December sources have not been released at the 12 December
-editorial cutoff. This test protects against accidental publication and
+The sources dated 16–17 December have now been verified upstream; the 22
+December KI survey remains future and neither customer edition is approved. This test protects against accidental publication and
 against leakage of private career data into independent customer research.
 """
 from pathlib import Path
@@ -37,8 +37,18 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
         names=[x["publisher"] for x in m["required_future_releases"]]
         self.assertEqual(names,["Arbetsförmedlingen","Konjunkturinstitutet","Konjunkturinstitutet"])
         for x in m["required_future_releases"]:
-            self.assertEqual(x["status"],"not_yet_published")
+            expected = ("not_yet_published" if x["planned_release"].startswith("2026-12-22")
+                        else "publisher_released_upstream_verified_pending_customer_approval")
+            self.assertEqual(x["status"],expected)
             self.assertLess(x["planned_release"][:10],m["target_release_date"])
+        self.assertEqual(m["source_refresh_as_of"][:10],"2026-12-18")
+        self.assertEqual(len(m["source_refresh_checkpoints"]),5)
+        self.assertEqual(
+            {r["source_key"]:r["new_upstream_record_count"]
+             for r in m["primary_evidence"] if "new_upstream_record_count" in r},
+            {"af_labour_market_outlook":7,"ki_economic_forecast":8})
+        self.assertTrue(all(not r["customer_release_approved"]
+            for r in m["primary_evidence"] if "customer_release_approved" in r))
         self.assertGreaterEqual(len(m["qa_gates"]),7)
         self.assertIn("16 December",self.draft)
         self.assertIn("17 December",self.draft)

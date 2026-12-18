@@ -80,29 +80,22 @@ class MarketSignalsLandingTests(unittest.TestCase):
         navigation=portfolio_next_navigation("advisory-market-signals")
         self.assertIn(navigation,document)
         self.assertEqual(document.count('class="about-next portfolio-next"'),1)
-        self.assertEqual(document.count('class="about-next-card"'),3)
-        self.assertEqual(document.count('class="about-next-card-number"'),3)
-        self.assertEqual(document.count('<footer class="footer">'),1)
-        self.assertIn('<p class="eyebrow">Where to next?</p>',document)
+        # The shared guided navigation now provides a common career guide,
+        # not the retired three-card "Where to next?" layout.
+        self.assertIn('id="advisory-market-signals-continue"',document)
         self.assertIn('data-analytics-section="advisory-market-signals-next-destinations"',document)
-        self.assertIn('aria-label="Continue exploring the portfolio"',document)
-        for href in (
-            '?page=advisory',
-            '?page=advisory-market-demo',
-            '?page=advisory-access&amp;view=market-signals',
-        ):
-            self.assertIn('href="'+href+'"',navigation)
-        self.assertIn('data-hq-event="advisory-market-signals_next_advisory_access_market_signals"',document)
+        self.assertIn('class="jr-guide jr-guide-closing"',document)
+        self.assertIn('aria-label="Career guide"',document)
+        self.assertEqual(document.count('<footer class="footer portfolio-utility-footer"'),1)
         self.assertLess(document.index('id="advisory-market-signals-continue"'),
                         document.index("</main>"))
         self.assertLess(document.index("</main>"),
-                        document.index('<footer class="footer">'))
+                        document.index('<footer class="footer portfolio-utility-footer"'))
         self.assertEqual(inject_writing_footer(document,"advisory-market-signals"),document)
         self.assertEqual(inject_portfolio_continuation(document,"advisory-market-signals"),document)
         self.assertNotIn('class="ms-footer-navigation"',document)
         self.assertNotIn('aria-label="Market Signals footer navigation"',document)
         self.assertNotIn('data-analytics-section="site-writing-footer"',document)
-        self.assertIn(".site .about-next-grid",CSS)
         self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))",CSS)
         self.assertIn("@media(max-width:900px)",CSS)
         self.assertIn("@media(max-width:600px)",CSS)

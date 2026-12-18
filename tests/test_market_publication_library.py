@@ -64,7 +64,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         self.assertIn("MARKET_SIGNALS_LANDING_CSS", (ROOT/"src/page_advisory_market_signals.py").read_text(encoding="utf-8"))
         self.assertIn(".site.ms-library .msl-hero {background:", self.page)
         self.assertIn("id=\"msl-current\"",self.page)
-        self.assertEqual(self.page.count('<footer class="footer">'),1)
+        self.assertEqual(self.page.count('<footer class="footer portfolio-utility-footer"'),1)
 
     def test_five_genuine_unique_reader_routes_and_safe_member_links(self):
         expected={("2026-11-21","executive"),("2026-11-21","jobseeker"),
@@ -152,8 +152,8 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         ]:
             full=advisory_market_signals(edition=key,perspective=persona)
             parser=_Parser();parser.feed(full)
-            self.assertEqual(full.count('<footer class="footer">'),1)
-            self.assertIn("Where to next?",full)
+            self.assertEqual(full.count('<footer class="footer portfolio-utility-footer"'),1)
+            self.assertIn('id="advisory-market-signals-continue"',full)
             self.assertIn('id="msl-detail-title"',full)
             self.assertTrue(all(x.get("alt") for x in parser.images))
             self.assertIn("Browse other releases",full)

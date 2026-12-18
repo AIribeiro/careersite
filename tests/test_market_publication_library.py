@@ -153,7 +153,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
             full=advisory_market_signals(edition=key,perspective=persona)
             parser=_Parser();parser.feed(full)
             self.assertEqual(full.count('<footer class="footer portfolio-utility-footer"'),1)
-            self.assertIn("Where to next?",full)
+            self.assertIn('id="advisory-market-signals-continue"',full)
             self.assertIn('id="msl-detail-title"',full)
             self.assertTrue(all(x.get("alt") for x in parser.images))
             self.assertIn("Browse other releases",full)

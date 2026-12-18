@@ -136,3 +136,16 @@ För dig som söker jobb inom AI och data i Sverige: rapporten hjälper dig att 
 **DRAFT / HOLD.** Five original candidate-oriented interpretations, four-week action plan, evidence uncertainty and separate downloadable PDF are required. No company or jobseeker edition may publish ahead of the other merely because one report is ready; both share the same evidence cutoff and immutable issue identity. Source records, permissions and published November editions remain unchanged.
 
 **Author:** Jair Ribeiro. **Research service:** Market Signals Advisory. **COS role:** shared editorial quality and clarity only. No private applicant or recruiter data has been used.
+
+
+## 18 December source refresh — what the new forecasts do and do not tell jobseekers
+
+**Candidate evidence for the final shared December source register, not yet published.** See [DECEMBER_2026_SOURCE_REFRESH_20261218.md](DECEMBER_2026_SOURCE_REFRESH_20261218.md) for original source links, exact metric populations and Supabase provenance.
+
+- **Arbetsförmedlingen, 16 December:** it forecasts fewer *registered* unemployed in 2027–2028 (322,000 / 6.0% and 309,000 / 5.7%). Long-term registered unemployment is still projected to affect around 141,000 people in 2027; people without work for 24+ months increased across six counties. This is general labour-market context, not an AI/Data hiring probability or a prediction about an individual.
+- **Konjunkturinstitutet, 17 December:** it predicts GDP growth of 2.9% in 2027 but AKU/LFS unemployment of 8.1%. This is a *different population and methodology* from the 6.0% AF registered forecast. Present both separately rather than selecting whichever appears more favourable.
+- **AF Yrkesbarometer, December:** a newly released occupational dataset is listed, but relevant occupation rows and the changed 2026-2 taxonomy have not been extracted or independently verified. Do **not** invent which AI/Data roles have the strongest prospects or which regions have shortages.
+- **SCB AKU, November:** the 18 December release is in the official calendar but original November tabular values have not been verified in this source pass. Do not import a secondary headline unemployment number.
+- **22 December KI barometer:** the last scheduled source intake before release; its business and staffing-intentions figures must be checked after they appear.
+
+For readers, the evidence is consistent with the practical need to judge **actual roles and employer requirements** rather than treating national recovery as proof of individual opportunity. These are working interpretations and remain subject to the final editorial and member-PDF approval gates.

@@ -87,3 +87,10 @@ The Market Signals public service is now a permanent research homepage, not a si
 Only **approved published** Supabase editions may be added to `data/market_signals_publication_history.json`. Every new dual-audience issue requires two independent editorial analyses, two complete PDFs, evidence-parity and member tests, versioned preview images from the real PDFs, dated landing URLs, and publication readback. The 16 November founding edition is an explicit legacy executive-only exception. Keep superseded 2.0 and 2.0.1 in the member archive but do not market them as current releases. The original November public overview and video remain at the dated `perspective=overview` route.
 
 The planned December 2026 Executive and Jobseeker manuscripts remain **unpublished** until both are validated and released together. Source-registry checks or a scheduled run are not authorisation to change this catalogue or give a draft a public landing page. Preserve November downloads, visitor permissions and private COS data boundaries.
+
+
+## 18 December source refresh checkpoint (upstream verified; customer release held)
+
+See [DECEMBER_2026_SOURCE_REFRESH_20261218.md](DECEMBER_2026_SOURCE_REFRESH_20261218.md) for verified official AF 16 December and KI 17 December forecasts, exact database source families and upstream record-level evidence (15 new source observations), limitations and unresolved SCB AKU/AF Yrkesbarometer extractions.
+
+Both reader manuscripts have a dated candidate-source note; the **12 December editorial assessment has not yet been replaced by a final 22 December evidence synthesis**. New upstream forecasts are **not** approved customer evidence: the source-to-claim register, counterevidence, all December KI Business Tendency Survey figures due 22 December and both complete premium PDFs remain hard publication gates. Preserve November history, user permissions and the conditional 23 December target. Treat the observed 16–17 December releases as completed source checks, not as permission to publish.

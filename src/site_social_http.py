@@ -20,6 +20,7 @@ HOME_DESCRIPTION = (
 # Only pages safe for public sharing. Never expose owner/member routes,
 # verification tokens or other sensitive query parameters in share metadata.
 PAGE_META = {
+    "handbooks": ("The State of AI in Sweden | 2027 Executive Handbooks | Jair Ribeiro", "Explore five sector handbooks on AI in Sweden. Download the free 48-page Manufacturing & Automotive PDF with investment examples and a fillable decision sheet."),
     "home": (HOME_TITLE, HOME_DESCRIPTION),
     "welcome": ("Meet Jair Ribeiro | Enterprise AI & Data Leader",
                 "A personal introduction from Gothenburg, Sweden. Explore my leadership work, CV and ways to get in touch."),

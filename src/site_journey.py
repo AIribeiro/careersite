@@ -10,6 +10,7 @@ GUIDE = ("career", "cases", "people", "recommendations", "contact")
 CASES = ("ai-portfolio-decisions", "operational-governance", "ai-adoption-learning", "customer-interview-analyzer", "client-engagement-delivery")
 CHAPTERS = {"impact": ("career", "cases", "people", *CASES), "about": ("recommendations",)}
 LABEL = {
+    "handbooks": "Executive Handbooks",
     "home": "Home", "welcome": "Welcome", "career": "Career", "cases": "Leadership cases",
     "impact": "AI Leadership", "people": "How I lead", "recommendations": "Recommendations",
     "about": "About Jair", "presence": "Speaking & publications", "certifications": "Credentials",
@@ -37,7 +38,7 @@ URL.update(weekly="?page=thinking&weekly_ai=archive", handbook="?page=work-value
 PARENT = {
     **{key: "career" for key in ("about", "presence", "certifications", "recommendations")},
     **{key: "cases" for key in (*CASES, "people", "ai-data-governance")},
-    **{key: "thinking" for key in ("article", "weekly", "briefings", "newsletter", "readers")},
+    **{key: "thinking" for key in ("article", "weekly", "handbooks", "briefings", "newsletter", "readers")},
     "briefing": "briefings", "issue": "weekly", "work-value-loop": "advisory",
     **{key: "advisory" for key in LABEL if key.startswith("advisory-")},
     **{key: "work-value-loop" for key in ("work-value-demo", "handbook", "assess", "workspace")},
@@ -130,7 +131,7 @@ def header(active, icon, signed_in=False, member=False):
     groups = (
         ("Career", ("home", "career", "recommendations", "about", "certifications", "presence")),
         ("AI Leadership", ("cases", *CASES, "more", "people", "ai-data-governance")),
-        ("Thinking", ("thinking", "briefings", "weekly", "newsletter", "readers")),
+        ("Thinking", ("thinking", "handbooks", "briefings", "weekly", "newsletter", "readers")),
         ("Advisory", services), ("Contact & CV", ("contact", "downloads", "email", "privacy")),
     )
     def item(k):
@@ -180,7 +181,7 @@ def recommendation(key, slug=""):
     return {
         "home": "career", "welcome": "career", "impact": "people", "about": "recommendations",
         "certifications": "cases", "presence": "cases", "ai-data-governance": "operational-governance",
-        "operational-governance": "recommendations", "thinking": "cases", "briefings": "ai-data-governance",
+        "operational-governance": "recommendations", "thinking": "cases", "handbooks": "ai-portfolio-decisions", "briefings": "ai-data-governance",
         "weekly": "thinking", "readers": "thinking", "newsletter": "thinking", "advisory": "work-value-loop",
         "work-value-loop": "ai-portfolio-decisions", "work-value-demo": "work-value-loop",
         "assess": "work-value-loop", "handbook": "work-value-demo", "advisory-rollout": "ai-adoption-learning",

@@ -407,6 +407,7 @@ async def _sitemap(_request):
     catalogue = _published_agent_catalogue()
     entries = [
         (PUBLIC_ORIGIN + "/", "2026-09-17"),
+        (PUBLIC_ORIGIN + "/?page=handbooks", "2026-12-18"),
         (PUBLIC_ORIGIN + "/?page=thinking", "2026-09-17"),
         (PUBLIC_ORIGIN + "/?page=briefings", "2026-10-31"),
         (PUBLIC_ORIGIN + "/?page=about", "2026-09-17"),

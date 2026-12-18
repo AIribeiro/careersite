@@ -118,7 +118,7 @@ LEGACY_ADMIN_LINK = PAGE == "admin"
 if LEGACY_ADMIN_LINK:
     PAGE = "analytics"
 
-PUBLIC_VALID = {"work-value-loop", "work-value-demo", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers", "newsletter"}
+PUBLIC_VALID = {"handbooks", "work-value-loop", "work-value-demo", "cv", "home", "impact", "thinking", "briefings", "briefing", "about", "certifications", "presence", "contact", "welcome", "advisory", "advisory-scorecard", "advisory-rollout", "advisory-decision", "advisory-leadership", "advisory-renewal", "advisory-market-signals", "advisory-market-demo", "advisory-access", "privacy", "enterprise", "transformation", "governance", "consulting", "ai-data-governance", "readers", "newsletter"}
 VALID = PUBLIC_VALID | {"analytics", "admin"}
 PAGE = PAGE if PAGE in VALID else "home"
 
@@ -154,6 +154,7 @@ ARTICLE_META = None if CMS_ARTICLE_META is not None else (
 )
 
 TITLES = {
+    "handbooks": "The State of AI in Sweden | 2027 Executive Handbooks | Jair Ribeiro",
     "home": HOME_TITLE,
     "impact": "Selected Experience | Jair Ribeiro",
     "thinking": "Articles & Perspectives | Jair Ribeiro",
@@ -413,6 +414,9 @@ else:
     elif PAGE == "impact":
         from page_impact import impact
         render_page = impact
+    elif PAGE == "handbooks":
+        from page_handbooks import handbooks
+        render_page = handbooks
     elif PAGE == "thinking":
         from page_thinking import thinking
         render_page = thinking

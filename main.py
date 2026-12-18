@@ -415,8 +415,9 @@ else:
         from page_impact import impact
         render_page = impact
     elif PAGE == "handbooks":
-        from page_handbooks import handbooks
-        render_page = handbooks
+        import importlib
+        import page_handbooks
+        render_page = importlib.reload(page_handbooks).handbooks
     elif PAGE == "thinking":
         from page_thinking import thinking
         render_page = thinking

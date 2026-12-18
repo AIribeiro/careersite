@@ -2,6 +2,15 @@
   "schema_version": 1,
   "items": [
     {
+      "key": "page:handbooks",
+      "type": "New page",
+      "title": "The State of AI in Sweden",
+      "description": "Explore five sector handbooks on AI in Sweden. Download the free 48-page Manufacturing & Automotive PDF with investment examples and a fillable decision sheet.",
+      "date": "2026-12-18T15:30:00+01:00",
+      "href": "?page=handbooks",
+      "cta": "Explore the page"
+    },
+    {
       "key": "page:newsletter",
       "type": "New page",
       "title": "Thinking Newsletter",

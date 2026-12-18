@@ -79,7 +79,11 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
     def test_independent_publication_gate_and_editorial_source_integrity(self):
         m=self.manifest
         self.assertEqual(m["target_release_date"],"2026-12-23")
-        self.assertTrue(all(x["status"]=="not_yet_published" for x in m["required_future_releases"]))
+        self.assertEqual(
+            [x["status"] for x in m["required_future_releases"]],
+            ["publisher_released_upstream_verified_pending_customer_approval",
+             "publisher_released_upstream_verified_pending_customer_approval",
+             "not_yet_published"])
         self.assertIn("16 December",self.exec)
         self.assertIn("17 December",self.exec)
         self.assertIn("22 December",self.exec)

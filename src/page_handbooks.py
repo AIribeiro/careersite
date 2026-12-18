@@ -9,9 +9,13 @@ RETAIL_SAMPLES = (
     (32, "Find the break-even point", "Compare first-year and recurring costs as the share of genuinely new sales changes."),
     (47, "Make the funding decision", "See why a six-month delay changes the vote in a worked investment example."),
 )
+FINANCE = "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf"
+FINANCE_SAMPLES = (
+    (16, "Read complaint figures carefully", "See which disputes reach a ruling and why the figures cannot tell you how often AI was wrong."),
+    (24, "Test the financial case", "Change two assumptions and see a monthly gain of SEK 30,000 become a loss of SEK 70,000 in a worked example."),
+    (27, "Decide who can intervene", "Use the fillable PDF to record what the system may do, who can stop it and when to review that authority."),
+)
 UPCOMING = (
-    ("Banking, Finance & Insurance", "Who can challenge a decision when the model gets it wrong?",
-     "Fraud alerts, credit assessment and claims. How to weigh faster decisions against false alarms, customer recourse and the cost of review.", "#28528c"),
     ("Professional & Business Services", "When an assignment takes fewer hours, who benefits?",
      "AI-assisted research, delivery and quality review. How pricing and client agreements shape the value of time saved.", "#66448a"),
     ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
@@ -27,7 +31,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     return (f'<a class="hb-action" href="app/static/{filename}" download="{filename}" '
             f'target="_blank" rel="noopener" data-hq-event="handbooks_download_{event}">'
-            f'Download Volume {"02" if filename == RETAIL else "01"} PDF <span aria-hidden="true">↓</span></a>')
+            f'Download Volume {"03" if filename == FINANCE else "02" if filename == RETAIL else "01"} PDF <span aria-hidden="true">↓</span></a>')
 
 
 def handbooks() -> str:
@@ -35,7 +39,7 @@ def handbooks() -> str:
         f'<article class="hb-future" style="--volume:{colour}">'
         f'<div class="hb-id"><span>0{i}</span><small>Available soon</small></div>'
         f'<h3>{escape(title)}</h3><strong>{escape(question)}</strong><p>{escape(scope)}</p></article>'
-        for i, (title, question, scope, colour) in enumerate(UPCOMING, 3)
+        for i, (title, question, scope, colour) in enumerate(UPCOMING, 4)
     )
     samples = "".join(
         f'<figure><a href="app/static/handbook-{num}.jpg" target="_blank" rel="noopener" '
@@ -51,6 +55,13 @@ def handbooks() -> str:
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in RETAIL_SAMPLES
     )
+    finance_samples = "".join(
+        f'<figure><a href="app/static/finance-{num}.jpg" target="_blank" rel="noopener" '
+        f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
+        f'src="app/static/finance-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
+        for num, title, summary in FINANCE_SAMPLES
+    )
     return STYLE + nav("handbooks") + f"""
 <main id="hb" aria-labelledby="hb-title">
 <section class="hb-hero" data-analytics-section="handbooks-series">
@@ -58,12 +69,24 @@ def handbooks() -> str:
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
 <p class="hb-intro">Which AI investments deserve another year of funding? In five sector handbooks, I examine what Swedish companies and public services are trying, what the evidence supports and what leaders still need to measure.</p>
-<div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 02</div>
+<div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
+<h2>Banking, Finance &amp; Insurance</h2>
+<p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
+{download("finance_hero", FINANCE)}
+<p class="hb-meta">Free · 35 pages · English · 0.17 MB · No registration</p></div>
+</div><div class="hb-cover"><img src="app/static/finance-1.jpg" width="864" height="1221" fetchpriority="high" alt="The State of AI in Banking, Finance and Insurance, Volume 03"></div></div></section>
+<section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
+<div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
+<h2>How much authority should AI have?</h2>
+<p class="hb-lede">Compare seven organisations’ approaches to service, fraud detection and claims. Bring four fillable worksheets to your next review to set decision limits, test a customer challenge, check costs and plan a 90-day trial.</p>
+<div class="hb-samples">{finance_samples}</div>
+<div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
+<section class="hb-hero"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; Available now</div>
 <h2>Retail &amp; Consumer Business</h2>
 <p>A shopper follows a recommendation and buys. Would they have bought anyway? Test what AI adds to margin after discounts, returns and the cost of running it.</p>
 {download("retail_hero", RETAIL)}
 <p class="hb-meta">Free · 61 pages · English · 0.8 MB · No registration</p></div>
-</div><div class="hb-cover"><img src="app/static/retail-1.jpg" width="864" height="1221" fetchpriority="high" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
+</div><div class="hb-cover"><img src="app/static/retail-1.jpg" width="864" height="1221" loading="lazy" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-retail">
 <div class="hb-label">Inside Volume 02 &nbsp; / &nbsp; Commercial AI</div>
 <h2>Which sales did AI actually create?</h2>
@@ -82,14 +105,14 @@ def handbooks() -> str:
 <div class="hb-samples">{samples}</div>
 <div class="hb-note"><strong>Research and scope</strong><p>The 2027 edition draws on 31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish company accounts and research aims from measured results. The financial examples are illustrative.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
-<div class="hb-label">Volumes 03–05 &nbsp; / &nbsp; In preparation</div><h2>Three more sectors in the series</h2>
+<div class="hb-label">Volumes 04–05 &nbsp; / &nbsp; In preparation</div><h2>Two more sectors in the series</h2>
 <p class="hb-lede">Each planned handbook starts with a decision specific to the people doing the work and those who depend on it.</p>
 <div class="hb-volumes">{upcoming}</div></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Why I’m writing these handbooks</h2>
 <p>Working in commercial vehicle analytics taught me that a warranty claim and a missed delivery can tell two very different stories about the same fault. Later, leading an enterprise AI and data centre of excellence, I had to decide which proposals deserved funding. I write from Gothenburg for people weighing those choices in their own organisations.</p>
 <a class="hb-link" href="?page=about" target="_self">About Jair Ribeiro →</a></div>
-<div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 02</div><h3>Retail &amp; Consumer Business</h3>{download("retail_end", RETAIL)}</div></section>
+<div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 03</div><h3>Banking, Finance &amp; Insurance</h3>{download("finance_end", FINANCE)}</div></section>
 </main>""" + footer()
 
 
@@ -125,7 +148,7 @@ STYLE = """<style>
 #hb figure span{position:absolute;bottom:12px;right:12px;font:600 13px system-ui;background:#102831;color:white;padding:7px 12px}
 #hb .hb-note{margin-top:38px;padding:22px 26px;background:#edf3f0;border-left:4px solid #006961;font-size:15px}
 #hb .hb-plan{background:#f1ede5}
-#hb .hb-volumes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#hb .hb-volumes{grid-template-columns:repeat(2,minmax(0,1fr))}
 #hb .hb-future{background:#fffefa;padding:clamp(22px,3vw,42px);border-top:5px solid var(--volume)}
 #hb .hb-id{display:flex;align-items:center;justify-content:space-between;color:var(--volume)}
 #hb .hb-id span{font:normal 42px/1 Georgia,serif}
@@ -144,4 +167,3 @@ STYLE = """<style>
 #hb figure p{font-size:15px}
 #hb .hb-section{padding:44px 0}}
 </style>"""
-

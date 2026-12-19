@@ -1,7 +1,7 @@
 """Featured Home writing and compact editorial continuation panels.
 
 The Home feature samples the ten most-read published articles and Executive
-Briefings on each render. Weekly AI has its own separate Home destination.
+Briefings on each render. Weekly AI, Briefings and Executive Handbooks have dedicated Home destinations.
 """
 from __future__ import annotations
 
@@ -195,7 +195,7 @@ def current_snapshot_writing(*, exclude_slug: str = "") -> HomeArticlePreview:
 
 
 HOME_EDITORIAL_CSS = """<style>
-/* One editorial destination instead of three competing Home promotions. */
+/* Keep all editorial collections within one compact Home section. */
 .site .home-featured-topline a.home-featured-archive{
   color:var(--ink)!important;text-decoration:none!important;
   font:750 12px/1.5 Arial,sans-serif;border-bottom:1px solid rgba(154,96,58,.5);
@@ -203,15 +203,17 @@ HOME_EDITORIAL_CSS = """<style>
 }
 .site .home-featured-topline a.home-featured-archive:hover{color:var(--copper)!important;border-bottom-color:var(--copper)}
 .site .home-editorial-options{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
   margin-top:17px;border-bottom:1px solid #d9d2ca
 }
 .site a.home-editorial-option{
   display:flex;min-width:0;flex-direction:column;gap:8px;
-  padding:20px 25px 21px 0;color:var(--ink)!important;
+  padding:20px 22px 21px;color:var(--ink)!important;
   text-decoration:none!important
 }
-.site a.home-editorial-option:last-child{border-left:1px solid #d9d2ca;padding:20px 0 21px 25px}
+.site a.home-editorial-option:first-child{padding-left:0}
+.site a.home-editorial-option + a.home-editorial-option{border-left:1px solid #d9d2ca}
+.site a.home-editorial-option:last-child{padding-right:0}
 .site .home-editorial-option-label{
   color:#986344;font:800 10px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase
 }
@@ -243,10 +245,10 @@ HOME_EDITORIAL_CSS = """<style>
 .site a.home-reader-invitation-link:hover{color:var(--copper)!important;border-bottom-color:var(--copper)}
 .site .home-featured-archive:focus-visible,.site .home-editorial-option:focus-visible,
 .site .home-reader-invitation-link:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
-@media(max-width:700px){
+@media(max-width:760px){
   .site .home-editorial-options{grid-template-columns:minmax(0,1fr)}
   .site a.home-editorial-option{padding:19px 0}
-  .site a.home-editorial-option:last-child{border-left:0;border-top:1px solid #d9d2ca;padding:19px 0}
+  .site a.home-editorial-option + a.home-editorial-option{border-left:0;border-top:1px solid #d9d2ca;padding:19px 0}
   .site .home-reader-invitation{align-items:flex-start;flex-direction:column;gap:8px}
   .site a.home-reader-invitation-link{align-self:flex-start}
 }
@@ -292,7 +294,7 @@ def home_featured_article(*, instant: bool = False) -> str:
         '<div class="home-featured-topline">'
         '<p class="eyebrow">From my writing</p>'
         '<a class="home-featured-archive" href="?page=thinking" target="_self" '
-        'data-hq-event="home_writing_thinking">Thinking articles <span aria-hidden="true">→</span></a>'
+        'data-hq-event="home_writing_thinking">Explore Thinking <span aria-hidden="true">→</span></a>'
         '</div>'
         '<article class="home-featured-story">'
         f'<a class="home-featured-media" href="{href}" target="_self" '
@@ -324,13 +326,20 @@ def home_featured_article(*, instant: bool = False) -> str:
         '<span class="home-editorial-option-summary">Operating perspectives on ownership, risk, investment and business value.</span>'
         '<span class="home-editorial-option-action">Explore briefings <span aria-hidden="true">→</span></span>'
         '</a>'
+        '<a class="home-editorial-option" href="?page=handbooks" target="_self" '
+        'data-analytics-section="home-executive-handbooks" data-hq-event="home_handbooks_open">'
+        '<span class="home-editorial-option-label">Executive Handbooks</span>'
+        '<span class="home-editorial-option-title">The State of AI in Sweden.</span>'
+        '<span class="home-editorial-option-summary">Independent sector research on AI adoption, business value and leadership choices.</span>'
+        '<span class="home-editorial-option-action">Explore handbooks <span aria-hidden="true">→</span></span>'
+        '</a>'
         '</div>'
         '<aside class="home-reader-invitation" data-analytics-section="home-premium-library" '
         'aria-label="Reader Library">'
         '<div class="home-reader-invitation-copy">'
         '<span class="home-reader-invitation-label">Reader Library</span>'
-        '<p>Immediate access to new articles, executive briefings and Weekly AI, plus available infographics, '
-        'all in one place. Register for free or sign in.</p>'
+        '<p>Immediate access to new articles, executive briefings and Weekly AI, complete Executive Handbooks '
+        'and available infographics. Register for free or sign in.</p>'
         '</div>'
         '<a class="home-reader-invitation-link" href="?page=readers" target="_self" '
         'data-hq-event="home_premium_library_open">Open the reader library <span aria-hidden="true">→</span></a>'

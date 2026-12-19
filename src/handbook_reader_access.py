@@ -108,6 +108,8 @@ async def handbook_download(request):
             filename = "Retail_December_2026.pdf"
         elif slug == "services":
             filename = "The_State_of_AI_in_Professional_and_Business_Services_December_2026.pdf"
+        elif slug == "finance":
+            filename = "The_State_of_AI_in_Banking_Finance_and_Insurance_December_2026.pdf"
         if request.method != "HEAD":
             await run_in_threadpool(record_handbook_download, token, str(user["id"]), slug)
         response = Response(

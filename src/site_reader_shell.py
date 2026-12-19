@@ -483,7 +483,9 @@ def reader_header(*, staging: bool = False, methodology: bool = False, handbook_
     if handbook_title:
         headline = "Download the complete handbook."
         intro = (
-            handbook_title + " — The State of AI in Sweden, 2027 Executive Handbooks. "
+            handbook_title + (" — The State of AI in Sweden, December 2026. "
+                              if handbook_title == "Banking, Finance & Insurance" else
+                              " — The State of AI in Sweden, 2027 Executive Handbooks. ")
             + ("Your verified reader account includes the complete PDF."
                if is_member else
                "Create a free reader account or sign in to download the complete PDF. "
@@ -581,3 +583,4 @@ def reader_footer(*, methodology: bool = False) -> str:
     )
     return ('<div class="site reader-shell-footer">' + portfolio_next_navigation("readers")
             + support + footer() + '</div>')
+

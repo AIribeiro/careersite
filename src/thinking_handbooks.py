@@ -12,8 +12,8 @@ VOLUMES = (
      "Public evidence on AI adoption across banks, insurers and financial markets, sector analysis and Jair’s enterprise AI outlook for 2027.", "41"),
     ("04", "Professional & Business Services", "services-dec2026-1.jpg", "services",
      "Evidence on Swedish AI adoption, the economics of expertise and an enterprise AI leadership perspective.", "57"),
-    ("05", "Public Services & Healthcare", "public-services-dec2026-1.jpg", "public-services",
-     "Clinical evidence, public-service capacity, equal access and responsible AI decisions.", "39"),
+    ("05", "Public Services & Healthcare", "public-services-dec2026-1.jpg?december2026", "public-services",
+     "Swedish clinical and municipal evidence, what it means for patients and residents, and where I would invest.", "39"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>
@@ -69,7 +69,7 @@ def handbook_collection() -> str:
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
-        edition = {"services": "December 2026 edition", "finance": "December 2026", "public-services": "December 2026 edition"}.get(anchor, "2027 edition")
+        edition = {"services": "December 2026 edition", "finance": "December 2026", "public-services": "December 2026"}.get(anchor, "2027 edition")
         cards.append(
             f'<a class="recent-card" href="{href}" target="_self" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'

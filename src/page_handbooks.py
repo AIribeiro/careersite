@@ -25,10 +25,10 @@ SERVICES_SAMPLES = (
 )
 PUBLIC_SERVICES = "The_State_of_AI_in_Public_Services_and_Healthcare_December_2026.pdf"
 PUBLIC_SERVICES_SAMPLES = (
-    (2, "A leadership perspective", "My experience in enterprise AI and data leadership, and why public services demand a different test of value."),
-    (10, "Equal access to services", "What Sweden’s 2026 internet-use figures reveal about the need to keep accessible alternatives."),
-    (12, "Capacity and clinical safety", "What the Swedish MASAI trial measured, including reading workload and clinical outcomes."),
-    (18, "When an AI system is withdrawn", "A Swedish regulatory case that shows why monitoring, correction and decision responsibility matter."),
+    (2, "AI in Swedish screening", "What the MASAI trial found about radiologists’ workload and cancer detection."),
+    (12, "What Kalmar asked the regulator", "How a municipality and Sweden’s privacy regulator examined the use of AI to transcribe sensitive conversations."),
+    (18, "From reading time to patient care", "Where could a screening team put the time it saves, and what would change for patients?"),
+    (26, "Where I would invest", "Why I would follow a caseworker’s time savings all the way to the resident waiting for a call."),
 )
 SAMPLES = (
     (13, "Evidence of industrial adoption", "Understand where AI is demonstrating practical value in Swedish industry and where the evidence remains uncertain."),
@@ -40,7 +40,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04"), PUBLIC_SERVICES: ("public-services", "05")}[filename]
-    suffix = {"services": "?dec2026", "retail": "?dec2026", "finance": "?dec2026"}.get(slug, "")
+    suffix = {"public-services": "?december2026", "services": "?dec2026", "retail": "?dec2026", "finance": "?dec2026"}.get(slug, "")
     preview = f"handbook-{slug}-preview.pdf"
     preview_pages = 7 if slug == "public-services" else 5
     return (
@@ -83,9 +83,9 @@ def handbooks() -> str:
         for num, title, summary in SERVICES_SAMPLES
     )
     public_services_samples = "".join(
-        f'<figure><a href="app/static/public-services-dec2026-{num}.jpg" target="_blank" rel="noopener" '
+        f'<figure><a href="app/static/public-services-dec2026-{num}.jpg?december2026" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
-        f'src="app/static/public-services-dec2026-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'src="app/static/public-services-dec2026-{num}.jpg?december2026" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in PUBLIC_SERVICES_SAMPLES
     )
@@ -143,16 +143,16 @@ def handbooks() -> str:
 <p class="hb-lede">The handbook begins with Swedish adoption data and international research, examines how professional services are changing, and closes with my enterprise AI leadership perspective on the decisions firms face. The practical comparison and worksheets help readers apply the findings.</p>
 <div class="hb-samples hb-services-samples">{services_samples}</div>
 <div class="hb-note"><strong>December 2026 edition</strong><p>30 linked references, with an evidence cutoff of 19 December 2026. Swedish estimates remain distinct from international studies, company disclosures and the author’s interpretation. The investment comparison is illustrative.</p></div></section>
-<section class="hb-hero" id="handbook-public-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Latest edition &nbsp; / &nbsp; Volume 05 &nbsp; / &nbsp; December 2026</div>
+<section class="hb-hero" id="handbook-public-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 05 &nbsp; / &nbsp; December 2026</div>
 <h2>Public Services &amp; Healthcare</h2>
-<p>How can Swedish public organisations use AI to improve services while preserving fairness, professional responsibility and public trust? Examine clinical research, public administration and municipal experience to understand where AI can release capacity — and what must remain under professional control.</p>
+<p>When AI saves a caseworker time on paperwork, does a resident get a call back sooner? Swedish evidence from healthcare and public services helps leaders judge where AI can improve care and access, and how to protect professional judgement and equal treatment.</p>
 {download("public_services_hero", PUBLIC_SERVICES)}
-<p class="hb-meta">39 pages · English · 0.79 MB · December 2026</p></div>
-</div><div class="hb-cover"><img src="app/static/public-services-dec2026-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 05, Public Services and Healthcare. Swedish public-service and healthcare building at dusk."></div></div></section>
+<p class="hb-meta">39 pages · English · 0.81 MB · December 2026</p></div>
+</div><div class="hb-cover"><img src="app/static/public-services-dec2026-1.jpg?december2026" width="864" height="1221" loading="lazy" alt="Volume 05, Public Services and Healthcare. Swedish public-service and healthcare building at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-public-services">
 <div class="hb-label">Inside Volume 05 &nbsp; / &nbsp; Public value and responsibility</div>
-<h2>Better services, with responsibility intact</h2>
-<p class="hb-lede">From the MASAI mammography trial to municipal documentation, public access and oversight of individual decisions, this edition distinguishes measured outcomes from reported experience and policy ambitions. It offers practical management tools for evaluating public value, designing human oversight and procuring AI responsibly.</p>
+<h2>What changes for patients and residents?</h2>
+<p class="hb-lede">The handbook opens with Swedish research and municipal experience, then follows the work from screening to follow-up and from documentation to direct contact with residents. I close with the decisions I would make before investing in wider use.</p>
 <div class="hb-samples hb-services-samples">{public_services_samples}</div>
 <div class="hb-note"><strong>Research and scope</strong><p>39 linked sources reviewed through 19 December 2026, including Digg, SKR, Socialstyrelsen, IMY, SCB, Riksrevisionen, regional reports and peer-reviewed Swedish clinical research. The complete handbook includes a public-value scorecard, staged action plan and three fillable decision tools. These are management aids, not legal or clinical advice.</p></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>

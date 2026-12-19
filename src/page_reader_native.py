@@ -998,7 +998,7 @@ def _render_handbooks(session: dict, user: dict) -> bool:
     selected = str(st.query_params.get("handbook") or "")
     focused = selected in HANDBOOKS
     st.markdown("### Executive Handbooks — The State of AI in Sweden")
-    st.caption("Complete handbooks · Included with your free verified reader account." if selected == "finance" else "December 2026 edition · Included with your free verified reader account." if selected in ("services", "public-services") else "Complete 2027 editions · Included with your free verified reader account.")
+    st.caption("Complete handbooks · Included with your free verified reader account." if selected in ("finance", "public-services") else "December 2026 edition · Included with your free verified reader account." if selected == "services" else "Complete 2027 editions · Included with your free verified reader account.")
     if focused:
         slug = selected
         st.markdown("**" + HANDBOOKS[slug][0] + "**")

@@ -412,7 +412,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "handbook":
         st.markdown("### Register for free or sign in to download the full handbook")
-        st.write("Access **" + requested_title + "** and all other published Executive Handbooks with one verified reader account.")
+        st.write("One verified reader account gives you **" + requested_title + "** and the other four handbooks in The State of AI in Sweden.")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
@@ -437,9 +437,9 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
     else:
         st.html("""<div class="reader-join-heading">
         <span class="reader-join-eyebrow">YOUR FREE READER ACCOUNT</span>
-        <h2>Register for free to access complete handbooks and new publications.</h2>
+        <h2>Get all five Executive Handbooks and early access to new writing.</h2>
         <p>Download complete Executive Handbooks and read new Executive AI Briefings, leadership articles and Weekly AI from publication day.
-        Older editorial editions become public. Revisit saved
+        Revisit saved
         briefings and download available infographics.</p>
         </div>""")
     st.caption(
@@ -994,21 +994,21 @@ def _reader_selected_edition(
 
 def _render_handbooks(session: dict, user: dict) -> bool:
     """Prepare full PDFs only inside the verified native reader session."""
-    from handbook_reader_access import HANDBOOKS, load_full_handbook, record_handbook_download
+    from handbook_reader_access import HANDBOOKS, download_name, load_full_handbook, record_handbook_download
     selected = str(st.query_params.get("handbook") or "")
     focused = selected in HANDBOOKS
     st.markdown("### Executive Handbooks — The State of AI in Sweden")
-    st.caption("Complete handbooks · Included with your free verified reader account." if selected in ("finance", "public-services") else "December 2026 edition · Included with your free verified reader account." if selected == "services" else "Complete 2027 editions · Included with your free verified reader account.")
+    st.caption("Your free reader account includes all five handbooks.")
     if focused:
         slug = selected
         st.markdown("**" + HANDBOOKS[slug][0] + "**")
     else:
         slug = st.selectbox("Choose a handbook", list(HANDBOOKS),
             format_func=lambda key: HANDBOOKS[key][0], key="reader_handbook_choice")
-    title, filename, page_count = HANDBOOKS[slug]
-    if slug == "services":
-        filename = "The_State_of_AI_in_Professional_and_Business_Services_December_2026.pdf"
-    st.caption(f"{page_count} pages · English · Complete PDF" + (" · December 2026" if slug in ("finance", "public-services") else ""))
+    title, _, page_count = HANDBOOKS[slug]
+    filename = download_name(slug)
+    edition = "2027 edition" if slug == "manufacturing" else "December 2026"
+    st.caption(f"{edition} · {page_count} pages · English · Full PDF")
     # When a first-party cookie is available, prefer a route that checks
     # membership at the actual HTTP request. Keep the native verified-session
     # path available for masked domains and browsers that refuse cookies.
@@ -1029,7 +1029,7 @@ def _render_handbooks(session: dict, user: dict) -> bool:
                 data = load_full_handbook(str(session["access_token"]), slug)
             if data:
                 st.download_button("Download full handbook PDF", data=data,
-                    file_name=("The_State_of_AI_in_Banking_Finance_and_Insurance_December_2026.pdf" if slug == "finance" else filename), mime="application/pdf", type="primary",
+                    file_name=filename, mime="application/pdf", type="primary",
                     key="download_handbook_" + slug, on_click=record_handbook_download,
                     args=(str(session["access_token"]), str(user["id"]), slug),
                     use_container_width=True)

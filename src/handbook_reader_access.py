@@ -22,6 +22,12 @@ HANDBOOKS = {
     "services": ("Professional & Business Services", "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf", 57),
     "public-services": ("Public Services & Healthcare", "The_State_of_AI_in_Public_Services_and_Healthcare_December_2026.pdf", 39),
 }
+def download_name(slug: str) -> str:
+    """Keep the original storage key for verification and use the cover date for readers."""
+    filename = HANDBOOKS[slug][1]
+    return filename if slug == "manufacturing" else filename.replace("_2027.pdf", "_December_2026.pdf")
+
+
 MAX_BYTES = 16_000_000
 
 
@@ -104,13 +110,7 @@ async def handbook_download(request):
         data = await run_in_threadpool(load_full_handbook, token, slug)
         if data is None:
             return _no_store(RedirectResponse(reader_url, status_code=303))
-        _, filename, _ = HANDBOOKS[slug]
-        if slug == "retail":
-            filename = "Retail_December_2026.pdf"
-        elif slug == "services":
-            filename = "The_State_of_AI_in_Professional_and_Business_Services_December_2026.pdf"
-        elif slug == "finance":
-            filename = "The_State_of_AI_in_Banking_Finance_and_Insurance_December_2026.pdf"
+        filename = download_name(slug)
         if request.method != "HEAD":
             await run_in_threadpool(record_handbook_download, token, str(user["id"]), slug)
         response = Response(

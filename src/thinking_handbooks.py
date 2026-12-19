@@ -4,16 +4,16 @@ from html import escape
 # Keep the published volumes in the same oldest-first order as the library.
 # New volumes belong here only once they are released.
 VOLUMES = (
-    ("01", "Manufacturing & Automotive", "handbook-1.jpg", "manufacturing",
-     "Industrial AI adoption, operational value and the challenges of scaling across sites.", "48"),
-    ("02", "Retail & Consumer Business", "retail-1.jpg?dec2026", "retail",
-     "Where Swedish retailers use AI and which choices shoppers want to keep. December 2026.", "29"),
-    ("03", "Banking, Finance & Insurance", "finance-dec2026-1.jpg", "finance",
-     "Public evidence on AI adoption across banks, insurers and financial markets, sector analysis and Jair’s enterprise AI outlook for 2027.", "41"),
-    ("04", "Professional & Business Services", "services-dec2026-1.jpg", "services",
-     "Evidence on Swedish AI adoption, the economics of expertise and an enterprise AI leadership perspective.", "57"),
-    ("05", "Public Services & Healthcare", "public-services-dec2026-1.jpg?december2026", "public-services",
-     "Swedish clinical and municipal evidence, what it means for patients and residents, and where I would invest.", "39"),
+    ("01", "Manufacturing & Automotive", "handbook-1.jpg?v=20261219b", "manufacturing",
+     "What would convince you to take an AI pilot from one factory to the next?", "48"),
+    ("02", "Retail & Consumer Business", "retail-1.jpg?v=20261219b", "retail",
+     "How does a better forecast change what shoppers find on the shelf?", "29"),
+    ("03", "Banking, Finance & Insurance", "finance-dec2026-1.jpg?v=20261219b", "finance",
+     "Where could banks and insurers be relying on the same models and suppliers?", "41"),
+    ("04", "Professional & Business Services", "services-dec2026-1.jpg?v=20261219b", "services",
+     "When AI speeds up a first draft, who gains from the time saved?", "57"),
+    ("05", "Public Services & Healthcare", "public-services-dec2026-1.jpg?v=20261219b", "public-services",
+     "Does less paperwork mean a resident gets a call back sooner?", "39"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>
@@ -69,7 +69,7 @@ def handbook_collection() -> str:
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
-        edition = {"services": "December 2026 edition", "finance": "December 2026", "public-services": "December 2026"}.get(anchor, "2027 edition")
+        edition = "2027 edition" if anchor == "manufacturing" else "December 2026"
         cards.append(
             f'<a class="recent-card" href="{href}" target="_self" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'
@@ -85,8 +85,7 @@ def handbook_collection() -> str:
         'id="thinking-handbooks" data-analytics-section="thinking-executive-handbooks">'
         '<div class="container"><div class="head"><div>'
         '<p class="eyebrow">Executive Handbooks</p><h2>The State of AI in Sweden</h2></div>'
-        '<p>How Swedish sectors are using AI today, examined through public evidence and Jair Ribeiro’s '
-        'enterprise AI leadership perspective on 2027. Download free previews. Complete PDFs are free with a verified reader account.</p></div>'
+        '<p>Five handbooks on decisions facing Swedish leaders, from expanding a factory pilot to improving patient care. I draw on Swedish research and my experience leading AI and data teams. Preview any volume without signing in. A free verified reader account gives you all five full PDFs.</p></div>'
         '<div class="handbook-catalog-grid">' + "".join(cards) + '</div>'
         '<a class="thinking-catalog-other-link" href="?page=handbooks" target="_self" '
         'data-hq-event="thinking_handbooks_library_open">Explore all Executive Handbooks →</a>'

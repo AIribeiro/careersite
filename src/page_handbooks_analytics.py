@@ -12,6 +12,7 @@ _SAMPLE_SECTIONS = {
     "manufacturing": "handbooks-samples",
     "retail": "handbooks-retail",
     "finance": "handbooks-finance",
+    "services": "handbooks-services",
 }
 
 

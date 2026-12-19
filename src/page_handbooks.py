@@ -15,9 +15,13 @@ FINANCE_SAMPLES = (
     (24, "Business value and sustainability", "Explore the economic potential of AI in financial services and the factors that shape the durability of its returns."),
     (27, "Governance and decision authority", "Examine how responsibility, human oversight and customer safeguards contribute to trusted AI adoption."),
 )
+SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
+SERVICES_SAMPLES = (
+    (9, "Where the work goes", "Why a faster draft can leave the review team with a longer queue."),
+    (16, "The cost of a decision", "Compare a manual review, a checklist and AI assistance."),
+    (27, "The limit on delivery", "See how the availability of senior reviewers changes the result."),
+)
 UPCOMING = (
-    ("Professional & Business Services", "When an assignment takes fewer hours, who benefits?",
-     "AI-assisted research, delivery and quality review. How pricing and client agreements shape the value of time saved.", "#66448a"),
     ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
      "Case handling, clinical support and staff workload. How to assess access, waiting times and the decisions that need professional judgement.", "#805065"),
 )
@@ -30,7 +34,7 @@ SAMPLES = (
 
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
-                    FINANCE: ("finance", "03")}[filename]
+                    FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
@@ -47,7 +51,7 @@ def handbooks() -> str:
         f'<article class="hb-future" style="--volume:{colour}">'
         f'<div class="hb-id"><span>0{i}</span><small>Available soon</small></div>'
         f'<h3>{escape(title)}</h3><strong>{escape(question)}</strong><p>{escape(scope)}</p></article>'
-        for i, (title, question, scope, colour) in enumerate(UPCOMING, 4)
+        for i, (title, question, scope, colour) in enumerate(UPCOMING, 5)
     )
     samples = "".join(
         f'<figure><a href="app/static/handbook-{num}.jpg" target="_blank" rel="noopener" '
@@ -70,13 +74,20 @@ def handbooks() -> str:
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in FINANCE_SAMPLES
     )
+    services_samples = "".join(
+        f'<figure><a href="app/static/services-{num}.jpg" target="_blank" rel="noopener" '
+        f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
+        f'src="app/static/services-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
+        for num, title, summary in SERVICES_SAMPLES
+    )
     return STYLE + nav("handbooks") + f"""
 <main id="hb" aria-labelledby="hb-title">
 <section class="hb-hero" id="handbook-manufacturing" data-analytics-section="handbooks-series">
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
-<p class="hb-intro">How is AI reshaping Swedish business and public services? This independent research series explores adoption, business value and leadership choices across five sectors, distinguishing demonstrated progress from emerging possibilities and offering a perspective on what matters in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p>
+<p class="hb-intro">How is AI reshaping Swedish business and public services? This independent research series explores adoption, business value and leadership choices across five sectors, distinguishing demonstrated progress from emerging possibilities and offering a perspective on what matters in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p><div class="hb-actions"><a class="hb-action" href="#handbook-services" data-hq-event="handbooks_services_highlight">New · Explore Volume 04 — Professional &amp; Business Services ↓</a></div>
 <div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
 <h2>Manufacturing &amp; Automotive</h2>
 <p>Explore how Swedish manufacturers are adopting AI, what the evidence reveals about operational and business value, and what it takes to scale beyond individual sites.</p>
@@ -100,7 +111,7 @@ def handbooks() -> str:
 <p class="hb-lede">The handbook draws on examples from Swedish grocery, fashion, home goods and consumer brands. It explores the relationship between AI adoption, customer outcomes, commercial performance and investment priorities.</p>
 <div class="hb-samples">{retail_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 18 December 2026</strong><p>The 38 sources include Swedish statistics, field experiments and company reports. The handbook separates reported results from estimates. The investment examples use illustrative figures.</p></div></section>
-<section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
+<section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Available now &nbsp; / &nbsp; Volume 03</div>
 <h2>Banking, Finance &amp; Insurance</h2>
 <p>Understand how AI is changing Swedish banking, finance and insurance, and what responsible adoption means for business value, customer trust and regulated decision-making.</p>
 {download("finance_hero", FINANCE)}
@@ -112,16 +123,27 @@ def handbooks() -> str:
 <p class="hb-lede">The handbook examines how financial organisations approach AI in customer service, fraud detection and claims, alongside the economic opportunities, regulatory responsibilities and safeguards that shape adoption.</p>
 <div class="hb-samples">{finance_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
+<section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 04</div>
+<h2>Professional &amp; Business Services</h2>
+<p>When AI shortens an assignment, who benefits? Follow a client decision from the first estimate to the final invoice and see how pricing and professional judgement shape the answer.</p>
+{download("services_hero", SERVICES)}
+<p class="hb-meta">30 pages · English · 0.33 MB · Full edition</p></div>
+</div><div class="hb-cover"><img src="app/static/services-1.jpg?v=2" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Two professionals compare contracts."></div></div></section>
+<section class="hb-wrap hb-section" data-analytics-section="handbooks-services">
+<div class="hb-label">Inside Volume 04 &nbsp; / &nbsp; The economics of expertise</div>
+<h2>What is an hour saved worth to your client?</h2>
+<p class="hb-lede">Explore consulting, legal and tax work, audit and managed services. Compare three ways to price a service and use the fillable worksheets to test a proposal with your team.</p>
+<div class="hb-samples">{services_samples}</div>
+<div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>12 linked sources include Swedish firm disclosures and independent studies. The renewal case and its figures are illustrative.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
-<div class="hb-label">Volumes 04–05 &nbsp; / &nbsp; In preparation</div><h2>Two more sectors in the series</h2>
-<p class="hb-lede">The forthcoming volumes will examine AI adoption, value and leadership responsibilities in two more sectors, with a focus on the people affected by changes in how services are delivered.</p>
+<div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
 <div class="hb-volumes">{upcoming}</div></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Why I’m writing these handbooks</h2>
 <p>My career has taken me from IT infrastructure in Italy and IBM Watson in Poland to shaping AI strategy across Europe and leading enterprise AI and data teams. Along the way, I’ve worked with people in technology, consumer goods, manufacturing and services. I keep coming back to the same question. Why does an idea that works well in one organisation struggle to find a place in another?</p>
 <p>Living in Sweden, I’m curious about what we can learn by looking across sectors. In these handbooks, I bring together what organisations are doing with AI today, what their experiences can teach us and my own view of what to watch in 2027.</p>
 <a class="hb-link" href="?page=about" target="_self">About Jair Ribeiro →</a></div>
-<div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 03</div><h3>Banking, Finance &amp; Insurance</h3>{download("finance_end", FINANCE)}</div></section>
+<div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 04</div><h3>Professional &amp; Business Services</h3>{download("services_end", SERVICES)}</div></section>
 </main>""" + footer()
 
 

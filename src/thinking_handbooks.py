@@ -1,7 +1,7 @@
 """Executive Handbook collection on the main Thinking landing page."""
 from html import escape
 
-# Keep the three published volumes in the same oldest-first order as the library.
+# Keep the published volumes in the same oldest-first order as the library.
 # New volumes belong here only once they are released.
 VOLUMES = (
     ("01", "Manufacturing & Automotive", "handbook-1.jpg", "manufacturing",
@@ -10,11 +10,13 @@ VOLUMES = (
      "AI adoption, customer outcomes and sustainable commercial value.", "61"),
     ("03", "Banking, Finance & Insurance", "finance-1.jpg?v=2", "finance",
      "AI in financial services, business value, customer trust and responsible adoption.", "35"),
+    ("04", "Professional & Business Services", "services-1.jpg", "services",
+     "How AI changes the cost of expertise, the price of advice and the client’s decision.", "30"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>
 .site #thinking-handbooks .handbook-catalog-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px
 }
 .site #thinking-handbooks .handbook-catalog-grid .recent-card{
   min-width:0;display:flex;flex-direction:column;overflow:hidden

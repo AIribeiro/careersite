@@ -10,8 +10,8 @@ VOLUMES = (
      "AI adoption, customer outcomes and sustainable commercial value.", "61"),
     ("03", "Banking, Finance & Insurance", "finance-1.jpg?v=2", "finance",
      "AI in financial services, business value, customer trust and responsible adoption.", "35"),
-    ("04", "Professional & Business Services", "services-1.jpg?v=4", "services",
-     "Swedish AI adoption, changes in professional work and what clients know about the services they buy.", "32"),
+    ("04", "Professional & Business Services", "services-v22-1.jpg", "services",
+     "Swedish AI adoption, professional judgement and the changing economics of expertise.", "55"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>
@@ -67,7 +67,7 @@ def handbook_collection() -> str:
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
-        edition = "2027 edition · v2.1" if anchor == "services" else "2027 edition"
+        edition = "2027 edition · v2.2" if anchor == "services" else "2027 edition"
         cards.append(
             f'<a class="recent-card" href="{href}" target="_self" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'
@@ -90,4 +90,3 @@ def handbook_collection() -> str:
         'data-hq-event="thinking_handbooks_library_open">Explore all Executive Handbooks →</a>'
         '</div></section>'
     )
-

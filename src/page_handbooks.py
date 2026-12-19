@@ -18,9 +18,9 @@ FINANCE_SAMPLES = (
 SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
 SERVICES_SAMPLES = (
     (2, "A note from Jair Ribeiro", "The author’s leadership perspective on the research and what changes for the client."),
-    (8, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
-    (16, "Accounting in practice", "Follow the evidence from transaction records to the changing role of accountants."),
-    (20, "The client perspective", "Compare what legal and tax buyers want with what they know about their providers."),
+    (11, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
+    (28, "Accounting in practice", "Follow the evidence from transaction records to the shift from recording to interpretation."),
+    (42, "The economics of expertise", "Explore why a firm can gain capacity and still lose revenue, depending on how services are priced and delivered."),
 )
 UPCOMING = (
     ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
@@ -36,7 +36,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
-    suffix = "?v=21" if slug == "services" else ""
+    suffix = "?v=22" if slug == "services" else ""
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
@@ -77,9 +77,9 @@ def handbooks() -> str:
         for num, title, summary in FINANCE_SAMPLES
     )
     services_samples = "".join(
-        f'<figure><a href="app/static/services-{num}.jpg?v=21" target="_blank" rel="noopener" '
+        f'<figure><a href="app/static/services-v22-{num}.jpg" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
-        f'src="app/static/services-{num}.jpg?v=21" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'src="app/static/services-v22-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in SERVICES_SAMPLES
     )
@@ -127,16 +127,16 @@ def handbooks() -> str:
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
 <section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 04</div>
 <h2>Professional &amp; Business Services</h2>
-<p>Where are Swedish professional firms using AI today? Explore the evidence from consulting, law, tax, accounting, audit and managed services, and see what clients know about how their work is delivered.</p>
+<p>Where are Swedish professional firms using AI today? Explore the evidence from consulting, law, tax, accounting, audit and managed services, and examine how AI changes professional judgement, the economics of expertise and the value clients receive.</p>
 {download("services_hero", SERVICES)}
-<p class="hb-meta">32 pages · English · 0.59 MB · Full edition</p></div>
-</div><div class="hb-cover"><img src="app/static/services-1.jpg?v=4" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
+<p class="hb-meta">55 pages · English · 0.69 MB · Full edition</p></div>
+</div><div class="hb-cover"><img src="app/static/services-v22-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-services">
 <div class="hb-label">Inside Volume 04 &nbsp; / &nbsp; The economics of expertise</div>
 <h2>Where AI is changing professional work</h2>
 <p class="hb-lede">Swedish statistics show how widely firms use AI. Company disclosures and independent studies tell a different part of the story, from legal research and audit platforms to the quality of advice and the economics of service delivery.</p>
 <div class="hb-samples hb-services-samples">{services_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 2.1 · 19 December 2026</strong><p>Opens with the author’s perspective. 24 linked sources. Swedish sector estimates are shown separately from international surveys, company reports and experimental findings.</p></div></section>
+<div class="hb-note"><strong>2027 edition · Version 2.2 · 19 December 2026</strong><p>Opens with the author’s perspective. 30 linked references. Extended analysis connects the evidence across professions, workload, professional judgement and service economics. Swedish estimates remain distinct from international findings.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
 <div class="hb-volumes">{upcoming}</div></div></section>
@@ -212,4 +212,3 @@ STYLE = """<style>
 #hb figure p{font-size:15px}
 #hb .hb-section{padding:44px 0}}
 </style>"""
-

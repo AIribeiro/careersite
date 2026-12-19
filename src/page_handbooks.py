@@ -17,9 +17,9 @@ FINANCE_SAMPLES = (
 )
 SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
 SERVICES_SAMPLES = (
-    (9, "Where the work goes", "Why a faster draft can leave the review team with a longer queue."),
-    (16, "The cost of a decision", "Compare a manual review, a checklist and AI assistance."),
-    (27, "The limit on delivery", "See how the availability of senior reviewers changes the result."),
+    (7, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
+    (15, "Accounting in practice", "Follow the evidence from transaction records to the changing role of accountants."),
+    (19, "The client perspective", "Compare what legal and tax buyers want with what they know about their providers."),
 )
 UPCOMING = (
     ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
@@ -35,10 +35,11 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
+    suffix = "?v=2" if slug == "services" else ""
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
-        f'<a class="hb-action hb-preview" href="app/static/{preview}" download="{preview}" '
+        f'<a class="hb-action hb-preview" href="app/static/{preview}{suffix}" download="{preview}" '
         f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Free preview PDF <span aria-hidden="true">↓</span></a>'
         f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '
         f'data-hq-event="handbooks_full_access_{event}">Get full handbook <span aria-hidden="true">→</span></a>'
@@ -125,16 +126,16 @@ def handbooks() -> str:
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
 <section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 04</div>
 <h2>Professional &amp; Business Services</h2>
-<p>When AI shortens an assignment, who benefits? Follow a client decision from the first estimate to the final invoice and see how pricing and professional judgement shape the answer.</p>
+<p>Where are Swedish professional firms using AI today? Explore the evidence from consulting, law, tax, accounting, audit and managed services, and see what clients know about how their work is delivered.</p>
 {download("services_hero", SERVICES)}
-<p class="hb-meta">30 pages · English · 0.33 MB · Full edition</p></div>
-</div><div class="hb-cover"><img src="app/static/services-1.jpg?v=2" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Two professionals compare contracts."></div></div></section>
+<p class="hb-meta">32 pages · English · 0.59 MB · Full edition</p></div>
+</div><div class="hb-cover"><img src="app/static/services-1.jpg?v=3" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-services">
 <div class="hb-label">Inside Volume 04 &nbsp; / &nbsp; The economics of expertise</div>
-<h2>What is an hour saved worth to your client?</h2>
-<p class="hb-lede">Explore consulting, legal and tax work, audit and managed services. Compare three ways to price a service and use the fillable worksheets to test a proposal with your team.</p>
+<h2>Where AI is changing professional work</h2>
+<p class="hb-lede">Swedish statistics show how widely firms use AI. Company disclosures and independent studies tell a different part of the story, from legal research and audit platforms to the quality of advice and the economics of service delivery.</p>
 <div class="hb-samples">{services_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>12 linked sources include Swedish firm disclosures and independent studies. The renewal case and its figures are illustrative.</p></div></section>
+<div class="hb-note"><strong>2027 edition · Version 2.0 · 19 December 2026</strong><p>24 linked sources. Swedish sector estimates are shown separately from international surveys, company reports and experimental findings.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
 <div class="hb-volumes">{upcoming}</div></div></section>

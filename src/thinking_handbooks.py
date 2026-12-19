@@ -10,8 +10,8 @@ VOLUMES = (
      "AI adoption, customer outcomes and sustainable commercial value.", "61"),
     ("03", "Banking, Finance & Insurance", "finance-1.jpg?v=2", "finance",
      "AI in financial services, business value, customer trust and responsible adoption.", "35"),
-    ("04", "Professional & Business Services", "services-1.jpg", "services",
-     "How AI changes the cost of expertise, the price of advice and the client’s decision.", "30"),
+    ("04", "Professional & Business Services", "services-1.jpg?v=3", "services",
+     "Swedish AI adoption, changes in professional work and what clients know about the services they buy.", "32"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>

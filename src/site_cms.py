@@ -1949,9 +1949,17 @@ def inject_cms_landing(document: str, *, listing_page: int | str | None = None) 
         # Replace only the article section in the current template. Other
         # editorial collections (including Handbooks) are independent siblings.
         if selected_marker == markers[0]:
-            end = document.find("</section>", start + len(selected_marker))
-            if end >= 0:
-                return CMS_FALLBACK_CSS + document[:start] + section + document[end + len("</section>"):]
+            depth = 0
+            # The legacy article placeholder itself contains an upcoming
+            # topics <section>. Stop at its outer closing tag, not the inner one.
+            for tag in re.finditer(r"<section\b[^>]*>|</section\s*>", document[start:], re.I):
+                if tag.group().startswith("</"):
+                    depth -= 1
+                    if depth == 0:
+                        end = start + tag.end()
+                        return CMS_FALLBACK_CSS + document[:start] + section + document[end:]
+                else:
+                    depth += 1
         end = document.find('<section class="section paper">', start + len(selected_marker))
         if end >= 0:
             return CMS_FALLBACK_CSS + document[:start] + section + document[end:]

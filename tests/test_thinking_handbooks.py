@@ -32,5 +32,35 @@ def test_handbooks_survive_actual_cms_article_replacement(monkeypatch):
     assert html.count('id="thinking-handbooks"') == 1
     assert html.count('id="thinking-articles"') == 1
     assert html.index('id="thinking-articles"') < html.index('id="thinking-handbooks"')
+    # The source article placeholder nests an upcoming-topics section.
+    # After CMS replacement, the Handbook section must remain in the main
+    # element and have the same direct parent as all other ranked collections.
+    from html.parser import HTMLParser
+
+    class Sections(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.stack = []
+            self.parents = {}
+
+        def handle_starttag(self, tag, attrs):
+            if tag in {"img", "br", "hr", "input", "meta", "link", "source", "wbr"}:
+                return
+            attrs = dict(attrs)
+            if tag == "section" and attrs.get("id"):
+                self.parents[attrs["id"]] = tuple(self.stack)
+            self.stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if tag in self.stack:
+                idx = len(self.stack) - 1 - self.stack[::-1].index(tag)
+                self.stack = self.stack[:idx]
+
+    parser = Sections()
+    parser.feed(html)
+    assert parser.parents["thinking-articles"] == parser.parents["thinking-handbooks"]
+    assert parser.parents["thinking-briefings"] == parser.parents["thinking-handbooks"]
+    assert parser.parents["weekly-ai"] == parser.parents["thinking-handbooks"]
+    assert parser.parents["premium-reader-library"] == parser.parents["thinking-handbooks"]
     for section in ("weekly-ai", "thinking-briefings", "premium-reader-library"):
         assert html.count(f'id="{section}"') == 1

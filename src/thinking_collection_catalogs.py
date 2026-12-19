@@ -380,7 +380,7 @@ def inject_thinking_collections(
             briefings + '<section class="section white" id="thinking-articles">', 1
         )
     # Keep the Premium Reader invitation immediately beneath the hero.
-    # The hourly controller may reorder ONLY these three editorial collections,
+    # The hourly controller may reorder ONLY the four editorial collections,
     # so Weekly AI must be inserted alongside Briefings and Articles, never
     # between the hero and the fixed reader invitation.
     if 'id="weekly-ai"' not in document:

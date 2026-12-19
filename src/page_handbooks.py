@@ -65,7 +65,7 @@ def handbooks() -> str:
     )
     return STYLE + nav("handbooks") + f"""
 <main id="hb" aria-labelledby="hb-title">
-<section class="hb-hero" data-analytics-section="handbooks-series">
+<section class="hb-hero" id="handbook-manufacturing" data-analytics-section="handbooks-series">
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
@@ -81,7 +81,7 @@ def handbooks() -> str:
 <p class="hb-lede">Start with a decision your team has to make. These three pages show how to question a claim, test the numbers and agree on the next step. Select a page to read it in full.</p>
 <div class="hb-samples">{samples}</div>
 <div class="hb-note"><strong>Research and scope</strong><p>The 2027 edition draws on 31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish company accounts and research aims from measured results. The financial examples are illustrative.</p></div></section>
-<section class="hb-hero"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; Available now</div>
+<section class="hb-hero" id="handbook-retail"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; Available now</div>
 <h2>Retail &amp; Consumer Business</h2>
 <p>A shopper follows a recommendation and buys. Would they have bought anyway? Test what AI adds to margin after discounts, returns and the cost of running it.</p>
 {download("retail_hero", RETAIL)}
@@ -93,7 +93,7 @@ def handbooks() -> str:
 <p class="hb-lede">Follow decisions in Swedish grocery, fashion, home goods and consumer brands. Use five fillable worksheets to choose a comparison, test the economics, assign responsibility and set a 90-day review.</p>
 <div class="hb-samples">{retail_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 18 December 2026</strong><p>The 38 sources include Swedish statistics, field experiments and company reports. The handbook separates reported results from estimates. The investment examples use illustrative figures.</p></div></section>
-<section class="hb-hero"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
+<section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
 <h2>Banking, Finance &amp; Insurance</h2>
 <p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
 {download("finance_hero", FINANCE)}

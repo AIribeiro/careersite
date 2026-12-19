@@ -1,6 +1,6 @@
-"""Hourly browser-side ordering of the three Thinking landing collections.
+"""Hourly browser-side ordering of the four Thinking landing collections.
 
-Read-only public RPC returns three aggregate article-view metric vectors.
+Read-only public RPC returns four aggregate view metric vectors.
 The client compares the hour, then calendar periods to break ties, and moves
 the EXISTING section nodes while preserving event wiring, content and anchors.
 Runs on initial load, on each clock-hour boundary and when the tab returns.
@@ -18,7 +18,7 @@ from site_analytics import ANALYTICS_PUBLISHABLE_KEY, ANALYTICS_URL
 
 def mount_thinking_hourly_order() -> None:
     """Mount a small iframe controller, consistent with existing site analytics."""
-    endpoint = ANALYTICS_URL.rstrip("/") + "/rest/v1/rpc/careersite_thinking_rank_windows_v2"
+    endpoint = ANALYTICS_URL.rstrip("/") + "/rest/v1/rpc/careersite_thinking_rank_windows_v3"
     script = r"""
 <script>
 (() => {
@@ -26,7 +26,7 @@ def mount_thinking_hourly_order() -> None:
   const doc = win.document;
   const endpoint = __ENDPOINT__;
   const key = __KEY__;
-  const kinds = ['weekly_ai', 'briefings', 'articles'];
+  const kinds = ['weekly_ai', 'briefings', 'articles', 'handbooks'];
   // Lexicographic priority. These are Stockholm calendar periods except
   // for the rolling last hour. Do not sum overlapping calendar windows.
   const metrics = [
@@ -37,6 +37,7 @@ def mount_thinking_hourly_order() -> None:
     weekly_ai: '#weekly-ai',
     briefings: '#thinking-briefings',
     articles: '#thinking-articles',
+    handbooks: '#thinking-handbooks',
   };
 
   // Streamlit reruns can remount this iframe; stop the previous controller.
@@ -49,6 +50,7 @@ def mount_thinking_hourly_order() -> None:
   let lastHourSlot = -1;
   let pendingOrder = null;
   let pendingFrame = false;
+  let initialOrderApplied = false;
 
   const isLanding = () => {
     const params = new URLSearchParams(win.location.search);
@@ -58,7 +60,7 @@ def mount_thinking_hourly_order() -> None:
   const main = () => {
     const all = doc.querySelectorAll('.site main');
     for (let i = all.length - 1; i >= 0; i--) {
-      if (all[i].querySelector('#thinking-briefings') && all[i].querySelector('#thinking-articles')) {
+      if (kinds.every(kind => all[i].querySelector(selectors[kind]))) {
         return all[i];
       }
     }
@@ -69,7 +71,7 @@ def mount_thinking_hourly_order() -> None:
     const root = main();
     if (!root) return false;
     const nodes = ordered.map(kind => root.querySelector(selectors[kind])).filter(Boolean);
-    if (nodes.length < 2) return false;
+    if (nodes.length !== kinds.length) return false;
     const parent = nodes[0].parentNode;
     if (!nodes.every(node => node.parentNode === parent)) return false;
     // The Premium Reader invitation is a fixed part of Thinking, not a
@@ -81,6 +83,7 @@ def mount_thinking_hourly_order() -> None:
     if (currently.every((node, i) => node === nodes[i]) &&
         fixedReader.nextElementSibling === nodes[0]) {
       pendingOrder = null;
+      initialOrderApplied = true;
       return true;
     }
 
@@ -91,7 +94,9 @@ def mount_thinking_hourly_order() -> None:
       const bounds = node.getBoundingClientRect();
       return bounds.bottom > 0 && bounds.top < win.innerHeight;
     });
-    if (visibleSection) {
+    // Permit first-load ordering at the top, before the reader scrolls.
+    // Never move a visible collection on deep-link entry or a later refresh.
+    if (visibleSection && (initialOrderApplied || win.scrollY > 24 || win.location.hash)) {
       pendingOrder = ordered.slice();
       return true;
     }
@@ -106,6 +111,7 @@ def mount_thinking_hourly_order() -> None:
     parent.insertBefore(marker, fixedReader.nextSibling);
     nodes.forEach(node => parent.insertBefore(node, marker));
     marker.remove();
+    initialOrderApplied = true;
     if (inMovedSection && observed.isConnected) {
       const delta = observed.getBoundingClientRect().top - offset;
       if (Math.abs(delta) > 1) win.scrollBy(0, delta);
@@ -144,7 +150,7 @@ def mount_thinking_hourly_order() -> None:
       });
       if (!response.ok) throw new Error('Aggregate readership unavailable');
       const rows = await response.json();
-      if (!Array.isArray(rows) || rows.length !== 3) throw new Error('Invalid readership response');
+      if (!Array.isArray(rows) || rows.length !== kinds.length) throw new Error('Invalid readership response');
       const counts = new Map();
       for (const row of rows) {
         if (!kinds.includes(row.section_key) || counts.has(row.section_key)) {
@@ -163,7 +169,7 @@ def mount_thinking_hourly_order() -> None:
         }
         counts.set(row.section_key, vector);
       }
-      if (counts.size !== 3) throw new Error('Missing section counts');
+      if (counts.size !== kinds.length) throw new Error('Missing section counts');
       // Compare one period at a time. The next period is considered only
       // if the previous period is tied, including the all-zero case.
       const sorted = [...kinds].sort((a, b) => {

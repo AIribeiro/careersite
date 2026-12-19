@@ -19,6 +19,8 @@ def test_thinking_sections_have_stable_anchor_ids_and_status():
     page = landing()
     assert page.count('id="thinking-briefings"') == 1
     assert page.count('id="thinking-articles"') == 1
+    assert page.count('id="thinking-handbooks"') == 1
+    assert 'href="?page=thinking#thinking-handbooks"' in page
     assert 'thinking-order-status' not in page
     assert 'href="?page=thinking#weekly-ai"' in page
     assert 'href="?page=thinking#thinking-briefings"' in page
@@ -47,11 +49,13 @@ def test_thinking_hourly_controller_uses_public_aggregate_only(monkeypatch):
     assert len(captured) == 1
     script = captured[0]
 
-    assert "/rest/v1/rpc/careersite_thinking_rank_windows_v2" in script
-    assert "['weekly_ai', 'briefings', 'articles']" in script
+    assert "/rest/v1/rpc/careersite_thinking_rank_windows_v3" in script
+    assert "['weekly_ai', 'briefings', 'articles', 'handbooks']" in script
     assert "'#weekly-ai'" in script
     assert "'#thinking-briefings'" in script
     assert "'#thinking-articles'" in script
+    assert "'#thinking-handbooks'" in script
+    assert "rows.length !== kinds.length" in script
     assert "counts.get(b)[metric] - counts.get(a)[metric]" in script
     assert "for (const metric of metrics)" in script
     assert "kinds.indexOf(a) - kinds.indexOf(b)" in script
@@ -130,7 +134,7 @@ def test_hour_to_year_priority_and_validation_are_explicit():
     assert "if (difference !== 0) return difference" in source
     assert "return kinds.indexOf(a) - kinds.indexOf(b)" in source
     assert "Number.isSafeInteger(value)" in source
-    assert "counts.size !== 3" in source
+    assert "counts.size !== kinds.length" in source
     # Equal vectors fall through the comparator to the stable kind order;
     # no separate allTied computation is needed.
     assert "return kinds.indexOf(a) - kinds.indexOf(b)" in source
@@ -152,6 +156,8 @@ def test_calendar_windows_rpc_is_committed_and_does_not_reveal_raw_data():
     assert "date_trunc('month', c.local_clock)" in sql
     assert "date_trunc('year', c.local_clock)" in sql
     assert "e.event_name = 'article_view'" in sql
+    assert "e.event_name = 'page_view' AND e.page = 'handbooks'" in sql
+    assert "careersite_internal.content_reporting_source_v1" in sql
     assert "a.status = 'published'" in sql
     assert "count(*) FILTER" in sql
     assert "count(DISTINCT" not in sql

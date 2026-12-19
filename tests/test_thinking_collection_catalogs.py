@@ -47,11 +47,11 @@ def _weekly(count=6):
     )
 
 
-def test_three_sections_keep_required_anchors_and_existing_articles(monkeypatch):
+def test_four_sections_keep_required_anchors_and_existing_articles(monkeypatch):
     monkeypatch.setattr(catalogs, "_image_url", lambda article, kind: "")
     doc = landing()
     updated = catalogs.inject_thinking_collections(doc, _briefings() + _weekly())
-    for section_id in ("weekly-ai", "thinking-briefings", "thinking-articles"):
+    for section_id in ("weekly-ai", "thinking-briefings", "thinking-articles", "thinking-handbooks"):
         assert updated.count(f'id="{section_id}"') == 1
     assert updated.index('id="weekly-ai"') < updated.index('id="thinking-briefings"')
     assert updated.index('id="thinking-briefings"') < updated.index('id="thinking-articles"')
@@ -62,7 +62,7 @@ def test_three_sections_keep_required_anchors_and_existing_articles(monkeypatch)
     assert 'id="speaking-publications"' not in updated or updated.index('id="speaking-publications"') > updated.index('id="thinking-articles"')
 
 
-def test_premium_reader_stays_directly_after_hero_with_all_three_collections(monkeypatch):
+def test_premium_reader_stays_directly_after_hero_with_all_four_collections(monkeypatch):
     """The reader invitation is fixed; only editorial formats can be reordered."""
     monkeypatch.setattr(catalogs, "_image_url", lambda article, kind: "")
     for published in (_briefings() + _weekly(), ()):
@@ -73,7 +73,8 @@ def test_premium_reader_stays_directly_after_hero_with_all_three_collections(mon
         weekly = html.index('<section class="section white cms-latest thinking-collection thinking-collection--weekly_ai"')
         briefings = html.index('<section class="section white cms-latest thinking-collection thinking-collection--briefings"')
         articles = html.index('id="thinking-articles"')
-        assert hero < hero_end < invitation < weekly < briefings < articles
+        handbooks = html.index('id="thinking-handbooks"')
+        assert hero < hero_end < invitation < weekly < briefings < articles < handbooks
         # There is no editorial section inserted between hero and reader CTA.
         assert 'id="weekly-ai"' not in html[hero_end:invitation]
         assert html.count('id="premium-reader-library"') == 1
@@ -179,7 +180,8 @@ def test_existing_readership_ordering_controller_requires_unchanged_section_ids(
     assert "'#weekly-ai'" in client
     assert "'#thinking-briefings'" in client
     assert "'#thinking-articles'" in client
-    assert "kinds = ['weekly_ai', 'briefings', 'articles']" in client
+    assert "'#thinking-handbooks'" in client
+    assert "kinds = ['weekly_ai', 'briefings', 'articles', 'handbooks']" in client
     assert "counts.get(b)[metric] - counts.get(a)[metric]" in client
 
 

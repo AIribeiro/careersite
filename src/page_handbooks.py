@@ -111,7 +111,8 @@ def handbooks() -> str:
 <div class="hb-volumes">{upcoming}</div></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Why I’m writing these handbooks</h2>
-<p>In commercial vehicle analytics, a warranty claim could tell me what failed. The operator wanted to know when the truck would be back on the road. That experience still shapes how I look at AI. Writing from Gothenburg, I draw on my work leading enterprise AI and data teams to explore what’s changing for the people doing the work and those who rely on it.</p>
+<p>My career has taken me from IT infrastructure in Italy and IBM Watson in Poland to shaping AI strategy across Europe and leading enterprise AI and data teams. Along the way, I’ve worked with people in technology, consumer goods, manufacturing and services. I keep coming back to the same question. Why does an idea that works well in one organisation struggle to find a place in another?</p>
+<p>Living in Sweden, I’m curious about what we can learn by looking across sectors. In these handbooks, I bring together what organisations are doing with AI today, what their experiences can teach us and my own view of what to watch in 2027.</p>
 <a class="hb-link" href="?page=about" target="_self">About Jair Ribeiro →</a></div>
 <div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 03</div><h3>Banking, Finance &amp; Insurance</h3>{download("finance_end", FINANCE)}</div></section>
 </main>""" + footer()

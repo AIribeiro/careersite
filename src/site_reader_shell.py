@@ -492,7 +492,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False, handbook_
         context = "EXECUTIVE HANDBOOKS · FULL EDITION"
         benefit_heading = "INCLUDED IN YOUR FREE ACCOUNT"
         benefits = (
-            ("01", "Complete handbooks", "Download all published volumes, including linked research and practical decision worksheets."),
+            ("01", "Complete handbooks", "Explore AI adoption across Swedish sectors, with linked research and Jair Ribeiro’s outlook for 2027."),
             ("02", "New editorial editions", "Read the latest articles, Executive AI Briefings and Weekly AI."),
             ("03", "One verified account", "No payment or newsletter subscription is required."),
         )
@@ -553,8 +553,10 @@ def reader_header(*, staging: bool = False, methodology: bool = False, handbook_
         + '<span class="reader-hero-kicker">' + escape(context) + '</span>'
         + '<h1>' + escape(headline) + '</h1>'
         + '<p class="reader-intro">' + escape(intro) + '</p>'
-        + ('<p class="reader-hero-support">Grounded in enterprise AI and Data '
-           'leadership, governance and adoption experience.</p>' if not is_member else '')
+        + (('<p class="reader-hero-support">Sector evidence, published research '
+           'and an enterprise AI leadership perspective.</p>' if handbook_title else
+           '<p class="reader-hero-support">Grounded in enterprise AI and Data '
+           'leadership, governance and adoption experience.</p>') if not is_member else '')
         + '<div class="reader-hero-actions">'
         + '<a class="reader-hero-join" href="#reader-access" data-hq-event="reader_premium_hero_access">'
         + ('Open my library' if is_member else 'Register for free')

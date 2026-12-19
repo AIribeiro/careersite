@@ -5,7 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from thinking_handbooks import handbook_collection, VOLUMES
+from thinking_handbooks import handbook_collection, VOLUMES, HANDBOOK_COLLECTION_CSS
 from thinking_landing import landing
 
 
@@ -14,6 +14,11 @@ def test_published_handbooks_render_and_route_to_library():
     library = (ROOT / "src" / "page_handbooks.py").read_text(encoding="utf-8")
     assert section.count('id="thinking-handbooks"') == 1
     assert section.count('class="recent-card"') == len(VOLUMES) == 3
+    assert section.count('class="handbook-book"') == len(VOLUMES)
+    assert section.count('width="864" height="1221"') == len(VOLUMES)
+    assert 'aspect-ratio:864/1221' in HANDBOOK_COLLECTION_CSS
+    assert 'box-shadow:' in HANDBOOK_COLLECTION_CSS
+    assert 'background:transparent' in HANDBOOK_COLLECTION_CSS
     for number, _, cover, anchor, _, _ in VOLUMES:
         assert f'Volume {number}' in section
         assert f'?page=handbooks#handbook-{anchor}' in section

@@ -29,7 +29,8 @@ SAMPLES = (
 
 
 def download(event, filename=PDF):
-    return (f'<a class="hb-action" href="app/static/{filename}" download="{filename}" '
+    version = "?v=2" if filename == FINANCE else ""
+    return (f'<a class="hb-action" href="app/static/{filename}{version}" download="{filename}" '
             f'target="_blank" rel="noopener" data-hq-event="handbooks_download_{event}">'
             f'Download Volume {"03" if filename == FINANCE else "02" if filename == RETAIL else "01"} PDF <span aria-hidden="true">↓</span></a>')
 
@@ -73,8 +74,8 @@ def handbooks() -> str:
 <h2>Banking, Finance &amp; Insurance</h2>
 <p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
 {download("finance_hero", FINANCE)}
-<p class="hb-meta">Free · 35 pages · English · 0.17 MB · No registration</p></div>
-</div><div class="hb-cover"><img src="app/static/finance-1.jpg" width="864" height="1221" fetchpriority="high" alt="The State of AI in Banking, Finance and Insurance, Volume 03"></div></div></section>
+<p class="hb-meta">Free · 35 pages · English · 0.71 MB · No registration</p></div>
+</div><div class="hb-cover"><img src="app/static/finance-1.jpg?v=2" width="864" height="1221" fetchpriority="high" alt="Volume 03, Banking, Finance and Insurance. An adviser and customer review an invoice."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
 <div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
 <h2>How much authority should AI have?</h2>

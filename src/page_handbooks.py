@@ -70,18 +70,17 @@ def handbooks() -> str:
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
 <p class="hb-intro">How are Swedish businesses and public services using AI today? Across five sectors, I explore where AI is already part of everyday work, what’s still being tested and where I see the biggest changes ahead in 2027.</p>
-<div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
-<h2>Banking, Finance &amp; Insurance</h2>
-<p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
-{download("finance_hero", FINANCE)}
-<p class="hb-meta">Free · 35 pages · English · 0.71 MB · No registration</p></div>
-</div><div class="hb-cover"><img src="app/static/finance-1.jpg?v=2" width="864" height="1221" fetchpriority="high" alt="Volume 03, Banking, Finance and Insurance. An adviser and customer review an invoice."></div></div></section>
-<section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
-<div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
-<h2>How much authority should AI have?</h2>
-<p class="hb-lede">Compare seven organisations’ approaches to service, fraud detection and claims. Bring four fillable worksheets to your next review to set decision limits, test a customer challenge, check costs and plan a 90-day trial.</p>
-<div class="hb-samples">{finance_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
+<div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
+<h2>Manufacturing &amp; Automotive</h2>
+<p>Take one proposal from the factory floor to a funding decision. Compare the costs of a local trial with what it takes to repeat the result at another site.</p>
+{download("manufacturing")}
+<p class="hb-meta">48 pages · English · 9.7 MB · No registration</p></div>
+</div><div class="hb-cover"><img src="app/static/handbook-1.jpg" width="864" height="1221" fetchpriority="high" alt="Volume 01 cover showing a passenger car assembly line"></div></div></section>
+<section class="hb-wrap hb-section" data-analytics-section="handbooks-samples">
+<div class="hb-label">Inside volume 01</div><h2>Bring a proposal to your next review</h2>
+<p class="hb-lede">Start with a decision your team has to make. These three pages show how to question a claim, test the numbers and agree on the next step. Select a page to read it in full.</p>
+<div class="hb-samples">{samples}</div>
+<div class="hb-note"><strong>Research and scope</strong><p>The 2027 edition draws on 31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish company accounts and research aims from measured results. The financial examples are illustrative.</p></div></section>
 <section class="hb-hero"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; Available now</div>
 <h2>Retail &amp; Consumer Business</h2>
 <p>A shopper follows a recommendation and buys. Would they have bought anyway? Test what AI adds to margin after discounts, returns and the cost of running it.</p>
@@ -94,17 +93,18 @@ def handbooks() -> str:
 <p class="hb-lede">Follow decisions in Swedish grocery, fashion, home goods and consumer brands. Use five fillable worksheets to choose a comparison, test the economics, assign responsibility and set a 90-day review.</p>
 <div class="hb-samples">{retail_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 18 December 2026</strong><p>The 38 sources include Swedish statistics, field experiments and company reports. The handbook separates reported results from estimates. The investment examples use illustrative figures.</p></div></section>
-<section class="hb-hero"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
-<h2>Manufacturing &amp; Automotive</h2>
-<p>Take one proposal from the factory floor to a funding decision. Compare the costs of a local trial with what it takes to repeat the result at another site.</p>
-{download("manufacturing")}
-<p class="hb-meta">48 pages · English · 9.7 MB · No registration</p></div>
-</div><div class="hb-cover"><img src="app/static/handbook-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 01 cover showing a passenger car assembly line"></div></div></section>
-<section class="hb-wrap hb-section" data-analytics-section="handbooks-samples">
-<div class="hb-label">Inside volume 01</div><h2>Bring a proposal to your next review</h2>
-<p class="hb-lede">Start with a decision your team has to make. These three pages show how to question a claim, test the numbers and agree on the next step. Select a page to read it in full.</p>
-<div class="hb-samples">{samples}</div>
-<div class="hb-note"><strong>Research and scope</strong><p>The 2027 edition draws on 31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish company accounts and research aims from measured results. The financial examples are illustrative.</p></div></section>
+<section class="hb-hero"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
+<h2>Banking, Finance &amp; Insurance</h2>
+<p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
+{download("finance_hero", FINANCE)}
+<p class="hb-meta">Free · 35 pages · English · 0.71 MB · No registration</p></div>
+</div><div class="hb-cover"><img src="app/static/finance-1.jpg?v=2" width="864" height="1221" loading="lazy" alt="Volume 03, Banking, Finance and Insurance. An adviser and customer review an invoice."></div></div></section>
+<section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
+<div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
+<h2>How much authority should AI have?</h2>
+<p class="hb-lede">Compare seven organisations’ approaches to service, fraud detection and claims. Bring four fillable worksheets to your next review to set decision limits, test a customer challenge, check costs and plan a 90-day trial.</p>
+<div class="hb-samples">{finance_samples}</div>
+<div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volumes 04–05 &nbsp; / &nbsp; In preparation</div><h2>Two more sectors in the series</h2>
 <p class="hb-lede">Each planned handbook starts with a decision specific to the people doing the work and those who depend on it.</p>

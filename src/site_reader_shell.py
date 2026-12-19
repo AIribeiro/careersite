@@ -484,12 +484,12 @@ def reader_header(*, staging: bool = False, methodology: bool = False, handbook_
         headline = "Download the complete handbook."
         intro = (
             handbook_title + (" — The State of AI in Sweden, December 2026. "
-                              if handbook_title == "Banking, Finance & Insurance" else
+                              if handbook_title in ("Banking, Finance & Insurance", "Professional & Business Services", "Public Services & Healthcare") else
                               " — The State of AI in Sweden, 2027 Executive Handbooks. ")
             + ("Your verified reader account includes the complete PDF."
                if is_member else
                "Create a free reader account or sign in to download the complete PDF. "
-               "The five-page preview remains available to everyone.")
+               "The free preview remains available to everyone.")
         )
         context = "EXECUTIVE HANDBOOKS · FULL EDITION"
         benefit_heading = "INCLUDED IN YOUR FREE ACCOUNT"

@@ -20,6 +20,7 @@ HANDBOOKS = {
     "finance": ("Banking, Finance & Insurance",
         "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf", 41),
     "services": ("Professional & Business Services", "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf", 57),
+    "public-services": ("Public Services & Healthcare", "The_State_of_AI_in_Public_Services_and_Healthcare_December_2026.pdf", 39),
 }
 MAX_BYTES = 16_000_000
 

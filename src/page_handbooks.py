@@ -23,9 +23,12 @@ SERVICES_SAMPLES = (
     (42, "The economics of expertise", "Explore how pricing, capacity and the cost of review can affect the economics of professional services."),
     (48, "My leadership perspective", "My view of what practice leaders can do with the evidence, including investment choices, expertise and client value."),
 )
-UPCOMING = (
-    ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
-     "Case handling, clinical support and staff workload. How to assess access, waiting times and the decisions that need professional judgement.", "#805065"),
+PUBLIC_SERVICES = "The_State_of_AI_in_Public_Services_and_Healthcare_December_2026.pdf"
+PUBLIC_SERVICES_SAMPLES = (
+    (2, "A leadership perspective", "My experience in enterprise AI and data leadership, and why public services demand a different test of value."),
+    (10, "Equal access to services", "What Sweden’s 2026 internet-use figures reveal about the need to keep accessible alternatives."),
+    (12, "Capacity and clinical safety", "What the Swedish MASAI trial measured, including reading workload and clinical outcomes."),
+    (18, "When an AI system is withdrawn", "A Swedish regulatory case that shows why monitoring, correction and decision responsibility matter."),
 )
 SAMPLES = (
     (13, "Evidence of industrial adoption", "Understand where AI is demonstrating practical value in Swedish industry and where the evidence remains uncertain."),
@@ -36,26 +39,21 @@ SAMPLES = (
 
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
-                    FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
+                    FINANCE: ("finance", "03"), SERVICES: ("services", "04"), PUBLIC_SERVICES: ("public-services", "05")}[filename]
     suffix = {"services": "?dec2026", "retail": "?dec2026", "finance": "?dec2026"}.get(slug, "")
     preview = f"handbook-{slug}-preview.pdf"
+    preview_pages = 7 if slug == "public-services" else 5
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
         f'<a class="hb-action hb-preview" href="app/static/{preview}{suffix}" download="{preview}" '
         f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Free preview PDF <span aria-hidden="true">↓</span></a>'
         f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '
         f'data-hq-event="handbooks_full_access_{event}">Get full handbook <span aria-hidden="true">→</span></a>'
-        f'</div><p class="hb-access-note">Preview: 5 pages, no account needed. Full PDF: free verified reader account.</p>'
+        f'</div><p class="hb-access-note">Preview: {preview_pages} pages, no account needed. Full PDF: free verified reader account.</p>'
     )
 
 
 def handbooks() -> str:
-    upcoming = "".join(
-        f'<article class="hb-future" style="--volume:{colour}">'
-        f'<div class="hb-id"><span>0{i}</span><small>Available soon</small></div>'
-        f'<h3>{escape(title)}</h3><strong>{escape(question)}</strong><p>{escape(scope)}</p></article>'
-        for i, (title, question, scope, colour) in enumerate(UPCOMING, 5)
-    )
     samples = "".join(
         f'<figure><a href="app/static/handbook-{num}.jpg" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
@@ -84,13 +82,20 @@ def handbooks() -> str:
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in SERVICES_SAMPLES
     )
+    public_services_samples = "".join(
+        f'<figure><a href="app/static/public-services-dec2026-{num}.jpg" target="_blank" rel="noopener" '
+        f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
+        f'src="app/static/public-services-dec2026-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
+        for num, title, summary in PUBLIC_SERVICES_SAMPLES
+    )
     return STYLE + nav("handbooks") + f"""
 <main id="hb" aria-labelledby="hb-title">
 <section class="hb-hero" id="handbook-manufacturing" data-analytics-section="handbooks-series">
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
-<p class="hb-intro">How is AI being used across Swedish business and public services today? Each handbook examines the published evidence in a different sector, distinguishes what is known from what remains uncertain, and offers my enterprise AI leadership perspective on the developments to watch in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p><div class="hb-actions"><a class="hb-action" href="#handbook-services" data-hq-event="handbooks_services_highlight">New · Explore Volume 04 — Professional &amp; Business Services ↓</a></div>
+<p class="hb-intro">How is AI being used across Swedish business and public services today? Each handbook examines the published evidence in a different sector, distinguishes what is known from what remains uncertain, and offers my enterprise AI leadership perspective on the developments to watch in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p><div class="hb-actions"><a class="hb-action" href="#handbook-public-services" data-hq-event="handbooks_public-services_highlight">New · Explore Volume 05 — Public Services &amp; Healthcare ↓</a></div>
 <div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
 <h2>Manufacturing &amp; Automotive</h2>
 <p>Explore how Swedish manufacturers are adopting AI, what the evidence reveals about operational and business value, and what it takes to scale beyond individual sites.</p>
@@ -138,15 +143,24 @@ def handbooks() -> str:
 <p class="hb-lede">The handbook begins with Swedish adoption data and international research, examines how professional services are changing, and closes with my enterprise AI leadership perspective on the decisions firms face. The practical comparison and worksheets help readers apply the findings.</p>
 <div class="hb-samples hb-services-samples">{services_samples}</div>
 <div class="hb-note"><strong>December 2026 edition</strong><p>30 linked references, with an evidence cutoff of 19 December 2026. Swedish estimates remain distinct from international studies, company disclosures and the author’s interpretation. The investment comparison is illustrative.</p></div></section>
-<section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
-<div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
-<div class="hb-volumes">{upcoming}</div></div></section>
+<section class="hb-hero" id="handbook-public-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Latest edition &nbsp; / &nbsp; Volume 05 &nbsp; / &nbsp; December 2026</div>
+<h2>Public Services &amp; Healthcare</h2>
+<p>How can Swedish public organisations use AI to improve services while preserving fairness, professional responsibility and public trust? Examine clinical research, public administration and municipal experience to understand where AI can release capacity — and what must remain under professional control.</p>
+{download("public_services_hero", PUBLIC_SERVICES)}
+<p class="hb-meta">39 pages · English · 0.79 MB · December 2026</p></div>
+</div><div class="hb-cover"><img src="app/static/public-services-dec2026-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 05, Public Services and Healthcare. Swedish public-service and healthcare building at dusk."></div></div></section>
+<section class="hb-wrap hb-section" data-analytics-section="handbooks-public-services">
+<div class="hb-label">Inside Volume 05 &nbsp; / &nbsp; Public value and responsibility</div>
+<h2>Better services, with responsibility intact</h2>
+<p class="hb-lede">From the MASAI mammography trial to municipal documentation, public access and oversight of individual decisions, this edition distinguishes measured outcomes from reported experience and policy ambitions. It offers practical management tools for evaluating public value, designing human oversight and procuring AI responsibly.</p>
+<div class="hb-samples hb-services-samples">{public_services_samples}</div>
+<div class="hb-note"><strong>Research and scope</strong><p>39 linked sources reviewed through 19 December 2026, including Digg, SKR, Socialstyrelsen, IMY, SCB, Riksrevisionen, regional reports and peer-reviewed Swedish clinical research. The complete handbook includes a public-value scorecard, staged action plan and three fillable decision tools. These are management aids, not legal or clinical advice.</p></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Why I’m writing these handbooks</h2>
 <p>My career has taken me from IT infrastructure in Italy and IBM Watson in Poland to shaping AI strategy across Europe and leading enterprise AI and data teams. Along the way, I’ve worked with people in technology, consumer goods, manufacturing and services. I keep coming back to the same question. Why does an idea that works well in one organisation struggle to find a place in another?</p>
 <p>Living in Sweden, I’m curious about what we can learn by looking across sectors. In these handbooks, I bring together what organisations are doing with AI today, what their experiences can teach us and my own view of what to watch in 2027.</p>
 <a class="hb-link" href="?page=about" target="_self">About Jair Ribeiro →</a></div>
-<div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 04</div><h3>Professional &amp; Business Services</h3>{download("services_end", SERVICES)}</div></section>
+<div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 05</div><h3>Public Services &amp; Healthcare</h3>{download("public_services_end", PUBLIC_SERVICES)}</div></section>
 </main>""" + footer()
 
 

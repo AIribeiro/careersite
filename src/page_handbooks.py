@@ -5,15 +5,15 @@ from site_components import nav, footer
 PDF = "The_State_of_AI_in_Swedish_Manufacturing_and_Automotive_2027.pdf"
 RETAIL = "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf"
 RETAIL_SAMPLES = (
-    (27, "Question the returns target", "See why a fall in returns could hide lost sales and how to measure both."),
-    (32, "Find the break-even point", "Compare first-year and recurring costs as the share of genuinely new sales changes."),
-    (47, "Make the funding decision", "See why a six-month delay changes the vote in a worked investment example."),
+    (27, "Customer and commercial outcomes", "Understand how AI affects customer behaviour and why commercial performance matters more than isolated activity measures."),
+    (32, "Economics of retail AI", "Explore the conditions under which AI can create sustainable commercial value, taking costs and uncertainty into account."),
+    (47, "Investment priorities", "Consider what makes AI investment worthwhile and what leaders should weigh before committing resources."),
 )
 FINANCE = "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf"
 FINANCE_SAMPLES = (
-    (16, "Read complaint figures carefully", "See which disputes reach a ruling and why the figures cannot tell you how often AI was wrong."),
-    (24, "Test the financial case", "Change two assumptions and see a monthly gain of SEK 30,000 become a loss of SEK 70,000 in a worked example."),
-    (27, "Decide who can intervene", "Use the fillable PDF to record what the system may do, who can stop it and when to review that authority."),
+    (16, "Customer trust and evidence", "Understand what customer outcomes and dispute data reveal, and where the evidence has limits."),
+    (24, "Business value and sustainability", "Explore the economic potential of AI in financial services and the factors that shape the durability of its returns."),
+    (27, "Governance and decision authority", "Examine how responsibility, human oversight and customer safeguards contribute to trusted AI adoption."),
 )
 UPCOMING = (
     ("Professional & Business Services", "When an assignment takes fewer hours, who benefits?",
@@ -22,9 +22,9 @@ UPCOMING = (
      "Case handling, clinical support and staff workload. How to assess access, waiting times and the decisions that need professional judgement.", "#805065"),
 )
 SAMPLES = (
-    (13, "Read the evidence", "See which findings come from a pilot, a simulation or a service already on offer."),
-    (29, "Check the economics", "Change one assumption and see when three years of savings turn into a loss."),
-    (43, "Record the decision", "Use six fillable fields to document the comparison, costs, risks and next review."),
+    (13, "Evidence of industrial adoption", "Understand where AI is demonstrating practical value in Swedish industry and where the evidence remains uncertain."),
+    (29, "Industrial AI and business value", "Explore the economic potential of industrial AI and the conditions needed for lasting value across operations."),
+    (43, "Leadership and accountability", "Consider how evidence, investment priorities and clear responsibilities support informed leadership decisions."),
 )
 
 
@@ -76,45 +76,45 @@ def handbooks() -> str:
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
-<p class="hb-intro">How are Swedish businesses and public services using AI today? Across five sectors, I explore where AI is already part of everyday work, what’s still being tested and where I see the biggest changes ahead in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p>
+<p class="hb-intro">How is AI reshaping Swedish business and public services? This independent research series explores adoption, business value and leadership choices across five sectors, distinguishing demonstrated progress from emerging possibilities and offering a perspective on what matters in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p>
 <div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
 <h2>Manufacturing &amp; Automotive</h2>
-<p>Take one proposal from the factory floor to a funding decision. Compare the costs of a local trial with what it takes to repeat the result at another site.</p>
+<p>Explore how Swedish manufacturers are adopting AI, what the evidence reveals about operational and business value, and what it takes to scale beyond individual sites.</p>
 {download("manufacturing")}
 <p class="hb-meta">48 pages · English · 9.7 MB · Full edition</p></div>
 </div><div class="hb-cover"><img src="app/static/handbook-1.jpg" width="864" height="1221" fetchpriority="high" alt="Volume 01 cover showing a passenger car assembly line"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-samples">
-<div class="hb-label">Inside volume 01</div><h2>Bring a proposal to your next review</h2>
-<p class="hb-lede">Start with a decision your team has to make. These three pages show how to question a claim, test the numbers and agree on the next step. Select a page to read it in full.</p>
+<div class="hb-label">Inside volume 01</div><h2>From industrial adoption to lasting value</h2>
+<p class="hb-lede">The handbook examines AI in manufacturing and automotive operations, the strength of the available evidence, and the business and organisational conditions that shape successful adoption. Selected pages offer a closer look at its research.</p>
 <div class="hb-samples">{samples}</div>
 <div class="hb-note"><strong>Research and scope</strong><p>The 2027 edition draws on 31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish company accounts and research aims from measured results. The financial examples are illustrative.</p></div></section>
 <section class="hb-hero" id="handbook-retail"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; Available now</div>
 <h2>Retail &amp; Consumer Business</h2>
-<p>A shopper follows a recommendation and buys. Would they have bought anyway? Test what AI adds to margin after discounts, returns and the cost of running it.</p>
+<p>A sector perspective on how AI is reshaping Swedish retail and consumer businesses, from customer experience and commercial performance to the decisions behind sustainable growth.</p>
 {download("retail_hero", RETAIL)}
 <p class="hb-meta">61 pages · English · 0.8 MB · Full edition</p></div>
 </div><div class="hb-cover"><img src="app/static/retail-1.jpg" width="864" height="1221" loading="lazy" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-retail">
 <div class="hb-label">Inside Volume 02 &nbsp; / &nbsp; Commercial AI</div>
-<h2>Which sales did AI actually create?</h2>
-<p class="hb-lede">Follow decisions in Swedish grocery, fashion, home goods and consumer brands. Use five fillable worksheets to choose a comparison, test the economics, assign responsibility and set a 90-day review.</p>
+<h2>AI adoption and commercial value</h2>
+<p class="hb-lede">The handbook draws on examples from Swedish grocery, fashion, home goods and consumer brands. It explores the relationship between AI adoption, customer outcomes, commercial performance and investment priorities.</p>
 <div class="hb-samples">{retail_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 18 December 2026</strong><p>The 38 sources include Swedish statistics, field experiments and company reports. The handbook separates reported results from estimates. The investment examples use illustrative figures.</p></div></section>
 <section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
 <h2>Banking, Finance &amp; Insurance</h2>
-<p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
+<p>Understand how AI is changing Swedish banking, finance and insurance, and what responsible adoption means for business value, customer trust and regulated decision-making.</p>
 {download("finance_hero", FINANCE)}
 <p class="hb-meta">35 pages · English · 0.71 MB · Full edition</p></div>
 </div><div class="hb-cover"><img src="app/static/finance-1.jpg?v=2" width="864" height="1221" loading="lazy" alt="Volume 03, Banking, Finance and Insurance. An adviser and customer review an invoice."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
 <div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
-<h2>How much authority should AI have?</h2>
-<p class="hb-lede">Compare seven organisations’ approaches to service, fraud detection and claims. Bring four fillable worksheets to your next review to set decision limits, test a customer challenge, check costs and plan a 90-day trial.</p>
+<h2>Trust, value and accountability in financial services</h2>
+<p class="hb-lede">The handbook examines how financial organisations approach AI in customer service, fraud detection and claims, alongside the economic opportunities, regulatory responsibilities and safeguards that shape adoption.</p>
 <div class="hb-samples">{finance_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volumes 04–05 &nbsp; / &nbsp; In preparation</div><h2>Two more sectors in the series</h2>
-<p class="hb-lede">Each planned handbook starts with a decision specific to the people doing the work and those who depend on it.</p>
+<p class="hb-lede">The forthcoming volumes will examine AI adoption, value and leadership responsibilities in two more sectors, with a focus on the people affected by changes in how services are delivered.</p>
 <div class="hb-volumes">{upcoming}</div></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Why I’m writing these handbooks</h2>

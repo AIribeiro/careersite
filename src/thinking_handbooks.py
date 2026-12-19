@@ -5,11 +5,11 @@ from html import escape
 # New volumes belong here only once they are released.
 VOLUMES = (
     ("01", "Manufacturing & Automotive", "handbook-1.jpg", "manufacturing",
-     "Take an AI proposal from the factory floor to a funding decision.", "48"),
+     "Industrial AI adoption, operational value and the challenges of scaling across sites.", "48"),
     ("02", "Retail & Consumer Business", "retail-1.jpg", "retail",
-     "Test what AI adds to margin after discounts, returns and operating costs.", "61"),
+     "AI adoption, customer outcomes and sustainable commercial value.", "61"),
     ("03", "Banking, Finance & Insurance", "finance-1.jpg?v=2", "finance",
-     "Set decision limits, test costs and examine how to handle customer challenges.", "35"),
+     "AI in financial services, business value, customer trust and responsible adoption.", "35"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>
@@ -80,7 +80,7 @@ def handbook_collection() -> str:
         'id="thinking-handbooks" data-analytics-section="thinking-executive-handbooks">'
         '<div class="container"><div class="head"><div>'
         '<p class="eyebrow">Executive Handbooks</p><h2>The State of AI in Sweden</h2></div>'
-        '<p>Sector-by-sector research, practical decision worksheets and evidence for leaders '
+        '<p>Independent sector research, evidence and leadership perspectives for executives '
         'making choices about AI in 2027. Download free previews. Complete PDFs are free with a verified reader account.</p></div>'
         '<div class="handbook-catalog-grid">' + "".join(cards) + '</div>'
         '<a class="thinking-catalog-other-link" href="?page=handbooks" target="_self" '

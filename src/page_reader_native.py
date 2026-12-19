@@ -281,6 +281,13 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
               and st.query_params.get("methodology") == "work-value-loop")
     if studio:
         target += "&methodology=work-value-loop"
+    # Preserve the selected volume through email confirmation and passwordless
+    # sign-in, including when the secure link opens in another browser tab.
+    if destination == "readers" and st.query_params.get("page") == "readers" and not studio:
+        from handbook_reader_access import HANDBOOKS
+        handbook = str(st.query_params.get("handbook") or "")
+        if handbook in HANDBOOKS:
+            target += "&" + urlencode({"handbook": handbook})
     requested, purpose = _briefing_access_request() if destination == "readers" else ("", "")
     page = "briefing" if requested else ""
     if not requested and st.query_params.get("page") == "thinking" and st.query_params.get("access") == "1":
@@ -1717,7 +1724,10 @@ def render_reader_native() -> None:
     _consume_query_verification()
     staging = _host_origin().startswith("https://jairribeiro-reader-test.")
     methodology = str(st.query_params.get("methodology") or "") == "work-value-loop"
-    st.html(reader_header(staging=staging, methodology=True) if methodology else reader_header(staging=staging))
+    from handbook_reader_access import HANDBOOKS
+    selected_handbook = HANDBOOKS.get(str(st.query_params.get("handbook") or ""))
+    st.html(reader_header(staging=staging, methodology=methodology,
+                          handbook_title=selected_handbook[0] if selected_handbook else ""))
     with st.container(key="reader_flow"):
         # Same-page editorial CTA lands directly at the real Streamlit form.
         st.html('<span id="reader-access" aria-hidden="true"></span>')
@@ -1734,11 +1744,9 @@ def render_reader_native() -> None:
             member_logout_toolbar(session, user, context="reader")
             _library(session, user)
         else:
-            from handbook_reader_access import HANDBOOKS
-            handbook = HANDBOOKS.get(str(st.query_params.get("handbook") or ""))
-            if handbook:
+            if selected_handbook:
                 st.session_state["reader_handbook_choice"] = str(st.query_params.get("handbook"))
-                _login(handbook[0], resource_kind="handbook")
+                _login(selected_handbook[0], resource_kind="handbook")
                 st.markdown("[Back to the free handbook previews](?page=handbooks)")
             else:
                 _login()

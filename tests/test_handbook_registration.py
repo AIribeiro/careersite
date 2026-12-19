@@ -67,3 +67,21 @@ def test_actual_download_endpoint_checks_membership_and_disables_cache():
         assert response.headers["content-type"] == "application/pdf"
         assert "no-store" in response.headers["cache-control"]
         log.assert_called_once()
+
+def test_handbook_email_callback_preserves_selected_volume():
+    from urllib.parse import parse_qs, urlsplit
+    import page_reader_native as reader
+    for slug in access.HANDBOOKS:
+        for returning in (False, True):
+            with patch.object(reader.st, "query_params", {"page": "readers", "handbook": slug}), \
+                 patch.object(reader.st, "session_state", {}), \
+                 patch.object(reader, "_request_json") as request:
+                reader._request_email("Reader", "reader@example.test", False, returning)
+                redirect = parse_qs(urlsplit(request.call_args.args[1]).query)["redirect_to"][0]
+                assert parse_qs(urlsplit(redirect).query) == {"page": ["readers"], "handbook": [slug]}
+    with patch.object(reader.st, "query_params", {"page": "readers", "handbook": "invalid"}), \
+         patch.object(reader.st, "session_state", {}), \
+         patch.object(reader, "_request_json") as request:
+        reader._request_email("Reader", "reader@example.test", False, False)
+        redirect = parse_qs(urlsplit(request.call_args.args[1]).query)["redirect_to"][0]
+        assert parse_qs(urlsplit(redirect).query) == {"page": ["readers"]}

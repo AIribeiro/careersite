@@ -425,7 +425,7 @@ def _portfolio_link(page: str, *, staging: bool) -> str:
     return "?page=" + page
 
 
-def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
+def reader_header(*, staging: bool = False, methodology: bool = False, handbook_title: str = "") -> str:
     """Portfolio-native executive library front door; account-aware copy."""
     import streamlit as st
 
@@ -435,6 +435,7 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
         top = top.replace('href="?page=', 'href="' + BASE_URL.rstrip("/") + '/?page=')
     thinking = _portfolio_link("thinking", staging=staging)
     briefings = _portfolio_link("briefings", staging=staging)
+    handbooks = _portfolio_link("handbooks", staging=staging)
     is_member = isinstance(st.session_state.get("reader_native_session"), dict)
 
     if methodology:
@@ -479,11 +480,27 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
             + studio_navigation("workspace")
         )
 
-    if is_member:
+    if handbook_title:
+        headline = "Download the complete handbook."
+        intro = (
+            handbook_title + " — The State of AI in Sweden, 2027 Executive Handbooks. "
+            + ("Your verified reader account includes the complete PDF."
+               if is_member else
+               "Create a free reader account or sign in to download the complete PDF. "
+               "The five-page preview remains available to everyone.")
+        )
+        context = "EXECUTIVE HANDBOOKS · FULL EDITION"
+        benefit_heading = "INCLUDED IN YOUR FREE ACCOUNT"
+        benefits = (
+            ("01", "Complete handbooks", "Download all published volumes, including linked research and practical decision worksheets."),
+            ("02", "New editorial editions", "Read the latest articles, Executive AI Briefings and Weekly AI."),
+            ("03", "One verified account", "No payment or newsletter subscription is required."),
+        )
+    elif is_member:
         headline = "Your reading, in one place."
         intro = (
-            "Return to complete Executive AI Briefings, current Premium Articles "
-            "and Weekly AI. Your saved editions, PDF history and reader profile "
+            "Download complete Executive Handbooks and return to full Executive AI Briefings, "
+            "current Premium Articles and Weekly AI. Your saved editions, PDF history and reader profile "
             "are available below."
         )
         context = "YOUR PERSONAL READING SPACE"
@@ -496,10 +513,9 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
     else:
         headline = "Register for free for immediate editorial access."
         intro = (
-            "Older editions are open to everyone. Create a free reader account to "
-            "read new Executive AI Briefings, current articles "
-            "and the latest Weekly AI. One verified account opens the full "
-            "analysis and available decision visuals. No payment is required."
+            "Older editorial editions are open to everyone. Create a free reader account to "
+            "read new Executive AI Briefings, current articles and the latest Weekly AI, "
+            "and download complete Executive Handbooks. No payment is required."
         )
         context = "READER LIBRARY · FREE TO JOIN"
         benefit_heading = "WHAT YOU CAN WORK WITH"
@@ -529,7 +545,8 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
         + '<div class="reader-crumb" aria-label="Breadcrumb">'
         + f'<a href="{thinking}" target="_self">Thinking</a>'
         + '<span aria-hidden="true">/</span>'
-        + f'<a href="{briefings}" target="_self">Executive AI Briefings</a>'
+        + (f'<a href="{handbooks}" target="_self">Executive Handbooks</a>' if handbook_title
+           else f'<a href="{briefings}" target="_self">Executive AI Briefings</a>')
         + '<span aria-hidden="true">/</span><span>Reader library</span></div>'
         + '<div class="reader-hero-grid">'
         + '<div class="reader-hero-main">'
@@ -542,8 +559,10 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
         + '<a class="reader-hero-join" href="#reader-access" data-hq-event="reader_premium_hero_access">'
         + ('Open my library' if is_member else 'Register for free')
         + ' <span aria-hidden="true">→</span></a>'
-        + f'<a class="reader-hero-link" href="{briefings}" target="_self" data-hq-event="reader_premium_hero_preview">'
-        + 'Preview the Executive AI Briefings <span aria-hidden="true">→</span></a>'
+        + (f'<a class="reader-hero-link" href="{handbooks}" target="_self" data-hq-event="reader_handbook_hero_preview">'
+           'Back to free handbook previews <span aria-hidden="true">→</span></a>' if handbook_title
+           else f'<a class="reader-hero-link" href="{briefings}" target="_self" data-hq-event="reader_premium_hero_preview">'
+           'Preview the Executive AI Briefings <span aria-hidden="true">→</span></a>')
         + '</div></div><aside class="reader-hero-benefits" aria-label="Library benefits">'
         + '<span class="reader-benefits-label">' + escape(benefit_heading) + '</span>'
         + '<div class="reader-benefits-list">' + benefits_markup + '</div>'

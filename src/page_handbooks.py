@@ -69,7 +69,7 @@ def handbooks() -> str:
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
-<p class="hb-intro">Which AI investments deserve another year of funding? In five sector handbooks, I examine what Swedish companies and public services are trying, what the evidence supports and what leaders still need to measure.</p>
+<p class="hb-intro">How are Swedish businesses and public services using AI today? Across five sectors, I explore where AI is already part of everyday work, what’s still being tested and where I see the biggest changes ahead in 2027.</p>
 <div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 03</div>
 <h2>Banking, Finance &amp; Insurance</h2>
 <p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
@@ -111,7 +111,7 @@ def handbooks() -> str:
 <div class="hb-volumes">{upcoming}</div></div></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Why I’m writing these handbooks</h2>
-<p>Working in commercial vehicle analytics taught me that a warranty claim and a missed delivery can tell two very different stories about the same fault. Later, leading an enterprise AI and data centre of excellence, I had to decide which proposals deserved funding. I write from Gothenburg for people weighing those choices in their own organisations.</p>
+<p>In commercial vehicle analytics, a warranty claim could tell me what failed. The operator wanted to know when the truck would be back on the road. That experience still shapes how I look at AI. Writing from Gothenburg, I draw on my work leading enterprise AI and data teams to explore what’s changing for the people doing the work and those who rely on it.</p>
 <a class="hb-link" href="?page=about" target="_self">About Jair Ribeiro →</a></div>
 <div class="hb-end"><div class="hb-label">Latest volume &nbsp; / &nbsp; 03</div><h3>Banking, Finance &amp; Insurance</h3>{download("finance_end", FINANCE)}</div></section>
 </main>""" + footer()

@@ -632,6 +632,8 @@ else:
     if PAGE == "home":
         # Live publications load in the browser, so CMS latency never blocks Home.
         from home_whats_new import inject_live_home_update
+        from home_spotlight_rotation import mount_home_spotlight
+        mount_home_spotlight()
         inject_live_home_update()
 
     # Full first-party measurement is mounted on public pages. The same shared

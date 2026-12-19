@@ -18,21 +18,23 @@ VOLUMES = (
 
 HANDBOOK_COLLECTION_CSS = """<style>
 .site #thinking-handbooks .handbook-catalog-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
 }
 .site #thinking-handbooks .handbook-catalog-grid .recent-card{
-  min-width:0;display:flex;flex-direction:column;overflow:hidden
+  min-width:0;display:grid;grid-template-columns:clamp(110px,13vw,150px) minmax(0,1fr);
+  grid-template-rows:auto auto 1fr auto;column-gap:18px;row-gap:5px;
+  align-items:start;padding:16px;overflow:hidden;align-content:center
 }
 /* The full A4 cover is the object, rather than artwork inside a coloured banner.
    A slim spine/page block and soft contact shadow mirror the library cover. */
 .site #thinking-handbooks .handbook-cover{
   display:flex;align-items:center;justify-content:center;position:relative;
-  min-width:0;box-sizing:border-box;aspect-ratio:1.04;
-  padding:12px 12px 30px;margin:0 0 13px;overflow:visible;
+  grid-column:1;grid-row:1 / 5;align-self:center;min-width:0;box-sizing:border-box;
+  padding:8px 8px 14px;margin:0;overflow:visible;
   background:transparent
 }
 .site #thinking-handbooks .handbook-book{
-  position:relative;display:block;width:min(64%,190px);aspect-ratio:864/1221;
+  position:relative;display:block;width:100%;max-width:132px;aspect-ratio:864/1221;
   transform:rotate(2.5deg);transform-origin:50% 70%;
   border:1px solid rgba(24,56,63,.32);
   box-shadow:-3px 3px 0 #f6f1e7,-5px 5px 0 #d9ded6,-7px 7px 0 #89968f,
@@ -56,11 +58,18 @@ HANDBOOK_COLLECTION_CSS = """<style>
 @media(prefers-reduced-motion:reduce){
   .site #thinking-handbooks .handbook-book{transition:none}
 }
-.site #thinking-handbooks .read{margin-top:auto;padding-top:12px}
-@media(max-width:760px){
+.site #thinking-handbooks .recent-card :is(.kicker,h3,p,.read){grid-column:2;margin:0;min-width:0}
+.site #thinking-handbooks .recent-card h3{font-size:clamp(20px,2.1vw,25px);line-height:1.15}
+.site #thinking-handbooks .recent-card p{font-size:13px;line-height:1.5}
+.site #thinking-handbooks .recent-card .read{align-self:end;padding-top:4px}
+@media(max-width:820px){
   .site #thinking-handbooks .handbook-catalog-grid{grid-template-columns:1fr}
-  .site #thinking-handbooks .handbook-cover{aspect-ratio:auto;min-height:268px;padding:12px 12px 25px}
-  .site #thinking-handbooks .handbook-book{width:min(57%,170px)}
+  .site #thinking-handbooks .handbook-catalog-grid .recent-card{grid-template-columns:118px minmax(0,1fr);padding:14px;column-gap:16px}
+}
+@media(max-width:440px){
+  .site #thinking-handbooks .handbook-catalog-grid .recent-card{grid-template-columns:88px minmax(0,1fr);padding:12px;column-gap:12px}
+  .site #thinking-handbooks .handbook-cover{padding:5px 5px 10px}
+  .site #thinking-handbooks .recent-card h3{font-size:19px}
 }
 </style>"""
 

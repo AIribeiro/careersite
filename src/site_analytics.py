@@ -394,7 +394,7 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
   const articleCardDescriptor = (el) => {{
     if (!el || !el.getAttribute) return null;
     const raw = String((el.dataset && el.dataset.hqEvent) || '').toLowerCase();
-    if (raw.startsWith('article_share_') || raw.startsWith('thinking_handbook_')) return null;
+    if (raw.startsWith('article_share_') || raw.startsWith('thinking_handbook_') || raw.startsWith('handbooks_home_spotlight_')) return null;
     const href = String(el.getAttribute('href') || '');
     let slug = safeText(el.getAttribute('data-hq-content-slug'), 160);
     if (!slug) {{

@@ -151,18 +151,46 @@ class HomeFeaturedArticleTests(unittest.TestCase):
             result = current_home_popular_article()
         self.assertEqual(result.slug, "safe-fallback")
 
-    def test_home_featured_instant_mode_uses_popular_pool(self) -> None:
+    def test_home_featured_instant_mode_uses_relevance_shortlist(self) -> None:
         from page_home_featured import HomeArticlePreview, home_featured_article
         selected = HomeArticlePreview(
             slug="top-ranked", title="Popular selected article", deck="Executive perspective",
             kind_topic="Article", published_label="3 Nov 2026", read_minutes=3,
             href="?page=thinking&article=top-ranked", image_url="", image_alt="Cover",
         )
-        with patch("page_home_featured.current_home_popular_article", return_value=selected), \
+        with patch("page_home_featured.home_spotlight_pool", return_value=(selected,)), \
              patch("page_home_featured.current_snapshot_writing",
                    side_effect=AssertionError("Do not use static snapshot as the Home pool")):
             html = home_featured_article(instant=True)
         self.assertIn("Popular selected article", html)
+
+    def test_spotlight_includes_all_four_formats_and_excludes_unpublished(self):
+        from page_home_featured import spotlight_shortlist
+        from thinking_handbooks import VOLUMES
+        essay = self.article("essay", 40)
+        briefing = self.article("briefing", 80, kind="Executive Briefing")
+        weekly = self.article("weekly-ai-2026-12-18", 4, kind="Weekly Brief", category="Weekly AI")
+        draft = self.article("not-published", 1)
+        draft.status = "draft"
+        pool = spotlight_shortlist((essay, briefing, weekly, draft), {"not-published": 3000})
+        self.assertEqual({a.content_type for a in pool}, {"article", "briefing", "weekly_ai", "handbook"})
+        self.assertNotIn("not-published", {a.slug for a in pool})
+        self.assertEqual(sum(a.content_type == "handbook" for a in pool), len(VOLUMES))
+        self.assertTrue(all(a.href.startswith("?page=handbooks#handbook-") for a in pool if a.content_type == "handbook"))
+
+    def test_spotlight_reserves_newest_and_prioritizes_credible_readership(self):
+        from page_home_featured import spotlight_shortlist
+        newest = self.article("newest", 1)
+        older = tuple(self.article(f"older-{i}", 24 * (30 + i)) for i in range(12))
+        reads = {a.slug: 15 for a in older}
+        reads["older-0"] = 5000
+        pool = spotlight_shortlist((newest,) + older, reads)
+        articles = [a for a in pool if a.content_type == "article"]
+        self.assertEqual(len(articles), 6)
+        self.assertIn("newest", {a.slug for a in articles})
+        self.assertIn("older-0", {a.slug for a in articles})
+        self.assertEqual(next(a for a in articles if a.slug == "newest").access_label, "Free preview")
+        self.assertEqual(next(a for a in articles if a.slug == "older-0").access_label, "Open access")
 
     def test_briefing_card_links_and_cta_match_its_content_type(self) -> None:
         from page_home_featured import HomeArticlePreview, home_featured_article
@@ -220,7 +248,7 @@ class HomeFeaturedArticleTests(unittest.TestCase):
             kind_topic="Article", published_label="2 Nov 2026", read_minutes=3,
             href="?page=thinking&article=stub-article", image_url="", image_alt="Cover",
         )
-        with patch("page_home_featured.current_home_popular_article", return_value=preview):
+        with patch("page_home_featured.home_spotlight_pool", return_value=(preview,)):
             html = home()
         self.assertEqual(html.count('data-analytics-section="home-featured-article"'), 1)
         self.assertEqual(html.count('data-analytics-section="home-weekly-ai-promo"'), 1)

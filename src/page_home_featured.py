@@ -1,13 +1,17 @@
 """Featured Home writing and compact editorial continuation panels.
 
-The Home feature samples the ten most-read published articles and Executive
-Briefings on each render. Weekly AI, Briefings and Executive Handbooks have dedicated Home destinations.
+The Home spotlight rotates a relevance-ranked shortlist across all four Thinking formats.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 from html import escape
 from secrets import choice
+from random import SystemRandom
+from datetime import datetime, timezone
+from math import log1p
+import json
+from urllib.parse import urlsplit
 
 
 @dataclass(frozen=True)
@@ -22,6 +26,9 @@ class HomeArticlePreview:
     image_url: str
     image_alt: str
     content_type: str = "article"
+    score: float = 1.0
+    access_label: str = ""
+    details: str = ""
 
 
 def _eligible_home_writing(published: tuple) -> tuple:
@@ -194,7 +201,155 @@ def current_snapshot_writing(*, exclude_slug: str = "") -> HomeArticlePreview:
 
 
 
+def _spotlight_kind(article) -> str:
+    from article_access import is_editorial_article
+    from thinking_weekly_brief import is_weekly_brief
+    if is_weekly_brief(article):
+        return "weekly_ai"
+    if article.kind.strip().casefold() == "executive briefing":
+        return "briefing"
+    return "article" if is_editorial_article(article) else ""
+
+
+def spotlight_shortlist(published, reads, *, now=None) -> tuple[HomeArticlePreview, ...]:
+    """Rank inside each format, never compare incomparable readership totals.
+
+    Freshness (45%), verified session readership (35%, log scaled),
+    editorial featured flag (10%) and immediate full access (10%).
+    Reserve a place for the newest release in every format. Weekly AI
+    is time-sensitive: use only its three newest distinct weekly editions.
+    Handbooks have no comparable per-volume view counts; rotate all published
+    volumes equally rather than inventing readership or publication dates.
+    """
+    from article_access import article_is_locked, first_published_at
+    from briefing_reader_access import briefing_is_locked
+    from thinking_weekly_brief import sorted_editions
+    from weekly_ai_reader_access import weekly_ai_is_premium
+    from thinking_handbooks import VOLUMES
+
+    now = now or datetime.now(timezone.utc)
+    eligible = [
+        item for item in published
+        if item.status == "published" and item.slug.strip() and item.title.strip()
+        and (item.subtitle.strip() or item.excerpt.strip())
+        and first_published_at(item) is not None and first_published_at(item) <= now
+        and _spotlight_kind(item)
+    ]
+    weekly = sorted_editions(eligible)[:3]
+    pool = []
+    for kind, limit, half_life in (("article", 6, 40), ("briefing", 6, 40), ("weekly_ai", 3, 10)):
+        items = weekly if kind == "weekly_ai" else [
+            item for item in eligible if _spotlight_kind(item) == kind
+        ]
+        if not items:
+            continue
+        newest = max(items, key=lambda a: (first_published_at(a), a.slug))
+        read_max = max((max(0, reads.get(a.slug, 0)) for a in items), default=0) if reads is not None else 0
+        scored = []
+        for item in items:
+            age = max(0, (now - first_published_at(item)).total_seconds() / 86400)
+            freshness = 0.5 ** (age / half_life)
+            readership = log1p(max(0, reads.get(item.slug, 0))) / log1p(read_max) if read_max else freshness
+            locked = (
+                briefing_is_locked(item, now=now) if kind == "briefing"
+                else weekly_ai_is_premium(item, published=published, now=now) if kind == "weekly_ai"
+                else article_is_locked(item, published=published, now=now)
+            )
+            score = .45 * freshness + .35 * readership + .10 * bool(item.featured) + .10 * (not locked)
+            scored.append((item, round(max(.05, score), 4), locked))
+        scored.sort(key=lambda pair: (pair[1], first_published_at(pair[0]), pair[0].slug), reverse=True)
+        selected = scored[:limit]
+        if all(item.slug != newest.slug for item, _, _ in selected):
+            selected[-1] = next(pair for pair in scored if pair[0].slug == newest.slug)
+        for item, score, locked in selected:
+            preview = _cms_home_preview(item)
+            pool.append(replace(
+                preview, content_type=kind, score=score,
+                access_label="Free preview" if locked else "Open access",
+                kind_topic=("Weekly AI · Friday perspective" if kind == "weekly_ai" else preview.kind_topic),
+            ))
+    for number, title, cover, anchor, description, pages in VOLUMES:
+        edition = "2027 edition" if anchor == "manufacturing" else "December 2026"
+        pool.append(HomeArticlePreview(
+            slug=f"handbook-{anchor}", title=title, deck=description,
+            kind_topic="Executive Handbook · The State of AI in Sweden",
+            published_label=f"Volume {number} · {edition}", read_minutes=0,
+            href=f"?page=handbooks#handbook-{anchor}", image_url=f"app/static/{cover}",
+            image_alt=f"{title} executive handbook cover", content_type="handbook",
+            score=.8, access_label="Free preview", details=f"{pages} pages",
+        ))
+    return tuple(pool)
+
+
+def home_spotlight_pool() -> tuple[HomeArticlePreview, ...]:
+    """Use cached public CMS metadata. A reader-count failure only changes ranking."""
+    from site_cms import fetch_published_articles, fetch_public_article_reads
+    try:
+        published = fetch_published_articles()
+    except (RuntimeError, ValueError, TimeoutError, TypeError):
+        published = ()
+    reads = None
+    if published:
+        try:
+            reads = fetch_public_article_reads()
+        except (RuntimeError, ValueError, TimeoutError, TypeError):
+            pass
+    pool = spotlight_shortlist(published, reads)
+    if published:
+        return pool
+    # Verified preview-only snapshot is a fallback, not a readership ranking.
+    from site_writing_snapshot import PUBLIC_WRITING_SNAPSHOT
+    fallback = []
+    for kind in ("article", "briefing"):
+        rows = [r for r in PUBLIC_WRITING_SNAPSHOT
+                if (r["kind"].strip().casefold() == "executive briefing") == (kind == "briefing")]
+        for row in rows[:6]:
+            fallback.append(HomeArticlePreview(
+                slug=row["slug"], title=row["title"], deck=row["deck"],
+                kind_topic=f'{row["kind"]} · {row["category"]}',
+                published_label=row["published_label"], read_minutes=row["read_minutes"],
+                href=f'?page={"briefing" if kind == "briefing" else "thinking"}&article={row["slug"]}',
+                image_url="", image_alt=row["title"], content_type=kind, score=.5,
+            ))
+    return tuple(fallback) + pool
+
+
+def _spotlight_payload(article: HomeArticlePreview) -> dict:
+    item = asdict(article)
+    image = article.image_url
+    # Streamlit does not serve every custom media endpoint. Keep verified static
+    # and externally hosted images; use an intentional editorial fallback otherwise.
+    if image.startswith("app/static/"):
+        pass
+    elif (urlsplit(image).scheme != "https"
+          or "/cms-header/" in image or "/cms-social/" in image
+          or "/social/" in image or "/weekly-ai-cover/" in image):
+        image = ""
+    item["image_url"] = image
+    item["meta"] = " · ".join(filter(None, (
+        article.published_label, article.details or
+        (f"{article.read_minutes} min read" if article.read_minutes else ""), article.access_label,
+    )))
+    item["action"] = {
+        "article": "Read the article", "briefing": "Read the briefing",
+        "weekly_ai": "Read Weekly AI", "handbook": "Explore the handbook",
+    }.get(article.content_type, "Explore")
+    if article.access_label == "Free preview" and article.content_type != "handbook":
+        item["action"] = "Read the preview"
+    item["art_label"] = {
+        "article": "AI · Data · Leadership", "briefing": "Executive AI Briefing",
+        "weekly_ai": "Weekly AI", "handbook": "The State of AI in Sweden",
+    }.get(article.content_type, "Thinking")
+    return item
+
+
 HOME_EDITORIAL_CSS = """<style>
+.site .home-featured-topline .home-spotlight-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.site button.home-spotlight-next{background:transparent;border:0;border-bottom:1px solid rgba(154,96,58,.5);padding:4px 0;color:var(--ink);font:750 12px/1.5 Arial,sans-serif;cursor:pointer}
+.site button.home-spotlight-next[hidden]{display:none}
+.site button.home-spotlight-next:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+.site .home-featured-story[data-spotlight-type="handbook"] .home-featured-media img{width:auto;height:calc(100% - 34px);max-width:70%;max-height:270px;box-shadow:-3px 3px #eee9df,-5px 5px #86968d,4px 12px 20px #0006;transform:rotate(2deg)}
+@media(max-width:700px){.site .home-featured-story[data-spotlight-type="handbook"] .home-featured-media img{height:calc(100% - 20px);max-height:175px}.site .home-featured-story[data-spotlight-no-art="true"] a.home-featured-media{height:100px;max-height:100px}.site .home-featured-topline .home-spotlight-actions{margin-top:8px}}
 /* Keep all editorial collections within one compact Home section. */
 .site .home-featured-topline a.home-featured-archive{
   color:var(--ink)!important;text-decoration:none!important;
@@ -255,60 +410,58 @@ HOME_EDITORIAL_CSS = """<style>
 </style>"""
 
 def home_featured_article(*, instant: bool = False) -> str:
-    """Render Home editorial preview; instant mode avoids cold CMS latency."""
-    article = current_home_popular_article() if instant else current_home_article()
-    is_briefing = article.content_type == "briefing"
-
+    """Render one immediate preview and a lightweight client rotation shortlist."""
+    pool = home_spotlight_pool() if instant else ()
+    if pool:
+        first_kind = choice(tuple(sorted({item.content_type for item in pool})))
+        group = [item for item in pool if item.content_type == first_kind]
+        article = SystemRandom().choices(group, weights=[item.score for item in group], k=1)[0]
+    else:
+        article = current_home_article()
+    data = _spotlight_payload(article)
+    payload = escape(json.dumps([_spotlight_payload(item) for item in pool],
+                                ensure_ascii=False, separators=(",", ":")), quote=True)
     title = escape(article.title)
     deck = escape(article.deck)
     kind = escape(article.kind_topic)
-    published = escape(article.published_label)
+    meta = escape(data["meta"])
     href = escape(article.href, quote=True)
-    # Legacy /social and generated /cms-* endpoints are not guaranteed to
-    # resolve from the Community Cloud browser, even when local ASGI tests pass.
-    # Preserve independently hosted editorial assets; otherwise use the
-    # intentional graphic cover instead of a broken <img>.
-    image_source = article.image_url
-    if image_source.startswith((
-        "https://jairribeiro-ai.streamlit.app/social/",
-        "https://jairribeiro-ai.streamlit.app/cms-header/",
-        "https://jairribeiro-ai.streamlit.app/cms-social/",
-    )):
-        image_source = ""
+    image_source = data["image_url"]
     image_url = escape(image_source, quote=True)
     image_alt = escape(article.image_alt, quote=True)
-    content_type = "briefing" if is_briefing else "article"
-    read_label = "Read the briefing" if is_briefing else "Read the article"
-    aria_label = escape(f"Read {article.title}", quote=True)
+    content_type = escape(article.content_type, quote=True)
+    read_label = escape(data["action"])
+    aria_label = escape(f"Explore {article.title}", quote=True)
     slug = escape(article.slug, quote=True)
-
+    event_prefix = f'handbooks_home_spotlight_{slug}' if article.content_type == 'handbook' else 'home_featured_article'
     image = (
         f'<img src="{image_url}" alt="{image_alt}" loading="lazy" decoding="async">'
         if image_source else
-        '<span class="home-featured-art-fallback" aria-hidden="true">AI · Data · Leadership</span>'
+        f'<span class="home-featured-art-fallback" aria-hidden="true">{escape(data["art_label"])}</span>'
     )
     return (
         HOME_EDITORIAL_CSS
-        + '<section class="section home-featured" data-analytics-section="home-featured-article">'
+        + f'<section class="section home-featured" data-analytics-section="home-featured-article" data-home-spotlight-pool="{payload}">'
         '<div class="container">'
         '<div class="home-featured-topline">'
         '<p class="eyebrow">From my writing</p>'
-        '<a class="home-featured-archive" href="?page=thinking" target="_self" '
+        '<div class="home-spotlight-actions"><a class="home-featured-archive" href="?page=thinking" target="_self" '
         'data-hq-event="home_writing_thinking">Explore Thinking <span aria-hidden="true">→</span></a>'
+        '<button type="button" class="home-spotlight-next" hidden>Another pick ↻</button></div>'
         '</div>'
-        '<article class="home-featured-story">'
+        f'<article class="home-featured-story" data-spotlight-type="{content_type}" data-spotlight-no-art="{str(not image_source).lower()}">'
         f'<a class="home-featured-media" href="{href}" target="_self" '
-        f'data-hq-event="home_featured_article_image" data-hq-content-slug="{slug}" '
+        f'data-hq-event="{event_prefix}_image" data-hq-content-slug="{slug}" '
         f'data-hq-content-type="{content_type}" '
         f'aria-label="{aria_label}">{image}</a>'
         '<div class="home-featured-copy">'
         f'<p class="home-featured-kind">{kind}</p>'
-        f'<h2><a href="{href}" target="_self" data-hq-event="home_featured_article_title" '
+        f'<h2><a href="{href}" target="_self" data-hq-event="{event_prefix}_title" '
         f'data-hq-content-slug="{slug}" data-hq-content-type="{content_type}">{title}</a></h2>'
         f'<p class="home-featured-deck">{deck}</p>'
-        f'<p class="home-featured-date">{published} · {article.read_minutes} min read</p>'
+        f'<p class="home-featured-date">{meta}</p>'
         f'<a class="home-featured-read" href="{href}" target="_self" '
-        f'data-hq-event="home_featured_article_open" data-hq-content-type="{content_type}" '
+        f'data-hq-event="{event_prefix}_open" data-hq-content-type="{content_type}" '
         f'data-hq-content-slug="{slug}">{read_label} <span aria-hidden="true">→</span></a>'
         '</div></article>'
         '<div class="home-editorial-options" aria-label="Explore the editorial collections">'

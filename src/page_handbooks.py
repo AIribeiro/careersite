@@ -17,9 +17,9 @@ FINANCE_SAMPLES = (
 )
 SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
 SERVICES_SAMPLES = (
-    (7, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
-    (15, "Accounting in practice", "Follow the evidence from transaction records to the changing role of accountants."),
-    (19, "The client perspective", "Compare what legal and tax buyers want with what they know about their providers."),
+    (8, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
+    (16, "Accounting in practice", "Follow the evidence from transaction records to the changing role of accountants."),
+    (20, "The client perspective", "Compare what legal and tax buyers want with what they know about their providers."),
 )
 UPCOMING = (
     ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
@@ -35,7 +35,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
-    suffix = "?v=2" if slug == "services" else ""
+    suffix = "?v=21" if slug == "services" else ""
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
@@ -76,9 +76,9 @@ def handbooks() -> str:
         for num, title, summary in FINANCE_SAMPLES
     )
     services_samples = "".join(
-        f'<figure><a href="app/static/services-{num}.jpg" target="_blank" rel="noopener" '
+        f'<figure><a href="app/static/services-{num}.jpg?v=21" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
-        f'src="app/static/services-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'src="app/static/services-{num}.jpg?v=21" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in SERVICES_SAMPLES
     )
@@ -129,13 +129,13 @@ def handbooks() -> str:
 <p>Where are Swedish professional firms using AI today? Explore the evidence from consulting, law, tax, accounting, audit and managed services, and see what clients know about how their work is delivered.</p>
 {download("services_hero", SERVICES)}
 <p class="hb-meta">32 pages · English · 0.59 MB · Full edition</p></div>
-</div><div class="hb-cover"><img src="app/static/services-1.jpg?v=3" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
+</div><div class="hb-cover"><img src="app/static/services-1.jpg?v=4" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-services">
 <div class="hb-label">Inside Volume 04 &nbsp; / &nbsp; The economics of expertise</div>
 <h2>Where AI is changing professional work</h2>
 <p class="hb-lede">Swedish statistics show how widely firms use AI. Company disclosures and independent studies tell a different part of the story, from legal research and audit platforms to the quality of advice and the economics of service delivery.</p>
 <div class="hb-samples">{services_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 2.0 · 19 December 2026</strong><p>24 linked sources. Swedish sector estimates are shown separately from international surveys, company reports and experimental findings.</p></div></section>
+<div class="hb-note"><strong>2027 edition · Version 2.1 · 19 December 2026</strong><p>24 linked sources. Swedish sector estimates are shown separately from international surveys, company reports and experimental findings.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
 <div class="hb-volumes">{upcoming}</div></div></section>

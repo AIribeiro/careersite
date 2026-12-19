@@ -21,3 +21,16 @@ def test_published_handbooks_render_and_route_to_library():
         assert (ROOT / "static" / cover.split("?")[0]).is_file()
     assert 'href="?page=handbooks"' in section
     assert 'href="?page=thinking#thinking-handbooks"' in landing()
+
+
+def test_handbooks_survive_actual_cms_article_replacement(monkeypatch):
+    import site_cms
+
+    monkeypatch.setattr(site_cms, "fetch_published_articles", lambda: ())
+    monkeypatch.setattr(site_cms, "_public_reads_or_none", lambda: {})
+    html = site_cms.inject_cms_landing(landing(), listing_page=1)
+    assert html.count('id="thinking-handbooks"') == 1
+    assert html.count('id="thinking-articles"') == 1
+    assert html.index('id="thinking-articles"') < html.index('id="thinking-handbooks"')
+    for section in ("weekly-ai", "thinking-briefings", "premium-reader-library"):
+        assert html.count(f'id="{section}"') == 1

@@ -1946,6 +1946,12 @@ def inject_cms_landing(document: str, *, listing_page: int | str | None = None) 
     selected_marker = next((marker for marker in markers if marker in document), None)
     if selected_marker is not None:
         start = document.find(selected_marker)
+        # Replace only the article section in the current template. Other
+        # editorial collections (including Handbooks) are independent siblings.
+        if selected_marker == markers[0]:
+            end = document.find("</section>", start + len(selected_marker))
+            if end >= 0:
+                return CMS_FALLBACK_CSS + document[:start] + section + document[end + len("</section>"):]
         end = document.find('<section class="section paper">', start + len(selected_marker))
         if end >= 0:
             return CMS_FALLBACK_CSS + document[:start] + section + document[end:]

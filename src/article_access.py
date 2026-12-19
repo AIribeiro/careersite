@@ -91,7 +91,7 @@ def article_is_locked(
 
     Publication catalogue errors fail closed for an eligible article after
     seven days: never assume a successor has been published. Separate
-    Executive AI Briefings retain their own permanent registered gate.
+    Executive AI Briefings use a separate one-month policy.
     """
     if not is_editorial_article(article):
         return False

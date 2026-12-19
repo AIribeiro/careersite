@@ -210,7 +210,7 @@ class ArticleAccessTests(unittest.TestCase):
         self.assertIn("PRIVATE_SECTION_72619", rendered)
         session.assert_not_called()
 
-    def test_all_executive_briefings_remain_permanently_premium(self):
+    def test_historic_executive_briefing_becomes_public_without_session(self):
         briefing = self.fixture(
             "2018-05-01T00:00:00+00:00",
             slug="historic-briefing", kind="Executive Briefing",
@@ -218,15 +218,18 @@ class ArticleAccessTests(unittest.TestCase):
         with (
             patch("site_cms._public_reads_or_none", return_value={}),
             patch("site_cms.fetch_published_articles", return_value=[briefing, self.latest]),
-            patch("page_reader_native._session", return_value=(None, None)),
-            patch("briefing_reader_preview.render_public_briefing_preview",
-                  return_value="PUBLIC_BRIEFING_SUMMARY"),
+            patch("page_reader_native._session") as session,
+            patch("page_executive_briefings.executive_briefing_article",
+                  return_value="PUBLIC_FULL_BRIEFING") as full,
+            patch("briefing_reader_preview.render_public_briefing_preview") as preview,
             patch("briefing_related_navigation.insert_related_navigation",
                   side_effect=lambda html, *_args: html),
         ):
             rendered = render_cms_article(briefing)
-        self.assertEqual(rendered, "PUBLIC_BRIEFING_SUMMARY")
-        self.assertNotIn("PRIVATE_SECTION_72619", rendered)
+        self.assertEqual(rendered, "PUBLIC_FULL_BRIEFING")
+        session.assert_not_called()
+        preview.assert_not_called()
+        full.assert_called_once()
 
     def test_cover_first_header_shared_by_public_and_registered_readers(self):
         self.latest.header_image_url = "https://example.com/approved-editorial-cover.png"

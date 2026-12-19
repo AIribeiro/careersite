@@ -329,7 +329,7 @@ def home_featured_article(*, instant: bool = False) -> str:
         'aria-label="Reader Library">'
         '<div class="home-reader-invitation-copy">'
         '<span class="home-reader-invitation-label">Reader Library</span>'
-        '<p>Full articles, executive briefings, original infographics and the latest Weekly AI, '
+        '<p>Immediate access to new articles, executive briefings and Weekly AI, plus available infographics, '
         'all in one place. Register for free or sign in.</p>'
         '</div>'
         '<a class="home-reader-invitation-link" href="?page=readers" target="_self" '

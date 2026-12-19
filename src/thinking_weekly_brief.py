@@ -408,11 +408,12 @@ def render_weekly_brief_archive(briefs: list["CmsArticle"]) -> str:
     """A permanent, fully populated public archive grouped by ISO week-year."""
     from site_cms import article_relative_url, article_read_count_label, _public_reads_or_none
     from site_components import footer, nav
-    from weekly_ai_reader_access import weekly_ai_is_premium
+    from weekly_ai_reader_access import weekly_ai_is_premium, latest_weekly_ai_slug
     read_counts = _public_reads_or_none()
     from thinking_core import THINKING_CSS
 
     editions = sorted_editions(briefs)
+    latest_slug = latest_weekly_ai_slug(briefs)
     years: dict[int, list["CmsArticle"]] = {}
     for article in editions:
         year, _, _, _ = edition_week(article)
@@ -424,9 +425,9 @@ def render_weekly_brief_archive(briefs: list["CmsArticle"]) -> str:
         for article in items:
             _, week, start, end = edition_week(article)
             link = escape(article_relative_url(article), quote=True)
-            current_premium = weekly_ai_is_premium(article, published=editions)
+            current_premium = weekly_ai_is_premium(article, published=briefs)
             availability = (
-                "Latest edition · Premium Reader"
+                ("Latest edition · Premium Reader" if article.slug == latest_slug else "Early access · Free registration")
                 if current_premium else "Open access"
             )
             action = (
@@ -464,7 +465,7 @@ def render_weekly_brief_archive(briefs: list["CmsArticle"]) -> str:
         '<h1>The weekly archive.</h1>'
         '<p>One-minute leadership perspectives on AI developments and the business questions they raise. '
         'The latest published edition is available in full with free reader registration; '
-        'earlier weekly editions are open to everyone, with credited original reporting.</p>'
+        'earlier editions open to everyone after seven days, with credited original reporting.</p>'
         '</div>' + ''.join(sections) + '</div></section></main>' + footer()
     )
 

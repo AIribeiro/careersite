@@ -1,6 +1,7 @@
 """Latest-published Weekly AI Premium Reader contracts and regression checks."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 import sys
@@ -13,6 +14,7 @@ if str(SRC) not in sys.path:
 
 from site_cms import CmsArticle, render_cms_article
 from weekly_ai_reader_access import latest_weekly_ai_slug, weekly_ai_is_premium
+from article_access import first_published_at
 from weekly_ai_reader_preview import render_current_week_public_preview
 
 
@@ -66,10 +68,11 @@ class LatestEditionPolicyTests(unittest.TestCase):
 
     def test_calendar_year_rollover_does_not_unlock_latest_issue(self):
         december = weekly("2026-12-25")
-        self.assertTrue(weekly_ai_is_premium(december, published=[december]))
+        after = datetime(2027, 1, 2, tzinfo=timezone.utc)
+        self.assertTrue(weekly_ai_is_premium(december, published=[december], now=after))
         january = weekly("2027-01-01")
-        self.assertFalse(weekly_ai_is_premium(december, published=[december, january]))
-        self.assertTrue(weekly_ai_is_premium(january, published=[december, january]))
+        self.assertFalse(weekly_ai_is_premium(december, published=[december, january], now=after))
+        self.assertTrue(weekly_ai_is_premium(january, published=[december, january], now=after))
 
     def test_unpublished_draft_does_not_replace_latest_issue(self):
         draft = weekly("2026-11-13")
@@ -105,7 +108,7 @@ class LatestEditionRenderingTests(unittest.TestCase):
         self.assertIn("Public executive summary", html)
         self.assertIn("What developments mean for enterprise leaders.", html)
         self.assertIn("Executive leadership needs to decide", html)
-        self.assertIn("once the next Weekly AI edition is published", html)
+        self.assertIn("after its first seven days and once a newer Weekly AI edition is published", html)
         self.assertNotIn("Monday", html)
         self.assertNotIn("MEMBER_ONLY_WEEKLY_DETAIL_7819", html)
         self.assertNotIn("<audio", html)

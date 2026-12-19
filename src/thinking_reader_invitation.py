@@ -46,8 +46,8 @@ def reader_invitation() -> str:
           <article class="thinking-reader-benefit">
             <span>Premium Reader Library</span>
             <h3>Read deeper.</h3>
-            <p>Access complete Executive AI Briefings, current leadership articles and the latest
-            Weekly AI edition. Revisit saved briefings and available infographic PDFs.</p>
+            <p>Read new Executive AI Briefings, leadership articles and Weekly AI immediately.
+            Revisit saved briefings and available infographic PDFs.</p>
             <a class="thinking-reader-cta primary" href="?page=readers" target="_self"
             data-hq-event="thinking_premium_reader_access">Open the Reader Library →</a>
           </article>
@@ -61,8 +61,8 @@ def reader_invitation() -> str:
           </article>
         </div>
         <div class="thinking-reader-steps">
-          <p><strong>One free account. Two ways to engage.</strong> Public summaries and open-access
-          editions remain available to everyone. Newsletter emails are optional, and you control
+          <p><strong>One free account. Two ways to engage.</strong> Articles and Weekly AI open after seven days and a newer release; briefings open after one month.
+          No account is needed for open editions. Newsletter emails are optional, and you control
           your subscription. No payment details required.</p>
         </div>
       </div>

@@ -494,10 +494,10 @@ def reader_header(*, staging: bool = False, methodology: bool = False) -> str:
             ("03", "Your collection", "Revisit saved briefings and downloadable infographics, where available."),
         )
     else:
-        headline = "Register for free to read the full articles and briefings."
+        headline = "Register for free for immediate editorial access."
         intro = (
-            "The public previews are open. Create a free reader account to "
-            "continue with complete Executive AI Briefings, current articles "
+            "Older editions are open to everyone. Create a free reader account to "
+            "read new Executive AI Briefings, current articles "
             "and the latest Weekly AI. One verified account opens the full "
             "analysis and available decision visuals. No payment is required."
         )

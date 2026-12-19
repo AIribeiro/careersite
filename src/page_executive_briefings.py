@@ -829,6 +829,7 @@ def executive_briefings() -> str:
     import streamlit as st
     from urllib.parse import urlencode
     from briefings_landing_premium import PREMIUM_BRIEFINGS_CSS
+    from briefing_reader_access import briefing_is_locked
 
     items = tuple(sorted(
         published_briefings(),
@@ -858,8 +859,8 @@ def executive_briefings() -> str:
 
     def edition_meta(article) -> str:
         return (
-            f"{escape(article.published_label)}"
-            f" · Free opening preview"
+            escape(article.published_label)
+            + (" · Early access" if briefing_is_locked(article) else " · Open access")
         )
 
     def edition_description(article) -> str:
@@ -892,10 +893,12 @@ def executive_briefings() -> str:
             f'<span>{edition_theme(article)}</span></div>'
             f'<h3>{escape(article.title)}</h3>'
             f'<p>{edition_description(article)}</p>'
-            '<p class="be-reader-benefit">Full analysis and infographic, where available · Read for free</p>'
-            '<div class="be-card-footer">'
+            '<p class="be-reader-benefit">'
+            + ("Full edition with free registration" if briefing_is_locked(article) else "Full edition · No registration required")
+            + '</p><div class="be-card-footer">'
             f'<span>{edition_meta(article)}</span>'
-            '<strong>Read free preview ↗</strong></div>'
+            + ("<strong>Read free preview ↗</strong>" if briefing_is_locked(article) else "<strong>Read full briefing ↗</strong>")
+            + '</div>'
             '</div></a>'
         )
 
@@ -963,9 +966,8 @@ def executive_briefings() -> str:
         '<p class="be-eyebrow">Thinking / Executive AI Briefings</p>'
         '<h1>AI changes the options. <em>Leadership makes the call.</em></h1>'
         '<p class="be-hero-deck">'
-        'Independent perspectives on consequential AI decisions. The public preview '
-        'introduces the decision and first action. Register for free to read '
-        'the complete analysis, decision framework and available infographic.'
+        'Independent perspectives on consequential AI decisions. Read complete briefings '
+        'without registration one month after publication, or register for free to read new editions immediately.'
         '</p>'
         '<div class="be-hero-actions">'
         '<a class="be-primary-action" href="#briefings-library" '
@@ -998,9 +1000,9 @@ def executive_briefings() -> str:
         '<section class="be-bridge" aria-label="How the briefings help">'
         '<div class="container be-bridge-inner">'
         '<div class="be-bridge-label">Read first. Go deeper when it matters.</div>'
-        '<div class="be-bridge-item"><b>01 / EXPLORE</b><span>Read the public opening</span></div>'
-        '<div class="be-bridge-item"><b>02 / ACCESS</b><span>Create your free account</span></div>'
-        '<div class="be-bridge-item"><b>03 / KEEP</b><span>Full briefing + infographic</span></div>'
+        '<div class="be-bridge-item"><b>01 / EXPLORE</b><span>Browse the public library</span></div>'
+        '<div class="be-bridge-item"><b>02 / ACCESS</b><span>Early access with a free account</span></div>'
+        '<div class="be-bridge-item"><b>03 / KEEP</b><span>Full edition after one month</span></div>'
         '</div></section>'
         '<section class="be-collection" id="briefings-library" '
         'data-analytics-section="briefings-library">'
@@ -1024,8 +1026,8 @@ def executive_briefings() -> str:
         + pagination
         + '<div class="be-afterword">'
         '<p><strong>Built for executive attention.</strong> '
-        'Public previews show the question. Register for free to read the evidence, '
-        'decision criteria and available infographics you can bring into a leadership review.</p>'
+        'Explore the evidence, decision criteria and visual frameworks in the open archive, '
+        'or join the free Reader Library for immediate access to new editions.</p>'
         '<a href="?page=contact" target="_self" '
         'data-hq-event="briefings_library_contact">Bring your own decision ↗</a>'
         '</div></div></section>'

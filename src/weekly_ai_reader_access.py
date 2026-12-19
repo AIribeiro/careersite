@@ -1,39 +1,50 @@
-"""Premium Reader policy for the latest published Weekly AI edition.
+"""Weekly AI uses the same publication gate as editorial Articles.
 
-Only the newest *published* Weekly AI issue is exclusive to registered readers.
-It remains Premium until the next Weekly AI issue is actually published,
-including across calendar weeks, delayed releases and year boundaries.
-Earlier editions are permanently open. This follows the publication catalogue,
-not the local clock, scheduled job, slug age or a mutable lock flag.
+The most recently published issue stays Premium regardless of age.
+A superseded issue becomes public only after 168 hours from its original
+publication. Drafts, issue dates and later edits never start or end the window.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Iterable, TYPE_CHECKING
+
+from article_access import EARLY_ACCESS_DURATION, first_published_at
 
 if TYPE_CHECKING:
     from site_cms import CmsArticle
 
 
 def latest_weekly_ai_slug(published: Iterable["CmsArticle"]) -> str | None:
-    """Use the existing official weekly archive ordering and deduplication."""
-    from thinking_weekly_brief import sorted_editions
-    editions = sorted_editions(list(published))
-    return str(editions[0].slug) if editions else None
+    from thinking_weekly_brief import is_weekly_brief
+    eligible = [
+        item for item in published
+        if is_weekly_brief(item)
+        and str(item.status).casefold() == "published"
+        and first_published_at(item) is not None
+        and str(item.slug or "")
+    ]
+    if not eligible:
+        return None
+    return str(max(eligible, key=lambda a: (first_published_at(a), str(a.slug))).slug)
 
 
 def weekly_ai_is_premium(
-    article: "CmsArticle", *, published: Iterable["CmsArticle"] | None = None
+    article: "CmsArticle", *, published: Iterable["CmsArticle"] | None = None,
+    now: datetime | None = None,
 ) -> bool:
-    """Read-only entitlement: latest published weekly issue, regardless of week.
-
-    For catalogue/archive/library renderers, supply the already fetched set.
-    Direct individual readers use the cached public CMS publication metadata.
-    If that lookup fails or is empty, fail closed for a published Weekly AI
-    rather than exposing an edition whose place in the catalogue is unknown.
-    """
+    """Fail closed if publication timing or the actual successor is unknown."""
     from thinking_weekly_brief import is_weekly_brief
     if not is_weekly_brief(article) or str(article.status).casefold() != "published":
         return False
+    first = first_published_at(article)
+    if first is None:
+        return True
+    clock = now or datetime.now(timezone.utc)
+    if clock.tzinfo is None:
+        clock = clock.replace(tzinfo=timezone.utc)
+    if clock.astimezone(timezone.utc) < first + EARLY_ACCESS_DURATION:
+        return True
     if published is None:
         from site_cms import fetch_published_articles
         try:
@@ -41,6 +52,4 @@ def weekly_ai_is_premium(
         except (RuntimeError, ValueError, TimeoutError):
             return True
     latest = latest_weekly_ai_slug(published)
-    if latest is None:
-        return True
-    return str(article.slug) == latest
+    return not latest or str(article.slug) == latest

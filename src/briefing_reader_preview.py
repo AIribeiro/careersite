@@ -276,7 +276,7 @@ def render_public_briefing_preview(article, read_metadata: str = "") -> str:
         + move_html + context_html + '</article>'
         '<aside class="briefing-preview-aside">'
         '<strong>Inside the complete edition</strong>'
-        + inside + '</aside></div>'
+        + inside + '<p>The full briefing opens to everyone one month after publication.</p></aside></div>'
         + reader_access_invitation("briefing", access_base,
           section="briefing-reader-free-access",
           register_event="briefing_unlock_register",

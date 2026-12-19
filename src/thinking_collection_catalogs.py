@@ -159,7 +159,7 @@ def _meta(article, counts: dict[str, int] | None) -> str:
     )
 
 
-def _feature(article, kind: str, counts: dict[str, int] | None) -> str:
+def _feature(article, kind: str, counts: dict[str, int] | None, *, published=None) -> str:
     from site_cms import article_relative_url
     href = escape(article_relative_url(article), quote=True)
     slug = escape(article.slug, quote=True)
@@ -170,7 +170,9 @@ def _feature(article, kind: str, counts: dict[str, int] | None) -> str:
     )
     listen = ""
     from weekly_ai_reader_access import weekly_ai_is_premium
-    is_current_premium = kind == "weekly_ai" and weekly_ai_is_premium(article)
+    is_current_premium = kind == "weekly_ai" and weekly_ai_is_premium(article, published=published)
+    from briefing_reader_access import briefing_is_locked
+    briefing_premium = kind == "briefings" and briefing_is_locked(article)
     if kind == "weekly_ai" and not is_current_premium:
         from weekly_ai_audio import audio_url
         if audio_url(article.slug):
@@ -182,7 +184,8 @@ def _feature(article, kind: str, counts: dict[str, int] | None) -> str:
             )
     action_label = (
         "Read the latest edition's public preview" if is_current_premium
-        else "Read highlighted edition"
+        else "Read the public preview" if briefing_premium
+        else "Read full edition"
     )
     return (
         '<div class="cms-thinking-highlight thinking-collection-highlight" '
@@ -209,12 +212,14 @@ def _feature(article, kind: str, counts: dict[str, int] | None) -> str:
     )
 
 
-def _card(article, kind: str, counts: dict[str, int] | None) -> str:
+def _card(article, kind: str, counts: dict[str, int] | None, *, published=None) -> str:
     from site_cms import article_relative_url
     from weekly_ai_reader_access import weekly_ai_is_premium
     href = escape(article_relative_url(article), quote=True)
-    status = (" · Premium latest edition" if weekly_ai_is_premium(article)
-              else " · Open access" if kind == "weekly_ai" else "")
+    from briefing_reader_access import briefing_is_locked
+    locked = (weekly_ai_is_premium(article, published=published)
+              if kind == "weekly_ai" else briefing_is_locked(article))
+    status = " · Early access · Free registration" if locked else " · Open access"
     slug = escape(article.slug, quote=True)
     return (
         f'<a class="recent-card cms-article-card" href="{href}" target="_self" '
@@ -296,13 +301,15 @@ def _collection(kind: str, published: tuple, counts: dict[str, int] | None) -> s
     from site_cms import select_auto_featured_article
     from thinking_weekly_brief import is_weekly_brief, sorted_editions
     if kind == "weekly_ai":
+        from weekly_ai_reader_access import latest_weekly_ai_slug
         items = sorted_editions(list(published))
-        featured = items[0] if items else None
+        latest_slug = latest_weekly_ai_slug(published)
+        featured = next((a for a in items if a.slug == latest_slug), items[0] if items else None)
         title = "The AI week, through a leadership lens."
         description = (
             "A concise Friday perspective on relevant AI developments and their "
             "implications for business leaders. The latest published edition is available "
-            "in full with free reader registration; previous editions are public."
+            "in full with free reader registration. Previous editions open to everyone after seven days."
         )
         eyebrow = "Weekly AI · Friday perspective"
         heading = "Previous editions"
@@ -317,7 +324,7 @@ def _collection(kind: str, published: tuple, counts: dict[str, int] | None) -> s
         title = "Clarity before the next AI decision."
         description = (
             "Briefings for executives deciding what to fund, govern, delegate or scale. "
-            "Each examines the business choice, the trade-offs and the evidence to request."
+            "Each examines the business choice, trade-offs and evidence. Full briefings open after one month; free readers have immediate access."
         )
         eyebrow = "Executive AI Briefings · A decision-first series"
         heading = "All executive briefings"
@@ -335,7 +342,7 @@ def _collection(kind: str, published: tuple, counts: dict[str, int] | None) -> s
     start = (selected - 1) * PAGE_SIZE
     visible = others[start:start + PAGE_SIZE]
     catalog = (
-        '<div class="recent-grid">' + "".join(_card(a, kind, counts) for a in visible) + '</div>'
+        '<div class="recent-grid">' + "".join(_card(a, kind, counts, published=published) for a in visible) + '</div>'
         + _pagination(kind, len(others), selected, pages)
         if others else f'<p class="thinking-catalog-empty">{escape(empty)}</p>'
     )
@@ -344,7 +351,7 @@ def _collection(kind: str, published: tuple, counts: dict[str, int] | None) -> s
         f'id="{section_id}" data-analytics-section="{section_event}"><div class="container">'
         '<div class="head"><div>'
         f'<p class="eyebrow">{eyebrow}</p><h2>{title}</h2></div><p>{description}</p></div>'
-        + (_feature(featured, kind, counts) if featured is not None else '')
+        + (_feature(featured, kind, counts, published=published) if featured is not None else '')
         + (f'<div class="cms-listing-head"><p class="eyebrow">{heading}</p>'
            '<p>Browse the full collection, four at a time.</p></div>' if others else '')
         + catalog

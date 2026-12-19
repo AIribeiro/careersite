@@ -583,7 +583,9 @@ else:
         if selected_article is not None and str(getattr(selected_article, "kind", "")).strip().casefold() == "executive briefing":
             selected_title = str(getattr(selected_article, "title", "") or "")
             purpose = "pdf" if str(st.query_params.get("pdf", "")) == "1" else "access"
-            render_briefing_access_dialog(str(ARTICLE_QUERY), selected_title, purpose)
+            from briefing_reader_access import briefing_is_locked
+            if purpose == "pdf" or briefing_is_locked(selected_article):
+                render_briefing_access_dialog(str(ARTICLE_QUERY), selected_title, purpose)
     # This separately authenticated download never exposes the fillable
     # decision-record PDF through a publicly fetchable static URL.
     if (

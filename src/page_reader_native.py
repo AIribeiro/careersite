@@ -427,9 +427,9 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
     else:
         st.html("""<div class="reader-join-heading">
         <span class="reader-join-eyebrow">YOUR FREE READER ACCOUNT</span>
-        <h2>Register for free to read the full articles and briefings.</h2>
-        <p>Go beyond the public previews: access Executive AI Briefings,
-        current full articles and the latest Weekly AI. Revisit saved
+        <h2>Register for free for immediate access to new publications.</h2>
+        <p>Read new Executive AI Briefings, leadership articles and Weekly AI from publication day.
+        Older publications remain open to everyone. Revisit saved
         briefings and download available infographics.</p>
         </div>""")
     st.caption(
@@ -1181,7 +1181,8 @@ def _library(session: dict, user: dict) -> None:
         from thinking_weekly_brief import sorted_editions, edition_label
         from weekly_ai_reader_access import weekly_ai_is_premium
         try:
-            weekly_issues = sorted_editions(list(fetch_published_articles()))
+            weekly_catalogue = list(fetch_published_articles())
+            weekly_issues = sorted_editions(weekly_catalogue)
         except (RuntimeError, ValueError, TimeoutError):
             weekly_issues = []
             st.warning("Weekly AI is temporarily unavailable. Your other collections remain accessible.")
@@ -1214,10 +1215,10 @@ def _library(session: dict, user: dict) -> None:
                 if not slug:
                     continue
                 with st.container(border=True, key="reader_edition_weekly_" + slug):
-                    premium = weekly_ai_is_premium(item, published=weekly_issues)
+                    premium = weekly_ai_is_premium(item, published=weekly_catalogue)
                     st.caption(
                         edition_label(item) + " · " +
-                        ("LATEST EDITION · SIGN IN TO READ" if premium else "OPEN ARCHIVE")
+                        ("EARLY ACCESS · FULL EDITION" if premium else "OPEN ARCHIVE")
                     )
                     st.markdown("#### " + str(item.title))
                     st.write(str(item.excerpt or item.subtitle or ""))
@@ -1582,7 +1583,7 @@ def _weekly_ai_access_dialog(slug: str, title: str) -> None:
         _login(title or "this week's Weekly AI", resource_kind="weekly_ai")
         return
     st.markdown("### This week's complete Weekly AI is available")
-    st.write("Previous editions are open to everyone. Your account also opens complete Executive AI Briefings.")
+    st.write("Earlier editions become public after seven days and a newer release. Your free account gives you immediate access.")
     st.caption("Signed in as " + str(user.get("email") or ""))
     if st.button("Continue to Weekly AI", key="reader_weekly_dialog_close",
                  type="primary"):

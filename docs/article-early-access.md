@@ -24,9 +24,9 @@ Neither an edit, an update to `updated_at`, a featured-article selection, a draf
 
 | Format | Registered reader | Anonymous visitor |
 |---|---|---|
-| **Executive AI Briefings** | Every full Briefing, permanently | Genuine public preview only; full Briefings always require an account |
+| **Executive AI Briefings** | Every full Briefing immediately | Public preview for one calendar month; full briefing then opens automatically |
 | **Articles** | Full editions immediately | Public preview while newest or younger than 7 days; otherwise complete content |
-| **Weekly AI** | Full latest published edition | Latest issue preview; all earlier editions fully open |
+| **Weekly AI** | Full editions immediately | Latest issue and any issues under seven days old require registration; all others fully open |
 
 Every format shares the same verified Supabase Auth reader identity, profile, optional mailing consent and personal library. Existing accounts retain their original sign-up channel and do not require re-registration.
 
@@ -45,7 +45,7 @@ Do not promise a specific public unlock date for the **latest** Article, because
 3. Publishing another Article within seven days does **not** open the preceding Article early; it opens at the original 168-hour threshold.
 4. Direct anonymous Article routes never render full CMS body before both conditions are satisfied. A verified reader immediately sees the full edition through existing password/OTP.
 5. Publishing Weekly AI, Executive AI Briefings or a draft cannot act as a newer Article.
-6. All Executive AI Briefings, including historical editions, remain Premium indefinitely.
+6. Every Executive AI Briefing opens one calendar month after first publication (Stockholm local time), including the latest; optional member PDF downloads and saved content remain separate.
 7. Validate production callback redirects, mobile layout, and library state after deploying the merged code.
 
 ## Supabase redirect setup

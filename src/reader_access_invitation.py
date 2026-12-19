@@ -20,7 +20,7 @@ READER_INVITATIONS = {
         "benefits": (
             "Read the complete briefing and its decision framework",
             "View the original infographic and PDF, where available",
-            "Access other Executive AI Briefings with the same account",
+            "Read new Executive AI Briefings immediately, before their public release",
         ),
         "note": (
             "Verify your email · No payment details · "
@@ -52,9 +52,9 @@ READER_INVITATIONS = {
             "leaders. One free reader account also opens Executive AI Briefings."
         ),
         "benefits": (
-            "Read every item in the latest Weekly AI edition",
+            "Read every item in this Weekly AI edition",
             "Listen to the narrated edition, when available",
-            "Previous editions become public after the next release",
+            "Previous editions open after seven days and a newer release",
         ),
         "note": (
             "Verify your email · No payment details · "

@@ -1,4 +1,4 @@
-"""Public, genuinely useful Weekly AI opening for the current Premium week."""
+"""Public, genuinely useful Weekly AI opening for the early-access issues."""
 from __future__ import annotations
 
 from html import escape
@@ -36,7 +36,7 @@ def render_current_week_public_preview(article) -> str:
         '<div class="container">'
         '<a class="briefing-preview-back" href="?page=thinking#weekly-ai" target="_self">← Weekly AI</a>'
         '<span class="briefing-preview-index">Weekly AI · Week ' + str(week) + ' · ' + str(year)
-        + ' · Latest edition · Free to read with an account</span>'
+        + ' · Early access · Free to read with an account</span>'
         + '<h1>' + title + '</h1>'
         + '<p class="briefing-preview-deck">' + subtitle + '</p>'
         + '</div></section>'
@@ -51,7 +51,7 @@ def render_current_week_public_preview(article) -> str:
         '<strong>The full Weekly AI edition</strong>'
         '<p>Read the selected developments, linked original reporting and '
         'leadership implications. Listen to the narrated version when available.</p>'
-        '<p>This edition opens to everyone once the next Weekly AI edition is published.</p>'
+        '<p>This edition opens to everyone after its first seven days and once a newer Weekly AI edition is published.</p>'
         '</aside></div>'
         + reader_access_invitation("weekly_ai", target,
             section="weekly-ai-reader-free-access",

@@ -67,13 +67,14 @@ def handbook_collection() -> str:
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
+        edition = "2027 edition · v2.1" if anchor == "services" else "2027 edition"
         cards.append(
             f'<a class="recent-card" href="{href}" target="_self" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'
             f'<div class="handbook-cover"><span class="handbook-book"><img src="app/static/{cover}" '
             f'alt="{escape(title, quote=True)} handbook cover" width="864" height="1221" '
             'loading="lazy" decoding="async"></span></div>'
-            f'<div class="kicker">Volume {number} · 2027 edition</div>'
+            f'<div class="kicker">Volume {number} · {edition}</div>'
             f'<h3>{escape(title)}</h3><p>{escape(description)}</p>'
             f'<div class="read">{pages} pages · Free preview · Explore →</div></a>'
         )

@@ -17,6 +17,7 @@ FINANCE_SAMPLES = (
 )
 SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
 SERVICES_SAMPLES = (
+    (2, "A note from Jair Ribeiro", "The author’s leadership perspective on the research and what changes for the client."),
     (8, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
     (16, "Accounting in practice", "Follow the evidence from transaction records to the changing role of accountants."),
     (20, "The client perspective", "Compare what legal and tax buyers want with what they know about their providers."),
@@ -134,8 +135,8 @@ def handbooks() -> str:
 <div class="hb-label">Inside Volume 04 &nbsp; / &nbsp; The economics of expertise</div>
 <h2>Where AI is changing professional work</h2>
 <p class="hb-lede">Swedish statistics show how widely firms use AI. Company disclosures and independent studies tell a different part of the story, from legal research and audit platforms to the quality of advice and the economics of service delivery.</p>
-<div class="hb-samples">{services_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 2.1 · 19 December 2026</strong><p>24 linked sources. Swedish sector estimates are shown separately from international surveys, company reports and experimental findings.</p></div></section>
+<div class="hb-samples hb-services-samples">{services_samples}</div>
+<div class="hb-note"><strong>2027 edition · Version 2.1 · 19 December 2026</strong><p>Opens with the author’s perspective. 24 linked sources. Swedish sector estimates are shown separately from international surveys, company reports and experimental findings.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
 <div class="hb-volumes">{upcoming}</div></div></section>
@@ -179,6 +180,13 @@ STYLE = """<style>
 #hb a.hb-action:hover{background:#c1faed}
 #hb a:focus-visible{outline:3px solid #e89754;outline-offset:5px}
 #hb .hb-samples,#hb .hb-volumes{display:grid;gap:26px;margin-top:38px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#hb .hb-services-samples{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media(min-width:801px) and (max-width:1100px){
+  #hb .hb-services-samples{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  #hb .hb-services-samples{grid-template-columns:1fr}
+}
 #hb figure a{display:block;position:relative;background:#e2ece9;padding:26px 15% 34px}
 #hb figure img{box-shadow:0 10px 19px #10283126}
 #hb figure a:hover img{outline:2px solid #006961}

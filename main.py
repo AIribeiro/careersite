@@ -419,6 +419,15 @@ else:
         import page_handbooks
         render_page = importlib.reload(page_handbooks).handbooks
     elif PAGE == "thinking":
+        # Refresh the lightweight handbook catalogue on landing-page requests.
+        # Streamlit can retain imported renderers after a content-only deployment.
+        if not ARTICLE_QUERY:
+            import importlib
+            import thinking_handbooks
+            import thinking_landing
+            importlib.invalidate_caches()
+            catalogue = importlib.reload(thinking_handbooks)
+            thinking_landing.handbook_collection = catalogue.handbook_collection
         from page_thinking import thinking
         render_page = thinking
     elif PAGE in {"briefings", "briefing"}:

@@ -20,8 +20,8 @@ SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
 SERVICES_SAMPLES = (
     (2, "A note from Jair Ribeiro", "The author’s leadership perspective on the research and what changes for the client."),
     (11, "Swedish adoption by technique", "See which kinds of AI appear most often in Swedish consulting firms and how precise the estimates are."),
-    (28, "Accounting in practice", "Follow the evidence from transaction records to the shift from recording to interpretation."),
-    (42, "The economics of expertise", "Explore why a firm can gain capacity and still lose revenue, depending on how services are priced and delivered."),
+    (42, "The economics of expertise", "Explore how pricing, capacity and the cost of review can affect the economics of professional services."),
+    (48, "My leadership perspective", "My view of what practice leaders can do with the evidence, including investment choices, expertise and client value."),
 )
 UPCOMING = (
     ("Public Services & Healthcare", "Did the person waiting for help get a better service?",
@@ -37,7 +37,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
-    suffix = {"services": "?v=22", "retail": "?dec2026", "finance": "?v=2"}.get(slug, "")
+    suffix = {"services": "?dec2026", "retail": "?dec2026", "finance": "?v=2"}.get(slug, "")
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
@@ -78,9 +78,9 @@ def handbooks() -> str:
         for num, title, summary in FINANCE_SAMPLES
     )
     services_samples = "".join(
-        f'<figure><a href="app/static/services-v22-{num}.jpg" target="_blank" rel="noopener" '
+        f'<figure><a href="app/static/services-dec2026-{num}.jpg" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
-        f'src="app/static/services-v22-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'src="app/static/services-dec2026-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in SERVICES_SAMPLES
     )
@@ -126,18 +126,18 @@ def handbooks() -> str:
 <p class="hb-lede">The handbook draws on Swedish and European supervisory research, independent studies and nine company examples. I consider the evidence across banking, payments, insurance, investment services and asset management, drawing on my transferable enterprise AI experience for the leadership interpretation.</p>
 <div class="hb-samples hb-services-samples">{finance_samples}</div>
 <div class="hb-note"><strong>2027 edition · Version 2.0 · 19 December 2026</strong><p>36 linked public references. Swedish adoption statistics, European supervisory findings, company disclosures and independent studies are distinguished throughout. The closing outlook is my own interpretation.</p></div></section>
-<section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 04</div>
+<section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">December 2026 edition &nbsp; / &nbsp; Volume 04</div>
 <h2>Professional &amp; Business Services</h2>
-<p>Where are Swedish professional firms using AI today? Explore the evidence from consulting, law, tax, accounting, audit and managed services, and examine how AI changes professional judgement, the economics of expertise and the value clients receive.</p>
+<p>Where are Swedish professional firms using AI today? Explore the published evidence across consulting, law, tax, accounting, audit and managed services, followed by analysis of professional work, pricing and client value.</p>
 {download("services_hero", SERVICES)}
-<p class="hb-meta">55 pages · English · 0.69 MB · Full edition</p></div>
-</div><div class="hb-cover"><img src="app/static/services-v22-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
+<p class="hb-meta">57 pages · English · 0.70 MB · Full PDF</p></div>
+</div><div class="hb-cover"><img src="app/static/services-dec2026-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-services">
 <div class="hb-label">Inside Volume 04 &nbsp; / &nbsp; The economics of expertise</div>
 <h2>Where AI is changing professional work</h2>
-<p class="hb-lede">Swedish statistics show how widely firms use AI. Company disclosures and independent studies tell a different part of the story, from legal research and audit platforms to the quality of advice and the economics of service delivery.</p>
+<p class="hb-lede">The handbook begins with Swedish adoption data and international research, examines how professional services are changing, and closes with my enterprise AI leadership perspective on the decisions firms face. The practical comparison and worksheets help readers apply the findings.</p>
 <div class="hb-samples hb-services-samples">{services_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 2.2 · 19 December 2026</strong><p>Opens with the author’s perspective. 30 linked references. Extended analysis connects the evidence across professions, workload, professional judgement and service economics. Swedish estimates remain distinct from international findings.</p></div></section>
+<div class="hb-note"><strong>December 2026 edition</strong><p>30 linked references, with an evidence cutoff of 19 December 2026. Swedish estimates remain distinct from international studies, company disclosures and the author’s interpretation. The investment comparison is illustrative.</p></div></section>
 <section class="hb-plan" data-analytics-section="handbooks-upcoming"><div class="hb-wrap hb-section">
 <div class="hb-label">Volume 05 &nbsp; / &nbsp; In preparation</div><h2>Next in the series</h2>
 <div class="hb-volumes">{upcoming}</div></div></section>

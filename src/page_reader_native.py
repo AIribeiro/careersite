@@ -998,7 +998,7 @@ def _render_handbooks(session: dict, user: dict) -> bool:
     selected = str(st.query_params.get("handbook") or "")
     focused = selected in HANDBOOKS
     st.markdown("### Executive Handbooks — The State of AI in Sweden")
-    st.caption("Complete 2027 editions · Included with your free verified reader account.")
+    st.caption("December 2026 edition · Included with your free verified reader account." if selected == "services" else "Complete 2027 editions · Included with your free verified reader account.")
     if focused:
         slug = selected
         st.markdown("**" + HANDBOOKS[slug][0] + "**")
@@ -1006,6 +1006,8 @@ def _render_handbooks(session: dict, user: dict) -> bool:
         slug = st.selectbox("Choose a handbook", list(HANDBOOKS),
             format_func=lambda key: HANDBOOKS[key][0], key="reader_handbook_choice")
     title, filename, page_count = HANDBOOKS[slug]
+    if slug == "services":
+        filename = "The_State_of_AI_in_Professional_and_Business_Services_December_2026.pdf"
     st.caption(f"{page_count} pages · English · Complete PDF")
     # When a first-party cookie is available, prefer a route that checks
     # membership at the actual HTTP request. Keep the native verified-session
@@ -1787,4 +1789,3 @@ def render_reader_native() -> None:
     # Reader registration uses native Streamlit forms, so correct the whole app.
     from site_embedded_mobile import mount_native_masked_mobile_fix
     mount_native_masked_mobile_fix()
-

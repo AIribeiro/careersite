@@ -403,6 +403,9 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.caption("Assessment currency: "+currency_of(local["draft"]))
             st.caption("After verification, resume these inputs in the same session or choose optional temporary transfer below to recover them in a new tab. No permanent assessment is saved during registration.")
             st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
+    elif requested_title and resource_kind == "handbook":
+        st.markdown("### Register for free or sign in to download the full handbook")
+        st.write("Access **" + requested_title + "** and all other published Executive Handbooks with one verified reader account.")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
@@ -427,9 +430,9 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
     else:
         st.html("""<div class="reader-join-heading">
         <span class="reader-join-eyebrow">YOUR FREE READER ACCOUNT</span>
-        <h2>Register for free for immediate access to new publications.</h2>
-        <p>Read new Executive AI Briefings, leadership articles and Weekly AI from publication day.
-        Older publications remain open to everyone. Revisit saved
+        <h2>Register for free to access complete handbooks and new publications.</h2>
+        <p>Download complete Executive Handbooks and read new Executive AI Briefings, leadership articles and Weekly AI from publication day.
+        Older editorial editions become public. Revisit saved
         briefings and download available infographics.</p>
         </div>""")
     st.caption(
@@ -982,6 +985,56 @@ def _reader_selected_edition(
                 _renewal_worksheet_download(session, user, key="catalog_" + view + "_" + slug)
 
 
+def _render_handbooks(session: dict, user: dict) -> bool:
+    """Prepare full PDFs only inside the verified native reader session."""
+    from handbook_reader_access import HANDBOOKS, load_full_handbook, record_handbook_download
+    selected = str(st.query_params.get("handbook") or "")
+    focused = selected in HANDBOOKS
+    st.markdown("### Executive Handbooks — The State of AI in Sweden")
+    st.caption("Complete 2027 editions · Included with your free verified reader account.")
+    if focused:
+        slug = selected
+        st.markdown("**" + HANDBOOKS[slug][0] + "**")
+    else:
+        slug = st.selectbox("Choose a handbook", list(HANDBOOKS),
+            format_func=lambda key: HANDBOOKS[key][0], key="reader_handbook_choice")
+    title, filename, page_count = HANDBOOKS[slug]
+    st.caption(f"{page_count} pages · English · Complete PDF")
+    # When a first-party cookie is available, prefer a route that checks
+    # membership at the actual HTTP request. Keep the native verified-session
+    # path available for masked domains and browsers that refuse cookies.
+    cookie_ready = bool(session.get("_cookie_backed") or
+                        st.session_state.get("member_cookie_attach_status") == "saved")
+    if cookie_ready:
+        st.markdown("[Download full handbook PDF](/handbooks/download/" + slug + ".pdf)")
+    key = "reader_prepared_handbook"
+    prepare_label = "Prepare alternative download" if cookie_ready else "Prepare full handbook PDF"
+    if st.button(prepare_label, key="prepare_handbook_" + slug, type="secondary" if cookie_ready else "primary"):
+        st.session_state[key] = (str(user["id"]), slug)
+    if st.session_state.get(key) == (str(user["id"]), slug):
+        try:
+            # The active membership is checked on every render by _session().
+            # Supabase also enforces confirmed-email, active-profile RLS on the
+            # PDF bytes. Never cache or put full bytes in public source assets.
+            with st.spinner("Preparing your full handbook"):
+                data = load_full_handbook(str(session["access_token"]), slug)
+            if data:
+                st.download_button("Download full handbook PDF", data=data,
+                    file_name=filename, mime="application/pdf", type="primary",
+                    key="download_handbook_" + slug, on_click=record_handbook_download,
+                    args=(str(session["access_token"]), str(user["id"]), slug),
+                    use_container_width=True)
+            else:
+                st.warning("This handbook is temporarily unavailable.")
+        except (RuntimeError, ValueError, TimeoutError, OSError):
+            st.error("The full handbook could not be prepared. Please try again.")
+    if focused:
+        st.markdown("[Browse all Executive Handbooks](?page=handbooks) · [Open reader library](?page=readers)")
+    else:
+        st.markdown("[Explore the series and free previews](?page=handbooks)")
+    return focused
+
+
 def _library(session: dict, user: dict) -> None:
     """Member hub: full catalog, saved editions, PDF history, profile."""
     try:
@@ -995,6 +1048,9 @@ def _library(session: dict, user: dict) -> None:
     if str(st.query_params.get("methodology") or "") == "work-value-loop":
         from page_work_value_member import render_workspace
         render_workspace(session, user)
+        return
+
+    if _render_handbooks(session, user):
         return
 
     first = str(profile.get("first_name") or "").strip()
@@ -1072,7 +1128,7 @@ def _library(session: dict, user: dict) -> None:
     by_slug = {str(article.slug): article for article in articles}
     unique_downloads: dict[str, dict] = {}
     for row in downloaded:
-        if str(row.get("source") or "pdf_download") == "decision_record_download":
+        if str(row.get("source") or "pdf_download") in {"decision_record_download", "handbook_download"}:
             continue
         slug = str(row.get("article_slug") or "")
         if slug and slug not in unique_downloads:
@@ -1678,7 +1734,14 @@ def render_reader_native() -> None:
             member_logout_toolbar(session, user, context="reader")
             _library(session, user)
         else:
-            _login()
+            from handbook_reader_access import HANDBOOKS
+            handbook = HANDBOOKS.get(str(st.query_params.get("handbook") or ""))
+            if handbook:
+                st.session_state["reader_handbook_choice"] = str(st.query_params.get("handbook"))
+                _login(handbook[0], resource_kind="handbook")
+                st.markdown("[Back to the free handbook previews](?page=handbooks)")
+            else:
+                _login()
         st.divider()
         st.caption(
             "Reader registration confirms email access; it does not subscribe "
@@ -1716,3 +1779,4 @@ def render_reader_native() -> None:
     # Reader registration uses native Streamlit forms, so correct the whole app.
     from site_embedded_mobile import mount_native_masked_mobile_fix
     mount_native_masked_mobile_fix()
+

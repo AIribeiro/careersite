@@ -31,6 +31,7 @@ from site_owner_http_auth import owner_auth_route
 from site_member_http_auth import member_auth_route
 from reader_membership import (reader_route, reader_download, ROI_SLUG, AUTHORITY_SLUG)
 from reader_catalog_admin import reader_admin_route
+from handbook_reader_access import handbook_download
 from weekly_ai_audio import mp3_path
 from agent_discovery import (PUBLIC_ORIGIN, agents_text, catalogue_json,
                              llms_text, markdown_summary, open_edition_markdown, public_catalogue,
@@ -694,6 +695,7 @@ app = App(
         Route("/cv-download/{variant}", _cv_download, methods=["GET", "HEAD"]),
         Route("/owner-auth/{action}", owner_auth_route, methods=["GET", "POST"]),
         Route("/member-auth/{action}", member_auth_route, methods=["POST"]),
+        Route("/handbooks/download/{slug}.pdf", handbook_download, methods=["GET", "HEAD"]),
         Route("/readers/download/{slug}.pdf", reader_download, methods=["GET"]),
         Route("/readers/{action}", reader_route, methods=["GET", "POST"]),
         Route("/readers-admin", reader_admin_route, methods=["GET"]),
@@ -724,3 +726,4 @@ app = App(
         Route("/sitemap.xml", _sitemap, methods=["GET", "HEAD"]),
     ],
 )
+

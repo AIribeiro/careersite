@@ -73,7 +73,7 @@ def handbook_collection() -> str:
             'loading="lazy" decoding="async"></span></div>'
             f'<div class="kicker">Volume {number} · 2027 edition</div>'
             f'<h3>{escape(title)}</h3><p>{escape(description)}</p>'
-            f'<div class="read">{pages} pages · Free PDF · Explore →</div></a>'
+            f'<div class="read">{pages} pages · Free preview · Explore →</div></a>'
         )
     return (
         '<section class="section white cms-latest thinking-collection thinking-collection--handbooks" '
@@ -81,9 +81,10 @@ def handbook_collection() -> str:
         '<div class="container"><div class="head"><div>'
         '<p class="eyebrow">Executive Handbooks</p><h2>The State of AI in Sweden</h2></div>'
         '<p>Sector-by-sector research, practical decision worksheets and evidence for leaders '
-        'making choices about AI in 2027. Free to read and download without registration.</p></div>'
+        'making choices about AI in 2027. Download free previews. Complete PDFs are free with a verified reader account.</p></div>'
         '<div class="handbook-catalog-grid">' + "".join(cards) + '</div>'
         '<a class="thinking-catalog-other-link" href="?page=handbooks" target="_self" '
         'data-hq-event="thinking_handbooks_library_open">Explore all Executive Handbooks →</a>'
         '</div></section>'
     )
+

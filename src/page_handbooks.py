@@ -29,10 +29,17 @@ SAMPLES = (
 
 
 def download(event, filename=PDF):
-    version = "?v=2" if filename == FINANCE else ""
-    return (f'<a class="hb-action" href="app/static/{filename}{version}" download="{filename}" '
-            f'target="_blank" rel="noopener" data-hq-event="handbooks_download_{event}">'
-            f'Download Volume {"03" if filename == FINANCE else "02" if filename == RETAIL else "01"} PDF <span aria-hidden="true">↓</span></a>')
+    slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
+                    FINANCE: ("finance", "03")}[filename]
+    preview = f"handbook-{slug}-preview.pdf"
+    return (
+        f'<div class="hb-actions" aria-label="Volume {number} download options">'
+        f'<a class="hb-action hb-preview" href="app/static/{preview}" download="{preview}" '
+        f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Free preview PDF <span aria-hidden="true">↓</span></a>'
+        f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '
+        f'data-hq-event="handbooks_full_access_{event}">Get full handbook <span aria-hidden="true">→</span></a>'
+        f'</div><p class="hb-access-note">Preview: 5 pages, no account needed. Full PDF: free verified reader account.</p>'
+    )
 
 
 def handbooks() -> str:
@@ -69,12 +76,12 @@ def handbooks() -> str:
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
-<p class="hb-intro">How are Swedish businesses and public services using AI today? Across five sectors, I explore where AI is already part of everyday work, what’s still being tested and where I see the biggest changes ahead in 2027.</p>
+<p class="hb-intro">How are Swedish businesses and public services using AI today? Across five sectors, I explore where AI is already part of everyday work, what’s still being tested and where I see the biggest changes ahead in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p>
 <div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
 <h2>Manufacturing &amp; Automotive</h2>
 <p>Take one proposal from the factory floor to a funding decision. Compare the costs of a local trial with what it takes to repeat the result at another site.</p>
 {download("manufacturing")}
-<p class="hb-meta">48 pages · English · 9.7 MB · No registration</p></div>
+<p class="hb-meta">48 pages · English · 9.7 MB · Full edition</p></div>
 </div><div class="hb-cover"><img src="app/static/handbook-1.jpg" width="864" height="1221" fetchpriority="high" alt="Volume 01 cover showing a passenger car assembly line"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-samples">
 <div class="hb-label">Inside volume 01</div><h2>Bring a proposal to your next review</h2>
@@ -85,7 +92,7 @@ def handbooks() -> str:
 <h2>Retail &amp; Consumer Business</h2>
 <p>A shopper follows a recommendation and buys. Would they have bought anyway? Test what AI adds to margin after discounts, returns and the cost of running it.</p>
 {download("retail_hero", RETAIL)}
-<p class="hb-meta">Free · 61 pages · English · 0.8 MB · No registration</p></div>
+<p class="hb-meta">61 pages · English · 0.8 MB · Full edition</p></div>
 </div><div class="hb-cover"><img src="app/static/retail-1.jpg" width="864" height="1221" loading="lazy" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-retail">
 <div class="hb-label">Inside Volume 02 &nbsp; / &nbsp; Commercial AI</div>
@@ -97,7 +104,7 @@ def handbooks() -> str:
 <h2>Banking, Finance &amp; Insurance</h2>
 <p>A corrected invoice arrives just before an insurer pays a claim. Who can change the decision? Follow the case from the first recommendation to the customer receiving the right amount.</p>
 {download("finance_hero", FINANCE)}
-<p class="hb-meta">Free · 35 pages · English · 0.71 MB · No registration</p></div>
+<p class="hb-meta">35 pages · English · 0.71 MB · Full edition</p></div>
 </div><div class="hb-cover"><img src="app/static/finance-1.jpg?v=2" width="864" height="1221" loading="lazy" alt="Volume 03, Banking, Finance and Insurance. An adviser and customer review an invoice."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
 <div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
@@ -141,6 +148,11 @@ STYLE = """<style>
 #hb .hb-cover{width:88%;max-width:410px;justify-self:center;transform:rotate(3deg);border:1px solid #6d8a8b;box-shadow:-5px 4px #bacbc5,-8px 7px #718c8a,0 30px 45px #04171a99}
 #hb img{display:block;width:100%;height:auto;border-radius:0}
 #hb a.hb-action{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:#95ebd6;color:#102831;font:700 16px/1.4 system-ui,sans-serif;padding:15px 22px;margin-top:21px;border-radius:6px;text-decoration:none}
+#hb .hb-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:18px}
+#hb .hb-actions a.hb-action{margin-top:0;font-size:14px;padding:13px 15px;min-height:44px}
+#hb .hb-actions a.hb-preview{background:transparent;color:#b8f1e2;border:1px solid #95ebd6}
+#hb .hb-actions a.hb-preview:hover{background:#234950;color:#fff}
+#hb .hb-access-note{font-size:13px;color:#d0dfdc;line-height:1.55;margin-top:12px}
 #hb a.hb-action:hover{background:#c1faed}
 #hb a:focus-visible{outline:3px solid #e89754;outline-offset:5px}
 #hb .hb-samples,#hb .hb-volumes{display:grid;gap:26px;margin-top:38px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -169,3 +181,4 @@ STYLE = """<style>
 #hb figure p{font-size:15px}
 #hb .hb-section{padding:44px 0}}
 </style>"""
+

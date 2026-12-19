@@ -5,9 +5,9 @@ from site_components import nav, footer
 PDF = "The_State_of_AI_in_Swedish_Manufacturing_and_Automotive_2027.pdf"
 RETAIL = "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf"
 RETAIL_SAMPLES = (
-    (27, "Customer and commercial outcomes", "Understand how AI affects customer behaviour and why commercial performance matters more than isolated activity measures."),
-    (32, "Economics of retail AI", "Explore the conditions under which AI can create sustainable commercial value, taking costs and uncertainty into account."),
-    (47, "Investment priorities", "Consider what makes AI investment worthwhile and what leaders should weigh before committing resources."),
+    (5, "What the surveys show", "How common is AI among online retailers, and where does the survey evidence end?"),
+    (14, "From forecast to shelf", "Why two stores can waste less food for very different reasons."),
+    (21, "An enterprise AI perspective", "What commercial vehicle analytics taught me about the distance between a prediction and a customer outcome."),
 )
 FINANCE = "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf"
 FINANCE_SAMPLES = (
@@ -36,7 +36,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
-    suffix = "?v=22" if slug == "services" else ""
+    suffix = "?v=22" if slug == "services" else "?dec2026" if slug == "retail" else ""
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
@@ -103,16 +103,16 @@ def handbooks() -> str:
 <div class="hb-note"><strong>Research and scope</strong><p>The 2027 edition draws on 31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish company accounts and research aims from measured results. The financial examples are illustrative.</p></div></section>
 <section class="hb-hero" id="handbook-retail"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; Available now</div>
 <h2>Retail &amp; Consumer Business</h2>
-<p>A sector perspective on how AI is reshaping Swedish retail and consumer businesses, from customer experience and commercial performance to the decisions behind sustainable growth.</p>
+<p>Where are Swedish retailers using AI today? Follow the evidence from grocery forecasts and fashion returns to the choices shoppers are willing to delegate.</p>
 {download("retail_hero", RETAIL)}
-<p class="hb-meta">61 pages · English · 0.8 MB · Full edition</p></div>
-</div><div class="hb-cover"><img src="app/static/retail-1.jpg" width="864" height="1221" loading="lazy" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
+<p class="hb-meta">December 2026 · 29 pages · English · 0.7 MB</p></div>
+</div><div class="hb-cover"><img src="app/static/retail-1.jpg?dec2026" width="864" height="1221" loading="lazy" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-retail">
 <div class="hb-label">Inside Volume 02 &nbsp; / &nbsp; Commercial AI</div>
-<h2>AI adoption and commercial value</h2>
-<p class="hb-lede">The handbook draws on examples from Swedish grocery, fashion, home goods and consumer brands. It explores the relationship between AI adoption, customer outcomes, commercial performance and investment priorities.</p>
+<h2>What changes for the shopper?</h2>
+<p class="hb-lede">Swedish surveys and company reports tell different parts of the story. The handbook examines how those findings fit together, then closes with Jair Ribeiro’s perspective on leading AI across industries.</p>
 <div class="hb-samples">{retail_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 1.0 · 18 December 2026</strong><p>The 38 sources include Swedish statistics, field experiments and company reports. The handbook separates reported results from estimates. The investment examples use illustrative figures.</p></div></section>
+<div class="hb-note"><strong>December 2026</strong><p>29 public sources. The research distinguishes Swedish findings from international group results and separates pilots from reported outcomes.</p></div></section>
 <section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Available now &nbsp; / &nbsp; Volume 03</div>
 <h2>Banking, Finance &amp; Insurance</h2>
 <p>Understand how AI is changing Swedish banking, finance and insurance, and what responsible adoption means for business value, customer trust and regulated decision-making.</p>

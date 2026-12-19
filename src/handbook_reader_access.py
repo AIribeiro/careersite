@@ -16,7 +16,7 @@ HANDBOOKS = {
     "manufacturing": ("Manufacturing & Automotive",
         "The_State_of_AI_in_Swedish_Manufacturing_and_Automotive_2027.pdf", 48),
     "retail": ("Retail & Consumer Business",
-        "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf", 61),
+        "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf", 29),
     "finance": ("Banking, Finance & Insurance",
         "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf", 35),
     "services": ("Professional & Business Services", "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf", 55),
@@ -104,6 +104,8 @@ async def handbook_download(request):
         if data is None:
             return _no_store(RedirectResponse(reader_url, status_code=303))
         _, filename, _ = HANDBOOKS[slug]
+        if slug == "retail":
+            filename = "Retail_December_2026.pdf"
         if request.method != "HEAD":
             await run_in_threadpool(record_handbook_download, token, str(user["id"]), slug)
         response = Response(

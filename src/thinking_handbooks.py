@@ -6,8 +6,8 @@ from html import escape
 VOLUMES = (
     ("01", "Manufacturing & Automotive", "handbook-1.jpg", "manufacturing",
      "Industrial AI adoption, operational value and the challenges of scaling across sites.", "48"),
-    ("02", "Retail & Consumer Business", "retail-1.jpg", "retail",
-     "AI adoption, customer outcomes and sustainable commercial value.", "61"),
+    ("02", "Retail & Consumer Business", "retail-1.jpg?dec2026", "retail",
+     "Where Swedish retailers use AI and which choices shoppers want to keep. December 2026.", "29"),
     ("03", "Banking, Finance & Insurance", "finance-1.jpg?v=2", "finance",
      "AI in financial services, business value, customer trust and responsible adoption.", "35"),
     ("04", "Professional & Business Services", "services-v22-1.jpg", "services",

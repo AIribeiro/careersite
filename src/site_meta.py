@@ -25,7 +25,7 @@ HOME_KEYWORDS = (
 )
 
 DESCRIPTIONS = {
-    "handbooks": "Explore five sector handbooks on AI in Sweden. Download the free 48-page Manufacturing & Automotive PDF with investment examples and a fillable decision sheet.",
+    "handbooks": "Explore five executive handbooks on AI in Sweden. Preview each sector for free and download all five PDFs with a verified reader account.",
     "work-value-demo": "Explore a complete synthetic multi-brand rental vehicle turnaround assessment, change work allocation, quality and investment assumptions, and see the decision respond. Public AI Decision Studio case lab.",
     "home": HOME_DESCRIPTION,
     "impact": "Enterprise AI leadership in practice: GenAI prototypes, portfolio assessment, distributed governance, 100+ AI learning sessions and shared analytics capacity.",

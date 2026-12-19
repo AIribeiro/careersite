@@ -154,7 +154,7 @@ ARTICLE_META = None if CMS_ARTICLE_META is not None else (
 )
 
 TITLES = {
-    "handbooks": "The State of AI in Sweden | 2027 Executive Handbooks | Jair Ribeiro",
+    "handbooks": "The State of AI in Sweden | Executive Handbooks | Jair Ribeiro",
     "home": HOME_TITLE,
     "impact": "Selected Experience | Jair Ribeiro",
     "thinking": "Articles & Perspectives | Jair Ribeiro",

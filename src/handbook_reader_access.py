@@ -18,7 +18,7 @@ HANDBOOKS = {
     "retail": ("Retail & Consumer Business",
         "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf", 29),
     "finance": ("Banking, Finance & Insurance",
-        "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf", 35),
+        "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf", 41),
     "services": ("Professional & Business Services", "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf", 55),
 }
 MAX_BYTES = 16_000_000

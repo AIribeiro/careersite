@@ -8,8 +8,8 @@ VOLUMES = (
      "Industrial AI adoption, operational value and the challenges of scaling across sites.", "48"),
     ("02", "Retail & Consumer Business", "retail-1.jpg?dec2026", "retail",
      "Where Swedish retailers use AI and which choices shoppers want to keep. December 2026.", "29"),
-    ("03", "Banking, Finance & Insurance", "finance-1.jpg?v=2", "finance",
-     "AI in financial services, business value, customer trust and responsible adoption.", "35"),
+    ("03", "Banking, Finance & Insurance", "finance-v2-1.jpg", "finance",
+     "Evidence on AI adoption across banking, insurance and financial markets, with an enterprise AI leadership outlook for 2027.", "41"),
     ("04", "Professional & Business Services", "services-v22-1.jpg", "services",
      "Swedish AI adoption, professional judgement and the changing economics of expertise.", "55"),
 )
@@ -67,7 +67,7 @@ def handbook_collection() -> str:
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
-        edition = "2027 edition · v2.2" if anchor == "services" else "2027 edition"
+        edition = {"services": "2027 edition · v2.2", "finance": "2027 edition · v2.0"}.get(anchor, "2027 edition")
         cards.append(
             f'<a class="recent-card" href="{href}" target="_self" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'
@@ -83,8 +83,8 @@ def handbook_collection() -> str:
         'id="thinking-handbooks" data-analytics-section="thinking-executive-handbooks">'
         '<div class="container"><div class="head"><div>'
         '<p class="eyebrow">Executive Handbooks</p><h2>The State of AI in Sweden</h2></div>'
-        '<p>Independent sector research, evidence and leadership perspectives for executives '
-        'making choices about AI in 2027. Download free previews. Complete PDFs are free with a verified reader account.</p></div>'
+        '<p>How Swedish sectors are using AI today, examined through public evidence and Jair Ribeiro’s '
+        'enterprise AI leadership perspective on 2027. Download free previews. Complete PDFs are free with a verified reader account.</p></div>'
         '<div class="handbook-catalog-grid">' + "".join(cards) + '</div>'
         '<a class="thinking-catalog-other-link" href="?page=handbooks" target="_self" '
         'data-hq-event="thinking_handbooks_library_open">Explore all Executive Handbooks →</a>'

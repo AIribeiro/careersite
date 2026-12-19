@@ -11,9 +11,10 @@ RETAIL_SAMPLES = (
 )
 FINANCE = "The_State_of_AI_in_Banking_Finance_and_Insurance_2027.pdf"
 FINANCE_SAMPLES = (
-    (16, "Customer trust and evidence", "Understand what customer outcomes and dispute data reveal, and where the evidence has limits."),
-    (24, "Business value and sustainability", "Explore the economic potential of AI in financial services and the factors that shape the durability of its returns."),
-    (27, "Governance and decision authority", "Examine how responsibility, human oversight and customer safeguards contribute to trusted AI adoption."),
+    (2, "An enterprise AI leader’s perspective", "Why I examine financial services through published sector evidence and the experience I bring from enterprise AI leadership."),
+    (7, "Swedish AI adoption", "The supervisory evidence on adoption, where organisations are using AI and the limits of the national baseline."),
+    (20, "Securities and investment services", "What European supervisory research reveals about AI across the wider financial market."),
+    (34, "My view of 2027", "The developments I expect to matter and the evidence that would change my assessment."),
 )
 SERVICES = "The_State_of_AI_in_Professional_and_Business_Services_2027.pdf"
 SERVICES_SAMPLES = (
@@ -36,7 +37,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04")}[filename]
-    suffix = "?v=22" if slug == "services" else "?dec2026" if slug == "retail" else ""
+    suffix = {"services": "?v=22", "retail": "?dec2026", "finance": "?v=2"}.get(slug, "")
     preview = f"handbook-{slug}-preview.pdf"
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
@@ -70,9 +71,9 @@ def handbooks() -> str:
         for num, title, summary in RETAIL_SAMPLES
     )
     finance_samples = "".join(
-        f'<figure><a href="app/static/finance-{num}.jpg" target="_blank" rel="noopener" '
+        f'<figure><a href="app/static/finance-v2-{num}.jpg" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
-        f'src="app/static/finance-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
+        f'src="app/static/finance-v2-{num}.jpg" alt="{title}, page {num}"><span>Page {num} ↗</span></a>'
         f'<figcaption><h3>{title}</h3><p>{summary}</p></figcaption></figure>'
         for num, title, summary in FINANCE_SAMPLES
     )
@@ -89,7 +90,7 @@ def handbooks() -> str:
 <div class="hb-wrap hb-grid"><div>
 <div class="hb-label">2027 Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI<br>in Sweden</h1>
-<p class="hb-intro">How is AI reshaping Swedish business and public services? This independent research series explores adoption, business value and leadership choices across five sectors, distinguishing demonstrated progress from emerging possibilities and offering a perspective on what matters in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p><div class="hb-actions"><a class="hb-action" href="#handbook-services" data-hq-event="handbooks_services_highlight">New · Explore Volume 04 — Professional &amp; Business Services ↓</a></div>
+<p class="hb-intro">How is AI being used across Swedish business and public services today? Each handbook examines the published evidence in a different sector, distinguishes what is known from what remains uncertain, and offers my enterprise AI leadership perspective on the developments to watch in 2027.</p><p class="hb-access-note">Download the free previews below. A verified reader account unlocks all complete editions.</p><div class="hb-actions"><a class="hb-action" href="#handbook-services" data-hq-event="handbooks_services_highlight">New · Explore Volume 04 — Professional &amp; Business Services ↓</a></div>
 <div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; Available now</div>
 <h2>Manufacturing &amp; Automotive</h2>
 <p>Explore how Swedish manufacturers are adopting AI, what the evidence reveals about operational and business value, and what it takes to scale beyond individual sites.</p>
@@ -115,16 +116,16 @@ def handbooks() -> str:
 <div class="hb-note"><strong>December 2026</strong><p>29 public sources. The research distinguishes Swedish findings from international group results and separates pilots from reported outcomes.</p></div></section>
 <section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Available now &nbsp; / &nbsp; Volume 03</div>
 <h2>Banking, Finance &amp; Insurance</h2>
-<p>Understand how AI is changing Swedish banking, finance and insurance, and what responsible adoption means for business value, customer trust and regulated decision-making.</p>
+<p>How are Swedish banks, insurers, payment providers and investment firms using AI today? This revised edition examines their adoption, published practices and outcomes, and offers my perspective on the developments to watch in 2027.</p>
 {download("finance_hero", FINANCE)}
-<p class="hb-meta">35 pages · English · 0.71 MB · Full edition</p></div>
-</div><div class="hb-cover"><img src="app/static/finance-1.jpg?v=2" width="864" height="1221" loading="lazy" alt="Volume 03, Banking, Finance and Insurance. An adviser and customer review an invoice."></div></div></section>
+<p class="hb-meta">41 pages · English · 0.39 MB · Revised full edition</p></div>
+</div><div class="hb-cover"><img src="app/static/finance-v2-1.jpg" width="864" height="1221" loading="lazy" alt="Volume 03, Banking, Finance and Insurance. Financial services professionals discussing work in a Nordic office."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
-<div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; Regulated AI</div>
-<h2>Trust, value and accountability in financial services</h2>
-<p class="hb-lede">The handbook examines how financial organisations approach AI in customer service, fraud detection and claims, alongside the economic opportunities, regulatory responsibilities and safeguards that shape adoption.</p>
-<div class="hb-samples">{finance_samples}</div>
-<div class="hb-note"><strong>2027 edition · Version 1.0 · 19 December 2026</strong><p>31 linked sources include Swedish dispute statistics, supervisory guidance and independent research. The claim and financial calculations are illustrative. Select a preview to enlarge it.</p></div></section>
+<div class="hb-label">Inside Volume 03 &nbsp; / &nbsp; The state of AI</div>
+<h2>The state of AI across financial services</h2>
+<p class="hb-lede">The handbook draws on Swedish and European supervisory research, independent studies and nine company examples. I consider the evidence across banking, payments, insurance, investment services and asset management, drawing on my transferable enterprise AI experience for the leadership interpretation.</p>
+<div class="hb-samples hb-services-samples">{finance_samples}</div>
+<div class="hb-note"><strong>2027 edition · Version 2.0 · 19 December 2026</strong><p>36 linked public references. Swedish adoption statistics, European supervisory findings, company disclosures and independent studies are distinguished throughout. The closing outlook is my own interpretation.</p></div></section>
 <section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">New release &nbsp; / &nbsp; Volume 04</div>
 <h2>Professional &amp; Business Services</h2>
 <p>Where are Swedish professional firms using AI today? Explore the evidence from consulting, law, tax, accounting, audit and managed services, and examine how AI changes professional judgement, the economics of expertise and the value clients receive.</p>

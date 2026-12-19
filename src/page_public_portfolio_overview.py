@@ -16,6 +16,7 @@ from page_content_intelligence import (
 from portfolio_signal_brief import ranked_portfolio_signals
 from portfolio_metric_cards import portfolio_metric_grid
 from page_executive_briefings_analytics import published_briefings
+from page_handbooks_analytics import handbook_visit_rows, handbook_card_spec
 from page_home_journey import render_home_journey
 
 # Routes retired in the October 2026 six-page navigation redesign.
@@ -446,13 +447,14 @@ def render_public_portfolio_overview() -> None:
         pass
     # Advisory is a subset of page traffic. The lightweight lifetime RPC only
     # returns publication rows, so use the cached all-period canonical page RPC.
-    lifetime_advisory = None
+    lifetime_advisory = lifetime_handbooks = None
     try:
-        all_pages = portfolio_visit_rows(
-            report if str(window) == "all" else _fast_portfolio_overview("all"),
-            "page",
-        )
+        all_report = report if str(window) == "all" else _fast_portfolio_overview("all")
+        if not isinstance(all_report.get("performance"), list):
+            raise ValueError("Lifetime page performance unavailable")
+        all_pages = portfolio_visit_rows(all_report, "page")
         lifetime_advisory = sum(row["Views"] for row in advisory_visit_rows(all_pages))
+        lifetime_handbooks = sum(row["Views"] for row in handbook_visit_rows(all_pages))
     except (RuntimeError, ValueError, TimeoutError, PermissionError, TypeError):
         pass
 
@@ -469,7 +471,7 @@ def render_public_portfolio_overview() -> None:
                 "cohorts. Views are not reassigned to About or Experience."
             )
             _ranking_chart(historical_routes, compact=True)
-    # All five headlines use canonical views, so selected-period values
+    # All six headlines use canonical views, so selected-period values
     # can be compared with the corresponding lifetime view totals.
     # Site-wide sessions remain a separate supporting reach metric.
     cards = [
@@ -543,6 +545,7 @@ def render_public_portfolio_overview() -> None:
             "rank_title": "Top advisory pages",
             "rows": advisory_pages,
         },
+        handbook_card_spec(current_routes, lifetime_handbooks),
     ]
     for card in cards:
         card["period_label"] = REPORTING_WINDOW_LABELS.get(str(window), "Selected period")
@@ -566,7 +569,7 @@ def render_public_portfolio_overview() -> None:
         st.caption("These independent request counts include repeated page loads and may "
                    "include automated clients; they are not browser sessions or readers.")
 
-    # Retained historic content trend stays below the five detailed metric cards.
+    # Retained historic content trend stays below the six detailed metric cards.
     from site_aggregate_traffic import render_monthly_optin_trend
     render_monthly_optin_trend()
 
@@ -577,7 +580,7 @@ def render_public_portfolio_overview() -> None:
 
 
     if site_views is not None:
-        # Place the accounting directly under the five cards. Ordinary page
+        # Place the accounting directly under the six cards. Ordinary page
         # views exclude historical Thinking events; both belong to the site
         # total, while editorial views are already included and are not additive
         # on top of that site-wide total.
@@ -616,13 +619,15 @@ def render_public_portfolio_overview() -> None:
             "before comparing the three reading categories."
         )
     st.caption(
-        "All five card headlines are view counts compared with lifetime views "
+        "All six card headlines are view counts compared with lifetime views "
         "of the same content category. The first card counts canonical site-wide "
         "views without duplicate article-page events; its supporting metric "
         "counts distinct browser sessions. Its ranking covers ordinary portfolio "
         "pages only. Articles, Weekly AI and Executive Briefings partition "
         "editorial views already included in site-wide views. The Briefings "
-        "library is an ordinary page. Item-session observations can overlap "
+        "library is an ordinary page. Executive Handbooks measures the shared library page, "
+        "already included in portfolio visits; published volumes are a catalogue count, "
+        "not individual views. Item-session observations can overlap "
         "across publications and do not identify individual people."
     )
 
@@ -707,5 +712,5 @@ def render_public_portfolio_overview() -> None:
     )
     st.caption(
         "For individual Executive Briefings, reading depth, source attribution, "
-        "WEEKLY AI audio and measurement diagnostics, open Explore content."
+        "WEEKLY AI audio, Handbook volume-section reach and measurement diagnostics, open Explore content."
     )

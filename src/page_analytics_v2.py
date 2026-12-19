@@ -113,9 +113,9 @@ def _render_public_analytics() -> None:
                "The 20–26 November consent-gated interval is incomplete and cannot be retrospectively reconstructed. "
                "A recorded session is not an identified person.")
     kind = st.segmented_control(
-        "Portfolio focus", options=["page","article","weekly_ai","briefings"],
+        "Portfolio focus", options=["page","article","weekly_ai","briefings","handbooks"],
         default="page",
-        format_func=lambda value: {"page": "Pages & profile", "article": "Articles & thinking", "weekly_ai": "WEEKLY AI", "briefings": "Executive Briefings"}[value],
+        format_func=lambda value: {"page": "Pages & profile", "article": "Articles & thinking", "weekly_ai": "WEEKLY AI", "briefings": "Executive Briefings", "handbooks": "Executive Handbooks"}[value],
         key="analytics_portfolio_kind", width="stretch",
     ) or "page"
     window_options = [key for key, _ in REPORTING_WINDOWS]
@@ -137,6 +137,10 @@ def _render_public_analytics() -> None:
         return
     if kind == "briefings":
         render_executive_briefings_analytics(str(window))
+        return
+    if kind == "handbooks":
+        from page_handbooks_analytics import render_handbooks_analytics
+        render_handbooks_analytics(str(window))
         return
     render_content_intelligence(str(kind), str(window))
     # Source-level attribution audits and unfiltered legacy detail belong in

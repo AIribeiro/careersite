@@ -201,8 +201,9 @@ def _card(spec: dict, index: int) -> str:
 
 def portfolio_metric_grid(cards: list[dict]) -> str:
     """Build content-sized cards without placeholder rows or forced heights."""
-    if len(cards) not in (4, 5):
-        raise ValueError("The portfolio overview requires four or five metric groups.")
-    return _CARD_STYLES + '<div class="pv-grid-wrap"><div class="pv-grid" style="--pv-grid-columns:' + str(len(cards)) + '" aria-label="Portfolio readership overview">' + (
+    if len(cards) not in (4, 5, 6):
+        raise ValueError("The portfolio overview requires four, five or six metric groups.")
+    columns = 3 if len(cards) == 6 else len(cards)
+    return _CARD_STYLES + '<div class="pv-grid-wrap"><div class="pv-grid" style="--pv-grid-columns:' + str(columns) + '" aria-label="Portfolio readership overview">' + (
         "".join(_card(spec, index) for index, spec in enumerate(cards, 1))
     ) + '</div></div>'

@@ -199,10 +199,10 @@ def render_owner_portfolio(session: dict) -> None:
     if section == "content":
         st.subheader("Reading and content performance")
         kind = st.segmented_control(
-            "Content type", options=["page", "article", "weekly_ai", "briefings"],
+            "Content type", options=["page", "article", "weekly_ai", "briefings", "handbooks"],
             format_func=lambda k: {
                 "page": "Portfolio pages", "article": "Articles", "weekly_ai": "Weekly AI",
-                "briefings": "Executive Briefings",
+                "briefings": "Executive Briefings", "handbooks": "Executive Handbooks",
             }[k],
             key="analytics_portfolio_kind", default="page", width="stretch",
         ) or "page"
@@ -213,6 +213,9 @@ def render_owner_portfolio(session: dict) -> None:
         elif kind == "briefings":
             from page_executive_briefings_analytics import render_executive_briefings_analytics
             render_executive_briefings_analytics(window)
+        elif kind == "handbooks":
+            from page_handbooks_analytics import render_handbooks_analytics
+            render_handbooks_analytics(window)
         else:
             from page_content_intelligence import render_content_intelligence
             render_content_intelligence(kind, window)

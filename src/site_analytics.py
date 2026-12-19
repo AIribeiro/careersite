@@ -394,7 +394,7 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
   const articleCardDescriptor = (el) => {{
     if (!el || !el.getAttribute) return null;
     const raw = String((el.dataset && el.dataset.hqEvent) || '').toLowerCase();
-    if (raw.startsWith('article_share_')) return null;
+    if (raw.startsWith('article_share_') || raw.startsWith('thinking_handbook_')) return null;
     const href = String(el.getAttribute('href') || '');
     let slug = safeText(el.getAttribute('data-hq-content-slug'), 160);
     if (!slug) {{
@@ -433,7 +433,7 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
     const href = String(el.getAttribute('href') || '');
     let qualifies = false;
     try {{ qualifies = el.matches('a.btn, a.journey-card, a.contactlink, footer a[data-hq-event]'); }} catch (_) {{}}
-    qualifies = qualifies || /^(cv_download|cv_choices|welcome_cv|contact_|email_|linkedin_|impact_|governance_|medium_|weekly_ai_|home_weekly_ai_open|home_whats_new_open|home_writing_weekly_ai|writing_footer_weekly_ai|thinking_format_)/.test(raw);
+    qualifies = qualifies || /^(cv_download|cv_choices|welcome_cv|contact_|email_|linkedin_|impact_|governance_|medium_|weekly_ai_|home_weekly_ai_open|home_whats_new_open|home_writing_weekly_ai|writing_footer_weekly_ai|thinking_format_|handbooks_|thinking_handbook_|thinking_handbooks_|home_handbooks_open)/.test(raw);
     const isWeeklySource = Boolean(el.closest('.weekly-ai-body')) && /^https?:\/\//i.test(href);
     qualifies = qualifies || isWeeklySource;
     if (!qualifies) return null;
@@ -511,7 +511,8 @@ def inject_analytics(page: str, source: str = "streamlit") -> None:
       'a[href*="article="], a.recent-card, a.article, .featured-thinking a, .decision-note a, ' +
       'a.btn, a.journey-card, a.contactlink, footer a[data-hq-event], .weekly-ai-body a[href^="https://"], .weekly-ai-body a[href^="http://"], ' +
       'a[data-hq-event^="weekly_ai_"], a[data-hq-event^="cv_download"], a[data-hq-event^="cv_choices"], a[data-hq-event="welcome_cv"], ' +
-      'a[data-hq-event^="contact_"], a[data-hq-event^="email_"], a[data-hq-event^="linkedin_"], a[data-hq-event^="impact_"], a[data-hq-event^="home_whats_new_"]'
+      'a[data-hq-event^="contact_"], a[data-hq-event^="email_"], a[data-hq-event^="linkedin_"], a[data-hq-event^="impact_"], a[data-hq-event^="home_whats_new_"], a[data-hq-event^="handbooks_"], ' +
+      'a[data-hq-event^="thinking_handbook_"], a[data-hq-event^="thinking_handbooks_"], a[data-hq-event="home_handbooks_open"]'
     );
     for (const el of candidates) {{
       if (articleCardDescriptor(el) || ctaDescriptor(el)) elementObserver.observe(el);

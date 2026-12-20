@@ -375,6 +375,7 @@ def _career_fit() -> str:
         '<div class="tags">'
         '<span class="tag">Enterprise AI &amp; Data leadership</span>'
         '<span class="tag">AI adoption, coaching &amp; workflow change</span>'
+        '<span class="tag">AI agent development &amp; multi-agent orchestration</span>'
         '<span class="tag">Operating models &amp; Centers of Excellence</span>'
         '<span class="tag">AI governance &amp; Responsible AI</span>'
         '<span class="tag">Portfolio prioritization, value &amp; cross-functional delivery</span>'

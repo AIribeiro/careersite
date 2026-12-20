@@ -481,6 +481,11 @@ def cv_downloads() -> str:
          "AI portfolio &amp; value realization</span><span class=\"tag\">AI literacy, adoption &amp; workflow change"),
     ):
         editorial = editorial.replace(previous, revised, 1)
+    editorial = editorial.replace(
+        "Led requirements, development and testing of GenAI prototypes, including a <b>multilingual Customer Interview Analyzer</b> for product-owner review.",
+        "Led and managed GenAI prototype requirements, development and testing with technical teams, including a <b>multilingual Customer Interview Analyzer</b> for product-owner review.",
+        1,
+    )
     # Complementary hands-on agent skills — distinct from enterprise deployments.
     editorial = editorial.replace(
         '<span class="tag">Generative &amp; agentic AI</span>',

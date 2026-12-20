@@ -480,6 +480,12 @@ def cv_downloads() -> str:
          "AI portfolio &amp; value realization</span><span class=\"tag\">AI literacy, adoption &amp; workflow change"),
     ):
         editorial = editorial.replace(previous, revised, 1)
+    # Complementary hands-on agent skills — distinct from enterprise deployments.
+    editorial = editorial.replace(
+        '<span class="tag">Generative &amp; agentic AI</span>',
+        '<span class="tag">Generative &amp; agentic AI</span><span class="tag">AI agent development &amp; orchestration</span>',
+        1,
+    )
     # Website-only evidence additions; preserve the approved standalone PDFs.
     editorial = editorial.replace(
         'Wrocław. Advised sales teams and shaped cognitive and AI solutions for enterprise customers — the presales side of AI, before most enterprises had an AI strategy.',

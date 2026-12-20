@@ -74,7 +74,7 @@ def update_perspective():
 
 
 def update_employer_leadership_evidence():
-    """Complementary employer-leadership revision, distinct from personal agent builds.
+    """Complementary employer-leadership revision, distinct from professional hands-on agent development.
 
     Source: owner 20 Dec 2026 confirmation + previously published role evidence.
     Only these two existing statements change; keep all metrics, chronology

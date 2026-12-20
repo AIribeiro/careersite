@@ -5,7 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from thinking_handbooks import handbook_collection, VOLUMES, HANDBOOK_COLLECTION_CSS
+from thinking_handbooks import handbook_collection, VOLUMES, HANDBOOK_COLLECTION_CSS, SERIES_EDITION
 from thinking_landing import landing
 
 
@@ -13,7 +13,7 @@ def test_published_handbooks_render_and_route_to_library():
     section = handbook_collection()
     library = (ROOT / "src" / "page_handbooks.py").read_text(encoding="utf-8")
     assert section.count('id="thinking-handbooks"') == 1
-    assert section.count('class="recent-card"') == len(VOLUMES) == 3
+    assert section.count('class="recent-card"') == len(VOLUMES) == 5
     assert section.count('class="handbook-book"') == len(VOLUMES)
     assert section.count('width="864" height="1221"') == len(VOLUMES)
     assert 'aspect-ratio:864/1221' in HANDBOOK_COLLECTION_CSS
@@ -24,6 +24,8 @@ def test_published_handbooks_render_and_route_to_library():
         assert f'?page=handbooks#handbook-{anchor}' in section
         assert f'id="handbook-{anchor}"' in library
         assert (ROOT / "static" / cover.split("?")[0]).is_file()
+    assert section.count(SERIES_EDITION) == len(VOLUMES)
+    assert 'annual series' in section
     assert 'href="?page=handbooks"' in section
     assert 'href="?page=thinking#thinking-handbooks"' in landing()
 
@@ -69,3 +71,21 @@ def test_handbooks_survive_actual_cms_article_replacement(monkeypatch):
     assert parser.parents["premium-reader-library"] == parser.parents["thinking-handbooks"]
     for section in ("weekly-ai", "thinking-briefings", "premium-reader-library"):
         assert html.count(f'id="{section}"') == 1
+
+
+def test_annual_handbook_landing_copy_preserves_scope_and_access():
+    from page_handbooks import handbooks
+    html = handbooks()
+    assert "annual executive research series" in html
+    assert "Connecting sector research with executive decisions" in html
+    assert "Industrial AI: adoption, performance and scale" in html
+    assert "What justifies a second site?" not in html
+    assert "reviewed through" not in html
+    assert "December 2026" not in html
+    assert "31 sources reviewed in 2026" in html
+    assert "30 linked references reviewed in 2026" in html
+    assert "39 linked sources reviewed in 2026" in html
+    assert html.count(SERIES_EDITION) == len(VOLUMES)
+    for _, _, _, anchor, _, _ in VOLUMES:
+        assert f'app/static/handbook-{anchor}-preview.pdf' in html
+        assert f'?page=readers&amp;handbook={anchor}' in html

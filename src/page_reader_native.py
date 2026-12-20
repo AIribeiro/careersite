@@ -411,8 +411,8 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.caption("After verification, resume these inputs in the same session or choose optional temporary transfer below to recover them in a new tab. No permanent assessment is saved during registration.")
             st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "handbook":
-        st.markdown("### Register for free or sign in to download the full handbook")
-        st.write("One verified reader account gives you **" + requested_title + "** and the other four handbooks in The State of AI in Sweden.")
+        st.markdown("### Read the complete handbook")
+        st.write("Create a free reader account and confirm your email, or sign in if you already have one. You can then download **" + requested_title + "** and the other four volumes in The State of AI in Sweden.")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
@@ -1007,7 +1007,8 @@ def _render_handbooks(session: dict, user: dict) -> bool:
             format_func=lambda key: HANDBOOKS[key][0], key="reader_handbook_choice")
     title, _, page_count = HANDBOOKS[slug]
     filename = download_name(slug)
-    edition = "2027 edition" if slug == "manufacturing" else "December 2026"
+    from thinking_handbooks import SERIES_EDITION
+    edition = SERIES_EDITION
     st.caption(f"{edition} · {page_count} pages · English · Full PDF")
     # When a first-party cookie is available, prefer a route that checks
     # membership at the actual HTTP request. Keep the native verified-session

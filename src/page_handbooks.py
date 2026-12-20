@@ -1,6 +1,7 @@
 """Public executive handbook series. No member session or CMS dependency."""
 from html import escape
 from site_components import nav, footer
+from thinking_handbooks import SERIES_EDITION
 
 PDF = "The_State_of_AI_in_Swedish_Manufacturing_and_Automotive_2027.pdf"
 RETAIL = "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf"
@@ -46,10 +47,10 @@ def download(event, filename=PDF):
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
         f'<a class="hb-action hb-preview" href="app/static/{preview}{suffix}" download="{preview}" '
-        f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Free preview PDF <span aria-hidden="true">↓</span></a>'
+        f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Download free preview <span aria-hidden="true">↓</span></a>'
         f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '
-        f'data-hq-event="handbooks_full_access_{event}">Get full handbook <span aria-hidden="true">→</span></a>'
-        f'</div><p class="hb-access-note">Preview {preview_pages} pages without signing in. A free verified reader account gives you all five full PDFs.</p>'
+        f'data-hq-event="handbooks_full_access_{event}">Get the full handbook <span aria-hidden="true">→</span></a>'
+        f'</div><p class="hb-access-note">The {preview_pages}-page preview is open to everyone. The complete handbook is included with your free reader account.</p>'
     )
 
 
@@ -92,71 +93,73 @@ def handbooks() -> str:
     return STYLE + nav("handbooks") + f"""
 <main id="hb" aria-labelledby="hb-title">
 <section class="hb-hero" data-analytics-section="handbooks-series"><div class="hb-wrap hb-opening">
-<div class="hb-label">Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
+<div class="hb-label">Annual Executive Handbooks &nbsp; / &nbsp; Jair Ribeiro</div>
 <h1 id="hb-title">The State of AI in Sweden</h1>
-<p class="hb-intro">What would make you expand an AI investment, change course or stop? In these five handbooks, I look at the evidence from Sweden and explain how I’d weigh the costs, the risks and the difference people see in their daily work.</p>
+<p class="hb-intro">The State of AI in Sweden is an annual executive research series for business and public-sector leaders. The 2027 volumes examine how organisations are adopting AI, what the evidence says about its value and what leaders should consider when deciding where to invest, when to expand and how to manage risk.</p>
+<p class="hb-intro">Each of the five handbooks brings together Swedish and European research, documented sector examples and my experience leading enterprise AI and data work. The aim is to offer a clear view of each sector and a leadership perspective on the year ahead.</p>
+<p class="hb-access-note">Start with any free preview, no account needed. The complete handbooks are free too. Sign in, or create a reader account and confirm your email to download all five volumes.</p>
 <nav class="hb-index" aria-label="Choose a handbook"><a href="#handbook-manufacturing">01 Manufacturing</a> <a href="#handbook-retail">02 Retail</a> <a href="#handbook-finance">03 Finance</a> <a href="#handbook-services">04 Professional services</a> <a href="#handbook-public-services" data-hq-event="handbooks_public-services_highlight">05 Public services &amp; healthcare</a></nav></div></section>
 <section class="hb-hero" id="handbook-manufacturing"><div class="hb-wrap hb-grid"><div>
-<div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; 2027 edition</div>
+<div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; {SERIES_EDITION}</div>
 <h2>Manufacturing &amp; Automotive</h2>
-<p>A pilot works at one plant. Before funding the next site, I’d want to know what made it work, what it cost and which conditions the second plant can reproduce.</p>
+<p>Explore AI adoption in Swedish manufacturing and automotive operations, from production and quality to the business value of AI and the conditions needed for successful adoption across sites.</p>
 {download("manufacturing")}
 <p class="hb-meta">48 pages · English · Full PDF · 10.17 MB</p></div>
 </div><div class="hb-cover"><img src="app/static/handbook-1.jpg?v=20261219b" width="864" height="1221" fetchpriority="high" alt="Volume 01 cover showing a passenger car assembly line"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-samples">
-<div class="hb-label">Inside Volume 01</div><h2>What justifies a second site?</h2>
-<p class="hb-lede">Compare a prototype with a service already in use. Then test the investment case against the cost of inspection and decide who will answer for the result.</p>
+<div class="hb-label">Inside Volume 01</div><h2>Industrial AI: adoption, performance and scale</h2>
+<p class="hb-lede">The handbook brings together industrial research, practical examples and leadership considerations. The selected pages examine the strength of the evidence, the economics of industrial AI and the responsibilities that accompany investment and adoption.</p>
 <div class="hb-samples">{samples}</div>
-<div class="hb-note"><strong>Research and scope</strong><p>31 sources reviewed through 18 December 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish measured results from company accounts and research aims. The financial examples are illustrative.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
-<section class="hb-hero" id="handbook-retail"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; December 2026</div>
+<div class="hb-note"><strong>Research and scope</strong><p>31 sources reviewed in 2026, including Statistics Sweden, Eurostat and Swedish industrial research. I distinguish measured results from company accounts and research aims. The financial examples are illustrative.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
+<section class="hb-hero" id="handbook-retail"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 02 &nbsp; / &nbsp; {SERIES_EDITION}</div>
 <h2>Retail &amp; Consumer Business</h2>
-<p>A store can improve its forecast and still run out of stock. I follow the decisions between an order and a shopper’s basket, from grocery replenishment to fashion returns.</p>
+<p>Explore how Swedish retailers and consumer businesses are adopting AI across forecasting, customer experience and commercial operations, and what those changes mean for both shoppers and business performance.</p>
 {download("retail_hero", RETAIL)}
 <p class="hb-meta">29 pages · English · Full PDF · 0.68 MB</p></div>
 </div><div class="hb-cover"><img src="app/static/retail-1.jpg?v=20261219b" width="864" height="1221" loading="lazy" alt="The State of AI in Retail and Consumer Business, Volume 02"></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-retail">
-<div class="hb-label">Inside Volume 02</div><h2>Which choices will shoppers delegate?</h2>
-<p class="hb-lede">Swedish surveys reveal where people welcome help with a purchase. Company reports show what retailers are trying in stores and online. Read them together to decide where customers should keep control.</p>
+<div class="hb-label">Inside Volume 02</div><h2>AI adoption, customer experience and commercial value</h2>
+<p class="hb-lede">The selected pages examine consumer attitudes, the use of AI in retail operations and the relationship between better decisions and customer outcomes. The handbook considers how leaders can judge the value of AI while preserving customer choice.</p>
 <div class="hb-samples">{retail_samples}</div>
 <div class="hb-note"><strong>Research and scope</strong><p>29 public sources. I separate Swedish findings from international group results and distinguish pilots from reported outcomes.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
-<section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 03 &nbsp; / &nbsp; December 2026</div>
+<section class="hb-hero" id="handbook-finance"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 03 &nbsp; / &nbsp; {SERIES_EDITION}</div>
 <h2>Banking, Finance &amp; Insurance</h2>
-<p>A bank can assess its own AI supplier. Who can see how many other firms depend on that same provider? I look at what shared models and suppliers mean for risk across Swedish financial services.</p>
+<p>Explore AI adoption across Swedish banking, finance and insurance, and how the opportunities for business value and better services sit alongside regulatory responsibilities, reliance on technology providers and risks shared across the financial system.</p>
 {download("finance_hero", FINANCE)}
 <p class="hb-meta">41 pages · English · Full PDF · 0.41 MB</p></div>
 </div><div class="hb-cover"><img src="app/static/finance-dec2026-1.jpg?v=20261219b" width="864" height="1221" loading="lazy" alt="Volume 03, Banking, Finance and Insurance. Financial services professionals discussing work in a Nordic office."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-finance">
-<div class="hb-label">Inside Volume 03</div><h2>Where does risk accumulate?</h2>
-<p class="hb-lede">Compare employee use of AI with systems that firms run themselves. Then consider what happens when several firms rely on similar models to make decisions in the same market.</p>
+<div class="hb-label">Inside Volume 03</div><h2>AI adoption, financial risk and market resilience</h2>
+<p class="hb-lede">The selected pages examine AI use in Swedish financial firms, developments in investment services and the implications of shared models and suppliers for market stability. The handbook also offers a perspective on the year ahead.</p>
 <div class="hb-samples hb-services-samples">{finance_samples}</div>
 <div class="hb-note"><strong>Research and scope</strong><p>36 linked references and nine company examples. I draw on Swedish and European supervisory research, company disclosures and independent studies. The closing chapter gives my outlook for 2027.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
-<section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 04 &nbsp; / &nbsp; December 2026</div>
+<section class="hb-hero" id="handbook-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 04 &nbsp; / &nbsp; {SERIES_EDITION}</div>
 <h2>Professional &amp; Business Services</h2>
-<p>Suppose a consultant drafts a report faster, but a partner spends longer checking it. How much capacity has the firm gained, and what difference will the client notice?</p>
+<p>Explore how AI is changing professional work across consulting, law, accounting and other business services, with a focus on expertise, service quality, the economics of delivery and the value clients receive.</p>
 {download("services_hero", SERVICES)}
 <p class="hb-meta">57 pages · English · Full PDF · 0.74 MB</p></div>
 </div><div class="hb-cover"><img src="app/static/services-dec2026-1.jpg?v=20261219b" width="864" height="1221" loading="lazy" alt="Volume 04, Professional and Business Services. Teams working in a Nordic office at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-services">
-<div class="hb-label">Inside Volume 04</div><h2>What changes for the client?</h2>
-<p class="hb-lede">Across consulting, law, tax, accounting, audit and managed services, the cost of review can change the case for investment. Use the worksheets to compare alternatives under different pricing arrangements.</p>
+<div class="hb-label">Inside Volume 04</div><h2>Professional expertise, service economics and client value</h2>
+<p class="hb-lede">The selected pages examine Swedish adoption patterns, the cost of professional review and how AI may affect the economics of expertise. The handbook considers how different business models shape the value of AI for firms and their clients.</p>
 <div class="hb-samples hb-services-samples">{services_samples}</div>
-<div class="hb-note"><strong>Research and scope</strong><p>30 linked references reviewed through 19 December 2026. I distinguish Swedish estimates from international research and company reports. The investment comparison is illustrative.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
-<section class="hb-hero" id="handbook-public-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 05 &nbsp; / &nbsp; December 2026</div>
+<div class="hb-note"><strong>Research and scope</strong><p>30 linked references reviewed in 2026. I distinguish Swedish estimates from international research and company reports. The investment comparison is illustrative.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
+<section class="hb-hero" id="handbook-public-services"><div class="hb-wrap hb-grid"><div><div class="hb-now"><div class="hb-label">Volume 05 &nbsp; / &nbsp; {SERIES_EDITION}</div>
 <h2>Public Services &amp; Healthcare</h2>
-<p>When AI saves a caseworker time on paperwork, does a resident get a call back sooner? I follow the work from documentation to direct contact and from screening to follow-up care.</p>
+<p>Explore the role of AI in Swedish public services and healthcare, from administrative work and case handling to clinical support, and what it takes for these changes to improve services for patients and residents.</p>
 {download("public_services_hero", PUBLIC_SERVICES)}
 <p class="hb-meta">39 pages · English · Full PDF · 0.83 MB</p></div>
 </div><div class="hb-cover"><img src="app/static/public-services-dec2026-1.jpg?v=20261219b" width="864" height="1221" loading="lazy" alt="Volume 05, Public Services and Healthcare. Swedish public-service and healthcare building at dusk."></div></div></section>
 <section class="hb-wrap hb-section" data-analytics-section="handbooks-public-services">
-<div class="hb-label">Inside Volume 05</div><h2>What changes for patients and residents?</h2>
-<p class="hb-lede">The MASAI screening trial and Kalmar’s work on transcription raise a question for anyone funding a service. How will the team know whether the time it saves improves access or care?</p>
+<div class="hb-label">Inside Volume 05</div><h2>AI in public services, healthcare and citizen outcomes</h2>
+<p class="hb-lede">The selected pages draw on Swedish clinical and municipal examples to explore the evidence for AI, the responsibilities involved in its adoption and how changes in workload may translate into better access, care and public services.</p>
 <div class="hb-samples hb-services-samples">{public_services_samples}</div>
-<div class="hb-note"><strong>Research and scope</strong><p>39 linked sources reviewed through 19 December 2026, including Swedish authorities, regional reports and peer-reviewed clinical research. The scorecard, action plan and three fillable tools support management decisions. Seek professional advice on legal or clinical questions.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
+<div class="hb-note"><strong>Research and scope</strong><p>39 linked sources reviewed in 2026, including Swedish authorities, regional reports and peer-reviewed clinical research. The scorecard, action plan and three fillable tools support management decisions. Seek professional advice on legal or clinical questions.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
-<h2>Why I wrote this series</h2>
-<p>At Volvo Trucks, I led analytics work. At MSX, I led AI and data teams and helped business leaders decide which ideas to fund. That experience shapes how I look at AI today. If a team gets a forecast a day earlier, which decision can it make in time?</p>
-<p>Living in Gothenburg, I wanted to see how people across Sweden answer that question. In each handbook, I explain where the evidence ends and how I’d approach the decision.</p>
-<a class="hb-link" href="?page=impact" target="_self">How I’ve led AI and data teams →</a></div>
+<h2>Connecting sector research with executive decisions</h2>
+<p>My career has taken me from enterprise technology and analytics to leading AI and data teams, shaping AI strategy, governance and adoption, and supporting business leaders in investment decisions. That experience shapes how I assess AI: the quality of the evidence, the value it can create and what needs to change in an organisation to sustain it.</p>
+<p>Living in Sweden, I bring that perspective to this annual research. My aim is to connect what we know about AI adoption today with the business and operational choices leaders will face in the year ahead, while making clear where the evidence ends and my own judgment begins.</p>
+<a class="hb-link" href="?page=impact" target="_self">Explore my enterprise AI leadership experience →</a></div>
 <div class="hb-end"><div class="hb-label">Volume 05</div><h3>Public Services &amp; Healthcare</h3>{download("public_services_end", PUBLIC_SERVICES)}</div></section>
 </main>""" + footer()
 
@@ -179,6 +182,10 @@ STYLE = """<style>
 #hb .hb-grid{padding:clamp(32px,4vw,56px) 0}
 #hb .hb-intro,#hb .hb-lede{font-size:clamp(17px,1.5vw,20px);max-width:780px}
 #hb .hb-opening{padding:48px 0 32px;border-bottom:1px solid #53746f}
+#hb .hb-opening .hb-intro{max-width:960px}
+#hb .hb-opening .hb-intro + .hb-intro{margin-top:14px}
+#hb .hb-opening .hb-access-note{max-width:900px;margin-top:18px;font-size:15px;line-height:1.55}
+#hb .hb-author p + p{margin-top:14px}
 #hb .hb-index{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px}
 #hb .hb-index a{color:#95ebd6;font-size:15px;font-weight:650;line-height:1.5;padding:11px 0;text-underline-offset:5px}
 #hb [id],#hb [id]:target{scroll-margin-top:96px}

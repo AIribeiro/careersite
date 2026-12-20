@@ -225,7 +225,7 @@ def spotlight_shortlist(published, reads, *, now=None) -> tuple[HomeArticlePrevi
     from briefing_reader_access import briefing_is_locked
     from thinking_weekly_brief import sorted_editions
     from weekly_ai_reader_access import weekly_ai_is_premium
-    from thinking_handbooks import VOLUMES
+    from thinking_handbooks import VOLUMES, SERIES_EDITION
 
     now = now or datetime.now(timezone.utc)
     eligible = [
@@ -269,7 +269,7 @@ def spotlight_shortlist(published, reads, *, now=None) -> tuple[HomeArticlePrevi
                 kind_topic=("Weekly AI · Friday perspective" if kind == "weekly_ai" else preview.kind_topic),
             ))
     for number, title, cover, anchor, description, pages in VOLUMES:
-        edition = "2027 edition" if anchor == "manufacturing" else "December 2026"
+        edition = SERIES_EDITION
         pool.append(HomeArticlePreview(
             slug=f"handbook-{anchor}", title=title, deck=description,
             kind_topic="Executive Handbook · The State of AI in Sweden",
@@ -483,7 +483,7 @@ def home_featured_article(*, instant: bool = False) -> str:
         'data-analytics-section="home-executive-handbooks" data-hq-event="home_handbooks_open">'
         '<span class="home-editorial-option-label">Executive Handbooks</span>'
         '<span class="home-editorial-option-title">The State of AI in Sweden.</span>'
-        '<span class="home-editorial-option-summary">Independent sector research on AI adoption, business value and leadership choices.</span>'
+        '<span class="home-editorial-option-summary">Annual sector research on AI adoption, business value and leadership choices.</span>'
         '<span class="home-editorial-option-action">Explore handbooks <span aria-hidden="true">→</span></span>'
         '</a>'
         '</div>'

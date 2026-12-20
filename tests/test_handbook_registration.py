@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import handbook_reader_access as access
-from page_handbooks import download
+from page_handbooks import download, handbooks
 from thinking_handbooks import handbook_collection
 
 def test_preview_and_register_ctas():
@@ -22,7 +22,10 @@ def test_preview_and_register_ctas():
         assert filename not in html
         assert (ROOT / 'static' / f'handbook-{slug}-preview.pdf').is_file()
         assert not (ROOT / 'static' / filename).exists()
-    assert 'Complete PDFs are free with a verified reader account' in handbook_collection()
+    assert 'create a free reader account to download the complete series' in handbook_collection()
+    assert 'confirm your email to download all five volumes' in handbooks()
+    assert 'Download free preview' in handbooks()
+    assert 'Get the full handbook' in handbooks()
 
 def test_full_payload_requires_token_and_valid_integrity():
     payload = b"%PDF-1.4 test"

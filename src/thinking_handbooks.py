@@ -1,19 +1,21 @@
 """Executive Handbook collection on the main Thinking landing page."""
 from html import escape
 
+SERIES_EDITION = "2027 series"
+
 # Keep the published volumes in the same oldest-first order as the library.
 # New volumes belong here only once they are released.
 VOLUMES = (
     ("01", "Manufacturing & Automotive", "handbook-1.jpg?v=20261219b", "manufacturing",
-     "What would convince you to take an AI pilot from one factory to the next?", "48"),
+     "Industrial AI adoption, operational performance and the conditions for scaling across sites.", "48"),
     ("02", "Retail & Consumer Business", "retail-1.jpg?v=20261219b", "retail",
-     "How does a better forecast change what shoppers find on the shelf?", "29"),
+     "AI adoption in retail, customer experience and sustainable commercial value.", "29"),
     ("03", "Banking, Finance & Insurance", "finance-dec2026-1.jpg?v=20261219b", "finance",
-     "Where could banks and insurers be relying on the same models and suppliers?", "41"),
+     "AI adoption, business value and the risks facing regulated financial services.", "41"),
     ("04", "Professional & Business Services", "services-dec2026-1.jpg?v=20261219b", "services",
-     "When AI speeds up a first draft, who gains from the time saved?", "57"),
+     "AI and the changing economics of expertise, service delivery and client value.", "57"),
     ("05", "Public Services & Healthcare", "public-services-dec2026-1.jpg?v=20261219b", "public-services",
-     "Does less paperwork mean a resident gets a call back sooner?", "39"),
+     "AI adoption, public service quality, access to care and outcomes for patients and residents.", "39"),
 )
 
 HANDBOOK_COLLECTION_CSS = """<style>
@@ -78,7 +80,7 @@ def handbook_collection() -> str:
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
-        edition = "2027 edition" if anchor == "manufacturing" else "December 2026"
+        edition = SERIES_EDITION
         cards.append(
             f'<a class="recent-card" href="{href}" target="_self" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'
@@ -94,7 +96,7 @@ def handbook_collection() -> str:
         'id="thinking-handbooks" data-analytics-section="thinking-executive-handbooks">'
         '<div class="container"><div class="head"><div>'
         '<p class="eyebrow">Executive Handbooks</p><h2>The State of AI in Sweden</h2></div>'
-        '<p>Five handbooks on decisions facing Swedish leaders, from expanding a factory pilot to improving patient care. I draw on Swedish research and my experience leading AI and data teams. Preview any volume without signing in. A free verified reader account gives you all five full PDFs.</p></div>'
+        '<p>An annual series of sector research and enterprise AI leadership perspectives, examining AI adoption, business value and the decisions facing Swedish leaders. Explore any free preview; create a free reader account to download the complete series.</p></div>'
         '<div class="handbook-catalog-grid">' + "".join(cards) + '</div>'
         '<a class="thinking-catalog-other-link" href="?page=handbooks" target="_self" '
         'data-hq-event="thinking_handbooks_library_open">Explore all Executive Handbooks →</a>'

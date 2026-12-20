@@ -20,6 +20,7 @@ def paragraphs():
         ("name", "Jair Ribeiro"),
         ("title", "Enterprise AI & Data Leader"),
         ("normal", "Strategy, Client Engagement, Commercial Accountability, Multidisciplinary Delivery, Governance, Adoption, Business Value"),
+        ("normal", "Hands-on AI agent development and multi-agent orchestration: Abacus.ai, Lovable; Streamlit and Azure OpenAI prototyping."),
         ("normal", "Gothenburg, Sweden | jair@jairribeiro.com | +46 76 761 21 58"),
         ("normal", "Sweden / Nordic scope | Open to immediate collaboration and relevant mandates"),
         ("normal", "LinkedIn: " + LINKEDIN_URL),

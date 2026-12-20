@@ -91,3 +91,15 @@ def test_annual_handbook_landing_copy_preserves_scope_and_access(monkeypatch):
     for _, _, _, anchor, _, _ in VOLUMES:
         assert f'app/static/handbook-{anchor}-preview.pdf' in html
         assert f'?page=readers&amp;handbook={anchor}' in html
+
+
+def test_handbook_catalogue_features_manufacturing_in_two_column_grid():
+    section = handbook_collection()
+    assert section.count('class="handbook-copy"') == 5
+    assert section.count('data-handbook-volume="01"') == 1
+    assert section.index('data-handbook-volume="01"') < section.index('data-handbook-volume="02"')
+    for number, *_ in VOLUMES:
+        assert section.count(f'data-handbook-volume="{number}"') == 1
+    assert 'grid-template-columns:repeat(2,minmax(0,1fr))' in HANDBOOK_COLLECTION_CSS
+    assert 'grid-column:1 / -1;order:-1' in HANDBOOK_COLLECTION_CSS
+    assert '.handbook-catalog-grid{grid-template-columns:1fr}' not in HANDBOOK_COLLECTION_CSS

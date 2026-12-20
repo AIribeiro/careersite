@@ -21,19 +21,30 @@ VOLUMES = (
 
 HANDBOOK_COLLECTION_CSS = """<style>
 .site #thinking-handbooks .handbook-catalog-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
 }
 .site #thinking-handbooks .handbook-catalog-grid .recent-card{
-  min-width:0;display:grid;grid-template-columns:clamp(110px,13vw,150px) minmax(0,1fr);
-  grid-template-rows:auto auto 1fr auto;column-gap:18px;row-gap:5px;
-  align-items:start;padding:16px;overflow:hidden;align-content:center
+  min-width:0;min-height:0;height:auto;display:grid;
+  grid-template-columns:clamp(88px,10vw,120px) minmax(0,1fr);
+  grid-template-rows:auto;gap:14px;align-items:center;
+  padding:14px;overflow:hidden
+}
+.site #thinking-handbooks .handbook-catalog-grid [data-handbook-volume="01"]{
+  grid-column:1 / -1;order:-1;
+  grid-template-columns:clamp(116px,14vw,154px) minmax(0,1fr);
+  gap:20px;padding:18px;
+  background:linear-gradient(110deg,#edf2ee,#fffdf8 66%);
+  border-color:rgba(24,56,63,.22)
+}
+.site #thinking-handbooks .handbook-copy{
+  min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px
 }
 /* The full A4 cover is the object, rather than artwork inside a coloured banner.
    A slim spine/page block and soft contact shadow mirror the library cover. */
 .site #thinking-handbooks .handbook-cover{
   display:flex;align-items:center;justify-content:center;position:relative;
-  grid-column:1;grid-row:1 / 5;align-self:center;min-width:0;box-sizing:border-box;
-  padding:8px 8px 14px;margin:0;overflow:visible;
+  grid-column:1;align-self:center;min-width:0;box-sizing:border-box;
+  padding:4px 6px 10px;margin:0;overflow:visible;
   background:transparent
 }
 .site #thinking-handbooks .handbook-book{
@@ -61,18 +72,32 @@ HANDBOOK_COLLECTION_CSS = """<style>
 @media(prefers-reduced-motion:reduce){
   .site #thinking-handbooks .handbook-book{transition:none}
 }
-.site #thinking-handbooks .recent-card :is(.kicker,h3,p,.read){grid-column:2;margin:0;min-width:0}
-.site #thinking-handbooks .recent-card h3{font-size:clamp(20px,2.1vw,25px);line-height:1.15}
+.site #thinking-handbooks .recent-card :is(.kicker,h3,p,.read){margin:0;min-width:0;overflow-wrap:break-word}
+.site #thinking-handbooks .recent-card h3{font-size:clamp(19px,2vw,24px);line-height:1.16}
 .site #thinking-handbooks .recent-card p{font-size:13px;line-height:1.5}
-.site #thinking-handbooks .recent-card .read{align-self:end;padding-top:4px}
+.site #thinking-handbooks .recent-card .read{align-self:flex-start;padding-top:4px;line-height:1.4}
+.site #thinking-handbooks [data-handbook-volume="01"] h3{font-size:clamp(23px,2.6vw,32px)}
+.site #thinking-handbooks [data-handbook-volume="01"] p{font-size:14px;max-width:620px}
 @media(max-width:820px){
-  .site #thinking-handbooks .handbook-catalog-grid{grid-template-columns:1fr}
-  .site #thinking-handbooks .handbook-catalog-grid .recent-card{grid-template-columns:118px minmax(0,1fr);padding:14px;column-gap:16px}
+  .site #thinking-handbooks .handbook-catalog-grid .recent-card{grid-template-columns:88px minmax(0,1fr);padding:12px;gap:10px}
+  .site #thinking-handbooks .handbook-catalog-grid [data-handbook-volume="01"]{grid-template-columns:112px minmax(0,1fr);padding:15px;gap:16px}
 }
-@media(max-width:440px){
-  .site #thinking-handbooks .handbook-catalog-grid .recent-card{grid-template-columns:88px minmax(0,1fr);padding:12px;column-gap:12px}
-  .site #thinking-handbooks .handbook-cover{padding:5px 5px 10px}
-  .site #thinking-handbooks .recent-card h3{font-size:19px}
+/* Retain the 1 + 2-by-2 arrangement even at phone widths. On narrow
+   cells, move the book above its descriptive copy instead of squashing it. */
+@media(max-width:600px){
+  .site #thinking-handbooks .handbook-catalog-grid{gap:9px}
+  .site #thinking-handbooks .handbook-catalog-grid .recent-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:7px;padding:10px}
+  .site #thinking-handbooks .handbook-catalog-grid [data-handbook-volume="01"]{grid-template-columns:90px minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:12px;padding:12px}
+  .site #thinking-handbooks .handbook-cover{padding:4px 5px 9px;width:100%;margin:auto}
+  .site #thinking-handbooks .handbook-book{max-width:77px}
+  .site #thinking-handbooks [data-handbook-volume="01"] .handbook-book{max-width:87px}
+  .site #thinking-handbooks .handbook-copy{gap:5px;justify-content:flex-start}
+  .site #thinking-handbooks .recent-card h3{font-size:17px}
+  .site #thinking-handbooks .recent-card p{font-size:12px;line-height:1.4}
+  .site #thinking-handbooks .recent-card .kicker{font-size:9px;letter-spacing:.07em}
+  .site #thinking-handbooks .recent-card .read{font-size:11px}
+  .site #thinking-handbooks [data-handbook-volume="01"] h3{font-size:21px}
+  .site #thinking-handbooks [data-handbook-volume="01"] p{font-size:13px}
 }
 </style>"""
 
@@ -85,14 +110,14 @@ def handbook_collection() -> str:
         href = f"?page=handbooks#handbook-{anchor}"
         edition = SERIES_EDITION
         cards.append(
-            f'<a class="recent-card" href="{href}" target="_self" '
+            f'<a class="recent-card" href="{href}" target="_self" data-handbook-volume="{number}" '
             f'data-hq-event="thinking_handbook_{anchor}_open">'
             f'<div class="handbook-cover"><span class="handbook-book"><img src="app/static/{cover}" '
             f'alt="{escape(title, quote=True)} handbook cover" width="864" height="1221" '
             'loading="lazy" decoding="async"></span></div>'
-            f'<div class="kicker">Volume {number} · {edition}</div>'
+            f'<div class="handbook-copy"><div class="kicker">Volume {number} · {edition}</div>'
             f'<h3>{escape(title)}</h3><p>{escape(description)}</p>'
-            f'<div class="read">{pages} pages · Free preview · Explore →</div></a>'
+            f'<div class="read">{pages} pages · Free preview · Explore →</div></div></a>'
         )
     return (
         '<section class="section white cms-latest thinking-collection thinking-collection--handbooks" '

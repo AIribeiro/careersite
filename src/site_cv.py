@@ -253,7 +253,7 @@ def build_public_cv(records: list | None = None) -> bytes:
         MSX_PUBLIC_DATES,
         "Göteborg, Sweden",
         [
-            "Directed an 80+ AI opportunity portfolio, setting assessment and prioritization criteria and leading requirements, design and development work with business and engineering teams; opportunities were evaluated for value, feasibility, readiness, reusability and risk.",
+            "Directed assessment and prioritization across 80+ AI opportunities with business and engineering leaders, covering value, feasibility, readiness and risk; led requirements and development work.",
             f"Delivered a seven-pillar assessment and {MSX_ROADMAP} roadmap, with governance checkpoints, decision roles, data stewardship and AI Champions foundations for distributed ownership.",
         ],
         company_context=MSX_CONTEXT,

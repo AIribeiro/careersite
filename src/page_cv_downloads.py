@@ -464,7 +464,7 @@ def cv_downloads() -> str:
         ("I lead across functions without relying on hierarchy — business, IT, legal, compliance and engineering in the same room, moving in the same direction.",
          "I lead through business managers, engineering leaders and multidisciplinary teams, bringing business, IT, legal and compliance together around shared priorities, delivery expectations and accountability."),
         ("Consolidated 80+ AI opportunities into <b>one enterprise portfolio</b>; led assessment, design and development of dozens of leadership-sponsored cases.",
-         "Consolidated 80+ AI opportunities into <b>one enterprise portfolio</b>, ranked on value, feasibility, readiness, reusability and risk; led assessment, design and development of dozens of leadership-sponsored cases."),
+         "Directed an <b>80+ opportunity enterprise AI portfolio</b>, leading business and technical assessment, requirements and development priorities, and ranking opportunities on value, feasibility, readiness, reusability and risk."),
         ("Held both technical and business ownership of the Power BI Premium capacity serving more than 4,000 users.",
          "Owned the Premium analytics capacity (Power BI Premium) end to end, covering technical and business responsibilities and serving more than 4,000 users."),
         ("Delivered <b>100+ practical AI learning sessions</b>, driving adoption and a shared vocabulary across international teams.",

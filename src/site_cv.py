@@ -241,7 +241,7 @@ def build_public_cv(records: list | None = None) -> bytes:
     )
     pdf.ln(0.3)
     body(
-        "AI Literacy, Adoption & Workflow Change | Data & Analytics Leadership | Generative & Agentic AI | Matrix Leadership | Engineering & Technical Delivery | Executive Stakeholder Management",
+        "AI Literacy, Adoption & Workflow Change | Data & Analytics Leadership | GenAI & Agent Development / Orchestration | Matrix Leadership | Engineering & Technical Delivery | Executive Stakeholder Management",
         size=7.7,
         line=3.9,
     )

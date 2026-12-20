@@ -32,6 +32,7 @@ from site_member_http_auth import member_auth_route
 from reader_membership import (reader_route, reader_download, ROI_SLUG, AUTHORITY_SLUG)
 from reader_catalog_admin import reader_admin_route
 from handbook_reader_access import handbook_download
+from handbook_preview_delivery import handbook_preview_download, legacy_preview_slug
 from weekly_ai_audio import mp3_path
 from agent_discovery import (PUBLIC_ORIGIN, agents_text, catalogue_json,
                              llms_text, markdown_summary, open_edition_markdown, public_catalogue,
@@ -632,6 +633,14 @@ class _SocialMetadataMiddleware:
         self.app = app
 
     async def __call__(self, scope, receive, send):
+        # Keep older public preview URLs working and measurable; no other
+        # static resources or full PDFs pass through this handler.
+        if scope["type"] == "http" and scope.get("method") in ("GET", "HEAD"):
+            preview_slug = legacy_preview_slug(scope.get("path", ""))
+            if preview_slug:
+                response = await handbook_preview_download(Request(scope), slug=preview_slug)
+                await response(scope, receive, send)
+                return
         if (
             scope["type"] == "http"
             and scope.get("path") == "/"
@@ -695,6 +704,7 @@ app = App(
         Route("/cv-download/{variant}", _cv_download, methods=["GET", "HEAD"]),
         Route("/owner-auth/{action}", owner_auth_route, methods=["GET", "POST"]),
         Route("/member-auth/{action}", member_auth_route, methods=["POST"]),
+        Route("/handbooks/preview/{slug}.pdf", handbook_preview_download, methods=["GET", "HEAD"]),
         Route("/handbooks/download/{slug}.pdf", handbook_download, methods=["GET", "HEAD"]),
         Route("/readers/download/{slug}.pdf", reader_download, methods=["GET"]),
         Route("/readers/{action}", reader_route, methods=["GET", "POST"]),

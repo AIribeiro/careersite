@@ -58,6 +58,15 @@ _CARD_STYLES = """
   letter-spacing:-.03em;font-weight:740;font-variant-numeric:tabular-nums;
 }
 .pv-card__activity-label {display:block;margin-top:3px;font-size:10px;line-height:1.35;color:#657286}
+.pv-card__downloads {padding:11px 0;border-bottom:1px solid #e5e7e9}
+.pv-card__downloads .pv-card__ranking-title {margin:0 0 8px}
+.pv-card__download-kpis {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pv-card__download-kpis .pv-card__lifetime {margin-top:4px}
+.pv-card__download-note {margin:7px 0 0;color:#657286;font-size:10px;line-height:1.35}
+.pv-card__download-rows {display:grid;grid-template-columns:minmax(0,1fr) 44px 40px;gap:6px 6px;margin-top:10px;align-items:baseline;color:#526077;font-size:10px;line-height:1.4}
+.pv-card__download-rows span:not(:first-child) {min-width:0;overflow-wrap:break-word}
+.pv-card__download-column {text-align:right;font-size:9px;font-weight:700;color:#687588}
+.pv-card__download-count {text-align:right;font-weight:730;font-variant-numeric:tabular-nums;color:#273b54}
 .pv-card__ranking {display:flex;flex-direction:column;min-width:0;padding-top:12px}
 .pv-card__ranking-title {
   margin:0 0 10px;font-weight:720;
@@ -74,7 +83,7 @@ _CARD_STYLES = """
 .pv-card__bar {display:block;height:4px;overflow:hidden;background:#e9edf1;border-radius:10px;margin-top:4px}
 .pv-card__fill {display:block;height:100%;background:linear-gradient(90deg,#263f63,#447fa6);border-radius:10px}
 .pv-card__empty {margin:10px 0 0;font-size:11px;line-height:1.45;color:#657286}
-.pv-card--compact .pv-card__activity {border-bottom:0;padding-bottom:0}
+.pv-card--compact:not(:has(.pv-card__downloads)) .pv-card__activity {border-bottom:0;padding-bottom:0}
 @container(max-width:1150px) {
   .pv-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pv-card__value {font-size:38px}
@@ -143,6 +152,44 @@ def _ranked_items(rows: list[dict], *, available: bool) -> str:
     return "".join(items)
 
 
+def _download_markup(data: dict | None) -> str:
+    """Optional download measures; never add them to the view totals."""
+    if data is None:
+        return ('<div class="pv-card__downloads"><h4 class="pv-card__ranking-title">PDF downloads</h4>'
+                '<p class="pv-card__download-note">Download reporting temporarily unavailable.</p></div>')
+    parts = ['<div class="pv-card__downloads"><h4 class="pv-card__ranking-title">PDF downloads</h4>'
+             '<div class="pv-card__download-kpis">']
+    for key, label in (("preview", "Preview downloads"), ("full", "Full downloads")):
+        parts.append(
+            '<div class="pv-card__activity-block">'
+            f'<strong class="pv-card__activity-number">{_formatted(data.get(key))}</strong>'
+            f'<span class="pv-card__activity-label">{label}</span>'
+            f'<span class="pv-card__lifetime">{_formatted(data.get(key + "_lifetime"))} lifetime</span></div>'
+        )
+    parts.append('</div>')
+    active = [r for r in data["rows"] if (r.get("preview") or 0) + r["full"] > 0]
+    active.sort(key=lambda r: (-((r.get("preview") or 0) + r["full"]), r["title"]))
+    if active:
+        parts.append('<div class="pv-card__download-rows" aria-label="Downloads by volume">'
+                     '<span>Volume</span><strong class="pv-card__download-column">Preview</strong>'
+                     '<strong class="pv-card__download-column">Full</strong>')
+        for row in active:
+            title = escape(row["title"], quote=True)
+            parts.append(
+                f'<span title="{title}">{title}</span>'
+                f'<strong class="pv-card__download-count">{_formatted(row.get("preview"))}</strong>'
+                f'<strong class="pv-card__download-count">{_formatted(row["full"])}</strong>'
+            )
+        parts.append('</div>')
+    since = escape(str(data["preview_since"]))
+    note = (f"Preview tracking began {since}; period predates tracking."
+            if data["preview"] is None else f"Previews tracked since {since}.")
+    if data.get("preview_partial_period"):
+        note += " Partial preview coverage for this period."
+    parts.append(f'<p class="pv-card__download-note">{note}</p></div>')
+    return "".join(parts)
+
+
 def _card(spec: dict, index: int) -> str:
     available = bool(spec.get("available", True))
     primary_value = spec["views"] if available else None
@@ -177,6 +224,7 @@ def _card(spec: dict, index: int) -> str:
            if available else "Content classification is temporarily unavailable.")
         + '</p>'
     )
+    download_markup = _download_markup(spec["download_stats"]) if "download_stats" in spec else ""
     return (
         f'<section class="pv-card{compact_class}" aria-label="{title} analytics">'
         '<header class="pv-card__header">'
@@ -194,7 +242,7 @@ def _card(spec: dict, index: int) -> str:
         f'<div class="pv-card__activity-block"><strong class="pv-card__activity-number">{items}</strong>'
         f'<span class="pv-card__activity-label">{unit}</span></div>'
         '</div>'
-        f'{ranking_markup}'
+        f'{download_markup}{ranking_markup}'
         '</section>'
     )
 

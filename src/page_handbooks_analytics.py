@@ -13,6 +13,7 @@ _SAMPLE_SECTIONS = {
     "retail": "handbooks-retail",
     "finance": "handbooks-finance",
     "services": "handbooks-services",
+    "public-services": "handbooks-public-services",
 }
 
 
@@ -24,7 +25,7 @@ def handbook_visit_rows(pages: list[dict]) -> list[dict]:
     ]
 
 
-def handbook_card_spec(pages: list[dict], lifetime: int | None) -> dict:
+def handbook_card_spec(pages: list[dict], lifetime: int | None, downloads: dict | None = None) -> dict:
     rows = handbook_visit_rows(pages)
     return {
         "title": "Executive Handbooks",
@@ -37,6 +38,48 @@ def handbook_card_spec(pages: list[dict], lifetime: int | None) -> dict:
         "items": len(VOLUMES),
         "item_unit": "published volumes",
         "rank_title": "Handbook library traffic",
+        "rows": rows,
+        "download_stats": downloads,
+    }
+
+
+def normalize_download_report(data: dict) -> dict:
+    """Reconcile the five fixed-volume records; unknown is distinct from zero."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    if not isinstance(data, dict) or not isinstance(data.get("volumes"), list):
+        raise ValueError("Invalid handbook download report")
+    indexed = {}
+    for row in data["volumes"]:
+        if not isinstance(row, dict) or row.get("volume") in indexed:
+            raise ValueError("Duplicate or invalid handbook download row")
+        indexed[row["volume"]] = row
+    if set(indexed) != {v[3] for v in VOLUMES}:
+        raise ValueError("Missing or unexpected handbook volume")
+    rows = []
+    for _, title, _, slug, _, _ in VOLUMES:
+        row = indexed[slug]
+        counts = {key: row.get(key) for key in ("preview", "full", "preview_lifetime", "full_lifetime")}
+        for key, value in counts.items():
+            if key == "preview" and value is None:
+                continue
+            if type(value) is not int or value < 0:
+                raise ValueError("Invalid download count")
+        for key in ("preview", "full"):
+            if counts[key] is not None and counts[key] > counts[key + "_lifetime"]:
+                raise ValueError("Download totals do not reconcile")
+        rows.append(dict(counts, title=title, slug=slug))
+    preview_unavailable = [r["preview"] is None for r in rows]
+    if any(preview_unavailable) and not all(preview_unavailable):
+        raise ValueError("Inconsistent preview tracking coverage")
+    started = datetime.fromisoformat(str(data["preview_tracking_since"]).replace("Z", "+00:00"))
+    return {
+        "preview": None if all(preview_unavailable) else sum(r["preview"] for r in rows),
+        "full": sum(r["full"] for r in rows),
+        "preview_lifetime": sum(r["preview_lifetime"] for r in rows),
+        "full_lifetime": sum(r["full_lifetime"] for r in rows),
+        "preview_since": started.astimezone(ZoneInfo("Europe/Stockholm")).strftime("%d %b %Y"),
+        "preview_partial_period": data.get("preview_partial_period") is True,
         "rows": rows,
     }
 
@@ -73,7 +116,8 @@ def handbook_cta_rows(data: dict) -> list[dict]:
             ("handbooks_full_access_", "Full-edition access link"),
         ):
             if key.startswith(prefix):
-                slug = key[len(prefix):].split("_", 1)[0]
+                suffix = key[len(prefix):]
+                slug = "public-services" if suffix.startswith("public_services_") else suffix.split("_", 1)[0]
                 if slug in titles:
                     results.append({
                         "Volume": titles[slug],
@@ -119,6 +163,35 @@ def render_handbooks_analytics(window: str) -> None:
     b.metric("Library browser sessions", f"{card['sessions']:,}")
     c.metric("Lifetime library views", f"{lifetime:,}" if lifetime is not None else "—")
     d.metric("Published volumes", card["items"])
+
+    st.markdown("#### PDF downloads")
+    try:
+        from site_handbook_download_analytics import handbook_download_report
+        downloads = handbook_download_report(window)
+    except (RuntimeError, ValueError, TimeoutError, PermissionError, TypeError, KeyError):
+        st.warning("Handbook download reporting is temporarily unavailable.")
+    else:
+        p, f, pl, fl = st.columns(4, gap="small")
+        p.metric("Preview downloads", "—" if downloads["preview"] is None else f'{downloads["preview"]:,}')
+        f.metric("Full downloads", f'{downloads["full"]:,}')
+        pl.metric("Lifetime previews recorded", f'{downloads["preview_lifetime"]:,}')
+        fl.metric("Lifetime full downloads", f'{downloads["full_lifetime"]:,}')
+        st.dataframe([
+            {"Volume": row["title"], "Preview downloads": row["preview"],
+             "Full downloads": row["full"], "Lifetime previews": row["preview_lifetime"],
+             "Lifetime full downloads": row["full_lifetime"]}
+            for row in downloads["rows"]
+        ], hide_index=True, width="stretch")
+        st.caption(
+            f"Preview delivery tracking began {downloads['preview_since']}; earlier downloads cannot be reconstructed. "
+            "Preview counts are successful tracked PDF deliveries (excluding HEAD, prefetch and resumed ranges). "
+            "Full counts come from verified-reader download records, including the native download button. "
+            "Repeat downloads may count; neither proves a file was saved or read."
+        )
+        if downloads["preview"] is None:
+            st.caption("Preview delivery tracking had not begun in the selected period.")
+        elif downloads["preview_partial_period"]:
+            st.caption("Preview counts cover only the tracked part of this reporting period.")
 
     # This heavier section/CTA aggregate is optional and confined to the detail tab.
     # No article metadata is needed for the page-section or CTA measurements.

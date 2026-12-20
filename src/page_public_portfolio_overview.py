@@ -332,6 +332,8 @@ def render_public_portfolio_overview() -> None:
         fetch_intelligence.clear()
         from portfolio_reader_kpi import reader_registration_totals
         reader_registration_totals.clear()
+        from site_handbook_download_analytics import handbook_download_report
+        handbook_download_report.clear()
         st.rerun()
 
 
@@ -474,6 +476,11 @@ def render_public_portfolio_overview() -> None:
     # All six headlines use canonical views, so selected-period values
     # can be compared with the corresponding lifetime view totals.
     # Site-wide sessions remain a separate supporting reach metric.
+    from site_handbook_download_analytics import handbook_download_report
+    try:
+        handbook_downloads = handbook_download_report(str(window))
+    except (RuntimeError, ValueError, TimeoutError, PermissionError, TypeError, KeyError):
+        handbook_downloads = None
     cards = [
         {
             "title": "Portfolio visits",
@@ -545,7 +552,7 @@ def render_public_portfolio_overview() -> None:
             "rank_title": "Top advisory pages",
             "rows": advisory_pages,
         },
-        handbook_card_spec(current_routes, lifetime_handbooks),
+        handbook_card_spec(current_routes, lifetime_handbooks, handbook_downloads),
     ]
     for card in cards:
         card["period_label"] = REPORTING_WINDOW_LABELS.get(str(window), "Selected period")
@@ -627,7 +634,8 @@ def render_public_portfolio_overview() -> None:
         "editorial views already included in site-wide views. The Briefings "
         "library is an ordinary page. Executive Handbooks measures the shared library page, "
         "already included in portfolio visits; published volumes are a catalogue count, "
-        "not individual views. Item-session observations can overlap "
+        "not individual views. Preview and full PDF downloads are separate from views and link clicks; "
+        "repeat deliveries can count, and downloads do not prove reading. Item-session observations can overlap "
         "across publications and do not identify individual people."
     )
 

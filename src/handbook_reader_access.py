@@ -64,7 +64,7 @@ def load_full_handbook(token: str, slug: str) -> bytes | None:
 
 def record_handbook_download(token: str, user_id: str, slug: str) -> None:
     """Reuse the existing reader download history, with a distinct type."""
-    if slug not in HANDBOOKS or not token or not user_id:
+    if not handbooks_available() or slug not in HANDBOOKS or not token or not user_id:
         return
     try:
         _request_json("POST", _rest_url("portfolio_reader_downloads"), token=token,

@@ -3,6 +3,7 @@ from html import escape
 from site_components import nav, footer
 from thinking_handbooks import SERIES_EDITION
 from handbook_release import handbooks_available, RELEASE_LABEL, RELEASE_CTA
+from handbook_preview_delivery import preview_href
 
 PDF = "The_State_of_AI_in_Swedish_Manufacturing_and_Automotive_2027.pdf"
 RETAIL = "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf"
@@ -42,7 +43,6 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04"), PUBLIC_SERVICES: ("public-services", "05")}[filename]
-    suffix = "?series=20261219"
     preview = f"handbook-{slug}-preview.pdf"
     preview_pages = 7 if slug == "public-services" else 5
     if handbooks_available():
@@ -56,7 +56,7 @@ def download(event, filename=PDF):
         note = f"Read the {preview_pages}-page preview now. The complete handbook will be available from {RELEASE_LABEL} with a free reader account."
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
-        f'<a class="hb-action hb-preview" href="app/static/{preview}{suffix}" download="{preview}" '
+        f'<a class="hb-action hb-preview" href="{preview_href(slug)}" download="{preview}" '
         f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Download free preview <span aria-hidden="true">↓</span></a>'
         f'{full_cta}</div><p class="hb-access-note">{note}</p>'
     )

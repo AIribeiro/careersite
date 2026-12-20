@@ -89,7 +89,7 @@ def test_annual_handbook_landing_copy_preserves_scope_and_access(monkeypatch):
     assert "39 linked sources reviewed in 2026" in html
     assert html.count(SERIES_EDITION) == len(VOLUMES)
     for _, _, _, anchor, _, _ in VOLUMES:
-        assert f'app/static/handbook-{anchor}-preview.pdf' in html
+        assert f'/handbooks/preview/{anchor}.pdf' in html
         assert f'?page=readers&amp;handbook={anchor}' in html
 
 

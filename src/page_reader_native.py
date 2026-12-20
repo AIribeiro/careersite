@@ -1022,7 +1022,8 @@ def _render_handbooks(session: dict, user: dict) -> bool:
     if not handbooks_available():
         st.session_state.pop("reader_prepared_handbook", None)
         st.button(RELEASE_CTA, disabled=True, key="handbook_release_pending_" + slug)
-        st.markdown("[Download free preview](app/static/handbook-" + slug + "-preview.pdf)")
+        from handbook_preview_delivery import preview_href
+        st.markdown("[Download free preview](" + preview_href(slug) + ")")
         st.markdown("[Browse all Executive Handbooks](?page=handbooks)" +
                     (" · [Open reader library](?page=readers)" if focused else ""))
         return focused

@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from page_handbooks_analytics import handbook_card_spec, handbook_section_rows, handbook_cta_rows
+from page_handbooks_analytics import handbook_card_spec, handbook_section_rows, handbook_cta_rows, normalize_download_report
 from portfolio_metric_cards import portfolio_metric_grid
 from thinking_handbooks import VOLUMES
 
@@ -47,6 +47,35 @@ class HandbookAnalyticsTests(unittest.TestCase):
         ]})
         self.assertEqual([x["Sample section reached · sessions"] for x in rows], [4, 3])
         self.assertEqual(len(handbook_section_rows({})), 0)
+
+    def test_period_and_lifetime_download_totals_and_card(self):
+        report = {"preview_tracking_since": "2026-12-20T09:00:00+00:00", "preview_partial_period": True,
+                  "volumes": [
+                     {"volume": v[3], "preview": i, "full": i % 2, "preview_lifetime": i+2, "full_lifetime": i % 2+1}
+                     for i,v in enumerate(VOLUMES)
+                  ]}
+        downloads = normalize_download_report(report)
+        self.assertEqual(downloads["preview"], 10)
+        self.assertEqual(downloads["full"], 2)
+        self.assertEqual(downloads["preview_lifetime"], 20)
+        card = handbook_card_spec([{"Slug":"handbooks","Views":5,"Sessions":4}], 13, downloads)
+        self.assertEqual(card["views"],5)
+        html = portfolio_metric_grid([card]*6)
+        self.assertIn("Preview downloads",html)
+        self.assertIn("Full downloads",html)
+        self.assertIn("20 lifetime",html)
+        self.assertIn("Downloads by volume",html)
+        self.assertIn("Public Services &amp; Healthcare",html)
+        self.assertIn("Partial preview coverage",html)
+        for row in report["volumes"]:
+            row["preview"] = None
+        before = normalize_download_report(report)
+        self.assertIsNone(before["preview"])
+        self.assertEqual(before["full"],2)
+        self.assertEqual(before["preview_lifetime"],20)
+        report["volumes"][0]["full"] = 100
+        with self.assertRaises(ValueError):
+            normalize_download_report(report)
 
     def test_preview_clicks_not_claimed_as_downloads(self):
         rows = handbook_cta_rows({"cta_placements": [

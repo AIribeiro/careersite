@@ -266,7 +266,7 @@ def build_public_cv(records: list | None = None) -> bytes:
         VOLVO_CURRENT_DATES,
         "Göteborg, Sweden",
         [
-            "Led requirements, development and testing of GenAI prototypes with developers and IT, including a multilingual Customer Interview Analyzer for product-owner review.",
+            "Led and managed GenAI prototype requirements, development and testing with developers and IT, including a multilingual Customer Interview Analyzer for product-owner review.",
             f"Shaped Microsoft 365 Copilot, agent and AI opportunities for {VOLVO_WORKFLOW_SCOPE}, bringing Digital & IT, legal and compliance into requirements and review.",
             "Owned the Premium analytics capacity (Power BI Premium) end to end, covering technical and business responsibilities and serving 4,000+ users.",
             f"Across two Volvo AI roles, shaped business requirements and stakeholder work for {VOLVO_AI_INITIATIVES} AI initiatives, PoCs and projects at varied stages.",

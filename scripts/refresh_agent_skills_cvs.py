@@ -72,6 +72,64 @@ def update_perspective():
     target.replace(PERSPECTIVE)
 
 
+
+def update_employer_leadership_evidence():
+    """Complementary employer-leadership revision, distinct from personal agent builds.
+
+    Source: owner 20 Dec 2026 confirmation + previously published role evidence.
+    Only these two existing statements change; keep all metrics, chronology
+    and the original format. Markers make the operation repeat-safe.
+    """
+    leadership = fitz.open(LEAD)
+    main = leadership[0]
+    full_text = main.get_text()
+    if "Directed the 80+ AI opportunity portfolio" not in full_text:
+        if "Consolidated" not in full_text or "Customer Interview Analyzer" not in full_text:
+            raise ValueError("Unexpected Leadership CV role source; manual review required")
+        replace_text_block(
+            main,
+            (52.7,366.9,549.1,389.3),
+            "• Directed the 80+ AI opportunity portfolio and led assessment, requirements and development work with business and engineering teams, using value, feasibility, readiness and risk criteria.",
+            7.3,
+            fill=(1,1,1),
+        )
+        replace_text_block(
+            main,
+            (52.7,461.9,549.1,483.6),
+            "• Led and managed GenAI prototype requirements, development and testing with IT and developers, including a multilingual Customer Interview Analyzer reviewed by product owners.",
+            7.3,
+            fill=(1,1,1),
+        )
+        target=LEAD.with_suffix(".leadership-update.pdf")
+        leadership.save(target,garbage=4,deflate=True,clean=True)
+        leadership.close()
+        target.replace(LEAD)
+    else:
+        leadership.close()
+
+    perspective=fitz.open(PERSPECTIVE)
+    page=perspective[1]
+    if "Directed the 80+ AI opportunity portfolio" not in page.get_text():
+        if "Consolidated 80+" not in page.get_text() or "Customer Interview Analyzer" not in page.get_text():
+            raise ValueError("Unexpected Perspective CV role source; manual review required")
+        beige=(245/255,242/255,236/255)
+        replace_text_block(
+            page,(225.9,184.0,565.0,225.9),
+            "Directed the 80+ AI opportunity portfolio, leading assessment and development priorities with business and engineering teams; set criteria for value, feasibility, readiness and risk.",
+            8.0,fill=beige,
+        )
+        replace_text_block(
+            page,(225.9,389.7,565.0,418.5),
+            "Led GenAI prototype work, managing requirements, development and testing with developers and IT, including a multilingual interview analyzer.",
+            8.0,fill=beige,
+        )
+        target=PERSPECTIVE.with_suffix(".leadership-update.pdf")
+        perspective.save(target,garbage=4,deflate=True,clean=True)
+        perspective.close()
+        target.replace(PERSPECTIVE)
+    else:
+        perspective.close()
+
 def assert_updated(path, expected_pages):
     doc=fitz.open(path)
     if len(doc)!=expected_pages:
@@ -86,6 +144,7 @@ def assert_updated(path, expected_pages):
 if __name__=="__main__":
     update_leadership()
     update_perspective()
+    update_employer_leadership_evidence()
     assert_updated(LEAD,2)
     assert_updated(PERSPECTIVE,5)
     assert_updated(STATIC/"Jair_Ribeiro_CV_ATS.pdf",4)

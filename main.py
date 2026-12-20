@@ -573,6 +573,30 @@ else:
             render_article_demo_action()
     else:
         st.html(shared_styles + '<div class="site">' + responsive_document + '</div>')
+    # Re-render the public handbook landing page at the release boundary,
+    # even if a visitor leaves it open. The server and database still decide access.
+    if PAGE == "handbooks":
+        from handbook_release import handbooks_available, RELEASE_AT
+        if not handbooks_available():
+            from datetime import datetime, timezone
+            from streamlit.components.v1 import html as mount_html
+            delay_ms = max(0, int((RELEASE_AT - datetime.now(timezone.utc)).total_seconds() * 1000))
+            mount_html(f"""<script>
+            (() => {{
+                const deadline = Date.now() + {delay_ms} + 1500;
+                const refresh = () => {{
+                    if (Date.now() >= deadline) {{
+                        try {{
+                            if (window.parent.document.querySelector('#hb .hb-release-pending'))
+                                window.parent.location.reload();
+                        }} catch (_) {{}}
+                    }}
+                }};
+                setTimeout(refresh, {delay_ms} + 1500);
+                window.addEventListener('focus', refresh);
+                try {{ window.parent.document.addEventListener('visibilitychange', refresh); }} catch (_) {{}}
+            }})();
+            </script>""", height=0, width=0)
     # Compensate for mobile devices whose masking-provider frame is ~980px wide.
     # The adapter is inert for normal Streamlit visits and desktop iframes.
     mount_masked_mobile_fix()

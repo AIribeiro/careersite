@@ -1,5 +1,6 @@
 """Executive Handbook collection on the main Thinking landing page."""
 from html import escape
+from handbook_release import handbooks_available, RELEASE_LABEL
 
 SERIES_EDITION = "2027 series"
 
@@ -77,6 +78,8 @@ HANDBOOK_COLLECTION_CSS = """<style>
 
 
 def handbook_collection() -> str:
+    access_note = ("Explore any free preview; create a free reader account to download the complete series."
+                   if handbooks_available() else f"Free previews are available now. The complete series launches on {RELEASE_LABEL}.")
     cards = []
     for number, title, cover, anchor, description, pages in VOLUMES:
         href = f"?page=handbooks#handbook-{anchor}"
@@ -96,7 +99,7 @@ def handbook_collection() -> str:
         'id="thinking-handbooks" data-analytics-section="thinking-executive-handbooks">'
         '<div class="container"><div class="head"><div>'
         '<p class="eyebrow">Executive Handbooks</p><h2>The State of AI in Sweden</h2></div>'
-        '<p>An annual series of sector research and enterprise AI leadership perspectives, examining AI adoption, business value and the decisions facing Swedish leaders. Explore any free preview; create a free reader account to download the complete series.</p></div>'
+        f'<p>An annual series of sector research and enterprise AI leadership perspectives, examining AI adoption, business value and the decisions facing Swedish leaders. {access_note}</p></div>'
         '<div class="handbook-catalog-grid">' + "".join(cards) + '</div>'
         '<a class="thinking-catalog-other-link" href="?page=handbooks" target="_self" '
         'data-hq-event="thinking_handbooks_library_open">Explore all Executive Handbooks →</a>'

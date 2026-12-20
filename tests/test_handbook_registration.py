@@ -7,14 +7,25 @@ import sys
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
+from datetime import datetime, timedelta, timezone
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import handbook_reader_access as access
 from page_handbooks import download, handbooks
 from thinking_handbooks import handbook_collection
+import handbook_release as release
+import page_handbooks as landing
+import thinking_handbooks as thinking
 
-def test_preview_and_register_ctas():
+@pytest.fixture
+def released(monkeypatch):
+    for module in (access, landing, thinking):
+        monkeypatch.setattr(module, "handbooks_available", lambda: True)
+
+
+def test_preview_and_register_ctas(released):
     for slug, (_, filename, _) in access.HANDBOOKS.items():
         html = download(slug, filename)
         assert f'app/static/handbook-{slug}-preview.pdf' in html
@@ -27,7 +38,7 @@ def test_preview_and_register_ctas():
     assert 'Download free preview' in handbooks()
     assert 'Get the full handbook' in handbooks()
 
-def test_full_payload_requires_token_and_valid_integrity():
+def test_full_payload_requires_token_and_valid_integrity(released):
     payload = b"%PDF-1.4 test"
     row = {"filename": access.HANDBOOKS["finance"][1],
            "media_type": "application/pdf",
@@ -49,7 +60,7 @@ def test_full_payload_requires_token_and_valid_integrity():
         else:
             raise AssertionError("Corrupt full handbook accepted")
 
-def test_actual_download_endpoint_checks_membership_and_disables_cache():
+def test_actual_download_endpoint_checks_membership_and_disables_cache(released):
     import site_member_http_auth as auth
     guest = SimpleNamespace(path_params={"slug": "finance"}, cookies={}, method="GET")
     with patch.object(access, "load_full_handbook") as loader:
@@ -88,3 +99,43 @@ def test_handbook_email_callback_preserves_selected_volume():
         reader._request_email("Reader", "reader@example.test", False, False)
         redirect = parse_qs(urlsplit(request.call_args.args[1]).query)["redirect_to"][0]
         assert parse_qs(urlsplit(redirect).query) == {"page": ["readers"]}
+
+def test_exact_release_boundary():
+    instant = datetime(2026, 12, 22, 7, 0, tzinfo=timezone.utc)
+    assert release.RELEASE_AT == instant
+    assert not release.handbooks_available(instant - timedelta(microseconds=1))
+    assert release.handbooks_available(instant)
+    assert release.handbooks_available(instant + timedelta(seconds=1))
+
+
+def test_prelaunch_all_previews_and_disabled_full_ctas(monkeypatch):
+    for module in (landing, thinking):
+        monkeypatch.setattr(module, "handbooks_available", lambda: False)
+    for slug, (_, filename, _) in access.HANDBOOKS.items():
+        html = download(slug, filename)
+        assert f'app/static/handbook-{slug}-preview.pdf' in html
+        assert 'Available 22 December · 08:00 CET' in html
+        assert 'aria-disabled="true"' in html
+        assert '?page=readers&amp;handbook=' not in html
+        assert 'Get the full handbook' not in html
+    assert '22 December at 08:00 CET' in handbooks()
+    assert '22 December at 08:00 CET' in handbook_collection()
+
+
+def test_prelaunch_blocks_full_resource_for_every_volume(monkeypatch):
+    import site_member_http_auth as auth
+    monkeypatch.setattr(access, "handbooks_available", lambda: False)
+    for slug in access.HANDBOOKS:
+        with patch.object(access, "_request_json") as upstream:
+            assert access.load_full_handbook("verified-token", slug) is None
+            upstream.assert_not_called()
+        for method in ("GET", "HEAD"):
+            request = SimpleNamespace(path_params={"slug": slug}, method=method,
+                cookies={auth.ACCESS_COOKIE: "test", auth.EXPIRY_COOKIE: str(int(time.time()) + 3600)})
+            with patch.object(auth, "_verified_member") as verify, patch.object(access, "load_full_handbook") as loader:
+                response = asyncio.run(access.handbook_download(request))
+                assert response.status_code == 303
+                assert "handbook=" + slug in response.headers["Location"]
+                assert "no-store" in response.headers["Cache-Control"]
+                verify.assert_not_called()
+                loader.assert_not_called()

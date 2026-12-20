@@ -394,6 +394,7 @@ def _consume_query_verification() -> None:
         st.session_state["reader_native_flash"] = ("error", "The verification link has expired or could not be confirmed. Request a new email.")
 
 def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> None:
+    from handbook_release import handbooks_available, RELEASE_LABEL
     studio = (st.query_params.get("page") == "readers" and st.query_params.get("methodology") == "work-value-loop")
     if studio:
         from work_value_registration import PREFIX as JOIN_PREFIX, stage_for_email, bind_local_email, mark
@@ -411,8 +412,12 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             st.caption("After verification, resume these inputs in the same session or choose optional temporary transfer below to recover them in a new tab. No permanent assessment is saved during registration.")
             st.download_button("Keep an optional backup of my assessment",json.dumps(local["draft"],ensure_ascii=False,indent=2),"AI_Decision_Studio_Guided_Draft.json","application/json",key="wvl_join_backup",on_click="ignore")
     elif requested_title and resource_kind == "handbook":
-        st.markdown("### Read the complete handbook")
-        st.write("Create a free reader account and confirm your email, or sign in if you already have one. You can then download **" + requested_title + "** and the other four volumes in The State of AI in Sweden.")
+        if handbooks_available():
+            st.markdown("### Read the complete handbook")
+            st.write("Create a free reader account and confirm your email, or sign in if you already have one. You can then download **" + requested_title + "** and the other four volumes in The State of AI in Sweden.")
+        else:
+            st.markdown("### Be ready for the handbook release")
+            st.write(f"The complete **{requested_title}** handbook and the other four volumes launch on {RELEASE_LABEL}. Create your free reader account and confirm your email ahead of the release.")
     elif requested_title and resource_kind == "weekly_ai":
         st.markdown("### Register for free or sign in to read the full Weekly AI edition")
         st.write(
@@ -435,12 +440,14 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
             "where available."
         )
     else:
-        st.html("""<div class="reader-join-heading">
+        handbook_intro = ("Download complete Executive Handbooks and read new Executive AI Briefings, leadership articles and Weekly AI from publication day."
+                          if handbooks_available() else
+                          f"The five complete Executive Handbooks launch on {RELEASE_LABEL}. Register now and read new Executive AI Briefings, leadership articles and Weekly AI from publication day.")
+        st.html(f"""<div class="reader-join-heading">
         <span class="reader-join-eyebrow">YOUR FREE READER ACCOUNT</span>
         <h2>Get all five Executive Handbooks and early access to new writing.</h2>
-        <p>Download complete Executive Handbooks and read new Executive AI Briefings, leadership articles and Weekly AI from publication day.
-        Revisit saved
-        briefings and download available infographics.</p>
+        <p>{handbook_intro}
+        Revisit saved briefings and download available infographics.</p>
         </div>""")
     st.caption(
         "Free registration · Email verification · No payment details · "
@@ -995,10 +1002,12 @@ def _reader_selected_edition(
 def _render_handbooks(session: dict, user: dict) -> bool:
     """Prepare full PDFs only inside the verified native reader session."""
     from handbook_reader_access import HANDBOOKS, download_name, load_full_handbook, record_handbook_download
+    from handbook_release import handbooks_available, RELEASE_LABEL, RELEASE_CTA
     selected = str(st.query_params.get("handbook") or "")
     focused = selected in HANDBOOKS
     st.markdown("### Executive Handbooks — The State of AI in Sweden")
-    st.caption("Your free reader account includes all five handbooks.")
+    st.caption("Your free reader account includes all five handbooks." if handbooks_available()
+               else f"All five complete handbooks launch on {RELEASE_LABEL}.")
     if focused:
         slug = selected
         st.markdown("**" + HANDBOOKS[slug][0] + "**")
@@ -1010,6 +1019,13 @@ def _render_handbooks(session: dict, user: dict) -> bool:
     from thinking_handbooks import SERIES_EDITION
     edition = SERIES_EDITION
     st.caption(f"{edition} · {page_count} pages · English · Full PDF")
+    if not handbooks_available():
+        st.session_state.pop("reader_prepared_handbook", None)
+        st.button(RELEASE_CTA, disabled=True, key="handbook_release_pending_" + slug)
+        st.markdown("[Download free preview](app/static/handbook-" + slug + "-preview.pdf)")
+        st.markdown("[Browse all Executive Handbooks](?page=handbooks)" +
+                    (" · [Open reader library](?page=readers)" if focused else ""))
+        return focused
     # When a first-party cookie is available, prefer a route that checks
     # membership at the actual HTTP request. Keep the native verified-session
     # path available for masked domains and browsers that refuse cookies.

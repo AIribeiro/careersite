@@ -2,6 +2,7 @@
 from html import escape
 from site_components import nav, footer
 from thinking_handbooks import SERIES_EDITION
+from handbook_release import handbooks_available, RELEASE_LABEL, RELEASE_CTA
 
 PDF = "The_State_of_AI_in_Swedish_Manufacturing_and_Automotive_2027.pdf"
 RETAIL = "The_State_of_AI_in_Retail_and_Consumer_Business_2027.pdf"
@@ -44,17 +45,30 @@ def download(event, filename=PDF):
     suffix = "?series=20261219"
     preview = f"handbook-{slug}-preview.pdf"
     preview_pages = 7 if slug == "public-services" else 5
+    if handbooks_available():
+        full_cta = (
+            f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '
+            f'data-hq-event="handbooks_full_access_{event}">Get the full handbook <span aria-hidden="true">→</span></a>'
+        )
+        note = f"The {preview_pages}-page preview is open to everyone. The complete handbook is included with your free reader account."
+    else:
+        full_cta = f'<span class="hb-action hb-release-pending" aria-disabled="true" role="button">{RELEASE_CTA}</span>'
+        note = f"Read the {preview_pages}-page preview now. The complete handbook will be available from {RELEASE_LABEL} with a free reader account."
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
         f'<a class="hb-action hb-preview" href="app/static/{preview}{suffix}" download="{preview}" '
         f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Download free preview <span aria-hidden="true">↓</span></a>'
-        f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '
-        f'data-hq-event="handbooks_full_access_{event}">Get the full handbook <span aria-hidden="true">→</span></a>'
-        f'</div><p class="hb-access-note">The {preview_pages}-page preview is open to everyone. The complete handbook is included with your free reader account.</p>'
+        f'{full_cta}</div><p class="hb-access-note">{note}</p>'
     )
 
 
 def handbooks() -> str:
+    access_note = (
+        "Start with any free preview, no account needed. The complete handbooks are free too. Sign in, or create a reader account and confirm your email to download all five volumes."
+        if handbooks_available() else
+        f"Explore the free previews today. All five complete handbooks launch on <strong>{RELEASE_LABEL}</strong>. "
+        'You can <a class="hb-register-ahead" href="?page=readers" target="_self">create a free reader account</a> now and be ready for release.'
+    )
     samples = "".join(
         f'<figure><a href="app/static/handbook-{num}.jpg?v=20261219b" target="_blank" rel="noopener" '
         f'aria-label="Enlarge page {num} in a new tab"><img loading="lazy" width="864" height="1221" '
@@ -97,7 +111,7 @@ def handbooks() -> str:
 <h1 id="hb-title">The State of AI in Sweden</h1>
 <p class="hb-intro">The State of AI in Sweden is an annual executive research series for business and public-sector leaders. The 2027 volumes examine how organisations are adopting AI, what the evidence says about its value and what leaders should consider when deciding where to invest, when to expand and how to manage risk.</p>
 <p class="hb-intro">Each of the five handbooks brings together Swedish and European research, documented sector examples and my experience leading enterprise AI and data work. The aim is to offer a clear view of each sector and a leadership perspective on the year ahead.</p>
-<p class="hb-access-note">Start with any free preview, no account needed. The complete handbooks are free too. Sign in, or create a reader account and confirm your email to download all five volumes.</p>
+<p class="hb-access-note">{access_note}</p>
 <nav class="hb-index" aria-label="Choose a handbook"><a href="#handbook-manufacturing">01 Manufacturing</a> <a href="#handbook-retail">02 Retail</a> <a href="#handbook-finance">03 Finance</a> <a href="#handbook-services">04 Professional services</a> <a href="#handbook-public-services" data-hq-event="handbooks_public-services_highlight">05 Public services &amp; healthcare</a></nav></div></section>
 <section class="hb-hero" id="handbook-manufacturing"><div class="hb-wrap hb-grid"><div>
 <div class="hb-now"><div class="hb-label">Volume 01 &nbsp; / &nbsp; {SERIES_EDITION}</div>
@@ -196,7 +210,9 @@ STYLE = """<style>
 #hb img{display:block;width:100%;height:auto;border-radius:0}
 #hb a.hb-action{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:#95ebd6;color:#102831;font:700 16px/1.4 system-ui,sans-serif;padding:15px 22px;margin-top:21px;border-radius:6px;text-decoration:none}
 #hb .hb-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:18px}
-#hb .hb-actions a.hb-action{margin-top:0;font-size:14px;padding:13px 15px;min-height:44px}
+#hb .hb-actions :is(a,span).hb-action{margin-top:0;font-size:14px;padding:13px 15px;min-height:44px}
+#hb .hb-release-pending{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #6b918a;background:#25464b;color:#d4e5e0;font:700 14px/1.4 system-ui,sans-serif;border-radius:6px;cursor:default}
+#hb .hb-register-ahead{color:#95ebd6;font-weight:650;text-underline-offset:3px}
 #hb .hb-actions a.hb-preview{background:transparent;color:#b8f1e2;border:1px solid #95ebd6}
 #hb .hb-actions a.hb-preview:hover{background:#234950;color:#fff}
 #hb .hb-access-note{font-size:13px;color:#d0dfdc;line-height:1.55;margin-top:12px}

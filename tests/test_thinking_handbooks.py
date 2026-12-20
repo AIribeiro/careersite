@@ -73,7 +73,9 @@ def test_handbooks_survive_actual_cms_article_replacement(monkeypatch):
         assert html.count(f'id="{section}"') == 1
 
 
-def test_annual_handbook_landing_copy_preserves_scope_and_access():
+def test_annual_handbook_landing_copy_preserves_scope_and_access(monkeypatch):
+    import page_handbooks
+    monkeypatch.setattr(page_handbooks, 'handbooks_available', lambda: True)
     from page_handbooks import handbooks
     html = handbooks()
     assert "annual executive research series" in html

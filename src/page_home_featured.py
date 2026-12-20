@@ -411,6 +411,12 @@ HOME_EDITORIAL_CSS = """<style>
 
 def home_featured_article(*, instant: bool = False) -> str:
     """Render one immediate preview and a lightweight client rotation shortlist."""
+    from handbook_release import handbooks_available, RELEASE_LABEL
+    reader_copy = (
+        "Immediate access to new articles, executive briefings, Weekly AI, complete Executive Handbooks and available infographics."
+        if handbooks_available() else
+        f"Immediate access to new articles, executive briefings, Weekly AI and available infographics. Complete Executive Handbooks launch on {RELEASE_LABEL}."
+    )
     pool = home_spotlight_pool() if instant else ()
     if pool:
         first_kind = choice(tuple(sorted({item.content_type for item in pool})))
@@ -491,8 +497,7 @@ def home_featured_article(*, instant: bool = False) -> str:
         'aria-label="Reader Library">'
         '<div class="home-reader-invitation-copy">'
         '<span class="home-reader-invitation-label">Reader Library</span>'
-        '<p>Immediate access to new articles, executive briefings and Weekly AI, complete Executive Handbooks '
-        'and available infographics. Register for free or sign in.</p>'
+        f'<p>{reader_copy} Register for free or sign in.</p>'
         '</div>'
         '<a class="home-reader-invitation-link" href="?page=readers" target="_self" '
         'data-hq-event="home_premium_library_open">Open the reader library <span aria-hidden="true">→</span></a>'

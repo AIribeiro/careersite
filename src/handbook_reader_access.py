@@ -11,6 +11,7 @@ import binascii
 import hashlib
 import re
 from site_cms import _request_json, _rest_url
+from handbook_release import handbooks_available
 
 HANDBOOKS = {
     "manufacturing": ("Manufacturing & Automotive",
@@ -32,7 +33,7 @@ MAX_BYTES = 16_000_000
 
 
 def load_full_handbook(token: str, slug: str) -> bytes | None:
-    if slug not in HANDBOOKS or not isinstance(token, str) or not token.strip():
+    if not handbooks_available() or slug not in HANDBOOKS or not isinstance(token, str) or not token.strip():
         return None
     _, filename, _ = HANDBOOKS[slug]
     rows = _request_json("GET", _rest_url(
@@ -93,6 +94,8 @@ async def handbook_download(request):
     if slug not in HANDBOOKS:
         return _no_store(Response("Handbook not found", status_code=404))
     reader_url = "/?page=readers&handbook=" + slug
+    if not handbooks_available():
+        return _no_store(RedirectResponse(reader_url, status_code=303))
     token = str(request.cookies.get(ACCESS_COOKIE) or "")
     refresh = str(request.cookies.get(REFRESH_COOKIE) or "")
     session = None

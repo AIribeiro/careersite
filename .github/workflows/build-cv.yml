@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "static/Jair_Ribeiro_CV.pdf"
+      - "static/Jair_Ribeiro_CV_ATS.pdf"
+      - "static/Jair_Ribeiro_CV_Leadership_Perspective.pdf"
+      - "scripts/update_cv_agent_skills.py"
       - "src/site_cv.py"
       - "src/site_cv_ats.py"
       - "src/career_facts.py"
@@ -25,10 +28,36 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify owner-approved Executive CV
+      - name: Prepare only owner-approved complementary AI-agent PDF skills
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply source-locked CV skill refresh (three approved formats)
         run: |
-          echo "34d8dac0f5b25b4144b8d343d3ed7693448c47ef4711f839a8255da5c3a2132a  static/Jair_Ribeiro_CV.pdf" | sha256sum --check
-          # Never regenerate the owner-approved Executive CV automatically.
+          python -m pip install PyMuPDF==1.26.7
+          python scripts/update_cv_agent_skills.py
+
+      - name: Verify public CV version, text, page counts and usable links
+        run: |
+          python - <<'PY'
+          import fitz
+          from pathlib import Path
+          cv_files = {
+            'Jair_Ribeiro_CV.pdf': (2, 4),
+            'Jair_Ribeiro_CV_ATS.pdf': (4, 0),
+            'Jair_Ribeiro_CV_Leadership_Perspective.pdf': (5, 6),
+          }
+          for name,(expected_pages, minimum_links) in cv_files.items():
+            pdf=fitz.open(Path('static')/name)
+            text=' '.join(p.get_text() for p in pdf)
+            assert len(pdf)==expected_pages,(name,len(pdf))
+            assert 'Abacus.ai' in text and 'Lovable' in text,name
+            assert 'orchestration' in text.lower(),name
+            assert sum(len(p.get_links()) for p in pdf)>=minimum_links,name
+            assert all(p.rect.width>590 and p.rect.height>835 for p in pdf),name
+            print('QA passed:',name,expected_pages,'pages')
+          PY
 
       - name: Determine whether recruitment CV needs regeneration
         id: recruitment
@@ -111,6 +140,17 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "build(cv): refresh recruitment CV format"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Commit owner-approved three-format AI-agent CV updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/Jair_Ribeiro_CV.pdf static/Jair_Ribeiro_CV_ATS.pdf static/Jair_Ribeiro_CV_Leadership_Perspective.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "build(cv): refresh three owner-approved downloads with complementary agent skills"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

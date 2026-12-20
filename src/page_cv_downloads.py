@@ -378,6 +378,8 @@ def _career_fit() -> str:
         '<span class="tag">AI agent development &amp; multi-agent orchestration</span>'
         '<span class="tag">Operating models &amp; Centers of Excellence</span>'
         '<span class="tag">AI governance &amp; Responsible AI</span>'
+         '<span class="tag">Independent AI agent development &amp; orchestration</span>'
+         '<span class="tag">Abacus.ai · Lovable · Azure OpenAI</span>'
         '<span class="tag">Portfolio prioritization, value &amp; cross-functional delivery</span>'
         '<span class="tag">Client engagement &amp; delivery leadership</span><span class="tag">Selected advisory &amp; interim leadership</span>'
         '</div><p>Based in Gothenburg · Leadership opportunities across Sweden, including Stockholm · '

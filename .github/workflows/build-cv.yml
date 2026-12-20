@@ -45,7 +45,7 @@ jobs:
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "rebuild=true" >> "$GITHUB_OUTPUT"
-          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --name-only "$BEFORE" HEAD | grep -Eq '^(src/(site_cv|site_cv_ats|career_facts|site_assets)[.]py|requirements[.]txt|scripts/refresh_agent_skills_cvs[.]py|[.]github/workflows/build-cv[.]yml); then
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --name-only "$BEFORE" HEAD | grep -Eq '^(src/(site_cv|site_cv_ats|career_facts|site_assets)[.]py|requirements[.]txt|scripts/refresh_agent_skills_cvs[.]py|[.]github/workflows/build-cv[.]yml)$'; then
             echo "rebuild=true" >> "$GITHUB_OUTPUT"
           else
             echo "rebuild=false" >> "$GITHUB_OUTPUT"
@@ -128,82 +128,6 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "build(cv): add owner-confirmed agent development and orchestration to three editions"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
-; then
-            echo "rebuild=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "rebuild=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Set up Python 3.12
-        if: steps.recruitment.outputs.rebuild == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        if: steps.recruitment.outputs.rebuild == 'true'
-        run: python -m pip install -r requirements.txt python-docx==1.2.0
-
-      - name: Install PDF validation tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq qpdf poppler-utils
-          if [ "${{ steps.recruitment.outputs.rebuild }}" = "true" ]; then
-            sudo apt-get install -y -qq libreoffice-writer fonts-liberation
-          fi
-
-      - name: Validate approved PDF structure and rendering
-        run: |
-          qpdf --check static/Jair_Ribeiro_CV.pdf
-          pdfinfo static/Jair_Ribeiro_CV.pdf
-          test "$(pdfinfo static/Jair_Ribeiro_CV.pdf | awk '/^Pages:/ {print $2}')" = "2"
-          mkdir -p /tmp/cv-render
-          pdftoppm -png -r 120 static/Jair_Ribeiro_CV.pdf /tmp/cv-render/page >/dev/null
-          test -s /tmp/cv-render/page-1.png
-          test -s /tmp/cv-render/page-2.png
-
-      - name: Build and validate recruitment-ready PDF
-        if: steps.recruitment.outputs.rebuild == 'true'
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m site_cv_ats
-          libreoffice -env:UserInstallation=file:///tmp/cv-lo --headless --convert-to pdf --outdir static static/Jair_Ribeiro_CV_ATS.docx
-          qpdf --check static/Jair_Ribeiro_CV_ATS.pdf
-          python - <<'PY'
-          from docx import Document
-          from pypdf import PdfReader
-          from pathlib import Path
-          doc = Document('static/Jair_Ribeiro_CV_ATS.docx')
-          p = [x.text for x in doc.paragraphs]
-          assert p.count('Work Experience') == 1
-          assert p.count('Education') == 1
-          assert p.count('Languages') == 1
-          assert not doc.tables
-          pdf = PdfReader('static/Jair_Ribeiro_CV_ATS.pdf', strict=True)
-          text = ' '.join(' '.join(page.extract_text().split()) for page in pdf.pages)
-          for value in ('MSX International', 'Volvo Group', 'Kimberly-Clark', 'IBM', 'Hewlett Packard Enterprise', 'Imprendo Consulting', 'CityLife', 'AXA Assicurazioni', 'PeopleLab', 'Selinus University', 'Swedish - Elementary (CEFR A2)'):
-              assert any(value in line for line in p), value
-              assert value in text, value
-          assert len(pdf.pages) >= 2
-          print('Validated recruitment PDF:', len(p), 'paragraphs,', len(pdf.pages), 'PDF pages')
-          PY
-
-      - name: Commit refreshed recruitment CV only
-        if: steps.recruitment.outputs.rebuild == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f static/Jair_Ribeiro_CV_ATS.docx
-          git add static/Jair_Ribeiro_CV_ATS.pdf
-          if git ls-files --error-unmatch static/Jair_Ribeiro_CV_ATS.docx >/dev/null 2>&1; then
-            git add -u -- static/Jair_Ribeiro_CV_ATS.docx
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "build(cv): refresh recruitment CV format"
             git pull --rebase origin main
             git push origin HEAD:main
           fi

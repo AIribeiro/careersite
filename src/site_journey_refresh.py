@@ -13,8 +13,12 @@ _MODULES = (
     "about_recommendations", "page_impact", "page_about", "page_welcome",
     "site_reader_navigation", "site_native_shell", "site_reader_shell",
     "page_home", "page_cv_downloads",
+    "page_ai_data_governance", "page_handbooks", "page_public_services",
+    "page_work_value_loop", "thinking_landing", "page_thinking", "site_meta",
 )
 _ROOT = Path(__file__).resolve().parent
+_helper_stat = Path(__file__).stat()
+HELPER_SOURCE_REVISION = (_helper_stat.st_mtime_ns, _helper_stat.st_size)
 _LOCK = RLock()
 _revision = None
 

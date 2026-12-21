@@ -73,6 +73,13 @@ import site_cv_runtime  # noqa: F401
 
 from page_home_featured import inject_writing_footer
 # Refresh the route registry before any cached page renderer uses its keys.
+# On a warm deployment the refresh helper itself may still be cached.
+import site_journey_refresh as _journey_refresh
+_journey_refresh_stat = Path(_journey_refresh.__file__).stat()
+_journey_helper_revision = (_journey_refresh_stat.st_mtime_ns, _journey_refresh_stat.st_size)
+if getattr(_journey_refresh, "HELPER_SOURCE_REVISION", None) != _journey_helper_revision:
+    _startup_importlib.invalidate_caches()
+    _journey_refresh = _startup_importlib.reload(_journey_refresh)
 from site_journey_refresh import refresh_journey_modules
 refresh_journey_modules()
 from site_portfolio_continuation import inject_portfolio_continuation

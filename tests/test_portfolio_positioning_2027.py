@@ -2,7 +2,9 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -65,6 +67,32 @@ class PortfolioPositioningTests(unittest.TestCase):
                       "Analytics operations", "Practical AI skills"):
             self.assertIn(label, home)
             self.assertIn(label, contact)
+
+    def test_warm_deploy_refreshes_every_positioning_renderer(self):
+        import site_journey_refresh as refresh
+        updated = (
+            "portfolio_operating_evidence", "page_home", "page_welcome",
+            "page_impact", "page_cv_downloads", "page_ai_data_governance",
+            "page_public_services", "page_work_value_loop", "page_handbooks",
+            "thinking_landing", "page_thinking", "site_meta",
+        )
+        self.assertTrue(set(updated) <= set(refresh._MODULES))
+        self.assertLess(refresh._MODULES.index("thinking_landing"),
+                        refresh._MODULES.index("page_thinking"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in refresh._MODULES:
+                (root / (name + ".py")).write_text("# renderer")
+            (root / "site_journey.css").write_text("/* style */")
+            loaded = {name: object() for name in updated}
+            with patch.object(refresh, "_ROOT", root), patch.object(refresh, "_revision", None), \
+                    patch.dict(sys.modules, loaded), patch.object(refresh.importlib, "reload") as reload:
+                self.assertTrue(refresh.refresh_journey_modules())
+                self.assertEqual(reload.call_count, len(updated))
+                self.assertFalse(refresh.refresh_journey_modules())
+                (root / "page_public_services.py").write_text("# new advisory copy")
+                self.assertTrue(refresh.refresh_journey_modules())
+                self.assertEqual(reload.call_count, len(updated) * 2)
 
 
 if __name__ == "__main__":

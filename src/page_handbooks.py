@@ -43,7 +43,6 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04"), PUBLIC_SERVICES: ("public-services", "05")}[filename]
-    preview = f"handbook-{slug}-preview.pdf"
     preview_pages = 7 if slug == "public-services" else 5
     if handbooks_available():
         full_cta = (
@@ -56,7 +55,7 @@ def download(event, filename=PDF):
         note = f"Read the {preview_pages}-page preview now. The complete handbook will be available from {RELEASE_LABEL} with a free reader account."
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
-        f'<a class="hb-action hb-preview" href="{preview_href(slug)}" download="{preview}" '
+        f'<a class="hb-action hb-preview" href="https://jairribeiro-ai.streamlit.app{preview_href(slug)}" '
         f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Download free preview <span aria-hidden="true">↓</span></a>'
         f'{full_cta}</div><p class="hb-access-note">{note}</p>'
     )

@@ -7,9 +7,9 @@ def test_contact_routes_preserve_exactly_three_actions():
     page = contact()
     section = page.split('id="contact-pathways"', 1)[1].split('</main>', 1)[0]
     assert section.count('<article class="profile-route">') == 3
-    for item in ("Leadership &amp; speaking", "Selective pro-bono advisory", "Free Executive AI Reader Library"):
+    for item in ("Leadership &amp; collaboration", "Selective pro-bono advisory", "Free Executive AI Reader Library"):
         assert item in section
-    for event in ("contact_personal_route", "contact_advisory_route", "contact_reader_route", "linkedin_contact", "contact_next_about"):
+    for event in ("contact_personal_route", "contact_advisory_route", "contact_reader_route", "linkedin_contact", "contact_phone"):
         assert f'data-hq-event="{event}"' in section
     assert page.count('id="contact-pathways"') == 1
     assert page.count('id="career-fit"') == 1

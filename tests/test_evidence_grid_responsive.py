@@ -19,9 +19,9 @@ def test_all_three_evidence_sections_have_scoped_responsive_grid() -> None:
         assert f'id="{section}"' in evidence + governance
     # Preserve case copy and content rather than filling missing grid cells
     # with invented projects or duplicated cards.
-    assert "Customer Interview Analyzer" in evidence
+    assert "prototype that translated and summarised customer interviews" in evidence
     assert "80+ AI opportunities" in evidence
-    assert "100+ AI learning sessions" in evidence
+    assert "100+ practical AI learning sessions" in evidence
 
 
 def test_tablet_grids_do_not_leave_a_blank_right_hand_cell() -> None:

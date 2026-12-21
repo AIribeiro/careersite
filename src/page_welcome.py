@@ -10,12 +10,14 @@ from site_journey import URL
 from site_media import HOME_STUDIO_URI
 
 _CAPABILITIES = (
-    ("Enterprise AI leadership",
-     "I set priorities across teams, agree what success looks like with business leaders and make sure someone owns the work after launch."),
+    ("Enterprise AI strategy",
+     "I work with business leaders to choose which problems to tackle, compare AI opportunities and build a portfolio with clear priorities."),
     ("AI delivery and adoption",
-     "I bring business teams and engineers together to test an idea against real work and help people learn to use it."),
+     "I bring business teams and engineers together to test solutions against real work and help people develop the skills to use them."),
     ("Data and analytics leadership",
      "I lead analytics initiatives from the business question through delivery, balancing new priorities with the needs of teams who rely on the service every day."),
+    ("AI governance and operating models",
+     "I help leaders define who makes decisions, how risks are assessed and who takes responsibility for AI once it is in use."),
 )
 
 _SCOPE = (
@@ -26,13 +28,13 @@ _SCOPE = (
 )
 
 _CASES = (
-    ("ai-portfolio-decisions", "MSX International", "Deciding where to invest",
+    ("ai-portfolio-decisions", "MSX International", "Turning AI ideas into business priorities",
      "I introduced common criteria for comparing AI proposals. Business leaders could weigh expected value against data readiness, delivery risks and the resources each team could commit.",
      "How I prioritised proposals"),
-    ("operational-governance", "Volvo Trucks", "Leading analytics across the business",
+    ("operational-governance", "Volvo Trucks", "Bringing analytics into everyday operations",
      "I led analytics initiatives using Databricks and Power BI Premium across warranty, sales and aftermarket. I also owned the Premium capacity serving more than 4,000 users.",
      "How I led the work"),
-    ("customer-interview-analyzer", "Product development", "Learning from customer interviews",
+    ("customer-interview-analyzer", "Product development", "Using AI to learn from customer interviews",
      "I led development of an AI prototype that translated and summarised customer interviews. We tested its accuracy across languages and assessed what a wider rollout would take.",
      "What we tested"),
 )
@@ -54,12 +56,14 @@ _STYLE = """
 .site .welcome-page .primary:hover{background:var(--welcome-accent)}
 .site .welcome-page .btn.ghost{color:#fff!important;border-color:#aab4c3}
 .site .welcome-page .ghost:hover{background:#25354c}
+.site .welcome-intro .welcome-cv-link .btn{display:inline-flex;align-items:center;color:#ffcea5!important;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px;font-size:15px}
 .site .welcome-page a:focus-visible{outline:3px solid #cf773c;outline-offset:3px}
 .site .welcome-photo{align-self:stretch;position:relative;min-width:0}
 .site .welcome-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 15%;mask-image:linear-gradient(to right,transparent,#000 17%)}
 .site .welcome-band{padding:clamp(32px,3.6vw,58px) 0}
 .site .welcome-band h2{color:inherit;font:500 clamp(32px,3.4vw,50px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:0 0 28px;padding:0;text-wrap:balance}
 .site .welcome-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px)}
+.site .welcome-capabilities-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .site .welcome-item{display:flex;flex-direction:column;border-top:2px solid #b86134;padding:18px 0 0}
 .site .welcome-item .eyebrow{font-size:11px;color:#8f441e;margin:0 0 9px}
 .site .welcome-band h3{margin:0;color:var(--welcome-ink);font:500 clamp(23px,2vw,29px)/1.18 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
@@ -88,6 +92,7 @@ _STYLE = """
 @media(max-width:1000px){
  .site .welcome-intro .jr-wrap{grid-template-columns:59fr 41fr}
  .site .welcome-photo img{object-fit:contain;object-position:center}
+ .site .welcome-capabilities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .site .welcome-scope{grid-template-columns:1fr 1fr;row-gap:24px}
  .site .welcome-scope>div:nth-child(3){border-left:0}
  .site .welcome-connect .jr-wrap{gap:26px}
@@ -151,19 +156,20 @@ def welcome() -> str:
 <div class="welcome-copy">
 <p class="eyebrow">{escape(PUBLIC_LOCATION)}</p>
 <h1>Hi, I’m Jair.<span>Enterprise AI &amp; Data Leader</span></h1>
-<p>I’m glad we connected. My work often starts with a question from someone close to the business. Could we spot a recurring warranty issue sooner? Could a product team learn more from hundreds of customer interviews?</p>
+<p>I’m glad we connected. I help organisations put AI and data to work in everyday operations, whether that means spotting problems sooner, making sense of customer feedback or helping teams make better decisions.</p>
 <p>After roles at IBM, Kimberly-Clark and Volvo Trucks, I led the AI &amp; Data Center of Excellence at MSX International.</p>
-<p>I bring the people who know the work together with the engineers who can change it. We test ideas against real tasks and agree who will take responsibility for the result.</p>
-<span class="availability">Based in Sweden · No sponsorship required</span>
+<p>I work with business and technical teams to test ideas in real workflows, prepare people to use them and establish who will own the work as it grows.</p>
+<span class="availability">Available for leadership and advisory engagements · No sponsorship required</span>
 <div class="actions">
-{_download("intro", "primary")}
+<a class="btn primary" href="{escape(URL["cases"])}" target="_self" data-hq-event="welcome_explore_work">Explore my work →</a>
 <a class="btn ghost" href="mailto:{escape(EMAIL)}" data-hq-event="email_welcome_intro">Get in touch →</a>
-</div></div>
+</div>
+<div class="welcome-cv-link">{_download("intro", "text")}</div></div>
 <div class="welcome-photo"><img src="{escape(HOME_STUDIO_URI or HERO_URI)}" alt="Jair Ribeiro" width="1440" height="1440" loading="eager" fetchpriority="high"></div>
 </div></section>
 <section class="welcome-band paper" data-analytics-section="welcome-capabilities"><div class="jr-wrap">
-<h2>What I bring to AI and data leadership</h2>
-<div class="welcome-columns">{capabilities}</div>
+<h2>Where I make a difference</h2>
+<div class="welcome-columns welcome-capabilities-grid">{capabilities}</div>
 </div></section>
 <section class="welcome-band welcome-examples" data-analytics-section="welcome-examples"><div class="jr-wrap">
 <h2>A few examples of what I’ve led</h2>
@@ -182,10 +188,10 @@ def welcome() -> str:
 </div></section>
 <section class="welcome-band welcome-connect" data-analytics-section="welcome-connect"><div class="jr-wrap">
 <div><h2>What are you working on?</h2>
-<p>If something here reminds you of a challenge your team is facing, I’d be glad to hear about it.</p>
+<p>Perhaps you’re exploring what AI could do for a particular part of the business, moving beyond initial tests or helping your teams make it part of their everyday work. I’d be glad to hear what you’re working on and exchange perspectives.</p>
 <p>Thanks for taking the time to get to know me a little better.<span class="signature">Jair</span></p></div>
 <div class="actions">
-<a class="btn primary" href="mailto:{escape(EMAIL)}" data-hq-event="email_welcome">Email me →</a>
+<a class="btn primary" href="mailto:{escape(EMAIL)}" data-hq-event="email_welcome">Let’s have a conversation →</a>
 <a class="btn ghost" href="{escape(LINKEDIN)}" target="_blank" rel="noopener" data-hq-event="linkedin_welcome">Connect on LinkedIn ↗</a>
 {_download("closing", "ghost")}
 </div></div></section>

@@ -68,6 +68,20 @@ class PortfolioPositioningTests(unittest.TestCase):
             self.assertIn(label, home)
             self.assertIn(label, contact)
 
+    def test_welcome_leads_with_work_and_preserves_contact_and_cv(self):
+        page = source("page_welcome.py")
+        self.assertIn("I help organisations put AI and data to work in everyday operations", page)
+        self.assertIn("Where I make a difference", page)
+        self.assertIn("AI governance and operating models", page)
+        self.assertIn("Available for leadership and advisory engagements", page)
+        self.assertIn('href="{escape(URL["cases"])}" target="_self" data-hq-event="welcome_explore_work"', page)
+        self.assertLess(page.index("Explore my work →"), page.index('_download("intro", "text")'))
+        self.assertIn('_download("closing", "ghost")', page)
+        self.assertIn('data-hq-event="email_welcome_intro"', page)
+        self.assertIn('data-hq-event="email_welcome"', page)
+        self.assertIn("an AI prototype that translated and summarised customer interviews", page)
+        self.assertIn("welcome-capabilities-grid", page)
+
     def test_warm_deploy_refreshes_every_positioning_renderer(self):
         import site_journey_refresh as refresh
         updated = (

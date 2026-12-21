@@ -424,7 +424,7 @@ def work_value_loop() -> str:
 <h1>AI Decision Studio</h1>
 <p class="wvl-subtitle">Improve how your business works. Explore where AI could help.</p>
 <div class="wvl-welcome-grid"><div class="wvl-welcome-copy">
-<p class="wvl-lede">Perhaps your team spends too much time preparing reports, dealing with customer requests or correcting errors. You may already have an idea for using AI, but it is not always clear whether technology is the best place to start.</p>
+<p class="wvl-lede">A team might prepare a report in half the time and still wait a week for approval. Similar questions arise with customer requests, service delays and repeated errors. Where would a change in the way people work make the most difference?</p>
 <p class="wvl-lede">AI Decision Studio is a developing toolkit for business owners, managers and teams who want to explore these questions. It helps you understand the work as it happens today, compare improvements with and without AI, and consider the costs, benefits and risks of each option.</p>
 <p class="wvl-lede">You can start with what you know. The Studio offers guidance and examples as you work through a problem, and you can explore a more detailed assessment when the decision requires it.</p>
 <p class="wvl-micro">Free to explore · No account or technical background required to get started.</p>

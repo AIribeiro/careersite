@@ -194,8 +194,8 @@ def _learning_content(view: str) -> str:
         return f"""
 <section class="wvl-section white" data-analytics-section="wvl-product-fit"><div class="container">
 <h2>Why this approach matters</h2>
-<div class="wvl-prose"><p>Saving time on a task does not always improve the business. Waiting, rework and approval bottlenecks may remain, while AI introduces new costs and responsibilities.</p>
-<p>The Studio helps you avoid investing in the wrong solution. Find out what can be improved with the resources you already have, what AI could contribute beyond that, and how you would measure the benefit in practice.</p>
+<div class="wvl-prose"><p>A team might prepare a report in half the time and still wait a week for approval. AI Decision Studio helps you look at the whole process, including delays, repeated work and the decisions people have to make.</p>
+<p>Compare what you could change with the resources you already have, what AI might add and how you would measure the difference.</p>
 <p>Use the findings to have a clearer conversation with process owners, finance, technology and governance teams before you commit time or money.</p></div>
 <div class="wvl-prose"><p>For business owners, operational teams and AI leaders assessing a process or an existing initiative: start with the information you have, and identify what you still need to learn.</p></div>
 {studio_photo("methodology")}

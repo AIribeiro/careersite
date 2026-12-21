@@ -19,7 +19,7 @@ def ai_data_governance() -> str:
 <section class="pagehero"><div class="container">
 <p class="eyebrow">AI &amp; Data Governance · Operating perspective</p>
 <h1>AI &amp; Data governance that connects accountability with scale.</h1>
-<p>Good governance makes ownership, evidence and escalation part of how AI is delivered and used.</p>
+<p>When a team starts using AI in its daily work, people need to know which data they can use, when to check the result and who can step in if something goes wrong.</p>
 <div class="actions"><a class="btn primary" href="#governance-evidence" data-hq-event="governance_hero_evidence">See the evidence →</a><a class="btn ghost" href="#governance-operating-model" data-hq-event="governance_hero_model">Explore the operating model ↓</a><a class="btn ghost" href="{DFM_GOVERNANCE_URL}" target="_blank" rel="noopener" data-hq-event="article_governance_dfm">Read my governance article ↗</a></div>
 </div></section>
 
@@ -36,7 +36,7 @@ def ai_data_governance() -> str:
 </div></section>
 
 <section class="section paper"><div class="container">
-<div class="head"><div><p class="eyebrow">Operating decisions</p><h2>Six questions before AI moves forward.</h2></div><p>These are my decision criteria, not a claim that one standard process was deployed everywhere.</p></div>
+<div class="head"><div><p class="eyebrow">Operating decisions</p><h2>Six questions before AI moves forward.</h2></div><p>I use these questions with business and technical teams to agree who can make a decision and what evidence they need.</p></div>
 <div class="prooflist">
 <div class="proofitem"><strong>Purpose:</strong> Which business task or decision changes?</div>
 <div class="proofitem"><strong>Owner:</strong> Who is accountable for the result and ongoing use?</div>

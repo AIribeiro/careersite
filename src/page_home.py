@@ -7,7 +7,7 @@ from home_employer_strip import home_employer_strip
 from site_journey import URL
 from page_home_featured import home_featured_article
 from portfolio_operating_evidence import home_evidence
-from site_assets import CV_URI, HERO_URI, LINKEDIN
+from site_assets import CV_URI, EMAIL, HERO_URI, LINKEDIN
 from site_components import CV_DOWNLOAD_NAME, footer, nav
 from site_media import HOME_STUDIO_URI
 
@@ -122,10 +122,10 @@ _HOME_STYLE = """
 
 def _leadership_scope() -> str:
     figures = (
-        ("ai-portfolio-decisions", URL["ai-portfolio-decisions"], "80+", "Portfolio discipline", "AI opportunities consolidated into enterprise portfolios, ranked on value, feasibility, readiness, reusability and risk"),
-        ("ai-initiatives", URL["career"] + "#role-volvo-group", VOLVO_AI_INITIATIVES, "Initiatives shaped", "AI initiatives, PoCs and projects shaped across enterprise AI roles"),
-        ("operational-governance", URL["operational-governance"], "4,000+", "Trusted data at scale", "Users served by the Premium analytics capacity owned end to end"),
-        ("ai-adoption-learning", URL["ai-adoption-learning"], VOLVO_AI_LEARNING_SESSIONS, "Adoption, not just tech", "Hands-on AI learning sessions, workshops and hackathons delivered to international teams"),
+        ("ai-portfolio-decisions", URL["ai-portfolio-decisions"], "80+", "Shared priorities", "AI opportunities I brought into one portfolio so business teams could compare value, risk and readiness"),
+        ("ai-initiatives", URL["career"] + "#role-volvo-group", VOLVO_AI_INITIATIVES, "AI projects and prototypes", "AI initiatives, proofs of concept and projects I helped shape across my AI leadership roles"),
+        ("operational-governance", URL["operational-governance"], "4,000+", "Analytics operations", "People served by the Power BI Premium capacity I managed, balancing demand, cost and reliability"),
+        ("ai-adoption-learning", URL["ai-adoption-learning"], VOLVO_AI_LEARNING_SESSIONS, "Practical AI skills", "Sessions, workshops and hackathons I led to help international teams apply AI to everyday tasks"),
     )
     items = "".join(
         f'<a class="scope-item" target="_self" href="{escape(href, quote=True)}" data-hq-event="home_case_{key}"><span class="scope-value">{value}</span>'
@@ -150,10 +150,10 @@ def home() -> str:
     <div>
       <p class="eyebrow">{PUBLIC_LOCATION} · {PROFILE_TECH_YEARS} years in technology</p>
       <h1>Jair Ribeiro<span>Enterprise AI &amp; Data Leader</span></h1>
-      <p class="deck">I lead enterprise AI and data work from investment decisions through solution delivery, adoption and operations. My background in client engagements and commercial accountability shapes how I lead business and technical teams.</p>
+      <p class="deck">I lead AI and data initiatives with the teams responsible for products, services and operations. Together we decide where AI can help, redesign the work and measure what changes for employees and customers.</p>
       <div class="actions">
-        <a class="btn primary" href="{escape(CV_URI, quote=True)}" download="{CV_DOWNLOAD_NAME}" data-hq-event="cv_download_executive_home" aria-label="Download Executive CV (PDF)">Download Executive CV <span aria-hidden="true">↓</span></a>
-        <a class="btn ghost" href="?page=impact" target="_self" data-hq-event="impact_home">See leadership cases <span aria-hidden="true">→</span></a>
+        <a class="btn primary" href="{URL['cases']}" target="_self" data-hq-event="impact_home">See leadership cases <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="{escape(CV_URI, quote=True)}" download="{CV_DOWNLOAD_NAME}" data-hq-event="cv_download_executive_home" aria-label="Download Executive CV (PDF)">Download Executive CV <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="portrait home-studio-portrait">
@@ -168,5 +168,5 @@ def home() -> str:
 
 {home_featured_article(instant=True)}
 
-<section class="cta"><div class="container ctain"><div><h2>Discuss an enterprise AI or Data leadership role.</h2><p>Explore my <a href="?page=ai-data-governance" target="_self" data-hq-event="governance_home">AI &amp; Data Governance</a> work or get in touch about a role.</p></div><div class="actions"><a class="btn ghost" href="?page=cv" target="_self" data-hq-event="cv_choices_home">Contact &amp; download CV →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_home_final">LinkedIn ↗</a></div></div></section>
+<section class="cta"><div class="container ctain"><div><h2>What would you like to change?</h2><p>Whether you want to spot problems sooner, help your teams use AI with confidence or give customers faster answers, I’d be glad to talk about what that would take in your organisation.</p></div><div class="actions"><a class="btn ghost" href="mailto:{escape(EMAIL, quote=True)}" data-hq-event="email_home_conversation">Get in touch →</a><a class="btn ghost" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_home_final">LinkedIn ↗</a><a class="btn ghost" href="?page=cv" target="_self" data-hq-event="cv_choices_home">Contact &amp; CV →</a></div></div></section>
 </main>{footer()}'''

@@ -12,8 +12,8 @@ class HomeCaseOrderTests(unittest.TestCase):
         self.assertLess(home.index("{home_evidence()}"), home.index("{home_pathways()}"))
         self.assertLess(home.index("{home_evidence()}"), home.index("{home_featured_article(instant=True)}"))
         self.assertNotIn("{home_whats_new()}", home)
-        self.assertLess(evidence.index("Customer Interview Analyzer"),
-                        evidence.index("Dozens of AI opportunities"))
+        self.assertLess(evidence.index("What can a product owner trust?"),
+                        evidence.index("Who owns delivery?"))
         self.assertIn("did not proceed to a production rollout", evidence)
         self.assertNotIn("verified ROI", evidence.lower())
 

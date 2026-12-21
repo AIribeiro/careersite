@@ -171,9 +171,9 @@ def handbooks() -> str:
 <div class="hb-note"><strong>Research and scope</strong><p>39 linked sources reviewed in 2026, including Swedish authorities, regional reports and peer-reviewed clinical research. The scorecard, action plan and three fillable tools support management decisions. Seek professional advice on legal or clinical questions.</p></div><a class="hb-link" href="#hb-title">All five volumes ↑</a></section>
 <section class="hb-wrap hb-section hb-author"><div><div class="hb-label">A note from Jair Ribeiro</div>
 <h2>Connecting sector research with executive decisions</h2>
-<p>My career has taken me from enterprise technology and analytics to leading AI and data teams, shaping AI strategy, governance and adoption, and supporting business leaders in investment decisions. That experience shapes how I assess AI: the quality of the evidence, the value it can create and what needs to change in an organisation to sustain it.</p>
+<p>At Volvo Trucks, one question behind our warranty analytics was how to spot recurring failures. That experience shapes how I read accounts of AI in Swedish industry. What can people see sooner, decide with more confidence or do better for a customer?</p>
 <p>Living in Sweden, I bring that perspective to this annual research. My aim is to connect what we know about AI adoption today with the business and operational choices leaders will face in the year ahead, while making clear where the evidence ends and my own judgment begins.</p>
-<a class="hb-link" href="?page=impact" target="_self">Explore my enterprise AI leadership experience →</a></div>
+<a class="hb-link" href="?page=impact&amp;chapter=operational-governance" target="_self">How I led analytics at Volvo Trucks →</a></div>
 <div class="hb-end"><div class="hb-label">Volume 05</div><h3>Public Services &amp; Healthcare</h3>{download("public_services_end", PUBLIC_SERVICES)}</div></section>
 </main>""" + footer()
 

@@ -321,7 +321,7 @@ def advisory() -> str:
     )
     hero_discussion_cta = (
         '<a class="advisory-button advisory-button--outline" href="#advisory-contact" '
-        'data-hq-event="advisory_email_primary">Discuss a decision →</a>'
+        'data-hq-event="advisory_email_primary">Discuss a specific question →</a>'
         if personal_available else ""
     )
     invitation = ("Continue your advisory conversation." if member_signed_in
@@ -474,11 +474,12 @@ def advisory() -> str:
     {hero_account_access}
    </nav>
    <p class="service-eyebrow">Selective pro-bono executive advisory / AI &amp; Data</p>
-   <h1 id="advisory-title">Better AI decisions. Clearer ownership. Measurable business value.</h1>
-   <p class="service-lede">{'For leaders facing decisions on AI investment, governance, adoption or operating ownership. I consider a limited number of focused pro-bono discussions to examine options, trade-offs and a practical next step.' if personal_available else 'For leaders considering AI investment, governance, adoption or operating ownership. Explore the executive tools currently available to support a practical decision.'}</p>
+   <h1 id="advisory-title">What would better use of AI change for your team?</h1>
+   <p class="service-lede">{'Your teams may already use AI in different ways. Where does it help, where do people need support and how will you know whether the work improves? I offer a limited number of pro-bono discussions on a specific question.' if personal_available else 'Explore practical tools for improving a process, clarifying who owns it and assessing how AI affects the results.'}</p>
    <div class="advisory-actions">
     <a class="advisory-button" href="#advisory-services" data-hq-event="advisory_explore_value">Explore the services →</a>
     {hero_discussion_cta}
+    <a class="advisory-button advisory-button--outline" href="mailto:{EMAIL}" data-hq-event="email_advisory_leadership">Discuss working together →</a>
    </div>
    <div class="advisory-proofline" aria-label="Advisory disciplines"><span>Portfolio judgement</span><span>AI &amp; data governance</span><span>Operating model</span><span>Adoption &amp; value</span></div>
   </div>

@@ -6,7 +6,7 @@ Core point of view:
 
 > **AI scales as a system, not as a model.**
 
-The site is a curated professional portfolio and leadership showcase for recruiters, hiring managers and executive-search professionals who want to understand Jair beyond the CV.
+The site is a curated professional portfolio and leadership showcase for executives, business and technology leaders, consulting partners, recruiters and hiring managers who want to understand where Jair's experience fits.
 
 ## Purpose
 
@@ -51,7 +51,7 @@ Current hierarchy:
 4. three leadership cases;
 5. sanitized decision-framework examples;
 6. three curated external perspectives;
-7. low-pressure leadership-opportunity CTA.
+7. an invitation to discuss a business need, with direct contact and CV access.
 
 The current hero uses:
 
@@ -119,7 +119,7 @@ Role lenses are contextual views of selected evidence, not separate identities o
 
 Portfolio/product/value remain integrated into these pages rather than being added as a fifth lens without genuinely distinct evidence.
 
-Consulting remains secondary. The site does not publish service packages, prices, engagement models or commercial CTAs. The shared CTA is **Discuss a leadership opportunity**.
+The core identity remains Enterprise AI & Data Leader. The portfolio should show leadership of AI and data across existing products, services and operations: practical adoption, process improvement, reliable analytics, governance, capability development and commercial delivery. A visitor can contact Jair about work their organisation needs to lead or a formal role. Preserve direct recruitment access and the separate, selective pro-bono advisory route. Do not add a commercial service catalogue or speculative claims of measured benefits.
 
 ## Human and technical leadership
 
@@ -433,11 +433,11 @@ The Job Search Analytics page includes a **Trends & signals** tab before the exi
 
 The time series use the existing canonical-event deduplication method. They are not forecasts, do not imply that missing evidence means rejection, and preserve the existing owner-only Supabase authentication and RLS.
 
-## Recruitment-first change control
+## Portfolio positioning and change control
 
-The main portfolio is a leadership evidence and recruitment entry point. Keep the homepage focused on selected operating work, career context, and direct access to Contact & CV. Professional-network detail belongs on About; editorial updates and advisory services retain their own entry points. Advisory remains reachable from the footer and its own routes; keep existing account, reader, and service paths intact.
+The main portfolio is a leadership evidence entry point for business conversations and recruitment. Keep the homepage focused on selected operating work, career context, and direct access to Contact & CV. Professional-network detail belongs on About; editorial updates and advisory services retain their own entry points. Advisory remains reachable from the footer and its own routes; keep existing account, reader, and service paths intact.
 
-Prioritize reliability, accessibility, accurate career evidence, and recruitment-path usability. Defer discretionary redesigns, additional product features, and new promotional homepage sections unless the owner explicitly approves a specific need. This is a scope guardrail, not a shutdown of existing services, publishing, or maintenance.
+Prioritize reliability, accessibility, accurate career evidence, and easy access to direct contact and CVs. Defer discretionary redesigns, additional product features, and new promotional homepage sections unless the owner explicitly approves a specific need. This is a scope guardrail, not a shutdown of existing services, publishing, or maintenance.
 
 ## Final content filter
 
@@ -445,7 +445,7 @@ Before adding or expanding a section, ask:
 
 1. Does this tell the visitor something meaningful that is not already obvious from the CV?
 2. Is it supported by Jair's actual experience?
-3. Does it help a recruiter or hiring manager understand how Jair could operate in their organization?
+3. Does it help a decision-maker recognise a problem Jair has experience leading, and see how he works with existing teams?
 4. Does it sound too promotional?
 5. Does it make Jair sound like an influencer or self-appointed authority?
 6. Would the statement be comfortable to defend directly to a skeptical CIO, CDO, CTO or Head of AI?

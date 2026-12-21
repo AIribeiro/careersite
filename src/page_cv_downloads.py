@@ -370,8 +370,8 @@ def _career_fit() -> str:
         'data-analytics-section="contact-career-fit"><div class="wrap profile-fit-grid"><div>'
         '<div class="eyebrow">Where my experience fits</div>'
         '<h2 id="career-fit-title" class="sec-title">Start with the <em>business problem.</em></h2>'
-        '<p>The best conversations begin with what needs to improve, what is slowing progress and what results matter. '
-        'I lead AI and data work from investment decisions and client commitments to technical delivery, adoption and business ownership.</p>'
+        '<p>A team can have access to AI and still spend hours checking results or correcting the same mistakes. '
+        'I work with business and engineering leaders to find the cause, change the process and agree how to measure the difference.</p>'
         '<div class="tags">'
         '<span class="tag">Enterprise AI &amp; Data leadership</span>'
         '<span class="tag">AI adoption, coaching &amp; workflow change</span>'
@@ -393,18 +393,15 @@ def _contact_close() -> str:
     return (
         '<section class="close" id="contact-pathways" aria-labelledby="contact-title" '
         'data-analytics-section="contact-pathways"><div class="wrap">'
-        '<div class="eyebrow">Let’s create value</div>'
-        '<h2 id="contact-title">AI doesn’t create value in the lab. It creates value when '
-        '<b>the business owns it</b>. Let’s build that.</h2>'
-        '<p class="profile-close-intro">Whether you are considering a leadership mandate, '
-        'working through an AI investment decision or inviting me to contribute to a professional conversation, '
-        'choose the most direct route below.</p>'
+        '<div class="eyebrow">Get in touch</div>'
+        '<h2 id="contact-title">What would you like your team to <b>do differently?</b></h2>'
+        '<p class="profile-close-intro">Tell me a little about the work and where you see room for improvement. A few lines are enough to start a conversation.</p>'
         '<div class="profile-route-grid">'
-        '<article class="profile-route"><div class="eyebrow">Leadership &amp; speaking</div>'
-        '<h3>Direct contact</h3><p>Career mandates, executive conversations, panels and professional invitations.</p>'
+        '<article class="profile-route"><div class="eyebrow">Leadership &amp; collaboration</div>'
+        '<h3>Direct contact</h3><p>Write to me about a business challenge, a team you’re building, a leadership role or a speaking invitation.</p>'
         f'<a class="profile-contact-link" href="mailto:{email}" data-hq-event="contact_personal_route">{email} →</a></article>'
         '<article class="profile-route"><div class="eyebrow">Selective pro-bono advisory</div>'
-        '<h3>Business decisions</h3><p>Submit a specific AI or data leadership decision for individual review. '
+        '<h3>Focused decision review</h3><p>Submit a specific AI or data leadership decision for individual review. '
         'Focused discussions are free, subject to relevance and availability.</p>'
         '<a class="profile-contact-link" href="?page=advisory" target="_self" data-hq-event="contact_advisory_route">Explore Executive Advisory →</a></article>'
         '<article class="profile-route"><div class="eyebrow">Free Executive AI Reader Library</div>'
@@ -427,6 +424,13 @@ def cv_downloads() -> str:
     if source.count(marker) != 1:
         raise ValueError("Editorial body marker missing or ambiguous.")
     editorial = source[source.index(marker):]
+    # Website introduction only. Keep the approved standalone CVs intact.
+    editorial = editorial.replace("from AI ambition to owned value.", "Enterprise AI &amp; Data Leader", 1)
+    editorial = editorial.replace(
+        "I bring the <b>buyer's side of AI</b> to the table — the view of the enterprise that has to invest in it, adopt it, run it and prove its value.",
+        "I lead <b>AI and data teams</b> and work with the people responsible for day-to-day operations to improve how decisions are made and services are delivered.",
+        1,
+    )
     # Website hero uses the owner's approved portrait, separate from the CV PDFs.
     portrait_start = editorial.index('<div class="portrait-frame">')
     portrait_end = editorial.index('</div>', portrait_start)
@@ -443,14 +447,18 @@ def cv_downloads() -> str:
     ledger_end = editorial.index('</section>', ledger_start)
     ledger = editorial[ledger_start:ledger_end]
     for previous, revised in (
+        ('Portfolio discipline', 'Shared priorities'),
+        ('Initiatives shaped', 'AI projects and prototypes'),
+        ('Trusted data at scale', 'Analytics operations'),
+        ('Adoption, not just tech', 'Practical AI skills'),
         ("AI opportunities consolidated into one enterprise portfolio, ranked on value, feasibility, readiness and risk",
-         "AI opportunities consolidated into enterprise portfolios, ranked on value, feasibility, readiness, reusability and risk"),
+         "AI opportunities I brought into one portfolio so business teams could compare value, risk and readiness"),
         ("AI initiatives, PoCs and projects shaped across two Volvo AI roles",
-         "AI initiatives, PoCs and projects shaped across enterprise AI roles"),
+         "AI initiatives, proofs of concept and projects I helped shape across my AI leadership roles"),
         ("Users served by the Power BI Premium capacity owned end to end at Volvo Trucks",
-         "Users served by the Premium analytics capacity owned end to end"),
+         "People served by the Power BI Premium capacity I managed, balancing demand, cost and reliability"),
         ("Hands-on AI learning sessions delivered to international teams at Volvo Group",
-         "Hands-on AI learning sessions, workshops and hackathons delivered to international teams"),
+         "Sessions, workshops and hackathons I led to help international teams apply AI to everyday tasks"),
     ):
         ledger = ledger.replace(previous, revised)
     editorial = editorial[:ledger_start] + ledger + editorial[ledger_end:]

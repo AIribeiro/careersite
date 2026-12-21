@@ -48,9 +48,9 @@ def test_refined_language_is_consistent_across_profile():
     document = cv_downloads()
     ledger = document.split('<section class="ledger"', 1)[1].split('</section>', 1)[0]
     assert "Volvo" not in ledger
-    assert "AI opportunities consolidated into enterprise portfolios, ranked on value, feasibility, readiness, reusability and risk" in document
-    assert "Users served by the Premium analytics capacity owned end to end" in document
-    assert "Hands-on AI learning sessions, workshops and hackathons delivered to international teams" in document
+    assert "AI opportunities I brought into one portfolio so business teams could compare value, risk and readiness" in document
+    assert "People served by the Power BI Premium capacity I managed, balancing demand, cost and reliability" in document
+    assert "Sessions, workshops and hackathons I led to help international teams apply AI to everyday tasks" in document
     assert "every opportunity ranked on <b>value, feasibility, readiness, reusability and risk</b>" in document
     assert "100+ hands-on AI learning sessions, workshops and hackathons" in document
     assert "Owned the Premium analytics capacity (Power BI Premium) end to end" in document

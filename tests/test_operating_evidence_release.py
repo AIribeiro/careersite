@@ -51,8 +51,8 @@ def test_home_keeps_four_bounded_evidence_cards_and_no_new_section():
     assert home.count('class="card"') == 4
     assert home.count('id="leadership-in-practice"') == 1
     assert home.count("<details") == 0
-    assert "working multilingual GenAI prototype" in home
-    assert 'href="?page=impact#customer-interview-analyzer"' in home
+    assert "prototype that translated and summarised customer interviews" in home
+    assert 'href="?page=impact&amp;chapter=customer-interview-analyzer"' in home
 
 
 def test_four_cases_have_direct_accessible_deep_dives_and_stable_anchors():

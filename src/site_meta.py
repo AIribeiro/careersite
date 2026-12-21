@@ -14,9 +14,8 @@ SOCIAL_IMAGE = "https://jairribeiro-ai.streamlit.app/app/static/jair-ribeiro-soc
 # public metadata. Individual publication pages retain their own SEO fields.
 HOME_TITLE = "Jair Ribeiro | Enterprise AI & Data Leadership"
 HOME_DESCRIPTION = (
-    "Enterprise AI and Data leadership: AI strategy, portfolio decisions, "
-    "technical delivery, governance and adoption, with AI experience "
-    "dating to IBM Watson in 2016."
+    "Jair Ribeiro leads AI and data teams across business and technology, "
+    "helping organisations improve everyday decisions, develop skills and run reliable services."
 )
 HOME_KEYWORDS = (
     "Jair Ribeiro, Enterprise AI, AI Strategy, AI Governance, AI Adoption, "

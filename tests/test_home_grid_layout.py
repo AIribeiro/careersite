@@ -18,18 +18,18 @@ class HomeGridLayoutTests(unittest.TestCase):
         self.assertEqual(section.count('Read example →'), 4)
         self.assertNotIn('evidence-featured-case', section)
         cases = {
-            "customer-interview-analyzer": "Customer Interview Analyzer",
-            "ai-portfolio-decisions": "Dozens of AI opportunities",
-            "ai-adoption-learning": "Practical AI learning",
-            "operational-governance": "Analytics capacity governance",
+            "customer-interview-analyzer": "What can a product owner trust?",
+            "ai-portfolio-decisions": "Who owns delivery?",
+            "ai-adoption-learning": "How do teams learn to use AI?",
+            "operational-governance": "How much can the service take on?",
         }
         impact_section = evidence.split("def impact_evidence()", 1)[1]
         for anchor, title in cases.items():
-            self.assertIn(f'href="?page=impact#{anchor}"', section)
+            self.assertIn(f'href="?page=impact&amp;chapter={anchor}"', section)
             self.assertIn(title, section)
             self.assertIn(f'id="{anchor}"', impact_section)
-        self.assertIn("working multilingual GenAI prototype", section)
-        self.assertIn("over a hundred practical AI learning sessions", section)
+        self.assertIn("prototype that translated and summarised customer interviews", section)
+        self.assertIn("100+ practical sessions", section)
         self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", styles)
         self.assertIn("min-height:148px", styles)
         self.assertIn(".site #leadership-in-practice .home-evidence-grid", styles)
@@ -42,9 +42,9 @@ class HomeGridLayoutTests(unittest.TestCase):
         self.assertNotIn('id="professional-network-summary"', home)
         self.assertIn('href="?page=cv"', home)
         self.assertIn("{home_featured_article(instant=True)}", home)
-        for destination in ("impact", "ai-data-governance"):
-            self.assertIn(f'href="?page={destination}"', home)
-        self.assertIn("Contact &amp; download CV", home)
+        self.assertIn("URL['cases']", home)
+        self.assertIn('data-hq-event="email_home_conversation"', home)
+        self.assertIn("Contact &amp; CV", home)
         self.assertIn('id="leadership-references"', impact)
         self.assertEqual(impact.count('<article class="principle">'), 2)
         self.assertIn('{portfolio_next_navigation("impact")}', impact)

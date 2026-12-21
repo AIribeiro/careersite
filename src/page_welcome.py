@@ -11,7 +11,7 @@ from site_media import HOME_STUDIO_URI
 
 _CAPABILITIES = (
     ("Enterprise AI leadership",
-     "I help leaders decide which AI projects to fund, which to pause and who will be responsible for the results."),
+     "I set priorities across teams, agree what success looks like with business leaders and make sure someone owns the work after launch."),
     ("AI delivery and adoption",
      "I bring business teams and engineers together to test an idea against real work and help people learn to use it."),
     ("Data and analytics leadership",
@@ -151,10 +151,10 @@ def welcome() -> str:
 <div class="welcome-copy">
 <p class="eyebrow">{escape(PUBLIC_LOCATION)}</p>
 <h1>Hi, I’m Jair.<span>Enterprise AI &amp; Data Leader</span></h1>
-<p>I’m glad we connected. I help companies decide where to invest in AI and bring business and technical teams together to put those decisions into practice.</p>
+<p>I’m glad we connected. My work often starts with a question from someone close to the business. Could we spot a recurring warranty issue sooner? Could a product team learn more from hundreds of customer interviews?</p>
 <p>After roles at IBM, Kimberly-Clark and Volvo Trucks, I led the AI &amp; Data Center of Excellence at MSX International.</p>
-<p>I’m looking for my next senior AI and data leadership role, with a focus on adoption, governance or analytics.</p>
-<span class="availability">Open to roles across Sweden · No sponsorship required</span>
+<p>I bring the people who know the work together with the engineers who can change it. We test ideas against real tasks and agree who will take responsibility for the result.</p>
+<span class="availability">Based in Sweden · No sponsorship required</span>
 <div class="actions">
 {_download("intro", "primary")}
 <a class="btn ghost" href="mailto:{escape(EMAIL)}" data-hq-event="email_welcome_intro">Get in touch →</a>
@@ -181,9 +181,8 @@ def welcome() -> str:
 <a class="btn text welcome-link" href="{escape(URL["recommendations"])}" target="_self" data-hq-event="welcome_recommendations">Read the full recommendations →</a>
 </div></section>
 <section class="welcome-band welcome-connect" data-analytics-section="welcome-connect"><div class="jr-wrap">
-<div><h2>Perhaps we should talk.</h2>
-<p>If you’re looking for someone to lead an AI or data team, or help take AI from a pilot into everyday use, I’d be glad to hear what you have in mind.</p>
-<p>If you know someone I should talk to, I’d really appreciate an introduction. I’m also open to selected advisory work.</p>
+<div><h2>What are you working on?</h2>
+<p>If something here reminds you of a challenge your team is facing, I’d be glad to hear about it.</p>
 <p>Thanks for taking the time to get to know me a little better.<span class="signature">Jair</span></p></div>
 <div class="actions">
 <a class="btn primary" href="mailto:{escape(EMAIL)}" data-hq-event="email_welcome">Email me →</a>

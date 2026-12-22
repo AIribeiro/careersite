@@ -1005,13 +1005,20 @@ def _render_handbooks(session: dict, user: dict) -> bool:
     from handbook_release import handbooks_available, RELEASE_LABEL, RELEASE_CTA
     selected = str(st.query_params.get("handbook") or "")
     focused = selected in HANDBOOKS
-    st.markdown("### Executive Handbooks — The State of AI in Sweden")
-    st.caption("Your free reader account includes all five handbooks." if handbooks_available()
-               else f"All five complete handbooks launch on {RELEASE_LABEL}.")
     if focused:
         slug = selected
-        st.markdown("**" + HANDBOOKS[slug][0] + "**")
+        from thinking_handbooks import VOLUMES
+        number, title, cover, _, description, pages = next(v for v in VOLUMES if v[3] == slug)
+        st.html(
+            '<section class="reader-handbook-focus"><img src="app/static/' + html_escape(cover, quote=True)
+            + '" alt="Handbook cover" width="864" height="1221"><div>'
+            + '<span class="reader-hb-kicker">EXECUTIVE HANDBOOKS · VOLUME ' + number + '</span>'
+            + '<h2>' + html_escape(title) + '</h2><p>The State of AI in Sweden · 2027 series</p>'
+            + '<p>' + html_escape(description) + '</p></div></section>'
+        )
     else:
+        st.markdown("### Executive Handbooks — The State of AI in Sweden")
+        st.caption("Your free reader account includes all five handbooks." if handbooks_available() else f"All five complete handbooks launch on {RELEASE_LABEL}.")
         slug = st.selectbox("Choose a handbook", list(HANDBOOKS),
             format_func=lambda key: HANDBOOKS[key][0], key="reader_handbook_choice")
     title, _, page_count = HANDBOOKS[slug]

@@ -415,6 +415,44 @@ READER_SHELL_CSS = r"""
   .st-key-reader_flow [data-testid="stTabs"] [role="tab"] {transition:none}
 }
 
+
+/* Focused handbook download: match the public handbook palette and keep
+   native authenticated widgets inside the phone-sized editorial canvas. */
+.st-key-reader_flow:has(.reader-handbook-focus){
+  box-sizing:border-box!important;min-width:0!important;
+  width:min(820px,calc(100% - 32px))!important;max-width:820px!important;
+  border-top-color:#006961;background:#fcfbf7;
+}
+.st-key-reader_flow:has(.reader-handbook-focus) :is([data-testid="stVerticalBlock"],[data-testid="stElementContainer"],[data-testid="stColumn"],[data-testid="stHorizontalBlock"]){
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important
+}
+.reader-handbook-focus{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:center;padding:18px 0;border-block:1px solid #d5dfd9}
+.reader-handbook-focus img{display:block;width:100%;height:auto;box-shadow:3px 6px 12px #10283133}
+.reader-handbook-focus h2{font:500 clamp(24px,3vw,34px)/1.15 Georgia,serif!important;color:#102831!important;margin:6px 0!important;overflow-wrap:anywhere}
+.reader-handbook-focus p{font:400 14px/1.5 Arial,sans-serif!important;color:#475b60!important;margin:6px 0!important}
+.reader-hb-kicker{font:750 10px/1.5 Arial,sans-serif;color:#006961;letter-spacing:.1em}
+.st-key-reader_flow:has(.reader-handbook-focus) [data-testid="stCaptionContainer"] p{overflow-wrap:anywhere;color:#475b60!important}
+.st-key-reader_flow:has(.reader-handbook-focus) :is([data-testid="stButton"],[data-testid="stDownloadButton"]) button{
+  box-sizing:border-box!important;max-width:100%!important;min-width:0!important;min-height:44px!important;
+  padding:10px 15px!important;white-space:normal!important;border-radius:6px!important;
+}
+.st-key-reader_flow:has(.reader-handbook-focus) :is([data-testid="stButton"],[data-testid="stDownloadButton"]) button[kind="primary"]{
+  background:#102831!important;border-color:#102831!important;color:#fff!important
+}
+.st-key-reader_flow:has(.reader-handbook-focus) :is([data-testid="stButton"],[data-testid="stDownloadButton"]) button[kind="primary"] :is(p,span){
+  color:#fff!important;opacity:1!important;font-size:14px!important
+}
+.st-key-reader_flow:has(.reader-handbook-focus) button[kind="primary"]:disabled{background:#dce5e1!important;border-color:#dce5e1!important;color:#475b60!important}
+.st-key-reader_flow:has(.reader-handbook-focus) button[kind="primary"]:disabled :is(p,span){color:#475b60!important}
+.st-key-reader_flow:has(.reader-handbook-focus) a{color:#006961!important;overflow-wrap:anywhere}
+@media(max-width:650px){
+  .st-key-reader_flow:has(.reader-handbook-focus){width:calc(100% - 24px)!important;padding:18px 15px 24px!important}
+  .st-key-reader_flow:has(.reader-handbook-focus) [data-testid="stHorizontalBlock"]{flex-wrap:wrap!important;gap:8px!important}
+  .st-key-reader_flow:has(.reader-handbook-focus) [data-testid="stColumn"]{flex:1 1 100%!important;width:100%!important}
+  .reader-handbook-focus{grid-template-columns:76px minmax(0,1fr);gap:12px}
+  .reader-handbook-focus h2{font-size:23px!important}
+  .st-key-reader_flow:has(.reader-handbook-focus) :is([data-testid="stButton"],[data-testid="stDownloadButton"]) button{width:100%!important}
+}
 </style>
 """
 

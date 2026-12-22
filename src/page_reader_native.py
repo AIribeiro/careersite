@@ -273,7 +273,7 @@ def _briefing_access_request() -> tuple[str, str]:
     return (slug, "pdf" if pdf_flag == "1" else "access") if slug else ("", "")
 
 
-def _request_email(first_name: str, email: str, subscribe: bool, returning: bool, *, destination: str = "readers", advisory_intake: dict | None = None) -> None:
+def _request_email(first_name: str, email: str, subscribe: bool, returning: bool, *, destination: str = "readers", resource_kind: str = "briefing", advisory_intake: dict | None = None) -> None:
     if destination not in {"readers", "advisory-access"}:
         raise ValueError("Unsupported account destination.")
     target = _callback_origin(destination) + "/?page=" + destination
@@ -310,8 +310,9 @@ def _request_email(first_name: str, email: str, subscribe: bool, returning: bool
             "advisory" if destination == "advisory-access"
             else "newsletter" if st.query_params.get("page") == "newsletter"
             else "decision_studio" if studio
-            else "weekly_ai" if page == "thinking" and requested.startswith("weekly-ai-")
-            else "articles" if page == "thinking" else "briefings"
+            else "weekly_ai" if resource_kind == "weekly_ai"
+            else "articles" if resource_kind == "article"
+            else "briefings"
         ),
     }
     if destination == "advisory-access" and not returning and advisory_intake:
@@ -523,7 +524,7 @@ def _login(requested_title: str = "", *, resource_kind: str = "briefing") -> Non
                         if not stage_for_email(email,returning):
                             raise RuntimeError("Temporary transfer is unavailable.")
                         st.session_state[JOIN_PREFIX+"staged"]=True
-                _request_email(first, email, bool(subscribe), returning)
+                _request_email(first, email, bool(subscribe), returning, resource_kind=resource_kind)
                 st.success("Check your inbox for a verification email.")
             except (RuntimeError, ValueError, TimeoutError):
                 st.error("We could not confirm the requested draft transfer or email. Try again, or continue without temporary transfer and keep a portable backup." if studio else "We couldn't send the verification email. Try again or contact reader support.")

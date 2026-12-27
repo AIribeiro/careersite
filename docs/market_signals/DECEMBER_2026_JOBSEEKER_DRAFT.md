@@ -128,7 +128,7 @@ Primary publisher links for the candidate evidence in this draft:
 
 **No representative direct employer-requirements dataset has yet been incorporated.** The suggested CV, role-search, language and pathway activities below are general decision methods, not findings about which employers are currently recruiting. Do not promise a quantified list of demanded skills, actual employer requirements or a geography ranking without a separately verified dataset.
 
-The [shared draft register](DECEMBER_2026_DRAFT_MANIFEST.json) distinguishes the 16 and 17 December forecasts from measured outcomes. The JobTech series and TechSverige figures remain outside the approved evidence.
+The [shared draft register](DECEMBER_2026_DRAFT_MANIFEST.json) distinguishes the 16 and 17 December forecasts from measured outcomes. JobTech still needs reconciliation of the October and November advertising periods. TechSverige figures await source review. These source-checked candidate observations remain separate from approved customer evidence.
 
 The original source URLs and status are catalogued in the sibling DECEMBER_2026_DRAFT_MANIFEST.json. The two final PDFs must include the same approved underlying source register without mixing old and new release vintages.
 

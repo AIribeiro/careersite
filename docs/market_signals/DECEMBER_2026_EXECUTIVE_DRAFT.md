@@ -67,7 +67,7 @@ SCB’s November survey of people aged 15–74 put unemployment at 7.9% before s
 
 AF reports a shortage in the combined systems analyst and IT architect group and balance for IT strategists. Both groups have an unchanged five-year demand outlook. Before budgeting for a new post, identify which work is waiting, how often it recurs and which decisions the new hire would own.
 
-**Counter-reading.** Teams may be using existing capacity to handle a short-term increase in orders. A backlog that clears without overtime would weaken the case for another hire.
+**Counter-reading:** Teams may be using existing capacity to handle a short-term increase in orders. A backlog that clears without overtime would weaken the case for another hire.
 **Decision:** CFO and functional executives should approve capability spending in phases, with business-case outcomes and evidence thresholds attached to each phase.
 **Reversal evidence:** Stronger comparable hiring surveys plus actual specialist demand and realised business need.
 
@@ -98,13 +98,15 @@ SCB's non-advertised vacancy category applies to the whole economy and does not 
 ## Sources reviewed through 27 December 2026
 1. [AF, November 2026 employment registry, published 10 Dec](https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0). Administrative registration measure; published age-range context.
 2. [SCB, Q3 2026 Job Openings and Recruitment Needs, published 27 Nov](https://www.scb.se/en/finding-statistics/statistics-by-subject-area/labour-market/labour-force-demand/job-openings-and-recruitment-needs/pong/statistical-news/job-openings-and-recruitment-needs-3rd-quarter-2026/). Survey estimates, entire economy; no AI-specialist inference.
-3. [KI, December Business Tendency Survey, 22 December](https://www.konj.se/publikationer/konjunkturbarometern/2026-12-22-hoga-elpriser-oroar-hushallen/). Use October and November as revised in December.
+3. [Konjunkturinstitutet (KI), December Business Tendency Survey, 22 December](https://www.konj.se/publikationer/konjunkturbarometern/2026-12-22-hoga-elpriser-oroar-hushallen/). Use October and November as revised in December.
    See also [SCB, November Labour Force Survey, 18 December](https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/utbud-av-arbetskraft/arbetskraftsundersokningarna-aku/pong/statistiknyhet/arbetskraftsundersokningarna-aku-november-2026/), [AF’s occupational assessments](https://data.arbetsformedlingen.se/prognoser/yrkesbarometer.json) and [title mappings](https://data.arbetsformedlingen.se/prognoser/yrkesbarometer_relationer.json). The [27 December source review](DECEMBER_2026_SOURCE_REFRESH_20261227.md) records the comparisons, missing ratings and limits.
 4. [Brainville, Hårdare konkurrens?, 1 Dec 2026](https://www.brainville.com/sv/Blog/Post/1949). Platform-specific consulting data.
 5. [TechSverige, Svenska techbranschen 2026, 1 Dec 2026](https://techsverige.se/2026/12/svenska-techbranschen-2026/). Trade association measures across separate reference periods.
 6. [JobTech Historical Ads API](https://historical.api.jobtechdev.se/search). User-defined headline classifier; v1 November/October extraction **requires recheck** before inclusion as a headline.
 
-## Publication checks after the 22 December KI release
+## Publication HOLD after the 22 December 08:00 CET survey
+
+Any approved successor will be a new immutable edition.
 
 - [ ] **Dual-edition parity:** candidate-specific December manuscript, separate complete Jobseeker PDF and reader view, independent editorial QA, shared source register and both public landing routes completed before either edition releases.
 

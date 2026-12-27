@@ -1,7 +1,7 @@
 """Independent Market Signals December 2026 editorial gate (draft-only).
 
-The sources dated 16–17 December have now been verified upstream; the 22
-December KI survey remains future and neither customer edition is approved. This test protects against accidental publication and
+The scheduled releases through 22 December have been verified upstream.
+Neither customer edition is approved. This test protects against accidental publication and
 against leakage of private career data into independent customer research.
 """
 from pathlib import Path
@@ -31,22 +31,23 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
         self.assertTrue(m["no_private_career_evidence"])
         self.assertTrue(m["current_unapproved_upstream_records_disallowed_from_publication"])
 
-    def test_hard_gates_and_future_release_chronology(self):
+    def test_hard_gates_and_verified_release_chronology(self):
         m=self.manifest
         self.assertEqual(len(m["required_future_releases"]),3)
         names=[x["publisher"] for x in m["required_future_releases"]]
         self.assertEqual(names,["Arbetsförmedlingen","Konjunkturinstitutet","Konjunkturinstitutet"])
         for x in m["required_future_releases"]:
-            expected = ("not_yet_published" if x["planned_release"].startswith("2026-12-22")
-                        else "publisher_released_upstream_verified_pending_customer_approval")
-            self.assertEqual(x["status"],expected)
+            self.assertEqual(x["status"],"publisher_released_upstream_verified_pending_customer_approval")
+            self.assertEqual(x["actual_publisher_release_date"], x["planned_release"][:10])
+            self.assertLessEqual(x["actual_publisher_release_date"],m["source_refresh_as_of"][:10])
             self.assertLess(x["planned_release"][:10],m["target_release_date"])
-        self.assertEqual(m["source_refresh_as_of"][:10],"2026-12-18")
+        self.assertEqual(m["source_refresh_as_of"][:10],"2026-12-27")
         self.assertEqual(len(m["source_refresh_checkpoints"]),5)
         self.assertEqual(
             {r["source_key"]:r["new_upstream_record_count"]
              for r in m["primary_evidence"] if "new_upstream_record_count" in r},
-            {"af_labour_market_outlook":7,"ki_economic_forecast":8})
+            {"af_labour_market_outlook":7,"ki_economic_forecast":8,
+             "ki_konjunkturbarometern":10,"scb_labour_market":8,"af_yrkesbarometer":9})
         self.assertTrue(all(not r["customer_release_approved"]
             for r in m["primary_evidence"] if "customer_release_approved" in r))
         self.assertGreaterEqual(len(m["qa_gates"]),7)
@@ -55,6 +56,24 @@ class MarketSignalsDecemberDraftTests(unittest.TestCase):
         self.assertIn("22 December 08:00",self.draft)
         self.assertEqual(self.manifest["planned_final_source_release"]["official_publication_time"],"2026-12-22T08:00:00+01:00")
         self.assertIn("HOLD",self.draft)
+
+    def test_december_comparisons_and_occupation_coverage(self):
+        evidence = {x["source_key"]:x for x in self.manifest["primary_evidence"]}
+        ki = {x["id"]:x for x in evidence["ki_konjunkturbarometern"]["series"]}
+        for key, values in {
+            "ki_business_confidence_index": (109.4, 107.4, 106.9),
+            "ki_business_employment_expectations_3m_net": (7, 7, 4),
+            "ki_services_employment_expectations_3m_net": (4, 4, 1),
+        }.items():
+            self.assertEqual(tuple(ki[key][m] for m in ("oct","nov","dec")),values)
+        scb = {x["id"]:x for x in evidence["scb_labour_market"]["series"]}
+        self.assertEqual(scb["unemployment_rate_sa"]["v"],8.5)
+        self.assertEqual(scb["unemployment_rate_unadjusted"]["v"],7.9)
+        af = evidence["af_yrkesbarometer"]
+        self.assertEqual((af["taxonomy"],af["lan"]),(29,"00"))
+        self.assertEqual(len({x["yb_id"] for x in af["series"]}),14)
+        self.assertEqual(sum(x["prognos"] is None for x in af["series"]),5)
+        self.assertTrue((ROOT/self.manifest["source_refresh_report"]).is_file())
 
     def test_independent_source_register(self):
         sources=self.manifest["primary_evidence"]

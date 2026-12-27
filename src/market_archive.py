@@ -68,8 +68,10 @@ def archive_option_label(item: dict) -> str:
     date_label=_month_label(item["month_start"])
     if item["archive_kind"]=="published_edition":
         slug=str(item.get("edition_slug") or "")
+        if slug == "sweden-ai-data-market-review-2026-12":
+            return f"{date_label} · Executive and Jobseeker Editions"
         if slug.endswith("-unionen-2-1"):
-            return f"{date_label} · Executive edition 2.1.0 (Unionen research update, latest)"
+            return f"{date_label} · Executive edition 2.1.0 (Unionen research update)"
         if slug.endswith("-v2-0-2"):
             return f"{date_label} · Executive edition 2.0.2 (original 17 November snapshot)"
         if slug.endswith("-v2-0-1"):

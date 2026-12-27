@@ -386,7 +386,7 @@ This self-service workshop needs no payment or separate approval.</p>
 <h2>Register for free to read the complete Swedish AI &amp; Data Market Reviews.</h2>
 <p>After email verification, choose the Executive or Jobseeker Edition, read the
 full research and download the relevant PDF and source references.
-The same account also opens five executive decision briefs.</p>
+Earlier reports keep their original dates and sources. The first release was for executives only.</p>
 <p>Personal or work email accepted. The reports do not use private applications,
 interview history or career forecasts.</p>
 </section>""")

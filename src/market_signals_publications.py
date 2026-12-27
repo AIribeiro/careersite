@@ -202,6 +202,15 @@ def service_library_html() -> str:
     jobseeker=latest["perspectives"].get("jobseeker")
     if not jobseeker:
         raise ValueError("Latest release lacks the required two-audience publication.")
+    pending = ""
+    if latest["published_on"] < "2026-12-01":
+        pending = (
+            '<div class="msl-note"><strong>In preparation · December 2026</strong>'
+            '<p>When does recurring AI work justify a permanent hire? Which roles fit the work you can show? '
+            'The December reports examine both questions using Swedish labour statistics, occupational assessments '
+            'and employer surveys. Each opens with a one-page summary by Jair Ribeiro.</p>'
+            '<p>No December issue, PDF or reader edition is published yet.</p></div>'
+        )
     archive="".join(_release_index(e,i==0) for i,e in enumerate(editions))
     dual_cards=""
     for i,(persona,reading,label) in enumerate((
@@ -225,8 +234,8 @@ def service_library_html() -> str:
       '<p class="msl-eyebrow">SWEDEN / AI &amp; DATA MARKET RESEARCH</p>'
       '<h1 id="market-research-library-title">Swedish AI &amp; Data Market Review</h1>'
       '<p>Independent market evidence, interpreted for business decisions and professional careers.</p>'
-      '<p class="msl-muted">Two distinct reader editions for each new dual-audience research release. '
-      'Both free after Advisory registration, with separate PDF downloads and one checked evidence base. The initial 16 November archive predates this model.</p>'
+      '<p class="msl-muted">Choose the Executive Edition for staffing decisions or the Jobseeker Edition for your search. '
+      'Both PDFs are free with a verified Advisory account.</p>'
       '<div class="msl-actions">'+_link("#msl-current","Explore the latest research")+
       _link("#msl-archive","Browse release history","msl-action msl-action--outline")+'</div>'
       '</div></section>'
@@ -234,24 +243,22 @@ def service_library_html() -> str:
       '<span class="msl-eyebrow">LATEST VERIFIED RESEARCH / '+_h(latest["published_on"])+'</span>'
       '<h2 id="msl-current-title">Two editions. One evidence base.</h2>'
       '<p class="msl-intro">Choose the perspective that answers your question. '
-      'Both editions are original analyses of the same approved November evidence; '
-      'their recommendations and PDFs are independently written for different readers.</p>'
+      'Both editions draw on the same dated sources. '
+      'Each offers its own analysis and practical recommendations.</p>'
       '<div class="msl-grid" style="margin-top:27px">'+dual_cards+'</div>'
       '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: rapporten är på engelska och gratis efter registrering. '
       'Det är inte en lista över lediga jobb eller en prognos för dina personliga chanser att få anställning.</p>'
+      +pending+
       '</div></section>'
       '<section class="msl-section msl-section--paper" id="msl-archive" aria-labelledby="msl-archive-title"><div class="container">'
       '<span class="msl-eyebrow">PUBLICATION ARCHIVE / VERIFIED RELEASE HISTORY</span>'
       '<h2 id="msl-archive-title">Every release keeps its own date and evidence.</h2>'
-      '<p class="msl-intro">Read the November original and the later workforce update in their original context. '
-      'New source observations do not rewrite older publications; archived analysis may be superseded without losing its provenance.</p>'
+      '<p class="msl-intro">The series began on 16 November 2026 with an executive report. The 17 November research added a Jobseeker Edition on 18 November. '
+      'The 21 November update incorporated Unionen’s workforce research. June–October records are retrospective advert samples, not full monthly reports.</p>'
       +archive+
       '<details><summary>Superseded technical revisions · 17 November 2026</summary>'
       '<p>Executive versions 2.0 and 2.0.1 were withdrawn in favour of the reviewed 2.0.2. '
       'Their original evidence is retained in the verified member archive; they are not current research or separate Jobseeker releases.</p></details>'
-      '<div class="msl-note"><strong>Next research release:</strong> December 2026 is being prepared and source-checked. '
-      'No December issue, PDF or reader edition is published yet. Both reader editions will be added to this archive '
-      'only after the common evidence register and both publication formats pass owner approval.</div>'
       '</div></section>'
       '<section class="msl-section msl-section--white" aria-labelledby="msl-standard-title"><div class="container">'
       '<span class="msl-eyebrow">RESEARCH METHOD / READER TRUST</span>'
@@ -260,9 +267,9 @@ def service_library_html() -> str:
       '<div><h3>Evidence before conclusions.</h3><p class="msl-intro">We identify the publisher, the period, '
       'the population measured and the question each observation can actually answer. '
       'Vacancies, advertisements, survey intentions, AI adoption and consulting listings are not the same measure.</p></div>'
-      '<div><h3>Practical decisions, not personal forecasts.</h3><p class="msl-intro">Executive reports examine investment, '
+      '<div><h3>What the research can tell you.</h3><p class="msl-intro">Executive reports examine investment, '
       'staffing and capability choices. Jobseeker reports examine suitable roles, employer requirements and how to '
-      'demonstrate relevant work. Neither is live job listings, a salary study or proof of a hiring outcome.</p></div></div>'
+      'demonstrate relevant work. These reports do not list live vacancies, estimate salaries or predict individual outcomes.</p></div></div>'
       '<div class="msl-actions">'+_link("?page=advisory-market-demo","Explore the free historical research sample","msl-action msl-action--ink")+'</div>'
       '</div></section>'
       '<section class="msl-section msl-section--paper" aria-labelledby="msl-access-title"><div class="container">'
@@ -335,7 +342,7 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
       _link("#msl-edition-contents","Explore this edition","msl-action msl-action--outline")+'</div>'
       '</div></section>'
       '<section class="msl-section msl-section--white" aria-labelledby="msl-edition-brief-title"><div class="container">'
-      '<span class="msl-eyebrow">SOURCE-BOUND RESEARCH / '+_h(entry["published_on"])+'</span>'
+      '<span class="msl-eyebrow">READER EDITION / '+_h(reader_issue)+'</span>'
       '<h2 id="msl-edition-brief-title">Why this edition matters.</h2>'
       '<p class="msl-intro">'+_h(reader["value"])+'</p>'
       '<div class="msl-facts">'
@@ -353,7 +360,7 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
       + (('<section class="msl-section msl-section--white" aria-labelledby="msl-edition-preview-title"><div class="container">'
       '<span class="msl-eyebrow">PAGES FROM THE PUBLISHED PDF / NO RECONSTRUCTED GRAPHICS</span>'
       '<h2 id="msl-edition-preview-title">Read two complete original pages.</h2>'
-      '<p class="msl-intro">These preview images were rendered from the specific November edition shown above. '
+      '<p class="msl-intro">These preview images were rendered from the dated edition shown above. '
       'The downloadable report remains available through the verified Advisory member account.</p>'
       '<div class="msl-preview-list">'+previews+'</div></div></section>') if previews else "")
       + '<section class="msl-section msl-section--white" aria-labelledby="msl-edition-access-title"><div class="container">'

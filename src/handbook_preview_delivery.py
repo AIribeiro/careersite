@@ -10,13 +10,16 @@ import re
 from thinking_handbooks import VOLUMES
 
 PREVIEW_SLUGS = frozenset(volume[3] for volume in VOLUMES)
+# Use Streamlit Cloud's direct app route. The outer URL serves the HTML shell.
+PREVIEW_BASE = "https://jairribeiro-ai.streamlit.app/~/+/handbooks/preview"
+PREVIEW_EDITION = "2026-12-27"
 STATIC = Path(__file__).resolve().parents[1] / "static"
 
 
 def preview_href(slug: str) -> str:
     if slug not in PREVIEW_SLUGS:
         raise ValueError("Invalid handbook volume")
-    return "/handbooks/preview/" + slug + ".pdf"
+    return f"{PREVIEW_BASE}/{slug}.pdf?v={PREVIEW_EDITION}"
 
 
 def legacy_preview_slug(path: str) -> str | None:
@@ -60,7 +63,8 @@ async def handbook_preview_download(request, *, slug: str | None = None):
     if not path.is_file():
         return PlainTextResponse("Preview unavailable", status_code=404)
     return FileResponse(
-        path, media_type="application/pdf", filename=filename,
+        path, media_type="application/pdf",
+        filename=f"handbook-{slug}-preview-{PREVIEW_EDITION}.pdf",
         headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
         background=BackgroundTask(record_preview_delivery, slug)
         if countable_preview_request(request) else None,

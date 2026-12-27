@@ -14,9 +14,14 @@ import handbook_preview_delivery as preview
 class PreviewDeliveryTests(unittest.TestCase):
     def test_all_volume_links_and_legacy_alias(self):
         for slug in preview.PREVIEW_SLUGS:
-            self.assertEqual(preview.preview_href(slug), f"/handbooks/preview/{slug}.pdf")
+            self.assertEqual(
+                preview.preview_href(slug),
+                f"https://jairribeiro-ai.streamlit.app/~/+/handbooks/preview/{slug}.pdf?v={preview.PREVIEW_EDITION}",
+            )
             self.assertEqual(preview.legacy_preview_slug(f"/app/static/handbook-{slug}-preview.pdf"), slug)
             self.assertEqual(preview.legacy_preview_slug(f"/~/+/app/static/handbook-{slug}-preview.pdf"), slug)
+        with self.assertRaises(ValueError):
+            preview.preview_href("../invalid")
         self.assertIsNone(preview.legacy_preview_slug("/app/static/password.pdf"))
         self.assertIsNone(preview.legacy_preview_slug("/app/static/handbook-invalid-preview.pdf"))
         self.assertIsNone(preview.legacy_preview_slug("/app/static/handbook-finance.pdf"))
@@ -37,7 +42,12 @@ class PreviewDeliveryTests(unittest.TestCase):
             with patch.object(preview,"STATIC",path), patch.object(preview,"record_preview_delivery") as record:
                 got=asyncio.run(perform("finance","GET"))
                 self.assertEqual(got[0]["status"],200)
-                self.assertIn(b"attachment",dict(got[0]["headers"])[b"content-disposition"])
+                headers = dict(got[0]["headers"])
+                self.assertIn(b"attachment", headers[b"content-disposition"])
+                self.assertIn(f"handbook-finance-preview-{preview.PREVIEW_EDITION}.pdf".encode(),
+                              headers[b"content-disposition"])
+                self.assertEqual(headers[b"cache-control"], b"no-store")
+                self.assertEqual(headers[b"content-type"], b"application/pdf")
                 self.assertEqual(b"".join(m.get("body", b"") for m in got[1:]),b"%PDF-test")
                 record.assert_called_once_with("finance")
                 record.reset_mock()

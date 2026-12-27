@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import handbook_reader_access as access
 from page_handbooks import download, handbooks
+from handbook_preview_delivery import preview_href
 from thinking_handbooks import handbook_collection
 import handbook_release as release
 import page_handbooks as landing
@@ -28,7 +29,7 @@ def released(monkeypatch):
 def test_preview_and_register_ctas(released):
     for slug, (_, filename, _) in access.HANDBOOKS.items():
         html = download(slug, filename)
-        assert f'/handbooks/preview/{slug}.pdf' in html
+        assert f'href="{preview_href(slug)}"' in html
         assert '?page=readers&amp;handbook=' + slug in html
         assert filename not in html
         assert (ROOT / 'static' / f'handbook-{slug}-preview.pdf').is_file()
@@ -113,7 +114,7 @@ def test_prelaunch_all_previews_and_disabled_full_ctas(monkeypatch):
         monkeypatch.setattr(module, "handbooks_available", lambda: False)
     for slug, (_, filename, _) in access.HANDBOOKS.items():
         html = download(slug, filename)
-        assert f'/handbooks/preview/{slug}.pdf' in html
+        assert f'href="{preview_href(slug)}"' in html
         assert 'Available 22 December · 08:00 CET' in html
         assert 'aria-disabled="true"' in html
         assert '?page=readers&amp;handbook=' not in html

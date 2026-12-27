@@ -55,7 +55,7 @@ def download(event, filename=PDF):
         note = f"Read the {preview_pages}-page preview now. The complete handbook will be available from {RELEASE_LABEL} with a free reader account."
     return (
         f'<div class="hb-actions" aria-label="Volume {number} download options">'
-        f'<a class="hb-action hb-preview" href="https://jairribeiro-ai.streamlit.app{preview_href(slug)}" '
+        f'<a class="hb-action hb-preview" href="{preview_href(slug)}" '
         f'target="_blank" rel="noopener" data-hq-event="handbooks_preview_{event}">Download free preview <span aria-hidden="true">↓</span></a>'
         f'{full_cta}</div><p class="hb-access-note">{note}</p>'
     )

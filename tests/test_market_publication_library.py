@@ -41,15 +41,15 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
 
     def test_public_archive_only_contains_verified_published_records(self):
         manifest=json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(len(self.catalogue),3)
+        self.assertEqual(len(self.catalogue),4)
         self.assertEqual([x["published_on"] for x in self.catalogue],
-                         ["2026-11-21","2026-11-17","2026-11-16"])
-        self.assertEqual([e["status"] for e in self.catalogue],["published"]*3)
+                         ["2026-12-28","2026-11-21","2026-11-17","2026-11-16"])
+        self.assertEqual([e["status"] for e in self.catalogue],["published"]*4)
         self.assertEqual(len(manifest["revisions"]),2)
         self.assertTrue(all(x["status"]=="withdrawn" for x in manifest["revisions"]))
-        self.assertNotIn("2026-12",str([x["published_on"] for x in self.catalogue]))
-        self.assertIn("No December issue, PDF or reader edition is published yet",self.library)
-        self.assertNotIn("December Executive Edition</h3>",self.library)
+        self.assertIn("2026-12-28", self.library)
+        self.assertNotIn("No December issue, PDF or reader edition is published yet",self.library)
+        self.assertEqual(self.catalogue[0]["edition_slug"],"sweden-ai-data-market-review-2026-12")
         self.assertIn("Initial executive-only research record",self.library)
 
     def test_service_home_is_evergreen_and_not_the_old_november_overview(self):
@@ -66,8 +66,8 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         self.assertIn("id=\"msl-current\"",self.page)
         self.assertEqual(self.page.count('<footer class="footer portfolio-utility-footer"'),1)
 
-    def test_five_genuine_unique_reader_routes_and_safe_member_links(self):
-        expected={("2026-11-21","executive"),("2026-11-21","jobseeker"),
+    def test_seven_genuine_unique_reader_routes_and_safe_member_links(self):
+        expected={("2026-12-28","executive"),("2026-12-28","jobseeker"),("2026-11-21","executive"),("2026-11-21","jobseeker"),
                   ("2026-11-17","executive"),("2026-11-17","jobseeker"),
                   ("2026-11-16","executive")}
         found={(entry["key"],kind) for entry in self.catalogue
@@ -85,7 +85,15 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
                 self.assertEqual(page.count('id="msl-edition-contents"'),1)
                 self.assertEqual(page.count('class="msl-focus"'),len(entry["perspectives"][persona]["focus"]))
                 self.assertEqual(len(parser.images),len(entry["perspectives"][persona]["preview_files"]))
-                self.assertTrue(all(x["src"].startswith("https://cdn.jsdelivr.net/gh/AIribeiro/careersite@") for x in parser.images))
+                if key == "2026-12-28":
+                    from base64 import b64decode
+                    self.assertEqual(len(parser.images),2)
+                    for img,file in zip(parser.images,entry["perspectives"][persona]["preview_files"]):
+                        self.assertTrue(img["src"].startswith("data:image/png;base64,"))
+                        self.assertEqual(b64decode(img["src"].split(",",1)[1]),(ROOT/file["path"]).read_bytes())
+                    self.assertNotIn("application/pdf", page)
+                else:
+                    self.assertTrue(all(x["src"].startswith("https://cdn.jsdelivr.net/gh/AIribeiro/careersite@") for x in parser.images))
                 self.assertIn("Read the research in its original context",page)
                 member_urls=[x["href"] for x in parser.links if "advisory-access" in x.get("href","")]
                 self.assertTrue(member_urls)
@@ -146,6 +154,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
 
     def test_public_edition_continuation_and_accessibility(self):
         for key,persona in [
+            ("2026-12-28","executive"),("2026-12-28","jobseeker"),
             ("2026-11-21","executive"),("2026-11-21","jobseeker"),
             ("2026-11-17","executive"),("2026-11-17","jobseeker"),
             ("2026-11-16","executive"),
@@ -166,7 +175,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         self.assertEqual(policy["status"],"draft_internal_hold")
         self.assertEqual(set(policy["editions"]),{"executive","jobseeker"})
         for entry in self.catalogue:
-            self.assertNotIn("2026-12",entry["key"])
+            self.assertNotIn("draft",entry["edition_slug"])
             self.assertNotEqual(entry["edition_slug"],policy["edition_slug"])
         self.assertEqual(len(list((ROOT/"static/market-signals/previews").glob("unionen-2026-11/*.png"))),4)
 

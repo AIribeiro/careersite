@@ -38,7 +38,7 @@ DESCRIPTIONS = {
     "welcome": "A personal introduction to Jair Ribeiro’s enterprise AI and Data leadership, published perspectives and executive advisory work.",
     "contact": "Contact Jair Ribeiro about enterprise AI and Data mandates involving strategy, portfolio decisions, cross-functional delivery, governance and adoption.",
     "advisory": "Executive AI and Data advisory with Jair Ribeiro: independent decision review, portfolio priorities, governance, adoption and operating-model choices.",
-    "advisory-market-signals": "Swedish AI & Data Market Intelligence for Executive Decision-Making: sourced analysis of AI adoption, workforce demand, business conditions, sourcing, and regional evidence, with executive decision briefs.",
+    "advisory-market-signals": "Swedish AI and data research for business leaders and jobseekers. Explore staffing decisions, career options, source notes and previous editions.",
     "advisory-market-demo": "Public historical research sample of selected senior AI and Data advertisements from June–August 2026; not the current full Market Signals Advisory edition.",
     "advisory-scorecard": "AI Portfolio Prioritization Scorecard: selective pro-bono executive service for comparing AI initiatives by value, feasibility, capacity, adoption, data readiness and controls. Individual approval required.",
     "privacy": "Privacy notice for Jair Ribeiro’s portfolio and Premium Reader library: information collected, access, correspondence, website measurement and GDPR rights.",

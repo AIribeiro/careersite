@@ -1,8 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-13",
+  "updated_on": "2026-12-28",
   "documentation": "Public-safe release history grounded in approved customer publication and archive records. Only add an edition after owner approval, member readback and both PDFs where applicable. Do not populate from private upstream source checks or drafts.",
-  "pending_notice": "December 2026 research is under source verification. No December edition is published yet.",
   "revisions": [
     {
       "date": "2026-11-17",
@@ -18,6 +17,108 @@
     }
   ],
   "editions": [
+    {
+      "key": "2026-12-28",
+      "edition_slug": "sweden-ai-data-market-review-2026-12",
+      "published_on": "2026-12-28",
+      "issue_label": "December 2026 · Research through 27 December",
+      "title": "Who will do the work as more Swedish firms use AI?",
+      "subtitle": "Staffing decisions and career choices in a cautious hiring market.",
+      "status": "published",
+      "label": "December 2026 · AI and data work",
+      "executive_version": "3.0",
+      "jobseeker_version": "2.0",
+      "observations": 53,
+      "evidence_series": 9,
+      "publishers": 4,
+      "lens_count": 5,
+      "description": "The December review brings together Swedish labour statistics, employer surveys and occupational assessments. It separates reported AI use, staffing intentions and evidence of actual hiring.",
+      "limitations": "The national figures cannot establish whether AI hiring rose or fell. Occupational ratings cover groups of roles. Marketplace figures describe one platform. January scenarios are illustrative.",
+      "perspectives": {
+        "executive": {
+          "audience": "Employers and business leaders",
+          "title": "When does AI work justify a permanent hire?",
+          "lead": "A recurring backlog may point to a staffing gap, an unclear decision or a process that needs attention. Compare the three before committing to a hire.",
+          "value": "See how the balance of staffing plans weakened while the headline economic indicator edged up. Examine what those national figures can tell you about the next role on your team.",
+          "deliverable": "A signed summary, five staffing decisions, January scenarios and a management agenda in a 13-page PDF.",
+          "focus": [
+            [
+              "Recruitment",
+              "Compare approved openings with completed hires for similar work."
+            ],
+            [
+              "Responsibility",
+              "Identify the decisions that stall when someone has to check an AI result."
+            ],
+            [
+              "Outside help",
+              "Compare costs and handover requirements over six months."
+            ],
+            [
+              "Investment timing",
+              "Test whether pressure on the team survives a change in process."
+            ],
+            [
+              "Recruitment channels",
+              "Consider where a qualified applicant could find the role."
+            ]
+          ],
+          "preview_files": [
+            {
+              "path": "static/market-signals/previews/december-2026/executive-page-4.png",
+              "page": 4,
+              "heading": "Is the hiring case stronger?"
+            },
+            {
+              "path": "static/market-signals/previews/december-2026/executive-page-7.png",
+              "page": 7,
+              "heading": "How much should you commit?"
+            }
+          ]
+        },
+        "jobseeker": {
+          "audience": "People looking for work in Sweden",
+          "title": "Which AI and data roles fit the work you can show?",
+          "lead": "The same tasks can appear under several job titles. Compare responsibilities, check working conditions and show an employer how you solved a problem.",
+          "value": "Use Swedish and English search terms to find adjacent roles. A worked example shows how an analyst can explain the difference between order counts and product lines.",
+          "deliverable": "A signed summary, five search decisions, a four-week plan and a worked example in a 13-page PDF.",
+          "focus": [
+            [
+              "Openings",
+              "Verify vacancies at the original employer and remove duplicate adverts."
+            ],
+            [
+              "Search terms",
+              "Compare titles by responsibility and occupational group."
+            ],
+            [
+              "Evidence of ability",
+              "Describe a decision you improved and how you checked the result."
+            ],
+            [
+              "Working conditions",
+              "Check the language, location and practical requirements early."
+            ],
+            [
+              "Employment options",
+              "Compare permanent roles, fixed-term work and independent assignments."
+            ]
+          ],
+          "preview_files": [
+            {
+              "path": "static/market-signals/previews/december-2026/jobseeker-page-5.png",
+              "page": 5,
+              "heading": "Search by responsibility"
+            },
+            {
+              "path": "static/market-signals/previews/december-2026/jobseeker-page-10.png",
+              "page": 10,
+              "heading": "Turn a task into a work sample"
+            }
+          ]
+        }
+      }
+    },
     {
       "key": "2026-11-21",
       "edition_slug": "sweden-ai-data-market-review-2026-11-unionen-2-1",

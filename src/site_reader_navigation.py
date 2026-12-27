@@ -20,6 +20,7 @@ _ALLOWED_PAGES = frozenset({
     "newsletter",
     "cv",
     "thinking",
+    "handbooks",
     "briefings",
     "briefing",
     "about",

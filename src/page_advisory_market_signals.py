@@ -1162,7 +1162,7 @@ def render_private_market_signals(session: dict, user: dict) -> None:
             '<p>Evidence before interpretation. Understand the market, challenge the assumptions, '
             'and make a better capability decision.</p></section>'
         )
-        render_market_signals_member_video()
+        from market_december_2026 import SLUG as DECEMBER_SLUG, render_pair
         try:
             points, briefs = _load_curated(token)
             points, briefs, release = _release_snapshot(token,points,briefs)
@@ -1182,7 +1182,7 @@ def render_private_market_signals(session: dict, user: dict) -> None:
         newest=monthly_archives[0]
         new_slug=str(newest.get("edition_slug") or "")
         if (newest.get("archive_kind")=="published_edition" and
-                new_slug=="sweden-ai-data-market-review-2026-11-unionen-2-1" and
+                new_slug in (DECEMBER_SLUG,"sweden-ai-data-market-review-2026-11-unionen-2-1") and
                 st.session_state.get("market_signals_seen_current_slug")!=new_slug):
             st.session_state["market_signals_monthly_vintage"]=newest
             st.session_state["market_signals_seen_current_slug"]=new_slug
@@ -1222,6 +1222,15 @@ def render_private_market_signals(session: dict, user: dict) -> None:
                 "slug":selected_month.get("edition_slug"),
                 "title":selected_month["title"],
             }
+        if not historical and selected_month.get("edition_slug") == DECEMBER_SLUG:
+            viewer_key = "market_signals_december_open_" + str(user.get("id") or "member")
+            if not st.session_state.get(viewer_key):
+                _record_market_event(token, "open", "", DECEMBER_SLUG)
+                st.session_state[viewer_key] = True
+            render_pair(token, selected_month, _record_market_event)
+            return
+        if str(selected_month.get("edition_slug") or "").endswith("-unionen-2-1"):
+            render_market_signals_member_video()
         st.caption(archive_coverage(selected_month))
         issue_month=date.fromisoformat(str(selected_month["month_start"])[:10]).strftime("%B %Y")
         issue_label=str(selected_month["first_published_at"])[:10]

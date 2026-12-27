@@ -58,7 +58,7 @@ class MonthlyObservatoryTests(unittest.TestCase):
         original=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2-0-2")
         corrected=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2-0-1")
         old=dict(record,edition_slug="sweden-ai-data-market-review-2026-11-v2")
-        self.assertIn("2.1.0 (Unionen research update, latest)",archive_option_label(latest))
+        self.assertIn("2.1.0 (Unionen research update)",archive_option_label(latest))
         self.assertIn("2.0.2 (original 17 November snapshot)",archive_option_label(original))
         self.assertIn("2.0.1 (superseded)",archive_option_label(corrected))
         self.assertIn("2.0 (superseded)",archive_option_label(old))

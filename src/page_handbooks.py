@@ -43,7 +43,7 @@ SAMPLES = (
 def download(event, filename=PDF):
     slug, number = {PDF: ("manufacturing", "01"), RETAIL: ("retail", "02"),
                     FINANCE: ("finance", "03"), SERVICES: ("services", "04"), PUBLIC_SERVICES: ("public-services", "05")}[filename]
-    preview_pages = 7 if slug == "public-services" else 5
+    preview_pages = {"manufacturing": 5, "retail": 6, "finance": 5, "services": 6, "public-services": 7}[slug]
     if handbooks_available():
         full_cta = (
             f'<a class="hb-action" href="?page=readers&amp;handbook={slug}" target="_self" '

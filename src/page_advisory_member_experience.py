@@ -595,9 +595,9 @@ def render_overview(session: dict, user: dict, profile: dict, *, admin: bool = F
         with st.container(border=True, key="overview_card_market_signals"):
             _overview_service_copy(
                 "06", "Market intelligence", "AI & Data Market Signals",
-                "Explore verified AI adoption, Data capabilities, AI leadership demand "
-                "and market conditions, then challenge assumptions before acting.",
-                "Interactive dashboard, traced evidence and downloadable executive PDF",
+                "Compare staffing options or assess your next role in Sweden. "
+                "Browse dated releases and check the sources behind each conclusion.",
+                "Executive and Jobseeker PDFs, source references and release history",
                 "Free self-service for verified Advisory members",
             )
             if st.button("Open AI & Data Market Signals", key="overview_market_signals",

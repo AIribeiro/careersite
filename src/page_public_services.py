@@ -433,10 +433,10 @@ def advisory() -> str:
    <article class="advisory-ready-card advisory-ready-card--self" data-analytics-section="advisory-market-signals">
      <div class="advisory-ready-card-head"><span class="advisory-ready-category">Verified market intelligence · Free access</span><span class="advisory-ready-number">06 / 06</span></div>
      <h3>AI &amp; Data Market Signals</h3>
-     <p class="advisory-ready-question">Where is the AI &amp; Data market moving—and what should leaders decide next?</p>
-     <p class="advisory-ready-description">Explore source-linked adoption, leadership demand, capabilities and consulting conditions. Challenge interpretations with counterevidence and export a premium executive decision brief.</p>
+     <p class="advisory-ready-question">What does Sweden’s AI and data market mean for hiring or finding work?</p>
+     <p class="advisory-ready-description">Compare hiring, training and outside support in the Executive Edition. Use the Jobseeker Edition to assess roles and prepare examples of your work. Browse earlier releases by date.</p>
      <div class="advisory-ready-card-bottom">
-      <p class="advisory-ready-detail"><span>What you receive</span><strong>Interactive dashboards · Source ledger · Executive PDF</strong></p>
+      <p class="advisory-ready-detail"><span>What you receive</span><strong>Executive and Jobseeker PDFs · Sources · Release history</strong></p>
       <p class="advisory-ready-detail"><span>Access</span><strong>Free for verified Advisory members. No individual approval required.</strong></p>
       {public_service_cta("market-signals", "?page=advisory-market-signals", "Explore market signals", "advisory_market_signals_service", admin=is_admin)}
      </div>

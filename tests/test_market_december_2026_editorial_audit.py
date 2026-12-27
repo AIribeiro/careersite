@@ -66,13 +66,15 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
 
     def test_ki_and_brainville_not_misrepresented_as_ai_hiring(self):
         for body in (self.exec,self.job):
-            self.assertIn("108.0",body)
-            self.assertIn("109.6",body)
-            self.assertIn("7",body)
+            self.assertIn("107.4 to 106.9",body)
+            self.assertIn("+7 to +4",body)
+            self.assertIn("+4 to +1",body)
+            self.assertIn("8.6% in October to 8.5% in November",body)
+            self.assertNotIn("108.0",body)
             self.assertIn("Brainville",body)
             self.assertIn("23.8%",body)
             self.assertIn("not",body.lower())
-        self.assertIn("next three months stayed at net balance **7 in both months**",self.exec)
+        self.assertIn("next three months slipped from +7 to +4",self.exec)
         self.assertIn("cannot establish that AI consultants",self.exec)
         self.assertIn("cross-discipline",self.job)
 
@@ -83,7 +85,7 @@ class DecemberMarketSignalsEditorialAudit(unittest.TestCase):
             [x["status"] for x in m["required_future_releases"]],
             ["publisher_released_upstream_verified_pending_customer_approval",
              "publisher_released_upstream_verified_pending_customer_approval",
-             "not_yet_published"])
+             "publisher_released_upstream_verified_pending_customer_approval"])
         self.assertIn("16 December",self.exec)
         self.assertIn("17 December",self.exec)
         self.assertIn("22 December",self.exec)

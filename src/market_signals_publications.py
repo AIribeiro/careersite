@@ -202,15 +202,6 @@ def service_library_html() -> str:
     jobseeker=latest["perspectives"].get("jobseeker")
     if not jobseeker:
         raise ValueError("Latest release lacks the required two-audience publication.")
-    pending = ""
-    if latest["published_on"] < "2026-12-01":
-        pending = (
-            '<div class="msl-note"><strong>In preparation · December 2026</strong>'
-            '<p>When does recurring AI work justify a permanent hire? Which roles fit the work you can show? '
-            'The December reports examine both questions using Swedish labour statistics, occupational assessments '
-            'and employer surveys. Each opens with a one-page summary by Jair Ribeiro.</p>'
-            '<p>No December issue, PDF or reader edition is published yet.</p></div>'
-        )
     archive="".join(_release_index(e,i==0) for i,e in enumerate(editions))
     dual_cards=""
     for i,(persona,reading,label) in enumerate((
@@ -233,7 +224,7 @@ def service_library_html() -> str:
       '<section class="msl-hero" aria-labelledby="market-research-library-title"><div class="container">'
       '<p class="msl-eyebrow">SWEDEN / AI &amp; DATA MARKET RESEARCH</p>'
       '<h1 id="market-research-library-title">Swedish AI &amp; Data Market Review</h1>'
-      '<p>Independent market evidence, interpreted for business decisions and professional careers.</p>'
+      '<p>What does Sweden’s AI and data market mean for hiring or finding work?</p>'
       '<p class="msl-muted">Choose the Executive Edition for staffing decisions or the Jobseeker Edition for your search. '
       'Both PDFs are free with a verified Advisory account.</p>'
       '<div class="msl-actions">'+_link("#msl-current","Explore the latest research")+
@@ -242,13 +233,12 @@ def service_library_html() -> str:
       '<section class="msl-section msl-section--white" id="msl-current" aria-labelledby="msl-current-title"><div class="container">'
       '<span class="msl-eyebrow">LATEST VERIFIED RESEARCH / '+_h(latest["published_on"])+'</span>'
       '<h2 id="msl-current-title">Two editions. One evidence base.</h2>'
-      '<p class="msl-intro">Choose the perspective that answers your question. '
+      '<p class="msl-intro">The December review draws on national statistics, employer surveys and occupational assessments. '
       'Both editions draw on the same dated sources. '
       'Each offers its own analysis and practical recommendations.</p>'
       '<div class="msl-grid" style="margin-top:27px">'+dual_cards+'</div>'
       '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: rapporten är på engelska och gratis efter registrering. '
       'Det är inte en lista över lediga jobb eller en prognos för dina personliga chanser att få anställning.</p>'
-      +pending+
       '</div></section>'
       '<section class="msl-section msl-section--paper" id="msl-archive" aria-labelledby="msl-archive-title"><div class="container">'
       '<span class="msl-eyebrow">PUBLICATION ARCHIVE / VERIFIED RELEASE HISTORY</span>'
@@ -319,7 +309,15 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
     previews=""
     for p in reader.get("preview_files",[]):
         src=CDN+str(p["path"])
-        caption="Original published "+subject+" · Page "+str(p["page"])+": "+p["heading"]+"."
+        if entry["key"] == "2026-12-28":
+            from base64 import b64encode
+            file = Path(p["path"])
+            allowed = {"executive-page-4.png","executive-page-7.png",
+                       "jobseeker-page-5.png","jobseeker-page-10.png"}
+            if file.parent != Path("static/market-signals/previews/december-2026") or file.name not in allowed:
+                raise ValueError("Invalid public December preview")
+            src = "data:image/png;base64," + b64encode((CATALOG_PATH.parents[1] / file).read_bytes()).decode("ascii")
+        caption="Original published "+subject+" · Page "+str(p["page"])+" · "+p["heading"]
         previews+=(
           '<figure class="msl-preview"><img src="'+_h(src)+'" width="1102" height="1558" loading="lazy" decoding="async" '
           'alt="'+_h(caption)+'"><figcaption>'+_h(caption)+'</figcaption></figure>'
@@ -347,9 +345,9 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
       '<p class="msl-intro">'+_h(reader["value"])+'</p>'
       '<div class="msl-facts">'
       '<div class="msl-fact"><strong>'+str(entry["observations"])+'</strong><span>approved source observations in this dated release</span></div>'
-      '<div class="msl-fact"><strong>'+str(entry["evidence_series"])+'</strong><span>evidence series; different populations and methods</span></div>'
+      '<div class="msl-fact"><strong>'+str(entry["evidence_series"])+'</strong><span>source series with different populations and methods</span></div>'
       '<div class="msl-fact"><strong>'+str(entry["lens_count"])+'</strong><span>'+("archived interpretations" if historic else "distinct reader analyses")+'</span></div>'
-      '</div><div class="msl-note"><strong>Publication boundary:</strong> '+_h(entry["description"])+'</div>'
+      '</div><div class="msl-note"><strong>Research scope</strong> '+_h(entry["description"])+'</div>'
       '</div></section>'
       '<section class="msl-section msl-section--paper" id="msl-edition-contents" aria-labelledby="msl-edition-contents-title"><div class="container">'
       '<span class="msl-eyebrow">WHAT YOU WILL LEARN / '+_h(subject).upper()+'</span>'

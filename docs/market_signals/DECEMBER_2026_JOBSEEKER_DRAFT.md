@@ -1,12 +1,14 @@
 # Swedish AI & Data Market Signals — Jobseeker Edition | December 2026
 
-**INTERNAL, UNPUBLISHED EDITORIAL DRAFT · 13 December 2026.**
+**INTERNAL, UNPUBLISHED EDITORIAL DRAFT · 27 December 2026.**
 
-**Evidence basis:** source-checked candidate observations intended for a shared December register with the Executive Edition; **none has yet been approved for this December customer release**. No personal career records. **Cutoff:** 12 December 2026. **Publication:** held pending the **22 December 08:00 CET KI Business Tendency Survey**, the 16–18 December AF/SCB/KI releases, JobTech reconciliation or explicit omission, source approval and end-to-end member/PDF tests. Revised joint publication target for both editions: **23 December 2026, 09:00 CET**, conditional; manuscript findings currently end at 12 December. **Audience:** people in Sweden looking for work involving AI and Data, from entry-level analysis and adjacent professional functions to experienced leaders. **Language:** English, with a concise Swedish signpost; not a Swedish-language report. **Purpose:** practical, non-personal guidance for evaluating job opportunities and presenting verifiable capabilities.
+Source review updated 27 December 2026 at 13:48 CET, Europe/Stockholm. The final scheduled release came on 22 December. The conditional 23 December target has passed. Both drafts await shared source approval, editorial review and checks of both PDFs and reader access. November remains unchanged.
 
 ## National labour-market indicators are mixed. What does that mean for your AI or Data job search?
 
 The Swedish data contain encouraging and difficult signals at the same time. Arbetsförmedlingen counted 337,491 registered unemployed people in November 2026, fewer than the 355,786 reported a year earlier. Its registered unemployment rate was 6.3% versus 6.7%, but the two rates use different upper-age limits (2026: 16–66, 2025: 16–65). Only 91 more registered jobseekers entered employment than a year earlier (27,658 versus 27,567), while 144,727 of those registered were long-term unemployed. SCB's Q3 vacancy survey produced a whole-economy point estimate of 119,400, about 9,500 more than Q3 2025; sampling uncertainty and occupation-level differences prevent using that difference as an AI/Data hiring forecast.
+
+SCB’s November survey of people aged 15–74 put unemployment at 7.9% before seasonal adjustment. The seasonally adjusted and smoothed rate edged down from 8.6% in October to 8.5% in November. The unadjusted annual fall of 16,000 unemployed people was below SCB’s threshold for statistical significance. AF counts people registered with the agency and uses a different age range.
 
 The narrow senior AI/Data title-classified JobTech series is **excluded from the December directional assessment** until conflicting extraction vintages and month labels are reconciled. Brainville separately reports greater competition on its cross-discipline consultant marketplace, which is not an AI/Data vacancy survey. None of these measures establishes whether a specific employer has an opening, whether you meet its requirements or whether you will receive an interview.
 
@@ -56,7 +58,9 @@ This report is not a job board, placement service, salary study or prediction of
 
 ### 04 / Compare location and language requirements job by job
 
-**Evidence:** National vacancies and KI business confidence do not identify which regions or occupations have more suitable AI/Data vacancies. KI's November business confidence was 108.0, versus 109.6 in the revised October series, while planned staffing remained at net balance 7 in both months. These are company survey perceptions and expectations, not filled roles or local specialist vacancy counts.
+**Evidence.** KI’s December tables show business confidence easing from 107.4 to 106.9. The three-month staffing balance fell from +7 to +4 across businesses and from +4 to +1 in services. These figures describe employers’ plans across Sweden. They cannot tell you whether a particular team has approval to hire.
+
+Arbetsförmedlingen reports a shortage for systems analysts and IT architects, while IT strategists face a balanced market. It expects demand for both groups to remain unchanged over five years. A data scientist is one of 15 titles in the first group. A data analyst (*dataanalytiker*) appears in a different group, alongside marketing analysts. Look at what the employer needs you to deliver before deciding whether a title fits.
 
 **What this means:** A national search can expand your set of possibilities, but a role's practical requirements still matter. The location, frequency of on-site work, Swedish-language expectations, legal eligibility, role seniority and working conditions should be verified before time is invested.
 
@@ -106,7 +110,7 @@ This report is not a job board, placement service, salary study or prediction of
 
 **If consulting assignment demand weakens further:** check specific client needs and contract terms rather than assuming freelance work is an easy alternative.
 
-**If the 16–18 or 22 December official releases change the reading materially:** revise the source-backed market context in *both* editions before publication, without inventing role counts. The KI 22 December survey is the last planned source review, not evidence that employment has improved or deteriorated before it actually appears.
+**What would change this advice?** If several employers describe the same task in current openings, prepare a short example showing how you handled that task and what changed. A national occupational rating alone gives you little reason to retrain.
 
 ## Evidence register and measurement boundary
 
@@ -115,7 +119,8 @@ This report is not a job board, placement service, salary study or prediction of
 Primary publisher links for the candidate evidence in this draft:
 - [Arbetsförmedlingen, November 2026 monthly registered unemployment, 10 December](https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0). AF register measure; 2025 and 2026 age-base differences.
 - [SCB, Q3 2026 vacancies and recruitment needs, 27 November](https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/efterfragan-pa-arbetskraft/lediga-jobb-och-rekryteringsbehov/pong/statistiknyhet/lediga-jobb-och-rekryteringsbehov-3e-kvartalet-2026/). Survey estimates, whole economy; advertised and other recruitment methods.
-- [Konjunkturinstitutet, November business tendency survey, 27 November](https://www.konj.se/publikationer/konjunkturbarometern/2026-11-27-ytterligare-forsamring-av-konsumentfortroendet/). Revised standardisation; confidence and staffing plans rather than realised hires.
+- [KI, December Business Tendency Survey, 22 December](https://www.konj.se/publikationer/konjunkturbarometern/2026-12-22-hoga-elpriser-oroar-hushallen/). Use October and November as revised in December.
+   See also [SCB, November Labour Force Survey, 18 December](https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/utbud-av-arbetskraft/arbetskraftsundersokningarna-aku/pong/statistiknyhet/arbetskraftsundersokningarna-aku-november-2026/), [AF’s occupational assessments](https://data.arbetsformedlingen.se/prognoser/yrkesbarometer.json) and [title mappings](https://data.arbetsformedlingen.se/prognoser/yrkesbarometer_relationer.json). The [27 December source review](DECEMBER_2026_SOURCE_REFRESH_20261227.md) records the comparisons, missing ratings and limits.
 - [Brainville, November consulting marketplace, 1 December](https://www.brainville.com/sv/Blog/Post/1949). Cross-discipline platform listings, not national AI employment statistics.
 - [SCB, enterprise AI use in 2026, 5 November](https://www.scb.se/hitta-statistik/statistik-efter-amne/forskning-och-det-digitala-samhallet/det-digitala-samhallet/it-anvandning-i-foretag/pong/statistiknyhet/it-anvandning-i-foretag-2026/). Retained context from November edition; scope changed compared with 2025.
 - [TechSverige, technology-sector analysis, 1 December](https://techsverige.se/2026/12/svenska-techbranschen-2026/). Under source review; not cleared as a public December statistical claim.
@@ -123,7 +128,7 @@ Primary publisher links for the candidate evidence in this draft:
 
 **No representative direct employer-requirements dataset has yet been incorporated.** The suggested CV, role-search, language and pathway activities below are general decision methods, not findings about which employers are currently recruiting. Do not promise a quantified list of demanded skills, actual employer requirements or a geography ranking without a separately verified dataset.
 
-Current draft source families, subject to owner approval and later official releases: Arbetsförmedlingen November registered unemployment (published 10 Dec), SCB Q3 Job Openings and Recruitment Needs (27 Nov), KI November business tendency (27 Nov), Brainville November consulting marketplace (1 Dec), TechSverige sector analysis (1 Dec), SCB enterprise AI usage (previous signed-off 2026 evidence; identify as retained context) and JobTech high-signal classification (currently HELD).
+The [shared draft register](DECEMBER_2026_DRAFT_MANIFEST.json) distinguishes the 16 and 17 December forecasts from measured outcomes. The JobTech series and TechSverige figures remain outside the approved evidence.
 
 The original source URLs and status are catalogued in the sibling DECEMBER_2026_DRAFT_MANIFEST.json. The two final PDFs must include the same approved underlying source register without mixing old and new release vintages.
 
@@ -133,19 +138,16 @@ För dig som söker jobb inom AI och data i Sverige: rapporten hjälper dig att 
 
 ## Editorial and release status
 
-**DRAFT / HOLD.** Five original candidate-oriented interpretations, four-week action plan, evidence uncertainty and separate downloadable PDF are required. No company or jobseeker edition may publish ahead of the other merely because one report is ready; both share the same evidence cutoff and immutable issue identity. Source records, permissions and published November editions remain unchanged.
+**DRAFT / HOLD.** Five original candidate-oriented interpretations, four-week action plan, evidence uncertainty and separate downloadable PDF are required. No company or jobseeker edition may publish ahead of the other merely because one report is ready; both share the same evidence cutoff and immutable issue identity. Customer evidence, permissions and published November editions remain unchanged.
 
 **Author:** Jair Ribeiro. **Research service:** Market Signals Advisory. **COS role:** shared editorial quality and clarity only. No private applicant or recruiter data has been used.
 
 
 ## 18 December source refresh — what the new forecasts do and do not tell jobseekers
 
-**Candidate evidence for the final shared December source register, not yet published.** See [DECEMBER_2026_SOURCE_REFRESH_20261218.md](DECEMBER_2026_SOURCE_REFRESH_20261218.md) for original source links, exact metric populations and Supabase provenance.
+The [18 December forecast review](DECEMBER_2026_SOURCE_REFRESH_20261218.md) and [27 December source review](DECEMBER_2026_SOURCE_REFRESH_20261227.md) document the candidate evidence.
 
 - **Arbetsförmedlingen, 16 December:** it forecasts fewer *registered* unemployed in 2027–2028 (322,000 / 6.0% and 309,000 / 5.7%). Long-term registered unemployment is still projected to affect around 141,000 people in 2027; people without work for 24+ months increased across six counties. This is general labour-market context, not an AI/Data hiring probability or a prediction about an individual.
 - **Konjunkturinstitutet, 17 December:** it predicts GDP growth of 2.9% in 2027 but AKU/LFS unemployment of 8.1%. This is a *different population and methodology* from the 6.0% AF registered forecast. Present both separately rather than selecting whichever appears more favourable.
-- **AF Yrkesbarometer, December:** a newly released occupational dataset is listed, but relevant occupation rows and the changed 2026-2 taxonomy have not been extracted or independently verified. Do **not** invent which AI/Data roles have the strongest prospects or which regions have shortages.
-- **SCB AKU, November:** the 18 December release is in the official calendar but original November tabular values have not been verified in this source pass. Do not import a secondary headline unemployment number.
-- **22 December KI barometer:** the last scheduled source intake before release; its business and staffing-intentions figures must be checked after they appear.
 
 For readers, the evidence is consistent with the practical need to judge **actual roles and employer requirements** rather than treating national recovery as proof of individual opportunity. These are working interpretations and remain subject to the final editorial and member-PDF approval gates.

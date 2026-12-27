@@ -1,7 +1,7 @@
 # Swedish AI & Data Market Signals | December 2026
 
 **PRIVATE EDITORIAL DRAFT — NOT PUBLISHED**
-Cutoff: 12 December 2026, Europe/Stockholm. Revised conditional target release: **23 December 2026, 09:00 CET**, only after the **22 December 08:00 CET KI Business Tendency Survey** is published, retrieved and assessed alongside the 16–18 December official releases. The manuscript remains a 12 December source-cutoff draft; planned final cutoff is 22 December after source/claim verification, not a claim that new figures have already been collected. New immutable edition; do not overwrite November Executive Edition 2.1 or its historical evidence. Audience: Swedish/international executive decision-makers, CEOs, CFOs, CHROs, CIOs/CDOs, AI/Data leaders, and operating executives. Research owner: Market Signals Advisory. COS has editorial quality review only.
+Source review updated 27 December 2026 at 13:48 CET, Europe/Stockholm. The final scheduled release came on 22 December. The conditional 23 December target has passed. Both drafts await shared source approval, editorial review and checks of both PDFs and reader access. November remains unchanged.
 
 ## Publication identity: Executive Edition 01 of 02
 
@@ -10,7 +10,7 @@ This manuscript is the **Employers and business leaders / Executive Edition** of
 ## Sweden's Labour Market Shows Mixed Signals. What Can We Actually Infer About AI Hiring?
 
 ### Executive assessment
-The available evidence does not establish either a broad recovery in AI/Data recruitment or a collapse. In November 2026 Arbetsförmedlingen counted fewer *registered* unemployed people than a year earlier, while SCB's Q3 vacancy survey produced a higher whole-economy point estimate than in Q3 2025. Neither result directly measures AI hiring. KI's business confidence index softened but stayed above its reference average. Brainville's November marketplace comparison showed slightly fewer listed Swedish consulting assignments than a year earlier and considerably more available consultants. Direct specialist recruitment evidence is still too narrow and inconsistent to support a market-wide direction.
+The available evidence does not establish either a broad recovery in AI/Data recruitment or a collapse. In November 2026 Arbetsförmedlingen counted fewer *registered* unemployed people than a year earlier, while SCB's Q3 vacancy survey produced a higher whole-economy point estimate than in Q3 2025. Neither result directly measures AI hiring. In December, employers scaled back their staffing plans even as the headline economic indicator edged up. Brainville's November marketplace comparison showed slightly fewer listed Swedish consulting assignments than a year earlier and considerably more available consultants. Direct specialist recruitment evidence is still too narrow and inconsistent to support a market-wide direction.
 
 **Contrary signals:** The AF count of registered people entering employment was almost unchanged year-on-year (27,658 against 27,567), redundancy notices covered more people (4,317 against 4,089), and 144,727 of those registered as unemployed had been without work for at least 12 months. These are AF administrative figures; they do not represent total hiring, total redundancies or the full population of unemployed people.
 
@@ -22,14 +22,14 @@ These are different populations, periods and measurements. AF registered unemplo
 
 ### Candidate evidence — not yet a customer-approved register
 
-These are source-checked *candidate* observations as of 12 December, not an approved immutable December edition. They are **not cleared for public charts or PDFs** until each observation has a signed-off publication code, population, dated source and methods review.
+These are source-checked *candidate* observations as of 27 December, not an approved immutable December edition. They are **not cleared for public charts or PDFs** until each observation has a signed-off publication code, population, dated source and methods review.
 
 | Measure | Latest verified value | Comparator / boundary |
 |---|---|---|
 | AF registered unemployment | 6.3%, 337,491 people, November | 6.7%, 355,786 in November 2025; 2026 base ages 16–66 vs 2025 ages 16–65. AF registered statistic, not SCB AKU. |
 | SCB whole-economy vacancies | 119,400, Q3 2026 | Survey point estimate ~9,500 above Q3 2025; significance not established here. 90,500 advertised; 28,900 recruited through other methods, across all occupations. |
-| KI total barometer | 104.7, November | 107.4 in October after revised standardisation. Above reference average of 100. |
-| KI business confidence | 108.0, November | 109.6 in comparable revised October series; future staffing net balance 7 (unchanged from October), not completed hires. |
+| KI total barometer | 104.8, December | 104.3 in November and 107.3 in October in the December tables. |
+| KI business confidence | 106.9, December | 107.4 in November and 109.4 in October. Three-month staffing plans eased from +7 to +4. |
 | Brainville Swedish consulting assignments | −1.0% year-on-year, November | −10.6% month-on-month; platform-specific assignment market. |
 | Brainville available consultants | +23.8% year-on-year, November | Platform-specific listing, not a census of consultants. |
 
@@ -60,10 +60,14 @@ Brainville reports November Swedish consulting assignments 1.0% below November 2
 **Decision:** CFO, procurement and AI sponsor should compare internal provision, defined external mandates of an appropriate duration and permanent staffing against real deliverables, delivery risk, knowledge transfer and total delivered cost—not against a cross-discipline platform percentage alone.
 **Reversal evidence:** Specialist assignment wins or utilisation improve consistently alongside direct demand and credible market-specific data.
 
-## Perspective 4 | Business confidence and staffing plans are not realised hires
-KI's total barometer changed to 104.7 from 107.4 and overall business confidence to 108.0 from 109.6 in November (October values in the same revised release). Expectations for employment over the next three months stayed at net balance **7 in both months**, while the reported past-three-month balance moved from 2 to 3. This combination is *not* evidence that hiring expectations were accelerating. KI's November standardisation revision requires comparable series vintages; confidence is a survey indicator, not a forecast or confirmed hiring.
+## Perspective 4 | What would justify another permanent hire?
+KI’s headline indicator rose from 104.3 in November to 104.8 in December. Business confidence fell from 107.4 to 106.9 and the balance of employers planning to expand staffing over the next three months slipped from +7 to +4. In services, the balance for the past three months fell from +3 to −8 and plans for the next three months eased from +4 to +1. These balances measure the gap between the shares reporting increases and decreases. All comparisons use KI’s December tables.
 
-**Counter-reading:** The 17 December economic forecast and later business surveys could materially change the interpretation.
+SCB’s November survey of people aged 15–74 put unemployment at 7.9% before seasonal adjustment. The seasonally adjusted and smoothed rate edged down from 8.6% in October to 8.5% in November. The unadjusted annual fall of 16,000 unemployed people was below SCB’s threshold for statistical significance. AF counts people registered with the agency and uses a different age range.
+
+AF reports a shortage in the combined systems analyst and IT architect group and balance for IT strategists. Both groups have an unchanged five-year demand outlook. Before budgeting for a new post, identify which work is waiting, how often it recurs and which decisions the new hire would own.
+
+**Counter-reading.** Teams may be using existing capacity to handle a short-term increase in orders. A backlog that clears without overtime would weaken the case for another hire.
 **Decision:** CFO and functional executives should approve capability spending in phases, with business-case outcomes and evidence thresholds attached to each phase.
 **Reversal evidence:** Stronger comparable hiring surveys plus actual specialist demand and realised business need.
 
@@ -91,25 +95,26 @@ SCB's non-advertised vacancy category applies to the whole economy and does not 
 
 **No quantified 2027 AI-specific hiring forecast is supported by this evidence.** Do not treat partial December JobTech observations as full-month counts; correct the November cohort and December mislabelled titles before using the basket even as a directional research signal. Avoid implying that statistical backtests alone would turn a selective classifier into a representative labour-market forecast.
 
-## Sources; checked 12 December 2026
+## Sources reviewed through 27 December 2026
 1. [AF, November 2026 employment registry, published 10 Dec](https://arbetsformedlingen.se/om-oss/press/pressmeddelanden?id=B158D9559E504D9A&pageIndex=1&uniqueIdentifier=&year=0). Administrative registration measure; published age-range context.
 2. [SCB, Q3 2026 Job Openings and Recruitment Needs, published 27 Nov](https://www.scb.se/en/finding-statistics/statistics-by-subject-area/labour-market/labour-force-demand/job-openings-and-recruitment-needs/pong/statistical-news/job-openings-and-recruitment-needs-3rd-quarter-2026/). Survey estimates, entire economy; no AI-specialist inference.
-3. [KI, November 2026 Business Tendency Survey, published 27 Nov](https://www.konj.se/publikationer/konjunkturbarometern/2026-11-27-ytterligare-forsamring-av-konsumentfortroendet/). Revised standardisation; confidence and intended hiring.
+3. [KI, December Business Tendency Survey, 22 December](https://www.konj.se/publikationer/konjunkturbarometern/2026-12-22-hoga-elpriser-oroar-hushallen/). Use October and November as revised in December.
+   See also [SCB, November Labour Force Survey, 18 December](https://www.scb.se/hitta-statistik/statistik-efter-amne/arbetsmarknad/utbud-av-arbetskraft/arbetskraftsundersokningarna-aku/pong/statistiknyhet/arbetskraftsundersokningarna-aku-november-2026/), [AF’s occupational assessments](https://data.arbetsformedlingen.se/prognoser/yrkesbarometer.json) and [title mappings](https://data.arbetsformedlingen.se/prognoser/yrkesbarometer_relationer.json). The [27 December source review](DECEMBER_2026_SOURCE_REFRESH_20261227.md) records the comparisons, missing ratings and limits.
 4. [Brainville, Hårdare konkurrens?, 1 Dec 2026](https://www.brainville.com/sv/Blog/Post/1949). Platform-specific consulting data.
 5. [TechSverige, Svenska techbranschen 2026, 1 Dec 2026](https://techsverige.se/2026/12/svenska-techbranschen-2026/). Trade association measures across separate reference periods.
 6. [JobTech Historical Ads API](https://historical.api.jobtechdev.se/search). User-defined headline classifier; v1 November/October extraction **requires recheck** before inclusion as a headline.
 
-## Publication HOLDs — KI 22 December is the final scheduled statistical release
+## Publication checks after the 22 December KI release
 
 - [ ] **Dual-edition parity:** candidate-specific December manuscript, separate complete Jobseeker PDF and reader view, independent editorial QA, shared source register and both public landing routes completed before either edition releases.
 
 - [x] Recheck publicly accessible AF, KI, SCB AI, SCB Q3, Brainville and TechSverige publisher material for source and period; publisher-page accessibility/coverage is recorded in the source audit, not an approval to publish new figures.
 - [ ] Reconcile October/November frozen JobTech v1 full-month counts, earlier November MTD extraction, and December 10 records mislabelled October; freeze typed, deduplicated record-level evidence and validate extraction windows before any customer use.
-- [ ] Read **16 December 06:00** Arbetsförmedlingen national and regional employment outlook (2026–2028); only use post-publication verified figures.
-- [ ] Read **17 December 09:00** Konjunkturinstitutet economic forecast; reconsider the base/upside/downside readings.
-- [ ] Verify **18 December** SCB November Labour Force Survey separately from the AF administrative unemployment series; check survey denominator and quality notes.
-- [ ] **Final scheduled source:** on **22 December at 08:00 CET**, retrieve the KI December Business Tendency Survey (Konjunkturbarometern); verify business/sector confidence, staffing intentions, changes to comparable November/October revised vintages and any contradictory readings. Do not copy planned values as results.
-- [ ] Freeze one approved evidence cutoff for both reader editions after the KI release; conditional publication target **23 December, 09:00 CET** only after both PDFs, two public landing pages, source links, permission controls and independent editorial checks pass. Postpone rather than publish an unverified edition.
+- [x] Reviewed the AF national and regional labour outlook released on 16 December.
+- [x] Reviewed the KI economic forecast released on 17 December separately from the monthly survey.
+- [x] Checked SCB’s November survey against its original tables and matched AF’s national Data/IT groups to taxonomy 29.
+- [x] Verified the 22 December KI release and compared all three months in the December tables.
+- [ ] Approve the shared evidence register and confirm a publication date for both editions.
 - [ ] Check LO and Eurostat new insights for material independent value; avoid importing generic Europe aggregates into Swedish AI demand without a causal bridge.
 - [ ] Retain AF counter-signals (near-flat registered transitions into work, redundancy notices, long-term unemployment) and state 2025/2026 denominator and 2026 SCB AI survey series breaks; complete independent counterargument signoff.
 - [ ] Stage evidence with immutable source codes in existing Market Signals editorial workflow, without changing November 2.1 or current member access.
@@ -121,13 +126,10 @@ SCB's non-advertised vacancy category applies to the whole economy and does not 
 
 ## 18 December source refresh — new official forecasts, pending editorial sign-off
 
-**This is an evidence-intake note, not a revision of the approved December reader edition.** The 12 December narrative above remains provisional; the common December manifest and source approval are not yet frozen. Original publisher verification and 15 upstream source records are documented in [DECEMBER_2026_SOURCE_REFRESH_20261218.md](DECEMBER_2026_SOURCE_REFRESH_20261218.md).
+The [18 December review](DECEMBER_2026_SOURCE_REFRESH_20261218.md) covers the forecasts. The [27 December review](DECEMBER_2026_SOURCE_REFRESH_20261227.md) covers the subsequent verification of all three outstanding sources.
 
 - **AF Labour Market Outlook, published 16 December:** annual-average *registered* unemployment projected at **6.0% / 322,000 people for 2027** and **5.7% / 309,000 for 2028**. AF also reports long-term registered unemployment forecasts of 141,000 and 137,000, and a rise in 24+ month unemployment in six counties. These observations challenge a simplistic national-recovery narrative and do not represent AI/Data recruitment.
 - **KI December Economic Outlook, published 17 December:** market-price GDP growth forecast **2.9% in 2027**, with **8.1% AKU/LFS unemployment** in 2027 (7.4% in 2028). GDP recovery does not itself establish a commensurate recovery in hiring. KI's AKU/LFS percentage cannot be compared directly with AF's registered-unemployment forecast; their populations and methods differ.
-- **SCB AKU November (18 December):** officially scheduled and secondary reports are available, but an original November statistical release/series extraction has not yet been verified; exclude the numerical claim pending original-source retrieval.
-- **AF December Yrkesbarometer:** source workbook and JSON are listed, but the occupation-level dataset, 2026-2 taxonomy updates and comparability have not been independently parsed. Do not rank AI/Data careers or claim occupational shortages from the file's mere existence.
-- **Final input remains KI's December Business Tendency Survey, due 22 December at 08:00 CET.** Its actual December confidence and employment-intention numbers are unknown as of this source checkpoint. Reconcile them against the KI macro outlook before any final judgement.
 
 **Research assessment to test, not yet approve:** stronger macroeconomic growth can coexist with persistent recruitment matching problems and delayed labour-market recovery. A firm-specific AI investment decision still requires measured operational demand, not aggregate GDP growth.
 

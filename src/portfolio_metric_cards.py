@@ -13,12 +13,20 @@ _CARD_STYLES = """
 .pv-grid-wrap {width:100%;container-type:inline-size}\n.pv-grid, .pv-grid * {box-sizing:border-box}
 .pv-grid {
   display:grid;
-  grid-template-columns:repeat(var(--pv-grid-columns,5),minmax(0,1fr));
+  grid-template-columns:repeat(6,minmax(0,1fr));
   align-items:start;
   gap:10px;
   margin:10px 0 8px;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   color:#172339;
+}
+/* Six tracks let a final pair share the row when five groups are active. */
+@container (width > 1150px) {
+.pv-grid > .pv-card {grid-column:span 2}
+.pv-grid > .pv-card:only-child {grid-column:1 / -1}
+.pv-grid[data-count="2"] > .pv-card,
+.pv-grid[data-count="4"] > .pv-card,
+.pv-grid[data-count="5"] > .pv-card:nth-last-child(-n+2) {grid-column:span 3}
 }
 .pv-card {
   display:flex;
@@ -88,7 +96,8 @@ _CARD_STYLES = """
 .pv-card__empty {margin:10px 0 0;font-size:11px;line-height:1.45;color:#657286}
 .pv-card--compact:not(:has(.pv-card__downloads)) .pv-card__activity {border-bottom:0;padding-bottom:0}
 @container(max-width:1150px) {
-  .pv-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pv-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-grid > .pv-card:last-child:nth-child(odd) {grid-column:1 / -1}
   .pv-card__value {font-size:38px}
 }
 @container(max-width:580px) {
@@ -297,10 +306,17 @@ def _card(spec: dict, index: int) -> str:
 
 
 def portfolio_metric_grid(cards: list[dict]) -> str:
-    """Build content-sized cards without placeholder rows or forced heights."""
-    if len(cards) not in (4, 5, 6):
-        raise ValueError("The portfolio overview requires four, five or six metric groups.")
-    columns = 3 if len(cards) == 6 else len(cards)
-    return _CARD_STYLES + '<div class="pv-grid-wrap"><div class="pv-grid" style="--pv-grid-columns:' + str(columns) + '" aria-label="Portfolio readership overview">' + (
-        "".join(_card(spec, index) for index, spec in enumerate(cards, 1))
-    ) + '</div></div>'
+    """Only visits in the chosen period qualify a group for the overview."""
+    active = [card for card in cards if card.get("available", True)
+              and int(card.get("views") or 0) > 0]
+    if not active:
+        if any(not card.get("available", True) or card.get("views") is None for card in cards):
+            return '<p role="status">Visit data is incomplete for this reporting period.</p>'
+        return '<p role="status">No visits recorded for this reporting period.</p>'
+    return (
+        _CARD_STYLES
+        + f'<div class="pv-grid-wrap"><div class="pv-grid" data-count="{len(active)}" '
+        'aria-label="Portfolio readership overview">'
+        + "".join(_card(card, index) for index, card in enumerate(active, 1))
+        + '</div></div>'
+    )

@@ -31,11 +31,9 @@ class HandbookAnalyticsTests(unittest.TestCase):
         self.assertEqual(card["rows"], [])
         placeholder = dict(card, title="Other group")
         html = portfolio_metric_grid([placeholder] * 5 + [card])
-        self.assertEqual(html.count('<section class="pv-card pv-card--compact"'), 6)
-        self.assertIn("06 / Research", html)
-        self.assertIn("Executive Handbooks analytics", html)
-        self.assertIn("--pv-grid-columns:3", html)
-        self.assertIn("Lifetime unavailable", html)
+        self.assertNotIn('<section class="pv-card', html)
+        self.assertNotIn("Executive Handbooks analytics", html)
+        self.assertIn("No visits recorded", html)
 
     def test_only_one_comparable_section_per_volume(self):
         rows = handbook_section_rows({"section_reach": [

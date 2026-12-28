@@ -1,4 +1,4 @@
-"""Visual/semantic contracts for the four equal-height public portfolio cards."""
+"""Visibility and responsive layout of the portfolio readership cards."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -69,7 +69,7 @@ class PortfolioMetricCardTests(unittest.TestCase):
             spec("Executive Briefings"), advisory,
         ])
         self.assertEqual(content.count('<section class="pv-card"'), 5)
-        self.assertIn("--pv-grid-columns:5", content)
+        self.assertIn('data-count="5"', content)
         self.assertLess(content.index("Executive Briefings analytics"),
                         content.index("Advisory analytics"))
         self.assertIn("05 / Services", content)
@@ -103,11 +103,11 @@ class PortfolioMetricCardTests(unittest.TestCase):
             spec("Executive Briefings", rows=[]),
         ])
         self.assertIn("No recorded views in this reporting period", content)
-        self.assertIn("Content classification is temporarily unavailable", content)
+        self.assertNotIn("Weekly AI analytics", content)
         self.assertNotIn("pv-card__item--placeholder", content)
         self.assertEqual(content.count('<li class="pv-card__item">'), 1)
         self.assertIn("article-item sessions", content)
-        self.assertIn("Lifetime unavailable", content)
+        self.assertIn('data-count="3"', content)
 
     def test_briefing_coverage_distinguishes_viewed_from_published(self):
         briefings = spec("Executive Briefings")
@@ -186,9 +186,33 @@ class PortfolioMetricCardTests(unittest.TestCase):
         self.assertNotIn('<custom>', content)
         self.assertIn("&lt;custom&gt;", content)
 
-    def test_rejects_incomplete_category_groups(self):
-        with self.assertRaises(ValueError):
-            portfolio_metric_grid([spec("One")])
+    def test_selected_period_views_are_the_only_visibility_criterion(self):
+        names = ["Portfolio visits", "Articles", "Weekly AI", "Executive Briefings",
+                 "Advisory", "Executive Handbooks"]
+        for mask in range(64):
+            cards = [dict(spec(name), views=int(bool(mask & (1 << i))))
+                     for i, name in enumerate(names)]
+            cards[4]["advisory_activity"] = {"entries": [], "documents": [{"title": "PDF", "full": 1}]}
+            html = portfolio_metric_grid(cards)
+            self.assertEqual(html.count('<section class="pv-card'), mask.bit_count())
+            for card in cards:
+                self.assertEqual(card["title"] + " analytics" in html, bool(card["views"]))
+            if mask:
+                self.assertIn(f'data-count="{mask.bit_count()}"', html)
+            else:
+                self.assertIn("No visits recorded", html)
+                self.assertNotIn('class="pv-grid"', html)
+
+    def test_unknown_counts_do_not_imply_zero_visits(self):
+        html = portfolio_metric_grid([dict(spec("Portfolio visits"), views=None)])
+        self.assertIn("incomplete", html)
+        self.assertNotIn("<section", html)
+
+    def test_single_active_group_keeps_its_label_and_starts_at_one(self):
+        html = portfolio_metric_grid([dict(spec("A"), views=0), spec("B")])
+        self.assertIn("01 / Content", html)
+        self.assertIn("B analytics", html)
+        self.assertNotIn("A analytics", html)
 
 
 if __name__ == "__main__":

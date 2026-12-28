@@ -580,7 +580,7 @@ def render_public_portfolio_overview() -> None:
         st.caption("These independent request counts include repeated page loads and may "
                    "include automated clients; they are not browser sessions or readers.")
 
-    # Retained historic content trend stays below the six detailed metric cards.
+    # Retained historic content trend stays below the active metric cards.
     from site_aggregate_traffic import render_monthly_optin_trend
     render_monthly_optin_trend()
 
@@ -591,7 +591,7 @@ def render_public_portfolio_overview() -> None:
 
 
     if site_views is not None:
-        # Place the accounting directly under the six cards. Ordinary page
+        # Reconcile the full totals independently of card visibility. Ordinary page
         # views exclude historical Thinking events; both belong to the site
         # total, while editorial views are already included and are not additive
         # on top of that site-wide total.
@@ -630,17 +630,11 @@ def render_public_portfolio_overview() -> None:
             "before comparing the three reading categories."
         )
     st.caption(
-        "All six card headlines are view counts compared with lifetime views "
-        "of the same content category. The first card counts canonical site-wide "
-        "views without duplicate article-page events; its supporting metric "
-        "counts distinct browser sessions. Its ranking covers ordinary portfolio "
-        "pages only. Articles, Weekly AI and Executive Briefings partition "
-        "editorial views already included in site-wide views. The Briefings "
-        "library is an ordinary page. Executive Handbooks measures the shared library page, "
-        "already included in portfolio visits; published volumes are a catalogue count, "
-        "not individual views. Preview and full PDF downloads are separate from views and link clicks; "
-        "repeat deliveries can count, and downloads do not prove reading. Item-session observations can overlap "
-        "across publications and do not identify individual people."
+        "Only groups with visits in the selected period appear. Each card compares "
+        "those views with the group’s lifetime total. Portfolio visits already include "
+        "editorial reads, Advisory pages and the shared handbook library. "
+        "A session can cover several publications. PDF downloads are counted separately "
+        "and may include repeat requests."
     )
 
     # Advanced Insights appears after the reconciled headline figures.

@@ -568,7 +568,10 @@ def render_public_portfolio_overview() -> None:
         reader_counts = reader_registration_totals(str(window))
     except (RuntimeError, ValueError, TimeoutError, TypeError):
         reader_counts = None
-    st.html(reader_registration_kpi(str(window), reader_counts))
+    if reader_counts is None:
+        st.caption("Reader registration data is temporarily unavailable.")
+    elif reader_counts["registered"] > 0:
+        st.html(reader_registration_kpi(str(window), reader_counts))
 
     # Preserve a separate request-level cross-check, but never use this
     # coarse aggregate as a replacement for visitor engagement or sessions.

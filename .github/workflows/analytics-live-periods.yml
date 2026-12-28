@@ -43,6 +43,47 @@ jobs:
         run: |
           python -m pip install -q playwright==1.58.0
           python -m playwright install chromium
+      - name: Check responsive layout with one to six active groups
+        env:
+          PYTHONPATH: src:tests
+        run: |
+          python -m unittest test_portfolio_metric_cards test_handbook_analytics
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from test_portfolio_metric_cards import spec
+          from portfolio_metric_cards import portfolio_metric_grid
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              page = browser.new_page(viewport={"width":1600,"height":1200})
+              for n in range(1,7):
+                  cards = [spec(name) for name in ("Portfolio visits","Articles","Weekly AI",
+                           "Executive Briefings","Advisory","Executive Handbooks")]
+                  for card in cards[n:]:
+                      card["views"] = 0
+                  cards[4].update(advisory_activity={"entries":[], "documents":[
+                      {"title":"Market Signals · Jobseeker","preview":12,"full":3}]},
+                      rows=[{"Content":"AI Portfolio Prioritization Scorecard","Views":14}])
+                  page.set_content('<style>body{margin:0}</style><main>'+portfolio_metric_grid(cards)+'</main>')
+                  for w in [265,320,375,430,580,581,720,820,1024,1150,1151,1280,1450]:
+                      width, boxes = page.evaluate("""w=>{
+                          const main=document.querySelector('main');
+                          main.style.width=w+'px';
+                          return [main.scrollWidth,Array.from(main.querySelectorAll('section'),
+                              x=>[x.offsetLeft,x.offsetTop,x.offsetWidth,x.scrollWidth])];
+                      }""", w)
+                      assert width <= w, (w,n,boxes)
+                      rows = {}
+                      for x,y,size,scroll in boxes:
+                          assert scroll <= size, (w,n,boxes)
+                          rows.setdefault(y,[]).append((x,size))
+                      columns = 1 if w<=580 else 2 if w<=1150 or n==4 else 3
+                      expected = [min(columns,n-i) for i in range(0,n,columns)]
+                      assert [len(row) for row in rows.values()] == expected, (w,n,boxes)
+                      for row in rows.values():
+                          assert row[0][0]==0 and abs(sum(row[-1])-w)<=1, (w,n,row)
+              print("78 responsive grid layouts passed")
+              browser.close()
+          PY
       - name: Verify every reporting period in production browser
         env:
           PORTFOLIO_URL: https://jairribeiro-ai.streamlit.app/?page=analytics&view=overview&source=internal_qa&role=smoke
@@ -70,16 +111,18 @@ jobs:
                           box=page.get_by_test_id("stSelectbox").first
                           box.click(timeout=10000)
                           page.get_by_role("option",name=label,exact=True).click(timeout=10000)
-                          page.wait_for_timeout(2500)
-                          try:
-                              page.locator(".pv-card").first.wait_for(timeout=12000)
-                          except Exception:
-                              pass
+                          page.wait_for_function("""label => {
+                              const labels = [...document.querySelectorAll('.pv-card__metric-label')];
+                              return (labels.length && labels.every(x=>x.textContent.endsWith(' · '+label)))
+                                || document.body.innerText.includes('No visits recorded for this reporting period.');
+                          }""", arg=label, timeout=25000)
                           body=page.locator("body").inner_text(timeout=10000)
                           is_error="Portfolio reporting is temporarily unavailable." in body
                           cards=page.locator(".pv-card").count()
                           print(f"PERIOD {label}: cards={cards} error={is_error}; snippet={body[body.find('Reporting period'):body.find('Reporting period')+230]!r}",flush=True)
-                          if is_error or cards<4:
+                          values = page.locator(".pv-card__value").all_text_contents()
+                          if (is_error or len(values)!=cards or any(int(v.replace(",",""))<1 for v in values)
+                              or (cards==0 and "No visits recorded for this reporting period." not in body)):
                               errors.append(label)
                       except Exception as exc:
                           errors.append(label)

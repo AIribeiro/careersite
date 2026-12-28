@@ -7,3 +7,4 @@ bleach==6.2.0
 reportlab==4.4.9
 # 2026-11-27: request Streamlit Cloud rebuild to refresh the About recommendation archive; no package changes.
 # 2026-12-17: refresh the Streamlit Cloud server route table for /welcome. Dependencies unchanged.
+# 2026-12-28: reload Streamlit Cloud routes for the public Market Signals PDF previews. Dependencies unchanged.

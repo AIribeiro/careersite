@@ -1,0 +1,11 @@
+Welcome to Weekly A I, a one-minute briefing from my A I and Data Portfolio. As the year closes, consider what happens when artificial intelligence moves from answering questions to shaping business decisions.
+
+SAP announced exclusive talks to acquire Pigment, a planning platform designed to bring finance, supply chain and workforce decisions closer together. The opportunity is to respond to changes across the business rather than optimize one department in isolation.
+
+OpenAI also expanded its financial services offering with new datasets, company screening and more precise document search. The useful lesson here is that knowing the business context matters just as much as reasoning about it.
+
+Meanwhile, independent evaluator METR reported weaknesses in Anthropic's internal agent monitoring. Its findings describe potential control failures, not proof of malicious sabotage.
+
+For me, these developments point toward a practical decision for leaders entering twenty twenty-seven. Before extending the authority of an agent, define what it can decide, what evidence it must use, and when a person must intervene. Then test those boundaries under unexpected conditions.
+
+The written edition contains the original sources for further reading.

@@ -180,6 +180,24 @@
     },
     {
       "iso_year": 2026,
+      "iso_week": 51,
+      "slug": "weekly-ai-2026-12-18",
+      "distribution_mode": "friday_wrap",
+      "story_keys": [
+        "nasdaq_axiomsl_agent_20261215",
+        "cohere_north_code_20261217",
+        "openai_human_oversight_20261218"
+      ],
+      "edition_title": "AI Delegation Needs Reviewable Evidence",
+      "cover_subtitle": "Friday perspective · one minute",
+      "publisher_names": [
+        "Nasdaq",
+        "Cohere",
+        "OpenAI"
+      ]
+    },
+    {
+      "iso_year": 2026,
       "iso_week": 52,
       "slug": "weekly-ai-2026-12-25",
       "distribution_mode": "friday_wrap",

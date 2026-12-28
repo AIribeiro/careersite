@@ -33,6 +33,7 @@ from reader_membership import (reader_route, reader_download, ROI_SLUG, AUTHORIT
 from reader_catalog_admin import reader_admin_route
 from handbook_reader_access import handbook_download
 from handbook_preview_delivery import handbook_preview_download, legacy_preview_slug
+from market_preview_delivery import market_preview_download
 from weekly_ai_audio import mp3_path
 from agent_discovery import (PUBLIC_ORIGIN, agents_text, catalogue_json,
                              llms_text, markdown_summary, open_edition_markdown, public_catalogue,
@@ -704,6 +705,7 @@ app = App(
         Route("/cv-download/{variant}", _cv_download, methods=["GET", "HEAD"]),
         Route("/owner-auth/{action}", owner_auth_route, methods=["GET", "POST"]),
         Route("/member-auth/{action}", member_auth_route, methods=["POST"]),
+        Route("/market-signals/preview/{edition}/{perspective}.pdf", market_preview_download, methods=["GET", "HEAD"]),
         Route("/handbooks/preview/{slug}.pdf", handbook_preview_download, methods=["GET", "HEAD"]),
         Route("/handbooks/download/{slug}.pdf", handbook_download, methods=["GET", "HEAD"]),
         Route("/readers/download/{slug}.pdf", reader_download, methods=["GET"]),

@@ -2,6 +2,7 @@
 from copy import deepcopy
 import json
 import streamlit as st
+from advisory_analytics import record_pdf
 from work_value_currency import currency_of
 from work_value_online import perform
 from work_value_followthrough import *
@@ -270,7 +271,7 @@ def render_followthrough(token,open_view,open_saved):
                 try:pdf=decision_pdf(kind,item,row,formal,state=state)
                 except Exception:
                     st.error("PDF could not be prepared. Export the structured record instead.");break
-                st.download_button("Download "+kind+" (PDF)",pdf,"studio-"+kind.lower().replace(" ","-")+".pdf","application/pdf",key=key+kind,on_click="ignore")
+                st.download_button("Download "+kind+" (PDF)",pdf,"studio-"+kind.lower().replace(" ","-")+".pdf","application/pdf",key=key+kind,on_click=record_pdf,args=("studio-report",))
             st.download_button("Export improvement record (JSON)",json.dumps({"assessment":state,"plan":row},ensure_ascii=False,indent=2),"studio-improvement.json","application/json",key=key+"json",on_click="ignore")
         st.markdown("[Explore Executive Advisory](?page=advisory). Share a downloaded decision document only if you choose and are authorized. Requests are separate and subject to availability.")
     from studio_feedback import render_feedback

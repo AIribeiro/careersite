@@ -24,8 +24,14 @@ async def market_preview_download(request):
     relative = PREVIEWS.get((edition, perspective))
     if not relative or not (PREVIEW_DIR / relative).is_file():
         return PlainTextResponse("Preview not found", status_code=404)
+    from starlette.background import BackgroundTask
+    from handbook_preview_delivery import countable_preview_request
+    from advisory_analytics import record_activity
+
     return FileResponse(
-        PREVIEW_DIR / relative, media_type="application/pdf",
+        background=BackgroundTask(record_activity, "preview", "market-" + perspective)
+        if countable_preview_request(request) else None,
+        path=PREVIEW_DIR / relative, media_type="application/pdf",
         filename=f"Market-Signals-{edition}-{perspective.title()}-Preview.pdf",
         headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
     )

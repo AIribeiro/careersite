@@ -8,6 +8,7 @@ from __future__ import annotations
 
 
 import streamlit as st
+from advisory_analytics import record_pdf
 from urllib.parse import quote
 
 from site_cms import _request_json, _rest_url
@@ -522,7 +523,7 @@ def _report(a: dict, token: str, uid: str,
                 +REPORT_VERSION+"_Revision_"+str(a["revision"])+".pdf",
             mime="application/pdf",
             type="primary",
-            on_click=lambda key=download_key:st.session_state.__setitem__(key,True),
+            on_click=record_pdf, args=("scorecard", download_key),
         )
     st.divider()
     st.markdown("#### Analysis record")

@@ -13,6 +13,7 @@ from io import BytesIO
 from urllib.parse import quote
 
 import streamlit as st
+from advisory_analytics import record_pdf
 
 from page_public_services import SERVICES_CSS
 from page_advisory_scorecard import SCORECARD_CSS
@@ -448,6 +449,8 @@ def _report_download(session: dict, user: dict, request_id: str,
         use_container_width=True, type="primary",
     )
     if clicked:
+        if not is_demo:
+            record_pdf("rollout")
         st.session_state["rollout_downloaded_"+rid]=True
     if st.session_state.get("rollout_downloaded_"+rid):
         _feedback_for_result(session,user,request_id,"report_download",is_demo)

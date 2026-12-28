@@ -102,6 +102,8 @@ if not str(PAGE).strip():
     incoming_channel = str(st.query_params.get("source", "")).lower().strip()
     PAGE = "welcome" if incoming_channel == "outreach" else "home"
 PAGE = str(PAGE).lower().strip()
+if PAGE != "advisory-access":
+    st.session_state.pop("_analytics_advisory_workspace", None)
 # Old Advisory product bookmarks now enter the product itself.
 if PAGE == "advisory" and st.query_params.get("section") == "work-value-loop":
     from work_value_navigation import legacy_studio_route

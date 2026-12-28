@@ -15,6 +15,7 @@ from html import escape
 from io import BytesIO
 
 import streamlit as st
+from advisory_analytics import record_pdf
 from reportlab.graphics.shapes import Drawing,Rect,String,Line
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -580,7 +581,7 @@ def render_public_market_demo_download() -> None:
             data=public_historical_demo_pdf(),
             file_name="Jair_Ribeiro_Market_Observatory_Public_Demo_Jun_Aug_2026.pdf",
             mime="application/pdf",
-            key="public_market_observatory_pdf",
+            key="public_market_observatory_pdf", on_click=record_pdf, args=("market-demo",),
             type="primary",
             use_container_width=True,
         )

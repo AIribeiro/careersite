@@ -104,7 +104,8 @@ class PortfolioMetricCardTests(unittest.TestCase):
         ])
         self.assertIn("No recorded views in this reporting period", content)
         self.assertIn("Content classification is temporarily unavailable", content)
-        self.assertIn("pv-card__item--placeholder", content)
+        self.assertNotIn("pv-card__item--placeholder", content)
+        self.assertEqual(content.count('<li class="pv-card__item">'), 1)
         self.assertIn("article-item sessions", content)
         self.assertIn("Lifetime unavailable", content)
 

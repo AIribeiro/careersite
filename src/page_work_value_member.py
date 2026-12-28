@@ -7,6 +7,7 @@ import re
 import logging
 
 import streamlit as st
+from advisory_analytics import record_pdf
 import streamlit.components.v1 as components
 
 from methodology_reader_access import ASSETS, load_resource
@@ -138,7 +139,7 @@ def _download(token, name, label):
     if data:
         filename, mime = ASSETS[name]
         st.download_button(label, data=data, file_name=filename, mime=mime,
-                           key="wvl_native_download_" + name, width="stretch", on_click="ignore")
+                           key="wvl_native_download_" + name, width="stretch", on_click=record_pdf, args=("studio-map",))
 
 
 def _branded_offline(data: bytes) -> bytes:

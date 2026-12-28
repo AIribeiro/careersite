@@ -11,6 +11,7 @@ from urllib.parse import quote
 import re
 
 import streamlit as st
+from advisory_analytics import record_pdf
 
 from site_cms import _request_json, _rest_url
 from page_advisory_shared_ui import service_overview
@@ -602,7 +603,7 @@ def _findings(token: str, uid: str, workshop: dict, me: dict | None,
                                data=pdf, file_name="executive-ai-leadership-workshop.pdf",
                                mime="application/pdf", type="primary",
                                use_container_width=True,
-                               key="leadership_pdf_" + wid)
+                               key="leadership_pdf_" + wid, on_click=record_pdf, args=("workshop",))
         except (ValueError, RuntimeError, TypeError, UnicodeError):
             st.error("The PDF could not be generated. Your saved assessment remains available.")
     st.caption("This assessment is not an independent audit, organizational certification, "

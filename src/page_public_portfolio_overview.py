@@ -15,6 +15,7 @@ from page_content_intelligence import (
 )
 from portfolio_signal_brief import ranked_portfolio_signals
 from portfolio_metric_cards import portfolio_metric_grid
+from advisory_analytics import activity_rows, advisory_visit_rows
 from page_executive_briefings_analytics import published_briefings
 from page_handbooks_analytics import handbook_visit_rows, handbook_card_spec
 from page_home_journey import render_home_journey
@@ -109,14 +110,11 @@ def portfolio_visit_rows(report: dict, kind: str) -> list[dict]:
     return sorted(values, key=lambda row: (-row["Views"], row["Content"]))
 
 
-def advisory_visit_rows(pages: list[dict]) -> list[dict]:
-    """Canonical Advisory landing and service routes, without altering site totals."""
-    selected = []
-    for row in pages:
-        slug = str(row.get("Slug") or "").strip().lower()
-        if slug == "advisory" or slug.startswith(("advisory-", "advisory_", "advisory/")):
-            selected.append(row)
-    return selected
+@st.cache_data(ttl=45, max_entries=12, show_spinner=False)
+def _advisory_activity(window: str) -> dict:
+    return activity_rows(_fetch_rpc("careersite_advisory_report_v1", {
+        "p_token": _dashboard_payload(window)["p_token"], "p_window": window,
+    }))
 
 
 def split_editorial_rows(
@@ -334,6 +332,7 @@ def render_public_portfolio_overview() -> None:
         reader_registration_totals.clear()
         from site_handbook_download_analytics import handbook_download_report
         handbook_download_report.clear()
+        _advisory_activity.clear()
         st.rerun()
 
 
@@ -398,6 +397,10 @@ def render_public_portfolio_overview() -> None:
     historical_routes = [row for row in pages if row["Slug"] in RETIRED_ROUTES]
     current_routes = [row for row in pages if row["Slug"] not in RETIRED_ROUTES]
     advisory_pages = advisory_visit_rows(current_routes)
+    try:
+        advisory_activity = _advisory_activity(str(window))
+    except (RuntimeError, ValueError, TimeoutError, KeyError, TypeError, OSError):
+        advisory_activity = None
     advisory_views = sum(row["Views"] for row in advisory_pages)
     advisory_page_sessions = sum(row["Sessions"] for row in advisory_pages)
     articles = portfolio_visit_rows(report, "article")
@@ -546,10 +549,11 @@ def render_public_portfolio_overview() -> None:
             "views": advisory_views,
             "lifetime": lifetime_advisory,
             "sessions": advisory_page_sessions,
-            "sessions_label": "advisory page-item sessions",
+            "sessions_label": "sessions across pages",
             "items": len(advisory_pages),
             "item_unit": "destinations viewed",
-            "rank_title": "Top advisory pages",
+            "rank_title": "Page views by service and destination",
+            "advisory_activity": advisory_activity,
             "rows": advisory_pages,
         },
         handbook_card_spec(current_routes, lifetime_handbooks, handbook_downloads),

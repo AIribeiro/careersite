@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 import streamlit as st
+from advisory_analytics import record_pdf
 
 from page_advisory_scorecard_decision import recommend
 from page_advisory_scorecard_report import (
@@ -256,7 +257,7 @@ def render_executive_recommendation(data: dict, workspace: dict, *,
                        + str(workspace.get("revision") or 0) + ".pdf"),
             mime="application/pdf",
             type="primary",
-            on_click=lambda key=pdf_key: st.session_state.__setitem__(key,True),
+            on_click=record_pdf, args=("scorecard", pdf_key),
             use_container_width=False,
         )
     st.caption(

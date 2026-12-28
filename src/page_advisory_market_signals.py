@@ -16,6 +16,7 @@ import math
 import altair as alt
 import pandas as pd
 import streamlit as st
+from advisory_analytics import record_pdf
 from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -1367,7 +1368,7 @@ def render_private_market_signals(session: dict, user: dict) -> None:
                 data=historical_market_pdf(points,month_label=issue_month),
                 file_name="Jair_Ribeiro_Historical_Market_"+str(selected_month["month_start"])[:7]+".pdf",
                 mime="application/pdf",
-                key="market_historical_pdf",
+                key="market_historical_pdf", on_click=record_pdf, args=("market-archive",),
                 use_container_width=True,
             )
             return

@@ -6,6 +6,7 @@ from io import BytesIO
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 from pypdf import PdfReader
 from starlette.requests import Request
@@ -53,9 +54,12 @@ class MarketPreviewTests(unittest.TestCase):
                 self.assertNotIn("data:application/pdf", page)
             self.assertNotIn(preview, edition_landing_html("2026-11-21", persona))
 
-    def test_anonymous_download_and_pdf_destinations(self):
+    @patch('advisory_analytics.record_activity')
+    def test_anonymous_download_and_pdf_destinations(self, record):
         for persona, digest in DIGESTS.items():
             status, headers, data = asyncio.run(fetch(persona))
+            record.assert_called_once_with("preview", "market-" + persona)
+            record.reset_mock()
             self.assertEqual(status, 200)
             self.assertEqual(headers["content-type"], "application/pdf")
             self.assertIn("attachment", headers["content-disposition"])
@@ -70,8 +74,10 @@ class MarketPreviewTests(unittest.TestCase):
             status, _, body = asyncio.run(fetch(persona, method="HEAD"))
             self.assertEqual(status, 200)
             self.assertEqual(body, b"")
+            record.assert_not_called()
             status, _, body = asyncio.run(fetch(persona, headers=[(b"range", b"bytes=0-4")]))
             self.assertEqual((status, body), (206, b"%PDF-"))
+            record.reset_mock()
 
     def test_unlisted_pdfs_are_unavailable(self):
         for edition, persona in [(KEY, "full"), (KEY, "../executive"), ("2026-12-18", "executive"),

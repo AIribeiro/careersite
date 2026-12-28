@@ -10,6 +10,7 @@ from urllib.parse import quote
 from datetime import datetime, timezone
 
 import streamlit as st
+from advisory_analytics import record_pdf
 
 from page_advisory_investment_logic import FIELDS, MODEL_VERSION, assess, validate
 from page_advisory_investment_experience import present_assessment, categorize_evidence
@@ -591,7 +592,7 @@ def _report_download(record: dict, view: dict) -> None:
         st.download_button(
             "Download the executive decision brief (PDF)",
             report, file_name="ai-investment-decision-" + rid[:8] + ".pdf",
-            mime="application/pdf", key="investment_pdf_" + rid,
+            mime="application/pdf", key="investment_pdf_" + rid, on_click=record_pdf, args=("decision",),
             use_container_width=True,
         )
     except (RuntimeError, ValueError, TypeError, UnicodeError, OSError):

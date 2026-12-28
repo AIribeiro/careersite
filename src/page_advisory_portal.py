@@ -574,6 +574,8 @@ def _advisory_account(session: dict, user: dict, profile: dict) -> None:
     )
     st.html(MEMBER_CSS)
     view = member_navigation(admin=is_service_admin)
+    from advisory_analytics import record_workspace
+    record_workspace(view, session, st.session_state)
     if view == "overview":
         render_overview(session, user, profile, admin=is_service_admin)
     elif view == "requests":
@@ -728,6 +730,7 @@ def render_advisory_portal() -> None:
             st.success(str(advisory_notice))
         session, user = _session()
         if session is None or user is None:
+            st.session_state.pop("_analytics_advisory_workspace", None)
             notice = st.session_state.pop("reader_native_flash", None)
             if isinstance(notice, tuple):
                 if notice[0] == "error":

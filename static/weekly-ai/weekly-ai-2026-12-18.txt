@@ -1,0 +1,11 @@
+Welcome to Weekly A I, a one-minute briefing from my A I and Data Portfolio. As agents take on more professional work, how do we know that the people reviewing their decisions still understand what happened?
+
+On December fifteenth, Nasdaq introduced an agent for regulatory reporting. It uses existing platform tools to investigate unexpected changes in reported figures and bring the supporting evidence together for compliance teams.
+
+Two days later, Cohere launched North Code, a software development platform with coding and review agents, centrally managed policies and approval requirements. Engineers still approve changes before they are released.
+
+Then OpenAI shared an internal study of human oversight in AI research. For decisions researchers rated most important, they answered just over half of the questions they attempted correctly. This finding comes from a specific research environment and should not be generalized to every organization.
+
+My leadership takeaway is practical. Before increasing the authority of an agent, make sure the person responsible can reconstruct its consequential decisions, challenge the evidence and reverse an incorrect action. Test that ability rather than assuming an approval step provides meaningful oversight.
+
+The written edition contains the original sources.

@@ -177,6 +177,24 @@
         "Google Workspace",
         "HPE"
       ]
+    },
+    {
+      "iso_year": 2026,
+      "iso_week": 52,
+      "slug": "weekly-ai-2026-12-25",
+      "distribution_mode": "friday_wrap",
+      "story_keys": [
+        "sap_pigment_planning_talks_20261222",
+        "openai_financial_context_20261222",
+        "metr_anthropic_control_assessment_20261222"
+      ],
+      "edition_title": "AI Decisions Need Governed Context",
+      "cover_subtitle": "Friday perspective · one minute",
+      "publisher_names": [
+        "SAP",
+        "OpenAI",
+        "METR"
+      ]
     }
   ]
 }

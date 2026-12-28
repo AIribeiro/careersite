@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlencode
 
+from market_preview_delivery import preview_href
+
 CATALOG_PATH = Path(__file__).resolve().parents[1] / "data" / "market_signals_publication_history.json"
 PUBLIC_ROUTE = "advisory-market-signals"
 MEMBER_ROUTE = "advisory-access"
@@ -41,6 +43,12 @@ LIBRARY_CSS = """
 .site.ms-library .msl-action {display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#d9a681;color:#132b3d!important;padding:12px 18px;font-size:12px;font-weight:850;text-align:center;text-decoration:none!important;line-height:1.45;max-width:100%;border:1px solid #d9a681}
 .site.ms-library .msl-action--outline {background:transparent;color:#f5f3ed!important;border-color:#94a3b2}
 .site.ms-library .msl-action--ink {background:#193448;color:#fff!important;border-color:#193448}
+.site.ms-library .msl-audience .msl-action--outline {border-color:#193448;color:#193448!important}
+.site.ms-library .msl-actions .msl-action {box-sizing:border-box;gap:8px}
+.site.ms-library .msl-actions .msl-action:hover {text-decoration:underline!important;text-underline-offset:3px}
+.site.ms-library .msl-access-note {font-size:13px!important;line-height:1.55!important;margin:13px 0 0!important}
+.site.ms-library .msl-more {display:inline-block;font-size:14px;font-weight:700;margin-top:18px;text-decoration:underline;text-underline-offset:4px;color:inherit!important}
+.site.ms-library .msl-audience .msl-more {color:#193448!important;align-self:flex-start}
 .site.ms-library .msl-action:focus-visible {outline:3px solid #b47955;outline-offset:3px}
 .site.ms-library .msl-actions {display:flex;flex-wrap:wrap;gap:12px;margin:25px 0 0}
 .site.ms-library .msl-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -164,6 +172,27 @@ def _link(url: str,text: str,style="msl-action",event="") -> str:
     return '<a class="'+_h(style)+'" href="'+_h(url)+'" target="_self"'+attr+'>'+_h(text)+'</a>'
 
 
+def _download_options(entry: dict, perspective: str, *, card=False) -> str:
+    preview = preview_href(entry["key"], perspective)
+    if not preview:
+        return ""
+    edition = perspective.title() + " Edition"
+    full_style = "msl-action msl-action--ink" if card else "msl-action"
+    return (
+        f'<div class="msl-actions" role="group" aria-label="{edition} downloads">'
+        f'<a class="msl-action msl-action--outline" href="{_h(preview)}" '
+        f'target="_blank" rel="noopener" data-hq-event="market_signals_preview_{perspective}" '
+        f'aria-label="Download free preview of the {edition} (PDF)">'
+        'Download free preview <span aria-hidden="true">↓</span></a>'
+        f'<a class="{full_style}" href="{_h(member_href(entry, perspective))}" target="_self" '
+        f'data-hq-event="market_signals_edition_access_{perspective}" '
+        f'aria-label="Get the full {edition} with a verified Advisory account">'
+        'Get the full edition <span aria-hidden="true">→</span></a></div>'
+        '<p class="msl-access-note">Download the 6-page preview without signing in. '
+        'A free, verified Advisory account lets you read and download the full 13-page report.</p>'
+    )
+
+
 def _release_links(entry: dict) -> str:
     out=[]
     for persona,name in (("executive","Executive Edition"),("jobseeker","Jobseeker Edition")):
@@ -208,15 +237,16 @@ def service_library_html() -> str:
         ("executive",executive,"Employers and business leaders"),
         ("jobseeker",jobseeker,"People looking for work in Sweden"),
     ),1):
+        downloads = _download_options(latest, persona, card=True)
+        explore = _link(edition_href(latest["key"],persona), "Explore the "+persona.title()+" Edition",
+                        "msl-more" if downloads else "msl-action msl-action--ink", "market_signals_library_"+persona)
         dual_cards+=(
           '<article class="msl-audience">'
           '<span class="msl-eyebrow">0'+str(i)+' / '+_h(label)+'</span>'
           '<h3>'+_h(reading["title"])+'</h3>'
           '<p>'+_h(reading["lead"])+'</p>'
           '<p><strong>Your report:</strong> '+_h(reading["deliverable"])+'</p>'
-          '<div class="msl-actions">'+_link(edition_href(latest["key"],persona),
-             "Explore the "+("Executive" if persona=="executive" else "Jobseeker")+" Edition",
-             "msl-action msl-action--ink","market_signals_library_"+persona)+'</div>'
+          + (explore+downloads if downloads else '<div class="msl-actions">'+explore+'</div>') +
           '</article>'
         )
     return (
@@ -226,7 +256,7 @@ def service_library_html() -> str:
       '<h1 id="market-research-library-title">Swedish AI &amp; Data Market Review</h1>'
       '<p>What does Sweden’s AI and data market mean for hiring or finding work?</p>'
       '<p class="msl-muted">Choose the Executive Edition for staffing decisions or the Jobseeker Edition for your search. '
-      'Both PDFs are free with a verified Advisory account.</p>'
+      'Preview either edition without signing in. Both full reports are free with a verified Advisory account.</p>'
       '<div class="msl-actions">'+_link("#msl-current","Explore the latest research")+
       _link("#msl-archive","Browse release history","msl-action msl-action--outline")+'</div>'
       '</div></section>'
@@ -237,7 +267,7 @@ def service_library_html() -> str:
       'Both editions draw on the same dated sources. '
       'Each offers its own analysis and practical recommendations.</p>'
       '<div class="msl-grid" style="margin-top:27px">'+dual_cards+'</div>'
-      '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: rapporten är på engelska och gratis efter registrering. '
+      '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: du kan läsa utdraget utan konto. Hela rapporten är gratis med ett verifierat konto. '
       'Det är inte en lista över lediga jobb eller en prognos för dina personliga chanser att få anställning.</p>'
       '</div></section>'
       '<section class="msl-section msl-section--paper" id="msl-archive" aria-labelledby="msl-archive-title"><div class="container">'
@@ -266,7 +296,7 @@ def service_library_html() -> str:
       '<div class="msl-final"><span class="msl-eyebrow">FREE READER ACCESS</span>'
       '<h3 id="msl-access-title">Read the complete report for your decision.</h3>'
       '<p>Register or sign in to Advisory to read the full approved editions, select historical research and '
-      'download the appropriate source-backed PDF. Access to published member research is unchanged.</p>'
+      'download the full PDFs.</p>'
       '<div class="msl-actions">'+_link(member_href(latest,"executive"),"Read latest Executive Edition")+
       _link(member_href(latest,"jobseeker"),"Read latest Jobseeker Edition","msl-action msl-action--outline")+'</div>'
       '</div></div></section>'
@@ -324,6 +354,14 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
         )
     member=member_href(entry,perspective)
     secondary=("Read this archived research" if historic else "Read full edition and download PDF")
+    downloads = _download_options(entry, perspective)
+    hero_actions = (downloads + _link("#msl-edition-contents","Explore this edition","msl-more") if downloads else
+        '<div class="msl-actions">'+_link(member,secondary,"msl-action","market_signals_edition_access_"+perspective)+
+        _link("#msl-edition-contents","Explore this edition","msl-action msl-action--outline")+'</div>')
+    browse = "?page=advisory-market-signals#msl-archive"
+    end_actions = (downloads + _link(browse,"Browse other releases","msl-more") if downloads else
+        '<div class="msl-actions">'+_link(member,secondary)+
+        _link(browse,"Browse other releases","msl-action msl-action--outline")+'</div>')
     limits=entry["limitations"]
     return (
       '<main class="site advisory-page ms-landing ms-library">'
@@ -335,9 +373,7 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
       '<p>'+_h(reader["lead"])+'</p>'
       '<p class="msl-muted">'+_h(entry["issue_label"])+' · '+_h(subject)+
       ' issued '+_h(reader_issue)+' · '+_h(reader["audience"])+'</p>'
-      '<div class="msl-actions">'+_link(member,secondary,"msl-action",
-           "market_signals_edition_access_"+perspective)+
-      _link("#msl-edition-contents","Explore this edition","msl-action msl-action--outline")+'</div>'
+      +hero_actions+
       '</div></section>'
       '<section class="msl-section msl-section--white" aria-labelledby="msl-edition-brief-title"><div class="container">'
       '<span class="msl-eyebrow">READER EDITION / '+_h(reader_issue)+'</span>'
@@ -356,24 +392,21 @@ def edition_landing_html(edition_key: str,perspective: str) -> str:
       '<div class="msl-note"><strong>What the complete edition includes:</strong> '+_h(reader["deliverable"])+'</div>'
       '</div></section>'
       + (('<section class="msl-section msl-section--white" aria-labelledby="msl-edition-preview-title"><div class="container">'
-      '<span class="msl-eyebrow">PAGES FROM THE PUBLISHED PDF / NO RECONSTRUCTED GRAPHICS</span>'
-      '<h2 id="msl-edition-preview-title">Read two complete original pages.</h2>'
-      '<p class="msl-intro">These preview images were rendered from the dated edition shown above. '
-      'The downloadable report remains available through the verified Advisory member account.</p>'
+      '<span class="msl-eyebrow">INSIDE THE REPORT</span>'
+      '<h2 id="msl-edition-preview-title">Two pages from the report.</h2>'
+      '<p class="msl-intro">'+('The free PDF includes these two pages, Jair Ribeiro’s signed executive summary and the linked source register.' if downloads else
+        'These pages come from the dated edition shown above. The full report is available with a verified Advisory account.')+'</p>'
       '<div class="msl-preview-list">'+previews+'</div></div></section>') if previews else "")
       + '<section class="msl-section msl-section--white" aria-labelledby="msl-edition-access-title"><div class="container">'
       '<div class="msl-final">'
       '<span class="msl-eyebrow">ORIGINAL RESEARCH / PROTECTED FULL ACCESS</span>'
       '<h3 id="msl-edition-access-title">Read the research in its original context.</h3>'
       '<p>'+_h(limits)+'</p>'
-      '<p>Membership is free. The dated issue is selected in the verified member research archive; '
-      +('this early release is primarily a historical record.' if historic else
-        'the complete '+subject+' PDF is supplied through the member reading interface.')+'</p>'
-      '<div class="msl-actions">'+_link(member,secondary)+
-      _link("?page=advisory-market-signals#msl-archive","Browse other releases","msl-action msl-action--outline")+'</div>'
+      + ('<p>Sign in or create a free Advisory account to open this release in the member archive.</p>' if not downloads else "")
+      + end_actions +
       '</div>'
       '<div class="msl-note"><strong>Other reading perspective:</strong> '+sibling+'</div>'
-      '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: rapporten är på engelska och gratis efter registrering. '
+      '<p class="msl-quiet">För dig som söker jobb inom AI och data i Sverige: hela rapporten är på engelska och gratis med ett verifierat konto. '
       'Den är inte en lista över aktuella jobb eller en prognos för din anställning.</p>'
       '</div></section></main>'
     )

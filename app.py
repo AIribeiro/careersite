@@ -33,7 +33,14 @@ from reader_membership import (reader_route, reader_download, ROI_SLUG, AUTHORIT
 from reader_catalog_admin import reader_admin_route
 from handbook_reader_access import handbook_download
 from handbook_preview_delivery import handbook_preview_download, legacy_preview_slug
-from market_preview_delivery import market_preview_download
+
+
+async def market_preview_download(request):
+    """Use the current PDF handler even after a warm Streamlit update."""
+    from market_preview_delivery import market_preview_download as serve_preview
+    return await serve_preview(request)
+
+
 from weekly_ai_audio import mp3_path
 from agent_discovery import (PUBLIC_ORIGIN, agents_text, catalogue_json,
                              llms_text, markdown_summary, open_edition_markdown, public_catalogue,

@@ -8,6 +8,12 @@ from threading import RLock
 
 # Dependencies precede consumers that import their symbols directly.
 _MODULES = (
+    "advisory_analytics", "portfolio_metric_cards", "page_public_portfolio_overview",
+    "market_preview_delivery", "work_value_handbook", "page_work_value_member",
+    "page_work_value_followthrough", "page_advisory_market_demo", "page_advisory_market_signals",
+    "page_advisory_investment", "page_advisory_leadership_workshop", "page_advisory_rollout",
+    "page_advisory_scorecard_decision_ui", "page_advisory_scorecard_experience",
+    "page_advisory_portal",
     "site_journey", "site_components", "about_next_navigation",
     "site_portfolio_continuation", "portfolio_operating_evidence",
     "about_recommendations", "page_impact", "page_about", "page_welcome",

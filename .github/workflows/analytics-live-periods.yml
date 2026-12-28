@@ -86,7 +86,7 @@ jobs:
           PY
       - name: Verify every reporting period in production browser
         env:
-          PORTFOLIO_URL: https://jairribeiro-ai.streamlit.app/?page=analytics&view=overview&source=internal_qa&role=smoke
+          PORTFOLIO_URL: https://jairribeiro.com/?page=analytics&source=internal_qa&role=smoke
         run: |
           python - <<'PY'
           import os
@@ -100,7 +100,20 @@ jobs:
                   response=page.goto(os.environ["PORTFOLIO_URL"],wait_until="domcontentloaded",timeout=45000)
                   print(f"PAGE HTTP: {response.status if response else 'unknown'}, URL: {page.url}, title: {page.title()!r}",flush=True)
                   try:
-                      page.get_by_text("Portfolio visits & reads",exact=False).first.wait_for(timeout=45000)
+                      # The portfolio domain embeds Streamlit. Locate the rendered dashboard
+                      # independently of the number of frames used by the hosting shell.
+                      import time
+                      deadline=time.monotonic()+60
+                      report=None
+                      while time.monotonic()<deadline:
+                          report=next((frame for frame in page.frames
+                              if frame.locator(".pv-card, .pv-grid-wrap, [role='status']").count()
+                              and frame.get_by_text("Portfolio visits & reads",exact=False).count()),None)
+                          if report is not None:
+                              break
+                          page.wait_for_timeout(500)
+                      if report is None:
+                          raise RuntimeError("The dashboard did not render inside the site.")
                   except Exception:
                       print("INITIAL BROWSER BODY:",repr(page.locator("body").inner_text(timeout=10000)[:2600]),flush=True)
                       print("ST DOM COUNT:",page.locator('[data-testid="stApp"]').count(),flush=True)
@@ -108,19 +121,19 @@ jobs:
                   print("OVERVIEW: loaded",flush=True)
                   for label in labels:
                       try:
-                          box=page.get_by_test_id("stSelectbox").first
+                          box=report.get_by_role("combobox", name="Reporting period").first
                           box.click(timeout=10000)
-                          page.get_by_role("option",name=label,exact=True).click(timeout=10000)
-                          page.wait_for_function("""label => {
+                          report.get_by_role("option",name=label,exact=True).click(timeout=10000)
+                          report.wait_for_function("""label => {
                               const labels = [...document.querySelectorAll('.pv-card__metric-label')];
                               return (labels.length && labels.every(x=>x.textContent.endsWith(' · '+label)))
                                 || document.body.innerText.includes('No visits recorded for this reporting period.');
                           }""", arg=label, timeout=25000)
-                          body=page.locator("body").inner_text(timeout=10000)
+                          body=report.locator("body").inner_text(timeout=10000)
                           is_error="Portfolio reporting is temporarily unavailable." in body
-                          cards=page.locator(".pv-card").count()
+                          cards=report.locator(".pv-card").count()
                           print(f"PERIOD {label}: cards={cards} error={is_error}; snippet={body[body.find('Reporting period'):body.find('Reporting period')+230]!r}",flush=True)
-                          values = page.locator(".pv-card__value").all_text_contents()
+                          values = report.locator(".pv-card__value").all_text_contents()
                           if (is_error or len(values)!=cards or any(int(v.replace(",",""))<1 for v in values)
                               or (cards==0 and "No visits recorded for this reporting period." not in body)):
                               errors.append(label)

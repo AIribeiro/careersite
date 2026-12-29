@@ -94,7 +94,10 @@ def test_hourly_order_never_moves_sections_currently_in_view():
     assert "bounds.bottom > 0 && bounds.top < win.innerHeight" in source
     assert "pendingOrder = ordered.slice()" in source
     assert "win.addEventListener('scroll', retryWhenOffscreen" in source
-    assert "win.removeEventListener('scroll', retryWhenOffscreen)" in source
+    assert "win.removeEventListener('scroll', retryWhenOffscreen, true)" in source
+    assert "win.addEventListener('pageshow', restore)" in source
+    assert "win.addEventListener('popstate', restore)" in source
+    assert "observer.disconnect()" in source
 
 
 def test_controller_is_only_mounted_for_thinking_catalogue():

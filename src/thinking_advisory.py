@@ -13,7 +13,7 @@ SERVICES = {
         "Choose a process that slows your team down. Compare what you could change in the way people work with what AI could add.",
     ),
     "advisory-decision": (
-        "briefing-artwork/who-owns-the-return-on-ai-investment/desktop.webp", "Is it worth funding?",
+        "briefing-artwork/who-owns-the-return-on-ai-investment/mobile.webp", "Is it worth funding?",
         "Weigh the evidence for funding an AI proposal and see what a pilot still needs to prove.",
     ),
     "advisory-rollout": (

@@ -50,6 +50,8 @@ def mount_thinking_hourly_order() -> None:
   let inFlight = null;
   let lastHourSlot = -1;
   let pendingOrder = null;
+  let latestOrder = null;
+  let rankedNav = null;
   let pendingFrame = false;
   let initialOrderApplied = false;
 
@@ -87,6 +89,7 @@ def mount_thinking_hourly_order() -> None:
     const links = ordered.map(kind => nav.querySelector('[data-hq-event="thinking_format_' + kind + '"]'));
     if (!links.every(link => link && link.parentNode === nav)) return false;
     const orderLinks = () => {
+      rankedNav = nav;
       // Keep tracking and pagination parameters on same-page jumps. Otherwise
       // the Streamlit router can interpret the jump as a new page request.
       if (win.location.search !== '?page=thinking') {
@@ -201,11 +204,13 @@ def mount_thinking_hourly_order() -> None:
         return kinds.indexOf(a) - kinds.indexOf(b);
       });
       if (stopped || !isLanding()) return;
+      latestOrder = sorted;
       waitForDOM(sorted, 24);
       lastHourSlot = slot;
     } catch (err) {
       if (stopped || request.signal.aborted) return;
-      waitForDOM(kinds, 24);
+      if (latestOrder) waitForDOM(latestOrder, 24);
+      else waitForDOM(kinds, 24);
     } finally {
       if (inFlight === request) inFlight = null;
       schedule();
@@ -221,7 +226,8 @@ def mount_thinking_hourly_order() -> None:
     });
   };
   // Passive listeners do no work when there is no deferred reorder.
-  win.addEventListener('scroll', retryWhenOffscreen, { passive: true });
+  // Streamlit scrolls its own container. Capture inner scrolls as well.
+  win.addEventListener('scroll', retryWhenOffscreen, { passive: true, capture: true });
   win.addEventListener('resize', retryWhenOffscreen, { passive: true });
 
   const onVisibility = () => {
@@ -231,13 +237,33 @@ def mount_thinking_hourly_order() -> None:
       refresh();
     }
   };
+  // Back navigation and Streamlit reruns can replace the catalogue while
+  // leaving the controller mounted. Reuse this hour's result on replacement.
+  const restore = () => {
+    if (stopped || !isLanding()) return;
+    if (Math.floor(Date.now() / 3600000) !== lastHourSlot) {
+      if (!inFlight) refresh();
+    } else if (latestOrder) waitForDOM(latestOrder, 24);
+  };
+  const observer = win.MutationObserver && new win.MutationObserver(() => {
+    if (rankedNav && !rankedNav.isConnected) {
+      rankedNav = null;
+      restore();
+    }
+  });
+  if (observer) observer.observe(doc.body, { childList: true, subtree: true });
+  win.addEventListener('pageshow', restore);
+  win.addEventListener('popstate', restore);
   const controller = {
     dispose: () => {
       stopped = true;
       if (timer !== null) win.clearTimeout(timer);
       if (inFlight) inFlight.abort();
       pendingOrder = null;
-      win.removeEventListener('scroll', retryWhenOffscreen);
+      if (observer) observer.disconnect();
+      win.removeEventListener('pageshow', restore);
+      win.removeEventListener('popstate', restore);
+      win.removeEventListener('scroll', retryWhenOffscreen, true);
       win.removeEventListener('resize', retryWhenOffscreen);
       doc.removeEventListener('visibilitychange', onVisibility);
     }

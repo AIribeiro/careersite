@@ -27,6 +27,7 @@ _ADVISORY_DEFAULT_ORDER = (
     "advisory-leadership",
     "advisory-renewal",
     "advisory-market-signals",
+    "work-value-loop",
 )
 
 
@@ -37,7 +38,7 @@ def _advisory_order_for_hour(utc_hour: str) -> tuple[str, ...]:
     The UTC hour argument makes a new visit in the next hour refresh the cache.
     Supabase resolves ties by increasingly broad Europe/Stockholm periods.
     """
-    endpoint = f"{ANALYTICS_URL.rstrip('/')}/rest/v1/rpc/careersite_advisory_service_order_v1"
+    endpoint = f"{ANALYTICS_URL.rstrip('/')}/rest/v1/rpc/careersite_advisory_service_order_v2"
     req = url_request.Request(
         endpoint,
         data=b"{}",
@@ -56,17 +57,21 @@ def _advisory_order_for_hour(utc_hour: str) -> tuple[str, ...]:
     return tuple(ranked_pages)
 
 
-def _ordered_advisory_cards(cards: dict[str, str]) -> str:
-    """Pin the public Studio first; rank the remaining enabled services by popularity."""
+def advisory_traffic_order() -> tuple[str, ...]:
+    """All public service routes, without a featured position."""
     try:
         utc_hour = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
-        ranked_pages = _advisory_order_for_hour(utc_hour)
+        return _advisory_order_for_hour(utc_hour)
     except (OSError, ValueError, RuntimeError):
         # Analytics outages must not prevent public Advisory discovery.
-        ranked_pages = _ADVISORY_DEFAULT_ORDER
+        return _ADVISORY_DEFAULT_ORDER
 
+
+def _ordered_advisory_cards(cards: dict[str, str]) -> str:
+    """Keep the Studio introduction on the standalone Advisory page."""
+    ranked_pages = advisory_traffic_order()
     visible = ([cards["work-value-loop"]] if cards.get("work-value-loop") else [])
-    visible.extend(cards[page] for page in ranked_pages if cards.get(page))
+    visible.extend(cards[page] for page in ranked_pages if page != "work-value-loop" and cards.get(page))
     total = len(visible)
     return "".join(
         re.sub(

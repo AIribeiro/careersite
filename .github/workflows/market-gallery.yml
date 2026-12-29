@@ -6,6 +6,7 @@ on:
       - 'static/market-signals/gallery/**'
       - 'data/market_signals_publication_history.json'
       - 'tests/test_market_publication_library.py'
+      - 'tests/test_market_preview_delivery.py'
       - '.github/workflows/market-gallery.yml'
   workflow_dispatch:
 
@@ -39,6 +40,9 @@ jobs:
           from pathlib import Path
           from playwright.sync_api import sync_playwright
           from page_advisory_market_signals import advisory_market_signals
+          from market_signals_publications import publication_catalogue
+          expected = 2 + sum(1 + len(r.get("preview_files") or r["sample_pages"])
+                             for e in publication_catalogue() for r in e["perspectives"].values())
           html = advisory_market_signals()
           with sync_playwright() as pw:
               browser = pw.chromium.launch(channel="chrome")
@@ -57,7 +61,7 @@ jobs:
               page.route("**/*", serve)
               page.goto("https://gallery.test/")
               images = page.locator(".msl-pages img, .msl-covers img")
-              assert images.count() == 23
+              assert images.count() == expected
               images.evaluate_all("imgs => Promise.all(imgs.map(img => { img.loading = 'eager'; return img.decode() }))")
               for width in (360, 390, 768, 1280):
                   page.set_viewport_size({"width":width, "height":900})

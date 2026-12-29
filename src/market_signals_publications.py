@@ -86,9 +86,7 @@ LIBRARY_CSS = """
  .site.ms-library .msl-facts {gap:6px}
  .site.ms-library .msl-fact {padding:12px 9px}
  .site.ms-library .msl-fact strong {font-size:25px}
-
  .site.ms-library .msl-actions .msl-action {width:100%}
-
 }
 @media(max-width:520px),(max-device-width:520px){
  .site.ms-library .msl-facts {grid-template-columns:minmax(0,1fr);gap:8px}
@@ -108,7 +106,12 @@ LIBRARY_CSS = """
 .site.ms-library .msl-pages a:hover img {box-shadow:0 0 0 2px #af7654,0 6px 12px #162b3b2b}
 .site.ms-library :is(.msl-pages,.msl-covers) a:focus-visible {outline:3px solid #c57440;outline-offset:4px}
 .site.ms-library .msl-audience .msl-eyebrow,.site.ms-library .msl-date {color:#8e5030}
-.site.ms-library .msl-audience h3 {margin-bottom:0}
+.site.ms-library .msl-audience h3 {margin-bottom:0;text-wrap:balance}
+.site.ms-library .msl-front h1 {text-wrap:balance}
+.site.ms-library #msl-archive .msl-intro {margin-bottom:20px}
+@media(min-width:721px) and (min-device-width:721px){
+ .site.ms-library .msl-audience h3 {min-height:2.5em}
+}
 .site.ms-library .msl-audience p {margin:14px 0 0}
 .site.ms-library .msl-back-issue {padding:16px;background:#fffefa;border:1px solid #dfd7ca}
 .site.ms-library .msl-back-issue .msl-more {margin:0;color:#153a51!important}

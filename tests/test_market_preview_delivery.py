@@ -29,12 +29,16 @@ async def fetch(persona, edition=KEY, method="GET", headers=()):
     scope = dict(type="http", method=method, headers=list(headers),
                  path_params={"edition": edition, "perspective": persona})
     messages = []
+    incoming = asyncio.Queue()
+    incoming.put_nowait({"type": "http.request", "body": b"", "more_body": False})
 
     async def send(message):
         messages.append(message)
+        if message["type"] == "http.response.body" and not message.get("more_body", False):
+            incoming.put_nowait({"type": "http.disconnect"})
 
-    response = await market_preview_download(Request(scope))
-    await response(scope, None, send)
+    response = await market_preview_download(Request(scope, incoming.get))
+    await response(scope, incoming.get, send)
     return messages[0]["status"], response.headers, b"".join(m.get("body", b"") for m in messages)
 
 

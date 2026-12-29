@@ -345,54 +345,6 @@ def render_public_portfolio_overview() -> None:
         st.caption(str(exc))
         return
 
-    # Reconcile the raw collection with test/automation cohorts *before* the
-    # classified audience cards. No category is silently discarded.
-    from page_analytics import _fetch_traffic_quality
-    traffic_audit = _fetch_traffic_quality(str(window))
-    if traffic_audit:
-        raw_views = max(0, int(traffic_audit.get("raw_content_views") or 0))
-        raw_events = max(0, int(traffic_audit.get("raw_events") or 0))
-        raw_sessions = max(0, int(traffic_audit.get("raw_sessions") or 0))
-        qa_views = max(0, int(traffic_audit.get("internal_qa_views") or 0))
-        bot_views = max(0, int(traffic_audit.get("suspected_automation_views") or 0))
-        unclassified_views = max(0, int(traffic_audit.get("unclassified_views") or 0))
-        st.subheader("What the counters actually recorded")
-        r1, r2, r3, r4 = st.columns(4)
-        r1.metric("All browser view events", f"{raw_views:,}")
-        r2.metric("Tagged test / QA views", f"{qa_views:,}")
-        r3.metric("Suspected automation views", f"{bot_views:,}")
-        r4.metric("Other observed views", f"{unclassified_views:,}")
-        if raw_views == qa_views + bot_views + unclassified_views:
-            st.caption(
-                f"**View reconciliation:** {raw_views:,} recorded = "
-                f"{qa_views:,} tagged tests + {bot_views:,} suspected automation "
-                f"+ {unclassified_views:,} other observed views. "
-                "Other does not mean a verified person."
-            )
-        else:
-            st.warning("The recorded views and traffic classifications do not reconcile.")
-        background_events = max(0, int(traffic_audit.get("raw_behavior_summaries") or 0))
-        st.caption(
-            f"Across {raw_sessions:,} temporary browser sessions the collector stored "
-            f"{raw_events:,} raw events, including {background_events:,} behaviour "
-            "summaries. Background diagnostics are not visits; browser sessions "
-            "may repeat for a returning person."
-        )
-        last_event = traffic_audit.get("latest_event_at")
-        if last_event:
-            try:
-                from datetime import datetime
-                from zoneinfo import ZoneInfo
-                local_last = datetime.fromisoformat(str(last_event).replace("Z", "+00:00"))
-                local_last = local_last.astimezone(ZoneInfo("Europe/Stockholm"))
-                st.caption(
-                    f"Last recorded browser event: {local_last.strftime('%d %B %Y at %H:%M')} "
-                    "(Stockholm). No new events does not prove that the website was unreachable."
-                )
-            except (ValueError, TypeError):
-                pass
-        st.divider()
-
     pages = portfolio_visit_rows(report, "page")
     historical_routes = [row for row in pages if row["Slug"] in RETIRED_ROUTES]
     current_routes = [row for row in pages if row["Slug"] not in RETIRED_ROUTES]
@@ -697,6 +649,53 @@ def render_public_portfolio_overview() -> None:
                 st.caption(insight.evidence)
     else:
         st.caption("No further high-confidence changes in this period.")
+
+    # Keep raw collection diagnostics alongside the measurement notes.
+    from page_analytics import _fetch_traffic_quality
+    traffic_audit = _fetch_traffic_quality(str(window))
+    if traffic_audit:
+        st.divider()
+        raw_views = max(0, int(traffic_audit.get("raw_content_views") or 0))
+        raw_events = max(0, int(traffic_audit.get("raw_events") or 0))
+        raw_sessions = max(0, int(traffic_audit.get("raw_sessions") or 0))
+        qa_views = max(0, int(traffic_audit.get("internal_qa_views") or 0))
+        bot_views = max(0, int(traffic_audit.get("suspected_automation_views") or 0))
+        unclassified_views = max(0, int(traffic_audit.get("unclassified_views") or 0))
+        st.subheader("What the counters actually recorded")
+        r1, r2, r3, r4 = st.columns(4)
+        r1.metric("All browser view events", f"{raw_views:,}")
+        r2.metric("Tagged test / QA views", f"{qa_views:,}")
+        r3.metric("Suspected automation views", f"{bot_views:,}")
+        r4.metric("Other observed views", f"{unclassified_views:,}")
+        if raw_views == qa_views + bot_views + unclassified_views:
+            st.caption(
+                f"**View reconciliation:** {raw_views:,} recorded = "
+                f"{qa_views:,} tagged tests + {bot_views:,} suspected automation "
+                f"+ {unclassified_views:,} other observed views. "
+                "Other does not mean a verified person."
+            )
+        else:
+            st.warning("The recorded views and traffic classifications do not reconcile.")
+        background_events = max(0, int(traffic_audit.get("raw_behavior_summaries") or 0))
+        st.caption(
+            f"Across {raw_sessions:,} temporary browser sessions the collector stored "
+            f"{raw_events:,} raw events, including {background_events:,} behaviour "
+            "summaries. Background diagnostics are not visits; browser sessions "
+            "may repeat for a returning person."
+        )
+        last_event = traffic_audit.get("latest_event_at")
+        if last_event:
+            try:
+                from datetime import datetime
+                from zoneinfo import ZoneInfo
+                local_last = datetime.fromisoformat(str(last_event).replace("Z", "+00:00"))
+                local_last = local_last.astimezone(ZoneInfo("Europe/Stockholm"))
+                st.caption(
+                    f"Last recorded browser event: {local_last.strftime('%d %B %Y at %H:%M')} "
+                    "(Stockholm). No new events does not prove that the website was unreachable."
+                )
+            except (ValueError, TypeError):
+                pass
 
     with st.expander("Evidence, measurement limits and comparison rules", expanded=False):
         st.caption(

@@ -145,9 +145,9 @@ def test_hour_to_year_priority_and_validation_are_explicit():
 
 def test_calendar_windows_rpc_is_committed_and_does_not_reveal_raw_data():
     sql = (
-        ROOT / "docs" / "sql" / "careersite_thinking_rank_windows_v2.sql"
+        ROOT / "docs" / "sql" / "careersite_thinking_rank_windows_v3.sql"
     ).read_text(encoding="utf-8")
-    assert "public.careersite_thinking_rank_windows_v2()" in sql
+    assert "public.careersite_thinking_rank_windows_v3()" in sql
     for name in (
         "last_hour", "today", "yesterday", "this_week", "last_week",
         "this_month", "last_month", "this_year"
@@ -179,3 +179,16 @@ def test_hourly_ordering_has_no_visible_ranking_notice():
     assert "status(" not in source
     assert "counts.get(b)[metric] - counts.get(a)[metric]" in source
     assert "3600000 - (Date.now() % 3600000)" in source
+
+
+def test_advisory_extends_the_existing_reporting_windows():
+    sql = (ROOT / "docs" / "sql" / "careersite_thinking_rank_windows_v4.sql").read_text("utf-8")
+    assert "public.careersite_thinking_rank_windows_v4()" in sql
+    assert "SELECT * FROM public.careersite_thinking_rank_windows_v3()" in sql
+    assert "careersite_internal.overview_reporting_source_v1" in sql
+    assert "e.event_name = 'page_view'" in sql
+    assert "advisory(-|$)|work-value-(loop|demo)$" in sql
+    assert "e.article_slug IS NULL" in sql
+    assert "e.attribution_role" in sql
+    assert "Europe/Stockholm" in sql
+    assert "SECURITY INVOKER SET search_path = ''" in sql

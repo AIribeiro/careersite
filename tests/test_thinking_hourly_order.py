@@ -49,12 +49,14 @@ def test_thinking_hourly_controller_uses_public_aggregate_only(monkeypatch):
     assert len(captured) == 1
     script = captured[0]
 
-    assert "/rest/v1/rpc/careersite_thinking_rank_windows_v3" in script
-    assert "['weekly_ai', 'briefings', 'articles', 'handbooks']" in script
+    assert "/rest/v1/rpc/careersite_thinking_rank_windows_v4" in script
+    assert "['weekly_ai', 'briefings', 'articles', 'handbooks', 'advisory']" in script
     assert "'#weekly-ai'" in script
     assert "'#thinking-briefings'" in script
     assert "'#thinking-articles'" in script
     assert "'#thinking-handbooks'" in script
+    assert "'#thinking-advisory'" in script
+    assert "nav.insertBefore(link, newsletter)" in script
     assert "rows.length !== kinds.length" in script
     assert "counts.get(b)[metric] - counts.get(a)[metric]" in script
     assert "for (const metric of metrics)" in script

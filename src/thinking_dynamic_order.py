@@ -1,6 +1,6 @@
-"""Hourly browser-side ordering of the four Thinking landing collections.
+"""Hourly browser-side ordering of Thinking collections and their hero links.
 
-Read-only public RPC returns four aggregate view metric vectors.
+Read-only public RPC returns five aggregate view metric vectors.
 The client compares the hour, then calendar periods to break ties, and moves
 the EXISTING section nodes while preserving event wiring, content and anchors.
 Runs on initial load, on each clock-hour boundary and when the tab returns.
@@ -18,7 +18,7 @@ from site_analytics import ANALYTICS_PUBLISHABLE_KEY, ANALYTICS_URL
 
 def mount_thinking_hourly_order() -> None:
     """Mount a small iframe controller, consistent with existing site analytics."""
-    endpoint = ANALYTICS_URL.rstrip("/") + "/rest/v1/rpc/careersite_thinking_rank_windows_v3"
+    endpoint = ANALYTICS_URL.rstrip("/") + "/rest/v1/rpc/careersite_thinking_rank_windows_v4"
     script = r"""
 <script>
 (() => {
@@ -26,7 +26,7 @@ def mount_thinking_hourly_order() -> None:
   const doc = win.document;
   const endpoint = __ENDPOINT__;
   const key = __KEY__;
-  const kinds = ['weekly_ai', 'briefings', 'articles', 'handbooks'];
+  const kinds = ['weekly_ai', 'briefings', 'articles', 'handbooks', 'advisory'];
   // Lexicographic priority. These are Stockholm calendar periods except
   // for the rolling last hour. Do not sum overlapping calendar windows.
   const metrics = [
@@ -38,6 +38,7 @@ def mount_thinking_hourly_order() -> None:
     briefings: '#thinking-briefings',
     articles: '#thinking-articles',
     handbooks: '#thinking-handbooks',
+    advisory: '#thinking-advisory',
   };
 
   // Streamlit reruns can remount this iframe; stop the previous controller.
@@ -79,9 +80,28 @@ def mount_thinking_hourly_order() -> None:
     // including when Streamlit restores the DOM or analytics is unavailable.
     const fixedReader = root.querySelector('#premium-reader-library');
     if (!fixedReader || fixedReader.parentNode !== parent) return false;
+    // The newsletter goes to its own page. Keep it after the in-page links.
+    const nav = root.querySelector('.thinking-entry-nav');
+    const newsletter = nav && nav.querySelector('.thinking-newsletter-nav');
+    if (!newsletter) return false;
+    const links = ordered.map(kind => nav.querySelector('[data-hq-event="thinking_format_' + kind + '"]'));
+    if (!links.every(link => link && link.parentNode === nav)) return false;
+    const orderLinks = () => {
+      // Keep tracking and pagination parameters on same-page jumps. Otherwise
+      // the Streamlit router can interpret the jump as a new page request.
+      if (win.location.search !== '?page=thinking') {
+        links.forEach((link, i) => link.setAttribute('href', selectors[ordered[i]]));
+      }
+      const currentLinks = Array.from(nav.children).filter(link => links.includes(link));
+      if (currentLinks.every((link, i) => link === links[i])) return;
+      const focused = doc.activeElement;
+      links.forEach(link => nav.insertBefore(link, newsletter));
+      if (links.includes(focused)) focused.focus({preventScroll: true});
+    };
     const currently = Array.from(parent.children).filter(node => nodes.includes(node));
     if (currently.every((node, i) => node === nodes[i]) &&
         fixedReader.nextElementSibling === nodes[0]) {
+      orderLinks();
       pendingOrder = null;
       initialOrderApplied = true;
       return true;
@@ -111,6 +131,7 @@ def mount_thinking_hourly_order() -> None:
     parent.insertBefore(marker, fixedReader.nextSibling);
     nodes.forEach(node => parent.insertBefore(node, marker));
     marker.remove();
+    orderLinks();
     initialOrderApplied = true;
     if (inMovedSection && observed.isConnected) {
       const delta = observed.getBoundingClientRect().top - offset;
@@ -145,7 +166,7 @@ def mount_thinking_hourly_order() -> None:
         mode: 'cors',
         credentials: 'omit',
         cache: 'no-store',
-        headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' },
+        headers: { apikey: key, Accept: 'application/json' },
         signal: request.signal
       });
       if (!response.ok) throw new Error('Aggregate readership unavailable');

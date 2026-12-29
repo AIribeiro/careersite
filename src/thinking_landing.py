@@ -7,6 +7,7 @@ from site_components import nav, footer, THOUGHTS, thought_grid
 from thinking_articles import article_by_key, article_relative_url
 from thinking_core import THINKING_CSS
 from thinking_reader_invitation import reader_invitation
+from thinking_advisory import ADVISORY_COLLECTION_CSS, advisory_collection
 from thinking_handbooks import HANDBOOK_COLLECTION_CSS, handbook_collection
 
 
@@ -164,7 +165,7 @@ THINKING_ENTRY_CSS = r'''<style>
 .thinking-entry-nav a.thinking-newsletter-nav{border-color:#d2a180;color:#ffe6d3!important;background:rgba(226,170,124,.09)}
 .thinking-entry-nav a:hover,.thinking-entry-nav a:focus-visible{background:rgba(226,170,124,.16);border-color:#e6b18b}
 .pagehero .thinking-purpose{max-width:850px;margin:24px 0 0;color:#bdc7d4;font-size:20px;line-height:1.62}
-#weekly-ai,#thinking-briefings,#thinking-articles,#thinking-handbooks{scroll-margin-top:95px}
+#weekly-ai,#thinking-briefings,#thinking-articles,#thinking-handbooks,#thinking-advisory{scroll-margin-top:95px}
 @media(max-width:700px){.thinking-entry-nav{gap:8px}.thinking-entry-nav span{width:100%;margin:0}.thinking-entry-nav a{flex:1 1 auto;justify-content:center;padding:10px 12px;font-size:11px}.pagehero .thinking-purpose{font-size:17px}}
 </style>'''
 
@@ -172,14 +173,15 @@ THINKING_ENTRY_CSS = r'''<style>
 def landing() -> str:
     primary = article_by_key(CURRENT_PRIMARY)
     secondary = article_by_key(CURRENT_SECONDARY)
-    return f'''{THINKING_CSS}{SPEAKING_CSS}{THINKING_APPROACH_CSS}{THINKING_ENTRY_CSS}{HANDBOOK_COLLECTION_CSS}{nav("thinking")}<main>
-<section class="pagehero"><div class="container"><p class="eyebrow">Thinking · Articles &amp; Knowledge Sharing</p><h1>What I’ve learned about AI and what I still question.</h1><p>When AI saves someone an hour, what changes for the next person in the process? I write about the decisions that shape whether people, teams and customers see a difference.</p><p class="thinking-purpose">My handbooks examine those questions across five sectors in Sweden. In my articles and briefings, I share how I approach them and where I’m still weighing the evidence.</p><nav class="thinking-entry-nav" aria-label="Explore Thinking formats"><span>Explore Thinking</span><a href="?page=thinking#thinking-handbooks" target="_self" data-hq-event="thinking_format_handbooks">Executive Handbooks</a><a href="?page=thinking#weekly-ai" target="_self" data-hq-event="thinking_format_weekly_ai">Weekly AI</a><a href="?page=thinking#thinking-briefings" target="_self" data-hq-event="thinking_format_briefings">Executive Briefings</a><a href="?page=thinking#thinking-articles" target="_self" data-hq-event="thinking_format_articles">Articles</a><a href="?page=newsletter" class="thinking-newsletter-nav" target="_self" data-hq-event="thinking_format_newsletter">Newsletter</a></nav></div></section>
+    return f'''{THINKING_CSS}{SPEAKING_CSS}{THINKING_APPROACH_CSS}{THINKING_ENTRY_CSS}{HANDBOOK_COLLECTION_CSS}{ADVISORY_COLLECTION_CSS}{nav("thinking")}<main>
+<section class="pagehero"><div class="container"><p class="eyebrow">Thinking · Articles &amp; Knowledge Sharing</p><h1>What I’ve learned about AI and what I still question.</h1><p>When AI saves someone an hour, what changes for the next person in the process? I write about the decisions that shape whether people, teams and customers see a difference.</p><p class="thinking-purpose">My handbooks examine those questions across five sectors in Sweden. In my articles and briefings, I share how I approach them and where I’m still weighing the evidence.</p><nav class="thinking-entry-nav" aria-label="Explore Thinking formats"><span>Explore Thinking</span><a href="?page=thinking#weekly-ai" target="_self" data-hq-event="thinking_format_weekly_ai">Weekly AI</a><a href="?page=thinking#thinking-briefings" target="_self" data-hq-event="thinking_format_briefings">Executive Briefings</a><a href="?page=thinking#thinking-articles" target="_self" data-hq-event="thinking_format_articles">Articles</a><a href="?page=thinking#thinking-handbooks" target="_self" data-hq-event="thinking_format_handbooks">Executive Handbooks</a><a href="?page=thinking#thinking-advisory" target="_self" data-hq-event="thinking_format_advisory">Advisory</a><a href="?page=newsletter" class="thinking-newsletter-nav" target="_self" data-hq-event="thinking_format_newsletter">Newsletter</a></nav></div></section>
 {reader_invitation()}
 <section class="section white" id="thinking-briefings" data-analytics-section="thinking-executive-briefings">
 <div class="container"><div class="head"><div><p class="eyebrow">Executive AI Briefings</p>
 <h2>Clarity before the next AI decision.</h2></div><p>Decision-first executive perspectives on enterprise AI.</p></div></div></section>
 <section class="section white" id="thinking-articles"><div class="container"><div class="head"><div><p class="eyebrow">Selected writing</p><h2>Explore the articles.</h2></div><p>Explore practical perspectives on AI priorities, accountability, adoption, governance and business value.</p></div>{_recent_cards()}{_upcoming_preview()}</div></section>
 {handbook_collection()}
+{advisory_collection()}
 <section class="section paper"><div class="container"><div class="head"><div><p class="eyebrow">Further reading</p><h2>Longer perspectives behind the decisions.</h2></div><p>Longer pieces on strategy, value, operating models, governance, data readiness and adoption. They give more context to the shorter, current material above.</p></div>{thought_grid(THOUGHTS,"articles")}<div class="actions"><a class="btn dark" href="{MEDIUM}" target="_blank" rel="noopener" data-hq-event="medium_thinking">More writing on Medium ↗</a><a class="btn dark" href="{LINKEDIN}" target="_blank" rel="noopener" data-hq-event="linkedin_thinking">LinkedIn ↗</a></div></div></section>
 <section class="section white thinking-approach" data-analytics-section="thinking-approach"><div class="container">
 <div class="head"><div><p class="eyebrow">Approach</p><h2>Each piece starts from a concrete operating decision.</h2></div><p>The focus is on the situation, the trade-off, what changes the answer, and what the next decision requires.</p></div>

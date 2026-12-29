@@ -1,8 +1,17 @@
 name: Thinking fixed Premium Reader ordering
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - src/thinking_advisory.py
+      - src/thinking_dynamic_order.py
+      - src/thinking_landing.py
+      - tests/test_thinking_advisory.py
   pull_request:
     paths:
+      - src/thinking_advisory.py
+      - tests/test_thinking_advisory.py
       - src/thinking_collection_catalogs.py
       - src/thinking_dynamic_order.py
       - src/thinking_landing.py
@@ -30,5 +39,7 @@ jobs:
           python -m pip install pytest
       - name: Compile affected files
         run: python -m py_compile src/thinking_collection_catalogs.py src/thinking_dynamic_order.py src/thinking_landing.py src/thinking_reader_invitation.py tests/test_thinking_collection_catalogs.py tests/test_thinking_premium_reader.py
-      - name: Verify fixed Premium Reader and unchanged editorial ranking
-        run: python -m pytest -q tests/test_thinking_collection_catalogs.py tests/test_thinking_premium_reader.py tests/test_thinking_hourly_order.py
+      - name: Verify Advisory discovery, reporting order and fixed Premium Reader
+        run: python -m pytest -q tests/test_thinking_advisory.py tests/test_thinking_collection_catalogs.py tests/test_thinking_hourly_order.py
+      - name: Verify reader invitation
+        run: python -m pytest -q tests/test_thinking_premium_reader.py

@@ -1,0 +1,73 @@
+name: Market Signals gallery
+on:
+  push:
+    paths:
+      - 'src/market_signals_publications.py'
+      - 'static/market-signals/gallery/**'
+      - 'data/market_signals_publication_history.json'
+      - 'tests/test_market_publication_library.py'
+      - '.github/workflows/market-gallery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt playwright
+      - name: Check release history and access
+        run: python -m unittest discover -s tests -p test_market_publication_library.py -v
+      - name: Check preview delivery
+        if: always()
+        run: python -m unittest discover -s tests -p test_market_preview_delivery.py -v
+      - name: Verify the gallery at mobile, tablet and desktop widths
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from page_advisory_market_signals import advisory_market_signals
+          html = advisory_market_signals()
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel="chrome")
+              page = browser.new_page()
+              public = Path("static/market-signals/gallery").resolve()
+              def serve(route):
+                  url = route.request.url
+                  if url == "https://gallery.test/":
+                      return route.fulfill(content_type="text/html; charset=utf-8", body=html)
+                  prefix = "https://gallery.test/app/static/market-signals/gallery/"
+                  if url.startswith(prefix):
+                      path = (public / url[len(prefix):]).resolve()
+                      assert path.is_relative_to(public) and path.suffix == ".webp"
+                      return route.fulfill(path=path, content_type="image/webp")
+                  return route.abort()
+              page.route("**/*", serve)
+              page.goto("https://gallery.test/")
+              images = page.locator(".msl-pages img, .msl-covers img")
+              assert images.count() == 23
+              images.evaluate_all("imgs => Promise.all(imgs.map(img => { img.loading = 'eager'; return img.decode() }))")
+              for width in (360, 390, 768, 1280):
+                  page.set_viewport_size({"width":width, "height":900})
+                  assert images.evaluate_all("""imgs => imgs.every(img => {
+                      const r = img.getBoundingClientRect();
+                      return img.naturalWidth >= 1000 && r.width >= 60 && r.left >= 0 && r.right <= innerWidth;
+                  })"""), width
+                  cards = page.locator(".msl-audience")
+                  same_row = cards.nth(0).bounding_box()["y"] == cards.nth(1).bounding_box()["y"]
+                  assert same_row == (width > 720)
+                  print(width, "px passed")
+              browser.close()
+          PY

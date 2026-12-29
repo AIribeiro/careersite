@@ -173,7 +173,7 @@
             },
             {
               "path": "static/market-signals/previews/unionen-2026-11/executive-ai-investment.png",
-              "heading": "AI adoption is not a business case for the next investment",
+              "heading": "Three boundaries to interpret before acting",
               "page": 3
             }
           ]
@@ -363,7 +363,11 @@
             ]
           ],
           "deliverable": "Original archival analysis and source record through the verified member observatory. A complete modern Jobseeker PDF was not part of this release.",
-          "preview_files": []
+          "preview_files": [],
+          "sample_pages": [
+            {"page": 4, "heading": "Enterprise AI adoption"},
+            {"page": 7, "heading": "Leadership demand in Swedish job adverts"}
+          ]
         }
       }
     }

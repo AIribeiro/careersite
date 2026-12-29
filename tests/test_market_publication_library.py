@@ -7,6 +7,8 @@ import json
 import re
 import sys
 import unittest
+from unittest.mock import patch
+from PIL import Image
 from urllib.parse import parse_qs
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -55,9 +57,10 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
     def test_service_home_is_evergreen_and_not_the_old_november_overview(self):
         self.assertIn('id="market-research-library-title"',self.library)
         self.assertIn("Swedish AI &amp; Data Market Review",self.library)
-        self.assertIn("Two editions. One evidence base.",self.library)
+        self.assertIn("New edition · December 2026",self.library)
+        self.assertIn('id="msl-current-title">December 2026 edition', self.library)
         self.assertIn("PUBLICATION ARCHIVE",self.library)
-        self.assertIn("Every release keeps its own date and evidence",self.library)
+        self.assertIn("Previous editions",self.library)
         self.assertNotIn('id="ms-video"',self.library)
         self.assertIn("id=\"msl-archive\"",self.library)
         self.assertIn("msl-section",self.library)
@@ -65,6 +68,38 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
         self.assertIn(".site.ms-library .msl-hero {background:", self.page)
         self.assertIn("id=\"msl-current\"",self.page)
         self.assertEqual(self.page.count('<footer class="footer portfolio-utility-footer"'),1)
+
+    def test_all_releases_show_their_own_pages_in_date_order(self):
+        current, previous = self.library.split('id="msl-archive"')
+        self.assertNotIn("2026-12-28", previous)
+        self.assertNotIn("2026-11-21", current)
+        self.assertIn('datetime="2026-11-18">18 November 2026', previous)
+        self.assertNotIn("2026-11-16/jobseeker", previous)
+        self.assertEqual(previous.count('class="msl-release"'), 3)
+        self.assertLess(previous.index("2026-11-21"), previous.index("2026-11-17"))
+        self.assertLess(previous.index("2026-11-17"), previous.index("2026-11-16"))
+        parser = _Parser()
+        parser.feed(self.library)
+        sources = {i["src"] for i in parser.images}
+        self.assertEqual(len(sources), 21)
+        for release in self.catalogue:
+            for persona in release["perspectives"]:
+                key = release["key"]
+                self.assertIn(edition_href(key, persona), [a["href"] for a in parser.links])
+                detail = _Parser()
+                detail.feed(edition_landing_html(key, persona))
+                self.assertTrue(all(i["src"] in sources for i in detail.images))
+
+    def test_newest_published_month_promotes_both_readers_and_moves_prior_release(self):
+        newer = dict(self.catalogue[0], key="2027-02-01", published_on="2027-02-01",
+                     issue_label="January 2027 · Winter review", title="Next review")
+        with patch("market_signals_publications.publication_catalogue", return_value=(newer, *self.catalogue)):
+            current, previous = service_library_html().split('id="msl-archive"')
+        self.assertIn("New edition · January 2027", current)
+        self.assertIn("1 February 2027", current)
+        for persona in ("executive", "jobseeker"):
+            self.assertIn(f"2027-02-01/{persona}-1.webp", current)
+            self.assertIn(f"2026-12-28/{persona}-1.webp", previous)
 
     def test_seven_genuine_unique_reader_routes_and_safe_member_links(self):
         expected={("2026-12-28","executive"),("2026-12-28","jobseeker"),("2026-11-21","executive"),("2026-11-21","jobseeker"),
@@ -84,16 +119,22 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
                 self.assertIn(entry["edition_slug"],member_href(entry,persona))
                 self.assertEqual(page.count('id="msl-edition-contents"'),1)
                 self.assertEqual(page.count('class="msl-focus"'),len(entry["perspectives"][persona]["focus"]))
-                self.assertEqual(len(parser.images),len(entry["perspectives"][persona]["preview_files"]))
-                if key == "2026-12-28":
-                    from base64 import b64decode
-                    self.assertEqual(len(parser.images),2)
-                    for img,file in zip(parser.images,entry["perspectives"][persona]["preview_files"]):
-                        self.assertTrue(img["src"].startswith("data:image/png;base64,"))
-                        self.assertEqual(b64decode(img["src"].split(",",1)[1]),(ROOT/file["path"]).read_bytes())
-                    self.assertNotIn("application/pdf", page)
-                else:
-                    self.assertTrue(all(x["src"].startswith("https://cdn.jsdelivr.net/gh/AIribeiro/careersite@") for x in parser.images))
+                self.assertEqual(len(parser.images), 3)
+                self.assertNotIn("application/pdf", page)
+                self.assertIn("Inside the "+entry["issue_label"].split(" · ")[0]+" "+persona.title()+" Edition", page)
+                reader = entry["perspectives"][persona]
+                samples = reader.get("preview_files") or reader["sample_pages"]
+                numbers = [1] + sorted(x["page"] for x in samples)
+                for img, number in zip(parser.images, numbers):
+                    src = f"app/static/market-signals/gallery/{key}/{persona}-{number}.webp"
+                    self.assertEqual(img["src"], src)
+                    self.assertIn(persona.title()+" Edition", img["alt"])
+                    self.assertIn(src, [a["href"] for a in parser.links])
+                    with Image.open(ROOT / src.removeprefix("app/")) as picture:
+                        picture.load()
+                        self.assertEqual(picture.format, "WEBP")
+                        self.assertGreaterEqual(picture.width, 1060)
+                        self.assertGreater(picture.height, picture.width)
                 self.assertIn("Read the research in its original context",page)
                 member_urls=[x["href"] for x in parser.links if "advisory-access" in x.get("href","")]
                 self.assertTrue(member_urls)
@@ -166,7 +207,7 @@ class MarketSignalsPublicationLibraryTests(unittest.TestCase):
             self.assertIn('id="msl-detail-title"',full)
             self.assertTrue(all(x.get("alt") for x in parser.images))
             self.assertIn("Browse other releases",full)
-        self.assertIn(".site.ms-library .msl-grid,.site.ms-library .msl-preview-list {grid-template-columns:minmax(0,1fr)",LIBRARY_CSS)
+        self.assertIn(".site.ms-library .msl-grid {grid-template-columns:minmax(0,1fr)",LIBRARY_CSS)
         self.assertIn(":focus-visible",LIBRARY_CSS)
 
     def test_future_release_policy_and_draft_never_publicly_advertised_as_live(self):

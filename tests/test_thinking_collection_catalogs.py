@@ -127,6 +127,41 @@ def test_weekly_feature_is_newest_and_four_older_issues_are_listed(monkeypatch):
     assert '?page=thinking&amp;weekly_ai=archive' in html
 
 
+def test_weekly_backfill_does_not_replace_newer_covered_week(monkeypatch):
+    from datetime import datetime, timezone
+    from weekly_ai_reader_access import latest_weekly_ai_slug, weekly_ai_is_premium
+    from thinking_weekly_brief import sorted_editions
+
+    monkeypatch.setattr(catalogs, "_image_url", lambda article, kind: "")
+    week50, week51, week52, week53, week1 = _weekly(5)
+    for article, friday, published in (
+        (week50, "2026-12-11", "2026-12-12T15:42:06Z"),
+        (week51, "2026-12-18", "2026-12-28T17:05:29Z"),
+        (week52, "2026-12-25", "2026-12-28T16:59:34Z"),
+        (week53, "2027-01-01", "2027-01-02T09:00:00Z"),
+        (week1, "2027-01-08", "2027-01-08T09:00:00Z"),
+    ):
+        article.slug = "weekly-ai-" + friday
+        article.published_at = published
+
+    issues = (week51, week52, week50)
+    for sequence in (issues, tuple(reversed(issues))):
+        assert latest_weekly_ai_slug(sequence) == week52.slug
+        assert sorted_editions(list(sequence)) == [week52, week51, week50]
+        html = catalogs._collection("weekly_ai", sequence, {week51.slug: 500})
+        assert f'thinking_weekly_ai_highlight_open" data-hq-content-slug="{week52.slug}"' in html
+        assert f'thinking_weekly_ai_edition_open" data-hq-content-slug="{week52.slug}"' not in html
+        assert html.index(week52.slug) < html.index(week51.slug) < html.index(week50.slug)
+
+    before = datetime(2027, 1, 4, 17, 5, 28, tzinfo=timezone.utc)
+    after = before + timedelta(seconds=1)
+    assert weekly_ai_is_premium(week51, published=issues, now=before)
+    assert not weekly_ai_is_premium(week51, published=issues, now=after)
+    assert weekly_ai_is_premium(week52, published=issues, now=after)
+    assert latest_weekly_ai_slug((*issues, week53)) == week53.slug
+    assert latest_weekly_ai_slug((*issues, week1, week53)) == week1.slug
+
+
 def test_independent_pagination_preserves_other_page_and_attribution(monkeypatch):
     import streamlit as st
 

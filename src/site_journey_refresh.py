@@ -21,6 +21,7 @@ _MODULES = (
     "page_home", "page_cv_downloads",
     "page_ai_data_governance", "page_handbooks", "page_public_services",
     "page_work_value_loop", "thinking_advisory", "thinking_dynamic_order",
+    "thinking_weekly_brief", "weekly_ai_reader_access", "thinking_collection_catalogs",
     "thinking_landing", "page_thinking", "site_meta",
 )
 _ROOT = Path(__file__).resolve().parent

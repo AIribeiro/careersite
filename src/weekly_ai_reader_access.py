@@ -1,6 +1,6 @@
 """Weekly AI uses the same publication gate as editorial Articles.
 
-The most recently published issue stays Premium regardless of age.
+The newest covered week among published issues stays Premium regardless of age.
 A superseded issue becomes public only after 168 hours from its original
 publication. Drafts, issue dates and later edits never start or end the window.
 """
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 def latest_weekly_ai_slug(published: Iterable["CmsArticle"]) -> str | None:
-    from thinking_weekly_brief import is_weekly_brief
+    from thinking_weekly_brief import edition_order_key, is_weekly_brief
     eligible = [
         item for item in published
         if is_weekly_brief(item)
@@ -26,7 +26,7 @@ def latest_weekly_ai_slug(published: Iterable["CmsArticle"]) -> str | None:
     ]
     if not eligible:
         return None
-    return str(max(eligible, key=lambda a: (first_published_at(a), str(a.slug))).slug)
+    return str(max(eligible, key=edition_order_key).slug)
 
 
 def weekly_ai_is_premium(

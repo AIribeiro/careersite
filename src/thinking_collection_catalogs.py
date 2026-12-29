@@ -301,10 +301,9 @@ def _collection(kind: str, published: tuple, counts: dict[str, int] | None) -> s
     from site_cms import select_auto_featured_article
     from thinking_weekly_brief import is_weekly_brief, sorted_editions
     if kind == "weekly_ai":
-        from weekly_ai_reader_access import latest_weekly_ai_slug
+        # Use the same covered-week order as the archive, including late backfills.
         items = sorted_editions(list(published))
-        latest_slug = latest_weekly_ai_slug(published)
-        featured = next((a for a in items if a.slug == latest_slug), items[0] if items else None)
+        featured = items[0] if items else None
         title = "The AI week, through a leadership lens."
         description = (
             "A concise Friday perspective on relevant AI developments and their "

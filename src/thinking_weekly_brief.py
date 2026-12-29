@@ -3,7 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from html import escape
 from pathlib import Path
@@ -166,12 +166,19 @@ def _headline(article: "CmsArticle") -> str:
     return re.sub(r"^\s*weekly\s+ai\s*[—–:\-]\s*", "", article.title or "", flags=re.I).strip()
 
 
+def edition_order_key(article: "CmsArticle") -> tuple[date, datetime, str]:
+    """The covered ISO week's Monday sorts across year boundaries and backfills."""
+    from article_access import first_published_at
+    published = first_published_at(article) or datetime.min.replace(tzinfo=timezone.utc)
+    return edition_week(article)[2], published, str(article.slug or "")
+
+
 def sorted_editions(briefs: list["CmsArticle"]) -> list["CmsArticle"]:
     """One public edition per ISO week in descending covered-week order."""
     published = [brief for brief in briefs if brief.status == "published" and is_weekly_brief(brief)]
     ordered = sorted(
         published,
-        key=lambda brief: (edition_week(brief)[2], brief.published_at or brief.updated_at or ""),
+        key=edition_order_key,
         reverse=True,
     )
     seen: set[tuple[int, int]] = set()

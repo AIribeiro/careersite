@@ -9,7 +9,7 @@ from starlette.requests import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from advisory_analytics import PAGES, activity_rows, advisory_visit_rows, record_workspace
-from portfolio_metric_cards import _card, _download_markup
+from portfolio_metric_cards import _card, _download_markup, portfolio_metric_grid
 import market_preview_delivery as delivery
 
 
@@ -46,6 +46,53 @@ class AdvisoryAnalyticsTests(unittest.TestCase):
         self.assertIn("No activity", card([], []))
         self.assertNotIn(">0<", card([], []))
 
+    def test_direct_downloads_remain_visible_without_a_visit_card(self):
+        advisory = dict(title="Advisory", views=0, period_label="Yesterday",
+                        advisory_activity=activity_rows({"activity": [
+                            dict(kind="preview", item="market-executive", n=2),
+                            dict(kind="full", item="market-executive", n=1),
+                            dict(kind="full", item="market-jobseeker", n=3),
+                            dict(kind="preview", item="market-jobseeker", n=0),
+                        ]}))
+        other = dict(title="Portfolio", views=8, category="Reach", measure="Views",
+                     item_unit="pages", rank_title="Pages")
+        for cards in ([advisory], [other, advisory]):
+            html = portfolio_metric_grid(cards)
+            self.assertNotIn("Advisory analytics", html)
+            self.assertEqual(html.count("Advisory PDF downloads · Yesterday"), 1)
+            self.assertIn('>2</strong><span class="pv-card__activity-label">Preview downloads', html)
+            self.assertIn('>4</strong><span class="pv-card__activity-label">Full downloads', html)
+            self.assertIn("Market Signals · Jobseeker", html)
+            self.assertIn("Market Signals · Executive", html)
+            self.assertNotIn("Preview <strong>0", html)
+            self.assertEqual(html.count('<section class="pv-card'), len(cards)-1)
+
+    def test_page_views_and_downloads_are_independent(self):
+        pages = [dict(Slug="advisory-market-signals", Views=2)]
+        html = card(pages, [dict(kind="full", item="market-jobseeker", n=5)])
+        self.assertIn('class="pv-card__value">2</strong>', html)
+        self.assertIn("Full <strong>5</strong>", html)
+        self.assertNotIn("Preview downloads", html)
+        self.assertNotIn("No preview or full", html)
+        self.assertIn("No preview or full downloads recorded", card(pages, []))
+        empty = dict(title="Advisory", views=0, advisory_activity=activity_rows({"activity": []}))
+        self.assertNotIn("<aside", portfolio_metric_grid([empty]))
+        self.assertIn("temporarily unavailable", portfolio_metric_grid([dict(empty, advisory_activity=None)]))
+
+    def test_active_advisory_never_duplicates_downloads(self):
+        spec = dict(title="Advisory", category="Services", measure="Views", views=3,
+                    rows=[dict(Content="Market Signals", Views=3)], item_unit="pages",
+                    rank_title="Pages", period_label="Today",
+                    advisory_activity=activity_rows({"activity": [
+                        dict(kind="preview", item="market-executive", n=1),
+                        dict(kind="preview", item="market-jobseeker", n=1),
+                    ]}))
+        html = portfolio_metric_grid([spec])
+        self.assertNotIn("<aside", html)
+        self.assertEqual(html.count("Advisory PDF downloads · Today"), 1)
+        self.assertEqual(html.count("Preview <strong>1</strong>"), 2)
+        self.assertNotIn("Full downloads", html)
+
     def test_both_editions_and_member_opens(self):
         html = card([], [dict(kind="open", item="rollout", n=3),
                          dict(kind="full", item="market-executive", n=1),
@@ -66,14 +113,18 @@ class AdvisoryAnalyticsTests(unittest.TestCase):
 
     @patch("advisory_analytics.record_activity")
     def test_preview_delivery_excludes_probes_resumes_and_errors(self, record):
-        async def send(message):
-            pass
-
         async def fetch(persona, method="GET", headers=()):
             scope = dict(type="http", method=method, headers=list(headers),
                          path_params={"edition": "2026-12-28", "perspective": persona})
-            response = await delivery.market_preview_download(Request(scope))
-            await response(scope, None, send)
+            incoming = asyncio.Queue()
+            incoming.put_nowait({"type": "http.request", "body": b"", "more_body": False})
+
+            async def submit(message):
+                if message["type"] == "http.response.body" and not message.get("more_body", False):
+                    incoming.put_nowait({"type": "http.disconnect"})
+
+            response = await delivery.market_preview_download(Request(scope, incoming.get))
+            await response(scope, incoming.get, submit)
 
         with tempfile.TemporaryDirectory() as folder, patch.object(delivery, "PREVIEW_DIR", Path(folder)):
             for persona in ("executive", "jobseeker"):

@@ -71,6 +71,19 @@ _CARD_STYLES = """
 .pv-card__download-kpis {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .pv-card__download-kpis .pv-card__lifetime {margin-top:4px}
 .pv-card__download-note {margin:7px 0 0;color:#657286;font-size:10px;line-height:1.35}
+.pv-advisory-files {margin:10px 0;padding:0 14px;background:#fffdfa;border-left:3px solid #a25d39;color:#172339}
+.pv-advisory-files .pv-card__downloads {border-bottom:0}
+.pv-advisory-files .pv-card__download-kpis,.pv-card--advisory .pv-card__download-kpis {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr))
+}
+.pv-advisory-files .pv-card__download-kpis>div,.pv-card--advisory .pv-card__download-kpis>div {
+  background:#edf2f6;border-radius:6px;padding:8px 10px
+}
+.pv-advisory-files .pv-card__activity-label,.pv-card--advisory .pv-card__download-kpis .pv-card__activity-label {
+  font-size:11px;color:#42566e;font-weight:600
+}
+.pv-advisory-files .pv-card__pdf-list,.pv-card--advisory .pv-card__pdf-list {font-size:12px}
+.pv-advisory-files .pv-card__pdf-list li>span:last-child,.pv-card--advisory .pv-card__pdf-list li>span:last-child {flex-wrap:wrap}
 .pv-card--advisory .pv-card__item-name {white-space:normal;overflow-wrap:anywhere}
 .pv-card__pdf-list {list-style:none;padding:0;margin:9px 0 0;font-size:11px;line-height:1.45;color:#526077}
 .pv-card__pdf-list li {display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:5px 0}
@@ -179,20 +192,33 @@ def _pdf_rows(rows: list[dict], label: str) -> str:
     return f'<ul class="pv-card__pdf-list" aria-label="{escape(label)}">' + "".join(parts) + '</ul>'
 
 
-def _advisory_markup(data: dict | None) -> str:
+def _advisory_downloads(documents: list[dict], period: str) -> str:
+    """One breakdown for the Advisory card and for direct downloads without visits."""
+    active = [row for row in documents if row.get("preview", 0) > 0 or row.get("full", 0) > 0]
+    if not active:
+        return ""
+    active.sort(key=lambda r: (-(r.get("preview", 0) + r.get("full", 0)), r["title"]))
+    totals = []
+    for key, label in (("preview", "Preview downloads"), ("full", "Full downloads")):
+        total = sum(row.get(key, 0) for row in active)
+        if total > 0:
+            totals.append(f'<div><strong class="pv-card__activity-number">{total:,}</strong>'
+                          f'<span class="pv-card__activity-label">{label}</span></div>')
+    return (
+        '<div class="pv-card__downloads">'
+        f'<h4 class="pv-card__ranking-title">Advisory PDF downloads · {escape(period)}</h4>'
+        '<div class="pv-card__download-kpis">' + "".join(totals) + '</div>'
+        + _pdf_rows(active, "Downloads by service and edition") + '</div>'
+    )
+
+
+def _advisory_markup(data: dict | None, period: str, *, has_visits: bool) -> str:
     if data is None:
         return '<p class="pv-card__empty">Workspace and download reporting temporarily unavailable.</p>'
-    parts = []
-    documents = data["documents"]
-    if documents:
-        parts.append('<div class="pv-card__downloads"><h4 class="pv-card__ranking-title">PDF downloads</h4>'
-                     '<div class="pv-card__download-kpis">')
-        for key, label in (("preview", "Preview downloads"), ("full", "Full downloads")):
-            total = sum(row.get(key, 0) for row in documents)
-            if total:
-                parts.append(f'<div><strong class="pv-card__activity-number">{total:,}</strong>'
-                             f'<span class="pv-card__activity-label">{label}</span></div>')
-        parts.append('</div>' + _pdf_rows(documents, "Downloads by service and edition") + '</div>')
+    downloads = _advisory_downloads(data["documents"], period)
+    parts = [downloads]
+    if has_visits and not downloads:
+        parts.append('<p class="pv-card__empty">No preview or full downloads recorded for this period.</p>')
     if data["entries"]:
         parts.append('<div class="pv-card__downloads"><h4 class="pv-card__ranking-title">Member workspace opens</h4>'
                      '<ol class="pv-card__list">' + _ranked_items(data["entries"], available=True, limit=None)
@@ -272,7 +298,8 @@ def _card(spec: dict, index: int) -> str:
     download_markup = _download_markup(spec["download_stats"]) if "download_stats" in spec else ""
     if advisory:
         compact_class += " pv-card--advisory"
-        download_markup = _advisory_markup(spec["advisory_activity"])
+        download_markup = _advisory_markup(spec["advisory_activity"], str(spec.get("period_label", "selected period")),
+                                            has_visits=bool(rows))
         if not rows:
             ranking_markup = "" if download_markup else '<p class="pv-card__empty">No activity in this period.</p>'
     session_block = (
@@ -309,14 +336,29 @@ def portfolio_metric_grid(cards: list[dict]) -> str:
     """Only visits in the chosen period qualify a group for the overview."""
     active = [card for card in cards if card.get("available", True)
               and int(card.get("views") or 0) > 0]
+    # A direct link or a still-open workspace can generate a download
+    # without a new page view. Keep the visit grid and its numbering intact.
+    strip = ""
+    for card in cards:
+        if "advisory_activity" not in card or card in active:
+            continue
+        data = card["advisory_activity"]
+        if data is None:
+            strip = '<p role="status">Advisory download reporting temporarily unavailable.</p>'
+        else:
+            files = _advisory_downloads(data["documents"], str(card.get("period_label", "selected period")))
+            if files:
+                strip = '<aside class="pv-advisory-files" aria-label="Advisory downloads">' + files + '</aside>'
     if not active:
         if any(not card.get("available", True) or card.get("views") is None for card in cards):
-            return '<p role="status">Visit data is incomplete for this reporting period.</p>'
-        return '<p role="status">No visits recorded for this reporting period.</p>'
+            message = '<p role="status">Visit data is incomplete for this reporting period.</p>'
+        else:
+            message = '<p role="status">No visits recorded for this reporting period.</p>'
+        return message + (_CARD_STYLES + strip if strip else "")
     return (
         _CARD_STYLES
         + f'<div class="pv-grid-wrap"><div class="pv-grid" data-count="{len(active)}" '
         'aria-label="Portfolio readership overview">'
         + "".join(_card(card, index) for index, card in enumerate(active, 1))
-        + '</div></div>'
+        + '</div></div>' + strip
     )

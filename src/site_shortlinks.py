@@ -26,6 +26,7 @@ _SHORT_ARTICLES: dict[str, str] = {
     "h": "when-your-best-people-disagree-with-the-ai",
     "n": "nvidia-without-jensen-huang-the-price-of-building-an-ai-economy-around-giants",
     "p": "when-ai-markets-turn-i-look-at-what-has-actually-changed",
+    "v": "why-im-glad-i-became-an-ai-generalist",
 }
 
 # Dedicated Daily Quote aliases. Each prefix is immutable and binds one

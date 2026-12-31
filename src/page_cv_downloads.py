@@ -9,6 +9,7 @@ Both historical public routes use this renderer, with no second landing page.
 from pathlib import Path
 from html import escape
 import site_assets
+from site_media import _uri as photo_uri
 from site_assets import CV_URI, EMAIL, LINKEDIN, READERS_EMAIL
 from site_components import nav, footer, CV_DOWNLOAD_NAME
 
@@ -61,7 +62,7 @@ _EDITORIAL_CONTACT_CSS = """
 .site #cv-editorial .ledger-item{padding:clamp(20px,3vw,34px) clamp(13px,2.1vw,25px);padding:clamp(20px,3cqi,34px) clamp(13px,2.1cqi,25px);border-right:1px solid rgba(255,255,255,.13)}
 .site #cv-editorial .ledger-item:last-child{border-right:0}
 .site #cv-editorial .ledger-cap{display:block;color:#e6aa7d;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.site #cv-editorial .ledger-fig{font:500 clamp(36px,4.4vw,55px)/1 Georgia,serif;font:500 clamp(36px,4.4cqi,55px)/1 Georgia,serif;color:var(--white);letter-spacing:-.02em}
+.site #cv-editorial .ledger-fig{font:500 clamp(24px,2.4vw,34px)/1 Georgia,serif;font:500 clamp(24px,2.4cqi,34px)/1 Georgia,serif;color:var(--white);letter-spacing:-.02em}
 .site #cv-editorial .ledger-lab{font-size:13px;line-height:1.55;color:#b8c2cf;margin-top:10px}
 .site #cv-editorial section.block{padding-top:clamp(48px,7vw,88px);padding-top:clamp(48px,7cqi,88px);padding-bottom:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7cqi,88px)}
 .site #cv-editorial .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(26px,4vw,42px);margin-bottom:clamp(26px,4cqi,42px)}
@@ -398,7 +399,7 @@ def _contact_close() -> str:
         '<p class="profile-close-intro">Tell me a little about the work and where you see room for improvement. A few lines are enough to start a conversation.</p>'
         '<div class="profile-route-grid">'
         '<article class="profile-route"><div class="eyebrow">Leadership &amp; collaboration</div>'
-        '<h3>Direct contact</h3><p>Write to me about a business challenge, a team you’re building, a leadership role or a speaking invitation.</p>'
+        '<h3>Direct contact</h3><p>I’m open to permanent and interim AI and data leadership roles across Sweden. I’d be glad to hear about your team or a speaking invitation.</p>'
         f'<a class="profile-contact-link" href="mailto:{email}" data-hq-event="contact_personal_route">{email} →</a></article>'
         '<article class="profile-route"><div class="eyebrow">Selective pro-bono advisory</div>'
         '<h3>Focused decision review</h3><p>Submit a specific AI or data leadership decision for individual review. '
@@ -428,16 +429,17 @@ def cv_downloads() -> str:
     editorial = editorial.replace("from AI ambition to owned value.", "Enterprise AI &amp; Data Leader", 1)
     editorial = editorial.replace(
         "I bring the <b>buyer's side of AI</b> to the table — the view of the enterprise that has to invest in it, adopt it, run it and prove its value.",
-        "I lead <b>AI and data teams</b> and work with the people responsible for day-to-day operations to improve how decisions are made and services are delivered.",
+        "I lead <b>AI and data teams</b> and work with the people who use what we build. I’m open to permanent and interim leadership roles across Sweden.",
         1,
     )
     # Website hero uses the owner's approved portrait, separate from the CV PDFs.
+    portrait = photo_uri("about-personal-portrait.webp") or "app/static/contact-portrait-1440.webp"
     portrait_start = editorial.index('<div class="portrait-frame">')
     portrait_end = editorial.index('</div>', portrait_start)
     editorial = (
         editorial[:portrait_start]
-        + '<div class="portrait-frame"><img src="app/static/contact-portrait-1440.webp" '
-          'alt="Jair Ribeiro, formal executive portrait" width="1440" height="1440" '
+        + f'<div class="portrait-frame"><img src="{escape(portrait, quote=True)}" '
+          'alt="Jair Ribeiro" width="1376" height="1899" '
           'loading="eager" fetchpriority="high" decoding="async">'
         + editorial[portrait_end:]
     )
@@ -452,13 +454,13 @@ def cv_downloads() -> str:
         ('Trusted data at scale', 'Analytics operations'),
         ('Adoption, not just tech', 'Practical AI skills'),
         ("AI opportunities consolidated into one enterprise portfolio, ranked on value, feasibility, readiness and risk",
-         "AI opportunities I brought into one portfolio so business teams could compare value, risk and readiness"),
+         "AI proposals we could compare using the same questions about value, risk and readiness"),
         ("AI initiatives, PoCs and projects shaped across two Volvo AI roles",
-         "AI initiatives, proofs of concept and projects I helped shape across my AI leadership roles"),
+         "Initiatives and prototypes I helped shape with colleagues across two Volvo roles"),
         ("Users served by the Power BI Premium capacity owned end to end at Volvo Trucks",
-         "People served by the Power BI Premium capacity I managed, balancing demand, cost and reliability"),
+         "People who relied on the Power BI Premium capacity I managed with platform specialists"),
         ("Hands-on AI learning sessions delivered to international teams at Volvo Group",
-         "Sessions, workshops and hackathons I led to help international teams apply AI to everyday tasks"),
+         "Sessions I led where colleagues tested AI on familiar tasks and checked the results"),
     ):
         ledger = ledger.replace(previous, revised)
     editorial = editorial[:ledger_start] + ledger + editorial[ledger_end:]
@@ -516,7 +518,9 @@ def cv_downloads() -> str:
         '<a class="btn primary profile-action" href="#cv-downloads" target="_self" '
         'data-hq-event="cv_choices_profile_shortcut">Download my CV ↓</a>'
         '<a class="btn ghost profile-action" href="#contact-pathways" target="_self" '
-        'data-hq-event="contact_profile_shortcut">Get in touch ↓</a></div>'
+        'data-hq-event="contact_profile_shortcut">Get in touch ↓</a>'
+        '<a class="btn ghost profile-action" href="?page=impact&amp;chapter=cases" '
+        'target="_self" data-hq-event="impact_contact_cases">Leadership cases →</a></div>'
     )
     # Website-specific insertions, not edits to the approved standalone artifact.
     hero_marker = '    </div>\n    <div class="portrait-frame">'
@@ -529,7 +533,10 @@ def cv_downloads() -> str:
         f'<a href="mailto:{escape(EMAIL, quote=True)}" data-hq-event="email_contact_hero">{escape(EMAIL)}</a>',
         1,
     )
-    editorial = editorial.replace("<!-- THESIS -->", _download_section() + "\n<!-- THESIS -->", 1)
+    # Put the three CV formats before the scale figures. Preserve the editorial PDF.
+    ledger_position = editorial.index('<section class="ledger"')
+    editorial = editorial[:ledger_position] + _download_section() + editorial[ledger_position:]
+    editorial = editorial.replace('aria-label="Scale of impact"', 'aria-label="Experience in context"', 1)
     editorial = editorial.split("<!-- CLOSE -->", 1)[0] + _career_fit() + _contact_close() + "</div>"
     contact_footer = footer()
     return nav("contact") + _EDITORIAL_CONTACT_CSS + '<main data-unified-profile="contact-cv">' + editorial + "</main>" + contact_footer

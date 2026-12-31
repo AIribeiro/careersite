@@ -57,8 +57,8 @@ class WelcomePageTests(unittest.TestCase):
 
     def test_five_sections_focus_on_employment(self):
         self.assertEqual(self.actions.sections, [
-            "welcome-introduction", "welcome-capabilities", "welcome-examples",
-            "welcome-recommendations", "welcome-connect",
+            "welcome-introduction", "welcome-examples", "welcome-recommendations",
+            "welcome-capabilities", "welcome-connect",
         ])
         self.assertNotIn("welcome-directory", self.body)
         self.assertNotIn("?page=readers", self.body)

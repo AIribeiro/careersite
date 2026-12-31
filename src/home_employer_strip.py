@@ -23,53 +23,21 @@ _STYLE = """
   color:#172238;
 }
 .site .career-employers .container{padding:18px 0 16px}
-.site .career-employers-head{text-align:center;margin:0 auto 13px;max-width:820px}
-.site .career-employers-head .eyebrow{margin:0 0 5px;color:#a75d40;font-size:10px}
-.site .career-employers-head h2{
-  margin:0;font:500 clamp(20px,2.2vw,28px)/1.15 Georgia,serif;
-  letter-spacing:-.025em;
-}
-.site .career-employers-head p:last-child{
-  color:#66717f;font-size:11px;line-height:1.45;margin:6px 0 0
-}
-.site .career-employers-grid{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:0;list-style:none;margin:0;padding:0;
-}
-.site .career-employers-grid li{min-width:0;border-left:1px solid rgba(38,50,65,.16)}
-.site .career-employers-grid li:first-child{border-left:0}
-.site .career-employer{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-width:0;min-height:84px;gap:7px;padding:4px 10px;
-  text-decoration:none!important;color:#243148!important;
-  transition:background .16s ease;
-}
-.site .career-employer:hover,.site .career-employer:focus-visible{background:rgba(184,97,52,.065)}
-.site .career-employer:focus-visible{outline:2px solid #b86134;outline-offset:-2px}
-.site .career-employer-logo{
-  display:flex;align-items:center;justify-content:center;
-  height:40px;width:100%;min-width:0
-}
-.site .career-employer-logo img{
-  display:block;width:auto;max-width:100%;height:auto;max-height:40px;
-  object-fit:contain
-}
-.site .career-employer--msx .career-employer-logo{gap:0}
-.site .career-employer--msx .career-employer-logo img{max-width:142px;max-height:39px}
-.site .career-employer--volvo .career-employer-logo img{max-width:128px;max-height:32px}
-.site .career-employer--kimberly .career-employer-logo img{max-width:151px;max-height:31px}
-.site .career-employer--ibm .career-employer-logo img{max-width:82px;max-height:36px}
-.site .career-employer--hpe .career-employer-logo img{max-width:158px;max-height:40px}
-.site .career-employer-name{
-  font-size:10px;line-height:1.25;font-weight:720;text-align:center;
-  color:#344052
-}
+.site .career-employers-head{text-align:center;margin:0 auto 10px}
+.site .career-employers-head h2{font:600 15px/1.35 Arial,sans-serif;color:#405164;margin:0}
+.site .career-employers-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:1060px;padding:0;margin:auto;list-style:none}
+.site .career-employer{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;gap:6px;color:#324459}
+.site .career-employer-logo{display:flex;height:24px;align-items:center;justify-content:center;width:100%;filter:grayscale(1)}
+.site .career-employer-logo img{max-width:min(100%,108px);max-height:24px;object-fit:contain}
+.site .career-employer-name{font-size:12px;line-height:1.3;text-align:center}
+.site .career-employer:hover .career-employer-logo,.site .career-employer:focus-visible .career-employer-logo{filter:none}
+.site .career-employer:focus-visible{outline:2px solid #943b11}
 @media(max-width:760px){
   .site .career-employers .container{padding:16px 0 14px}
   .site .career-employers-head{margin-bottom:12px}
   .site .career-employers-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
   .site .career-employers-grid li:nth-child(4){border-left:0}
-  .site .career-employer{min-height:76px;padding:4px 7px;gap:6px}
+  .site .career-employer{min-height:58px;padding:4px 7px;gap:6px}
 }
 @media(max-width:440px){
   .site .career-employers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -104,9 +72,7 @@ def home_employer_strip() -> str:
         + '<section class="career-employers" aria-labelledby="career-employers-title" '
         'data-analytics-section="home-employer-history"><div class="container">'
         '<div class="career-employers-head">'
-        '<p class="eyebrow">Professional background</p>'
-        '<h2 id="career-employers-title">A career shaped by global enterprises.</h2>'
-        '<p>Career experience across global enterprises in technology, AI and Data leadership.</p>'
+        '<h2 id="career-employers-title">Where I’ve worked</h2>'
         '</div><ul class="career-employers-grid">'
         + "".join(cards)
         + '</ul></div></section>'

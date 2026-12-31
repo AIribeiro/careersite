@@ -63,3 +63,35 @@ with sync_playwright() as p:
     assert 385 <= g["width"] <= 395 and g["overflow"] <= 2, g
     assert g["metricCols"] == 2 and g["downloadCols"] == 1 and g["photoWidth"] <= 140, g
     browser.close()
+
+# Check the path into the CV from Home without a live editorial or network call.
+from page_home import home
+from site_image_styles import IMAGE_CSS
+from site_embedded_mobile import support_masked_mobile_media
+
+with patch("page_home.home_featured_article", return_value=""), patch("site_journey.query", return_value={}):
+    preview = support_masked_mobile_media(CSS + IMAGE_CSS + '<div class="site">' + home() + '</div>')
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page.route("**/*", lambda route: route.abort())
+    page.set_content('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">' + preview)
+    for width in (1440, 1024, 820, 701, 430, 390, 320):
+        page.set_viewport_size({"width": width, "height": 900})
+        layout = page.evaluate("""() => {
+            const rect = s => document.querySelector(s).getBoundingClientRect();
+            const top = s => rect(s).top;
+            return {
+              overflow: document.documentElement.scrollWidth - innerWidth,
+              imageHeight: rect('.home-conversation').height,
+              cases: top('#leadership-in-practice'),
+              twoColumns: top('.home-evidence-grid > :first-child') === top('.home-evidence-grid > :nth-child(2)'),
+              figures: top('.home-scope'), voices: top('.home-voices'), history: top('.career-employers')
+            };
+        }""")
+        print("Home", width, layout, flush=True)
+        assert layout["overflow"] <= 2 and layout["imageHeight"] >= 140, layout
+        assert layout["twoColumns"] == (width > 700), layout
+        assert 0 < layout["cases"] < layout["figures"] < layout["voices"] < layout["history"]
+        assert layout["cases"] < 850, layout
+    browser.close()

@@ -528,6 +528,28 @@ def _future_preparation() -> str:
 </div></section>'''
 
 
+def _selected_learning() -> str:
+    """A short route to verification and the relevant example of work."""
+    focus = (
+        ("49J7ASIMWWFA", "Leadership", "How do teams share decisions across regions?", "people", "How I lead"),
+        ("G7A2NUZLL0YJ", "Responsible AI", "Where does a generated summary need human review?", "customer-interview-analyzer", "Customer interview prototype"),
+        ("141535340", "Data platforms", "What does a new workload mean for existing users?", "operational-governance", "Analytics at Volvo Trucks"),
+    )
+    by_id = {item["credential"]: item for item in FLAGSHIP if item.get("credential")}
+    cards = []
+    for key, label, question, chapter, link in focus:
+        item = by_id.get(key)
+        if not item:
+            continue
+        cards.append(
+            f'<article class="card"><span class="org">{label}</span><h3>{question}</h3>'
+            f'<p>{html.escape(item["title"])} · {html.escape(item["issuer"])} · {item["date"]}</p>'
+            f'<a href="?page=impact&amp;chapter={chapter}" target="_self" data-hq-event="impact_learning_{chapter}">{link} →</a>'
+            f'<a href="{html.escape(item["verify_url"], quote=True)}" target="_blank" rel="noopener">Verify credential ↗</a></article>'
+        )
+    return '<section class="section white learning-focus" data-analytics-section="learning-focus"><div class="container grid3">' + "".join(cards) + '</div></section>'
+
+
 def certifications() -> str:
     leadership_credential = next(item for item in FLAGSHIP if item.get("featured"))
     flagship = "".join(_credential_card(item) for item in FLAGSHIP if not item.get("featured") and not item.get("grid_hidden"))
@@ -541,20 +563,32 @@ def certifications() -> str:
     )
 
     return f'''{nav("certifications")}<main>
-<section class="pagehero"><div class="container"><p class="eyebrow">About · Credentials</p><h1>Selected AI, data and leadership credentials.</h1><p>Formal learning across AI strategy, governance, adoption, agentic AI, data platforms and technical foundations, with direct links for verification.</p><div class="actions"><a class="btn ghost" href="{LINKEDIN_CERTIFICATIONS}" target="_blank" rel="noopener" data-hq-event="linkedin_certifications">View full LinkedIn credential record ↗</a></div></div></section>
+<section class="pagehero"><div class="container"><p class="eyebrow">About · Credentials</p><h1>Selected AI, data and leadership credentials.</h1><p>Three areas I keep studying, each paired with a question from my work. You can read the example or check the qualification directly.</p><div class="actions"><a class="btn ghost" href="{LINKEDIN_CERTIFICATIONS}" target="_blank" rel="noopener" data-hq-event="linkedin_certifications">LinkedIn credentials ↗</a></div></div></section>
 
-{_future_preparation()}
-
+<style>
+.site .learning-focus{{padding-block:36px}}
+.site .learning-focus .card{{display:flex;flex-direction:column;min-width:0}}
+.site .learning-focus p{{flex:1;margin-bottom:16px;line-height:1.55}}
+.site .learning-focus a,.site .learning-group>summary{{color:#88360f;font-weight:650;font-size:16px;line-height:1.45}}
+.site .learning-focus a{{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}}
+.site .learning-group{{background:#f6f1e9;border-block-start:1px solid #d5c6b5}}
+.site .learning-group>summary{{cursor:pointer;padding:22px 0}}
+.site .learning-group>summary:focus-visible,.site .learning-focus a:focus-visible{{outline:2px solid #943b11}}
+</style>
+{_selected_learning()}
+<details class="learning-group"><summary class="container">Business and technical programmes, including HBR, Microsoft and EITCA</summary>
 {_latest_hbr_achievement()}
 
 <section class="section white"><div class="container"><div class="head"><div><p class="eyebrow">Coverage</p><h2>What the credential record covers.</h2></div><p>The selected record spans strategy and value, Responsible AI, adoption and operating models, and technical and data foundations.</p></div><div class="grid3 cert-signal-grid"><article class="card"><span class="org">01 · Strategy &amp; value</span><h3>From AI ambition to business priorities</h3><p>Executive AI study covers use-case selection, feasibility, investment choices, business value and the decisions needed to move from experimentation to scale.</p></article><article class="card"><span class="org">02 · Governance &amp; trust</span><h3>Responsible AI as an operating discipline</h3><p>Responsible AI, explainability and ethics credentials add depth in accountability, policy, risk, transparency and responsible deployment.</p></article><article class="card"><span class="org">03 · Adoption &amp; operating model</span><h3>AI embedded into how work gets done</h3><p>Leadership and agentic-AI learning supports capability building, human–AI collaboration, organizational adoption and the operating choices required for sustainable use.</p></article><article class="card"><span class="org">04 · Technical &amp; data fluency</span><h3>Architecture-level judgment without engineering positioning</h3><p>EITCA/AI, Databricks, Microsoft and agent-building credentials provide context for discussions on data, cloud, models, platforms, dependencies and technical trade-offs.</p></article></div></div></section>
 
 <section class="section navy eitca-feature"><div class="container"><div class="eitca-banner"><img src="{eitca_eu_banner}" alt="European Union flags outside a modern institutional building" loading="lazy" decoding="async"></div><div class="eitca-top"><div><p class="eyebrow">Featured technical foundation</p><h2>EITCA/AI Artificial Intelligence Academy</h2><p class="eitca-lead">A <strong>24 ECTS</strong> European AI certification programme spanning <strong>12 component certifications</strong> across machine learning, deep learning, Python, cloud platforms and applied AI technologies.</p></div><div class="eitca-facts"><div><strong>24 ECTS</strong><span>Structured AI curriculum</span></div><div><strong>12</strong><span>Component certifications</span></div><div><strong>2025</strong><span>Credential awarded</span></div></div></div><div class="eitca-body"><div><h3>Scope and relevance</h3><p>EITCA/AI adds structured technical breadth across machine learning, deep learning, Python and cloud platforms. That background is useful when discussing model and data dependencies, architecture assumptions, platform choices, governance, scalability and cost with specialist teams.</p><p class="eitca-secondary">The credential supports business-facing work by providing technical context for decisions on platforms, delivery approaches, Responsible AI and adoption without positioning the role as specialist engineering.</p><div class="eitca-value-grid"><div><strong>Technical breadth</strong><span>AI, machine learning, deep learning, Python and cloud foundations.</span></div><div><strong>Decision quality</strong><span>Context for architecture, data, model and platform trade-offs.</span></div><div><strong>Leadership bridge</strong><span>Connects strategy, governance and adoption with technical delivery.</span></div></div><div class="actions"><a class="btn ghost" href="https://www.eitci.org/val.php?id=EITCA/AI/SLJ25004525&t=j5xq3TMD6GcHgrj9" target="_blank" rel="noopener">Verify credential ↗</a><a class="btn ghost" href="https://eitca.org/eitca-ai-artificial-intelligence-academy/" target="_blank" rel="noopener">Programme scope ↗</a></div><div class="eitca-meta-row">{EU_ROUND_EMBLEM}<div><span class="eitca-meta-label">European credential context</span><p class="eitca-id">Credential ID · EITCA/AI/SLJ25004525 · EITCA Academy</p></div></div></div><details class="cert-archive"><summary>View 12 component certifications</summary><ul>{eitca}</ul></details></div></div></section>
 
-<section class="section soft"><div class="container"><div class="head"><div><p class="eyebrow">Recent credentials</p><h2>Current credentials across enterprise AI and leadership priorities.</h2></div><p>Nine further selected credentials complement the newest HBR specialization and featured EITCA/AI programme. The Microsoft Leadership and Innovation Professional Certificate is highlighted because its scope is particularly close to the leadership work behind enterprise AI: judgment under ambiguity, responsible AI-supported decisions, execution discipline, influence and accountability.</p></div>{_leadership_credential(leadership_credential)}<div class="cert-grid">{flagship}</div></div></section>
+<section class="section soft"><div class="container"><div class="head"><div><p class="eyebrow">Recent credentials</p><h2>Current credentials across enterprise AI and leadership priorities.</h2></div><p>The Microsoft programme covers how leaders work with uncertainty and take responsibility for decisions supported by AI.</p></div>{_leadership_credential(leadership_credential)}<div class="cert-grid">{flagship}</div></div></section>
 
 
 
+</details>
+<details class="learning-group"><summary class="container">Verified digital badges and earlier qualifications</summary>
 <section class="section credly-section"><div class="container"><div class="head"><div><p class="eyebrow">Verified digital badges</p><h2>Specific capability evidence, independently verifiable.</h2></div><div><p>I use these badges as supporting evidence beneath my broader AI &amp; Data leadership work. The OpenAI Academy AI Leadership badge is highlighted because its scope closely matches how I work across enterprise AI strategy, governance, roadmap and adoption.</p></div></div>
 
 <article class="openai-badge-highlight"><div class="openai-badge-art"><a href="{OPENAI_AI_LEADERSHIP_URL}" target="_blank" rel="noopener" data-hq-event="openai_ai_leadership_badge"><img src="{openai_ai_leadership}" alt="OpenAI Academy AI Leadership artwork" loading="lazy" decoding="async"></a></div><div class="openai-badge-copy"><span class="openai-badge-kicker">Highlighted badge · OpenAI Academy</span><h3>AI Leadership</h3><p class="openai-badge-lead">This badge is especially aligned with how I lead enterprise AI: connecting initiatives to business priorities, establishing ownership and governance, shaping a roadmap, and planning for adoption. It reinforces the operating discipline behind my work—turning AI strategy into accountable decisions, coordinated execution and measurable business value.</p><div class="openai-badge-facts"><div><strong>Strategy</strong><span>Business priorities</span></div><div><strong>Governance</strong><span>Ownership &amp; accountability</span></div><div><strong>Roadmap</strong><span>From initiative to action</span></div><div><strong>Adoption</strong><span>Organizational execution</span></div></div><div class="actions"><a class="btn ghost" href="{OPENAI_AI_LEADERSHIP_URL}" target="_blank" rel="noopener" data-hq-event="openai_ai_leadership_verify">Verify issued badge ↗</a></div><p class="openai-badge-meta">OpenAI Academy badge · course completion and passing assessment · issued via Accredible</p></div></article>
@@ -565,4 +599,8 @@ def certifications() -> str:
 
 <section class="section soft"><div class="container twocol"><div><p class="eyebrow">Earlier learning</p><h2>A record that predates the current AI cycle.</h2><p class="muted">The sequence reflects a long progression from enterprise technology and data foundations through IBM Watson, AI ethics and cloud, to generative and agentic AI.</p><div class="actions"><a class="btn dark" href="?page=about" target="_self">Back to About →</a><a class="btn dark" href="{LINKEDIN_CERTIFICATIONS}" target="_blank" rel="noopener" data-hq-event="linkedin_certifications_bottom">Full credential record ↗</a></div></div><div class="timeline">{timeline}</div></div></section>
 
+</details>
+<details class="learning-group"><summary class="container">What I’m learning now</summary>
+{_future_preparation()}
+</details>
 </main>{footer()}'''

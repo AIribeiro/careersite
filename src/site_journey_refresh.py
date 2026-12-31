@@ -16,6 +16,7 @@ _MODULES = (
     "page_advisory_portal",
     "site_journey", "site_components", "about_next_navigation",
     "site_portfolio_continuation", "portfolio_operating_evidence",
+    "home_employer_strip", "page_certifications", "page_presence",
     "about_recommendations", "page_impact", "page_about", "page_welcome",
     "site_reader_navigation", "site_native_shell", "site_reader_shell",
     "page_home", "page_cv_downloads",

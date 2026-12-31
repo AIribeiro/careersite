@@ -484,7 +484,7 @@ def advisory() -> str:
    <div class="advisory-actions">
     <a class="advisory-button" href="#advisory-services" data-hq-event="advisory_explore_value">Explore the services →</a>
     {hero_discussion_cta}
-    <a class="advisory-button advisory-button--outline" href="mailto:{EMAIL}" data-hq-event="email_advisory_leadership">Discuss working together →</a>
+    <a class="advisory-button advisory-button--outline" href="mailto:{EMAIL}" data-hq-event="email_advisory_leadership">Discuss a leadership role →</a>
    </div>
    <div class="advisory-proofline" aria-label="Advisory disciplines"><span>Portfolio judgement</span><span>AI &amp; data governance</span><span>Operating model</span><span>Adoption &amp; value</span></div>
   </div>

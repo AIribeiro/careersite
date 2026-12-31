@@ -21,13 +21,13 @@ class HomeEmployerStripTests(unittest.TestCase):
                 self.assertIn(name, html)
         self.assertEqual(html.count('class="career-employer career-employer--'), 5)
 
-    def test_home_position_is_between_hero_and_whats_new(self) -> None:
+    def test_home_position_follows_cases_and_recommendations(self) -> None:
         home = (ROOT / "src/page_home.py").read_text(encoding="utf-8")
-        hero = home.index('<section class="hero">')
+        voices = home.index("{_team_experience()}")
         strip = home.index('{home_employer_strip()}')
-        whats_new = home.index('{home_whats_new()}')
-        self.assertLess(hero, strip)
-        self.assertLess(strip, whats_new)
+        writing = home.index('{home_featured_article(instant=True)}')
+        self.assertLess(voices, strip)
+        self.assertLess(strip, writing)
 
     def test_lightweight_responsive_and_accessible(self) -> None:
         from home_employer_strip import home_employer_strip

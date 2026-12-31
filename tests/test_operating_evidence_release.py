@@ -55,7 +55,7 @@ def test_home_keeps_four_bounded_evidence_cards_and_no_new_section():
     assert 'href="?page=impact&amp;chapter=customer-interview-analyzer"' in home
 
 
-def test_four_cases_have_direct_accessible_deep_dives_and_stable_anchors():
+def test_five_cases_have_direct_accessible_deep_dives_and_stable_anchors():
     page = impact_evidence()
     parser = CaseParser()
     parser.feed(page)
@@ -63,13 +63,13 @@ def test_four_cases_have_direct_accessible_deep_dives_and_stable_anchors():
     assert not parser.stack
     ids = {
         "customer-interview-analyzer", "ai-portfolio-decisions",
-        "ai-adoption-learning", "operational-governance",
+        "ai-adoption-learning", "operational-governance", "client-engagement-delivery",
     }
     assert parser.articles == ids
     assert set(parser.details) == ids
-    assert len(parser.summaries) == len(set(parser.summaries)) == 4
+    assert len(parser.summaries) == len(set(parser.summaries)) == 5
     assert all(name.startswith("impact_case_") for name in parser.summaries)
-    assert len(parser.links) == 3
+    assert len(parser.links) == 4
     assert {dest.removeprefix("#") for dest in parser.links.values()} <= ids
     assert page.index('id="customer-interview-analyzer"') < page.index('id="ai-portfolio-decisions"')
     assert page.count('class="grid3 evidence-cards-grid"') == 1
@@ -81,17 +81,19 @@ def test_recruiter_evidence_has_auditable_maturity_and_anonymization():
     page = impact_evidence()
     assert "working GenAI prototype" in page
     assert "transcribed and translated" in page
-    assert "did not proceed to a production rollout" in page
+    assert "tested prototype" in page
     assert "80+ AI opportunities" in page
-    assert "100+ AI learning sessions" in page
+    assert "100+ practical AI learning sessions" in page
     assert "Power BI Premium capacity" in page
     assert "<strong>My decision.</strong>" in page
-    assert "Illustrative request example:" in page
-    assert "The organization did not proceed to a production rollout" in page
-    assert "Funding and execution decisions remained with the respective business owners." in page
-    assert "longer-term behavior change would require separate measurement" in page
-    for employer in ("Volvo Group", "Volvo Trucks", "MSX International", "Kimberly-Clark"):
-        assert employer not in page
+    assert "Platform specialists" in page
+    assert "wider use" in page
+    assert "Business teams kept responsibility for delivery." in page
+    assert "To assess a lasting change in practice" in page
+    prototype = page.split('id="customer-interview-analyzer"', 1)[1].split('</article>', 1)[0]
+    for employer in ("Volvo", "MSX", "Kimberly-Clark"):
+        assert employer not in prototype
+    assert "human review" in prototype
     for unverified in ("ROI of", "saved millions", "reduced costs by", "rolled out to all"):
         assert unverified not in page
 

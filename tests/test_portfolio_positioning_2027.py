@@ -71,9 +71,9 @@ class PortfolioPositioningTests(unittest.TestCase):
     def test_welcome_leads_with_work_and_preserves_contact_and_cv(self):
         page = source("page_welcome.py")
         self.assertIn("I help organisations put AI and data to work in everyday operations", page)
-        self.assertIn("Where I make a difference", page)
+        self.assertIn("How I work with teams", page)
         self.assertIn("AI governance and operating models", page)
-        self.assertIn("Available for leadership and advisory engagements", page)
+        self.assertIn("Open to permanent and interim leadership roles across Sweden", page)
         self.assertIn('href="{escape(URL["cases"])}" target="_self" data-hq-event="welcome_explore_work"', page)
         self.assertLess(page.index("Explore my work →"), page.index('_download("intro", "text")'))
         self.assertIn('_download("closing", "ghost")', page)
@@ -85,6 +85,7 @@ class PortfolioPositioningTests(unittest.TestCase):
     def test_warm_deploy_refreshes_every_positioning_renderer(self):
         import site_journey_refresh as refresh
         updated = (
+            "home_employer_strip", "page_certifications", "page_presence",
             "portfolio_operating_evidence", "page_home", "page_welcome",
             "page_impact", "page_cv_downloads", "page_ai_data_governance",
             "page_public_services", "page_work_value_loop", "page_handbooks",
@@ -95,18 +96,22 @@ class PortfolioPositioningTests(unittest.TestCase):
                         refresh._MODULES.index("page_thinking"))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            (root / "src").mkdir()
+            (root / "data").mkdir()
+            (root / "data/market_signals_publication_history.json").write_text("[]")
+            root = root / "src"
             for name in refresh._MODULES:
                 (root / (name + ".py")).write_text("# renderer")
             (root / "site_journey.css").write_text("/* style */")
-            loaded = {name: object() for name in updated}
+            loaded = {name: object() for name in refresh._MODULES}
             with patch.object(refresh, "_ROOT", root), patch.object(refresh, "_revision", None), \
                     patch.dict(sys.modules, loaded), patch.object(refresh.importlib, "reload") as reload:
                 self.assertTrue(refresh.refresh_journey_modules())
-                self.assertEqual(reload.call_count, len(updated))
+                self.assertEqual(reload.call_count, len(loaded))
                 self.assertFalse(refresh.refresh_journey_modules())
                 (root / "page_public_services.py").write_text("# new advisory copy")
                 self.assertTrue(refresh.refresh_journey_modules())
-                self.assertEqual(reload.call_count, len(updated) * 2)
+                self.assertEqual(reload.call_count, len(loaded) * 2)
 
 
 if __name__ == "__main__":

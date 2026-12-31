@@ -43,30 +43,16 @@ The homepage should answer four questions quickly:
 3. What evidence exists? — selected leadership cases, restrained scale context, practical frameworks and recommendations.
 4. What is distinctive? — the ability to operate between business priorities and technical reality and connect the system around AI.
 
-Current hierarchy:
+The homepage introduces Jair as an Enterprise AI & Data Leader in Gothenburg, open to permanent and interim leadership across Sweden. The opening photograph shows a professional conversation. The first action leads to leadership cases. The executive CV remains directly accessible.
 
-1. restrained hero positioning;
-2. scale and context, not a KPI dashboard;
-3. three broad areas of experience;
-4. three leadership cases;
-5. sanitized decision-framework examples;
-6. three curated external perspectives;
-7. an invitation to discuss a business need, with direct contact and CV access.
+1. Four decisions made with teams, each linking to the relevant expanded example.
+2. Scope in context. Keep the two separate Volvo counts for initiatives and learning sessions, the MSX portfolio size and Power BI service reach. These counts describe the work and do not establish adoption or financial returns.
+3. A reflection on delivery ownership and two verbatim colleague excerpts from the recommendation archive.
+4. A compact employer history.
+5. The existing rotating reading selection and reader resources.
+6. Hiring contact and the career guide.
 
-The current hero uses:
-
-- `Enterprise AI · Data · Analytics`
-- `Jair Ribeiro` / `Enterprise AI & Data Leader`
-- a concise career-and-leadership summary, not a self-awarded slogan;
-- `Based in Gothenburg, Sweden · International enterprise experience`
-
-The three broad homepage areas are:
-
-- **Enterprise AI & Data Leadership**
-- **AI Transformation & Adoption**
-- **Governance, Operating Model & Responsible Scale**
-
-The homepage must not look like a menu of target job titles. More specific role lenses remain available deeper in the site.
+Keep personal accountability clear and give credit for the work others did. Use a single case to explain what happened, what was checked, and who took the next decision. Speaking, recognition and the full credential archive remain accessible as supporting evidence. The Contact page retains the separate advisory route. Website edits do not regenerate the CV files.
 
 ## Leadership evidence standard
 

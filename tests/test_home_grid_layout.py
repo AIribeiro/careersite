@@ -15,7 +15,10 @@ class HomeGridLayoutTests(unittest.TestCase):
         self.assertIn('id="leadership-in-practice"', section)
         self.assertEqual(section.count('<article class="card">'), 4)
         self.assertEqual(section.count('class="home-evidence-card-link"'), 4)
-        self.assertEqual(section.count('Read example →'), 4)
+        self.assertEqual(section.count('class="home-evidence-card-cta"'), 4)
+        for action in ("How we tested the prototype", "How we shared responsibility",
+                       "Inside the workshops", "How we weighed requests"):
+            self.assertIn(action + " →", section)
         self.assertNotIn('evidence-featured-case', section)
         cases = {
             "customer-interview-analyzer": "What can a product owner trust?",
@@ -37,7 +40,7 @@ class HomeGridLayoutTests(unittest.TestCase):
     def test_navigation_and_closing_contact_are_preserved(self):
         home = (ROOT / "src/page_home.py").read_text(encoding="utf-8")
         impact = (ROOT / "src/page_impact.py").read_text(encoding="utf-8")
-        self.assertIn("{home_pathways()}", home)
+        self.assertIn("{_team_experience()}", home)
         self.assertNotIn("{home_whats_new()}", home)
         self.assertNotIn('id="professional-network-summary"', home)
         self.assertIn('href="?page=cv"', home)

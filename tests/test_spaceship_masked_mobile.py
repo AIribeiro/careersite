@@ -129,7 +129,7 @@ class MaskedForwardingMobileTests(unittest.TestCase):
             ".st-key-reader_flow [data-testid=\"stForm\"]{padding:7px 0 0!important}",
             rendered,
         )
-        self.assertIn('class="mobile-menu-label">Menu</span></summary>', rendered)
+        self.assertIn('<b>Menu</b>', rendered)
 
     def test_reader_verification_removes_one_time_secret_before_rendering(self):
         from pathlib import Path
@@ -140,7 +140,7 @@ class MaskedForwardingMobileTests(unittest.TestCase):
         body = source[start:]
         self.assertLess(
             body.index("_consume_query_verification()"),
-            body.index("st.html(reader_header(staging=staging))"),
+            body.index("st.html(reader_header(staging=staging,"),
         )
         callback = source[source.index("def _consume_query_verification() -> None:"):]
         self.assertLess(
@@ -201,9 +201,12 @@ class MaskedForwardingMobileTests(unittest.TestCase):
         self.assertIn("@media(max-width:700px), (max-device-width:700px)", MOBILE_NAV_CSS)
         self.assertIn("navin>.links{display:none!important}", MOBILE_NAV_CSS)
         markup = nav("advisory")
-        self.assertIn('<details class="mobile-menu">', markup)
-        self.assertIn('class="mobile-menu-links"', markup)
-        self.assertIn('class="mobile-menu-label">Menu</span></summary>', markup)
+        self.assertIn('<details class="jr-directory">', markup)
+        self.assertIn('class="jr-groups"', markup)
+        self.assertIn('<b>Menu</b>', markup)
+        self.assertIn('.jr-nav .jr-tabs,.site .jr-directory summary span{display:none}', markup)
+        self.assertIn('.jr-directory summary b{display:inline}', markup)
+        self.assertIn('.jr-directory summary{display:flex;align-items:center;min-height:44px', markup)
         self.assertIn('flex-direction:row!important', MOBILE_NAV_CSS)
         self.assertIn('justify-content:space-between!important', MOBILE_NAV_CSS)
         self.assertIn('.site .nav .mobile-menu{display:block;position:relative;flex:0 0 44px', MOBILE_NAV_CSS)

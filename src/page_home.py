@@ -151,13 +151,13 @@ _HOME_STYLE = """
 def _leadership_scope() -> str:
     figures = (
         ("ai-portfolio-decisions", URL["ai-portfolio-decisions"], "80+ opportunities", "Shared priorities",
-         "At MSX, we weighed expected value against risk and readiness."),
+         "We weighed each AI proposal’s expected value against the risks and the team’s readiness."),
         ("ai-initiatives", URL["career"] + "#role-volvo-group", f"{VOLVO_AI_INITIATIVES} initiatives", "AI projects and prototypes",
-         "Across two Volvo roles, I helped teams decide where AI was worth testing."),
+         "Across two automotive roles, I helped teams decide where AI was worth testing."),
         ("operational-governance", URL["operational-governance"], "4,000+ users", "Analytics operations",
-         "At Volvo Trucks, I balanced demand for new analysis with service reliability."),
+         "I balanced demand for new analysis with service reliability."),
         ("ai-adoption-learning", URL["ai-adoption-learning"], f"{VOLVO_AI_LEARNING_SESSIONS} sessions", "Practical AI skills",
-         "At Volvo, colleagues practised judging when they could rely on AI."),
+         "Colleagues practised deciding when to trust AI answers and when to check them."),
     )
     items = "".join(
         f'<a class="scope-item" target="_self" href="{escape(href, quote=True)}" data-hq-event="home_case_{key}">'

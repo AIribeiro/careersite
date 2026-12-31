@@ -180,13 +180,13 @@ def _team_experience() -> str:
 <div class="container"><div>
 <p class="eyebrow">How I lead</p>
 <h2 id="team-lesson">What working with teams has taught me</h2>
-<p class="lesson">At MSX, some colleagues worried that a central AI team would take decisions away from them. I understood why. They would be responsible for making the work succeed.</p>
+<p class="lesson">When I led a central AI team, some colleagues worried they would lose the freedom to make decisions locally. I understood why. They would be responsible for making the work succeed.</p>
 <p class="lesson">I spoke with leaders across regions and functions. I introduced a common way to compare proposals, and business teams kept responsibility for delivery. I adapted the roadmap as their needs changed.</p>
 <p class="lesson">These days, I like to ask early on which decisions should stay with the people closest to the problem.</p>
-<a href="{escape(URL['ai-portfolio-decisions'])}" target="_self" data-hq-event="impact_home_ownership">How we divided responsibility at MSX →</a>
+<a href="{escape(URL['ai-portfolio-decisions'])}" target="_self" data-hq-event="impact_home_ownership">How we shared decisions with local teams →</a>
 </div><div>
 <p class="eyebrow">What colleagues say</p>
-{colleague_quotes()}
+{colleague_quotes(roles_only=True)}
 <a href="{escape(URL['recommendations'])}" target="_self" data-hq-event="impact_home_recommendations">Read the full recommendations →</a>
 </div></div></section>'''
 

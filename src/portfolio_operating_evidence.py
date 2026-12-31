@@ -6,12 +6,16 @@ turning every example into a list of things not claimed. Never invent ROI or rol
 from __future__ import annotations
 
 
-def colleague_quotes() -> str:
+def colleague_quotes(*, roles_only: bool = False) -> str:
     """Verbatim excerpts from the published recommendations, shared with Welcome."""
-    return """<figure><blockquote>“He listened, built trust and turned possible resistance into engagement.”</blockquote>
-<figcaption><strong>Marco Autorino</strong>Former Chief People Officer, MSX International</figcaption></figure>
+    people = ("<strong>Former Chief People Officer</strong>" if roles_only else
+              "<strong>Marco Autorino</strong>Former Chief People Officer, MSX International")
+    manager = ("<strong>My former direct manager</strong>" if roles_only else
+               "<strong>Claes Sandros</strong>My former direct manager at Volvo Trucks")
+    return f"""<figure><blockquote>“He listened, built trust and turned possible resistance into engagement.”</blockquote>
+<figcaption>{people}</figcaption></figure>
 <figure><blockquote>“Beyond his technical skills, Jair is an inspiring leader who fosters teamwork, encourages curiosity, and empowers those around him to grow.”</blockquote>
-<figcaption><strong>Claes Sandros</strong>My former direct manager at Volvo Trucks</figcaption></figure>"""
+<figcaption>{manager}</figcaption></figure>"""
 
 
 def home_evidence() -> str:
@@ -20,9 +24,9 @@ def home_evidence() -> str:
 <div class="head"><div><p class="eyebrow">Leadership in practice</p><h2>Decisions we made together</h2></div></div>
 <div class="home-evidence-grid">
 <article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=customer-interview-analyzer" target="_self" data-hq-event="home_evidence_customer_interviews"><span class="org">01 · GenAI product development</span><h3>What can a product owner trust?</h3><p>I led a prototype that translated and summarised customer interviews. We tested the results across languages to see where product owners still needed to check the original recording.</p><span class="home-evidence-card-cta">How we tested the prototype →</span></a></article>
-<article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=ai-portfolio-decisions" target="_self" data-hq-event="home_evidence_portfolio"><span class="org">02 · Portfolio decisions</span><h3>Who owns delivery?</h3><p>At MSX, my colleagues wanted to know which decisions would stay local. I set common criteria for comparing AI proposals, while business teams kept responsibility for delivery.</p><span class="home-evidence-card-cta">How we shared responsibility →</span></a></article>
-<article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=ai-adoption-learning" target="_self" data-hq-event="home_evidence_learning"><span class="org">03 · Workforce enablement</span><h3>How do teams learn to use AI?</h3><p>Across 100+ practical sessions at Volvo, colleagues tried AI on familiar tasks and checked what it missed. Their own experience gave them a way to judge the result.</p><span class="home-evidence-card-cta">Inside the workshops →</span></a></article>
-<article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=operational-governance" target="_self" data-hq-event="home_evidence_operations"><span class="org">04 · Operating accountability</span><h3>How much can the service take on?</h3><p>At Volvo Trucks, I worked with platform specialists to weigh new requests against cost, available capacity and the needs of 4,000+ existing users.</p><span class="home-evidence-card-cta">How we weighed requests →</span></a></article>
+<article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=ai-portfolio-decisions" target="_self" data-hq-event="home_evidence_portfolio"><span class="org">02 · Portfolio decisions</span><h3>Who owns delivery?</h3><p>My colleagues wanted to know which decisions would stay local. I set common criteria for comparing AI proposals, while business teams kept responsibility for delivery.</p><span class="home-evidence-card-cta">How we shared responsibility →</span></a></article>
+<article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=ai-adoption-learning" target="_self" data-hq-event="home_evidence_learning"><span class="org">03 · Workforce enablement</span><h3>How do teams learn to use AI?</h3><p>Across 100+ practical sessions, colleagues tried AI on familiar tasks and checked what it missed. Their own experience gave them a way to judge the result.</p><span class="home-evidence-card-cta">Inside the workshops →</span></a></article>
+<article class="card"><a class="home-evidence-card-link" href="?page=impact&amp;chapter=operational-governance" target="_self" data-hq-event="home_evidence_operations"><span class="org">04 · Operating accountability</span><h3>How much can the service take on?</h3><p>I worked with platform specialists to weigh new requests against cost, available capacity and the needs of 4,000+ existing users.</p><span class="home-evidence-card-cta">How we weighed requests →</span></a></article>
 </div></div></section>'''
 
 

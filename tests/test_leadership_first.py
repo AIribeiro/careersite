@@ -23,10 +23,14 @@ class LeadershipFirst(unittest.TestCase):
             intro = welcome()
         positions = [doc.index(item) for item in (
             'class="hero home-hero"', 'id="leadership-in-practice"', 'class="home-scope"',
-            'id="team-lesson"', 'Marco Autorino', 'Claes Sandros', 'id="career-employers-title"', 'EDITORIAL')]
+            'id="team-lesson"', 'Former Chief People Officer', 'My former direct manager', 'id="career-employers-title"', 'EDITORIAL')]
         self.assertEqual(positions, sorted(positions))
         reviews = json.loads((ROOT / "data/linkedin_recommendations.json").read_text())["reviews"]
         originals = {r["name"]: r["quote"] for r in reviews}
+        roles = {"Former Chief People Officer": "Marco Autorino", "My former direct manager": "Claes Sandros"}
+        visible = re.sub(r"<[^>]*>", "", doc.split('id="leadership-in-practice"')[1].split('class="career-employers"')[0])
+        for private_name in ("MSX", "Volvo", *roles.values()):
+            self.assertNotIn(private_name, visible)
         for markup in (doc, intro):
             self.assertIn("permanent and interim leadership roles across Sweden", markup)
             self.assertIn("about-professional-conversation.webp", markup)
@@ -34,7 +38,7 @@ class LeadershipFirst(unittest.TestCase):
             excerpts = re.findall(r'<blockquote>“(.*?)”</blockquote>\s*<figcaption><strong>(.*?)</strong>', markup)
             self.assertEqual(len(excerpts), 2)
             for quote, name in excerpts:
-                self.assertIn(unescape(quote), originals[name])
+                self.assertIn(unescape(quote), originals[roles.get(name, name)])
         self.assertEqual(doc.count('data-hq-event="home_evidence_'), 4)
         self.assertEqual(doc.count('data-hq-event="home_case_'), 4)
         self.assertIn('data-hq-event="cv_download_executive_home"', doc)
